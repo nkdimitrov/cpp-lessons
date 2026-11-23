@@ -9,12 +9,18 @@
   {
    "key": "B",
    "name": "B. Neighbours and walking round",
-   "maps": "Theory: sections 2, 4 and 5"
+   "maps": "Theory: sections 4 and 5"
   },
   {
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: section 6"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 2 and 4",
+   "group": "C"
   }
  ],
  "problems": [
@@ -64,14 +70,14 @@
   },
   {
    "section": "B",
-   "pid": 100946,
-   "title": "topscore",
-   "en": "Top score",
-   "tech": "smallest in its row and largest in its column",
-   "family": "Winter tournament",
-   "year": 2011,
+   "pid": 100087,
+   "title": "board",
+   "en": "Knight's moves",
+   "tech": "remember the row and column of every number, then check each step is a knight move: `|dr|` and `|dc|` are 1 and 2",
+   "family": "Autumn tournament",
+   "year": 2012,
    "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/339/problem/100946"
+   "url": "https://arena.olimpiici.com/#/catalog/44/problem/100087"
   },
   {
    "section": "B",
@@ -94,6 +100,39 @@
    "year": 2013,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/231/problem/100615"
+  },
+  {
+   "section": "GC",
+   "pid": 100236,
+   "title": "table",
+   "en": "Every K-th cell",
+   "tech": "number the cells row by row and add the ones whose number is a multiple of `K`",
+   "family": "Municipal round",
+   "year": 2011,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/103/problem/100236"
+  },
+  {
+   "section": "GC",
+   "pid": 100221,
+   "title": "quad",
+   "en": "Four quarters",
+   "tech": "the row and column of cell `K` cut the table into four parts; add up each part with a double loop",
+   "family": "Municipal round",
+   "year": 2010,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/97/problem/100221"
+  },
+  {
+   "section": "GC",
+   "pid": 100007,
+   "title": "maxi",
+   "en": "Three cells",
+   "tech": "a tiny grid: try every straight and L-shaped set of three touching cells and keep the largest sum",
+   "family": "Autumn tournament",
+   "year": 2007,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/13/problem/100007"
   }
  ]
 }

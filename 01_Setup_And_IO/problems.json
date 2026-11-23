@@ -15,6 +15,12 @@
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: sections 4 and 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3 and 4",
+   "group": "C"
   }
  ],
  "problems": [
@@ -64,14 +70,14 @@
   },
   {
    "section": "B",
-   "pid": 100027,
-   "title": "choco",
-   "en": "Chocolate",
-   "tech": "count the blocks of one letter as the characters arrive",
+   "pid": 100041,
+   "title": "maxbin",
+   "en": "Ones and zeros",
+   "tech": "read the digits one character at a time and count the ones; then print the ones, then the zeros",
    "family": "Autumn tournament",
-   "year": 2008,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/20/problem/100027"
+   "year": 2009,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/26/problem/100041"
   },
   {
    "section": "B",
@@ -94,6 +100,39 @@
    "year": 2019,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/467/problem/101259"
+  },
+  {
+   "section": "GC",
+   "pid": 100235,
+   "title": "segments",
+   "en": "Two segments",
+   "tech": "four numbers in; the overlap is `min` of the right ends minus `max` of the left ends, or -1 when there is none",
+   "family": "Municipal round",
+   "year": 2011,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/103/problem/100235"
+  },
+  {
+   "section": "GC",
+   "pid": 101634,
+   "title": "robot",
+   "en": "Robot",
+   "tech": "read the moves one character at a time and count each direction; only where the robot ends up matters, so print the opposite moves",
+   "family": "Municipal round",
+   "year": 2022,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/651/problem/101634"
+  },
+  {
+   "section": "GC",
+   "pid": 100325,
+   "title": "klas",
+   "en": "Handshakes and greetings",
+   "tech": "as each pupil comes in, the boys and girls already inside give the new handshakes and greetings: two counters, totals in `long long`",
+   "family": "Municipal round",
+   "year": 2017,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/139/problem/100325"
   }
  ]
 }

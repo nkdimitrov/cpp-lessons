@@ -11,7 +11,7 @@
   {
    "id": "core",
    "title": "Part I - Language and data structures",
-   "blurb": "The C++17 you actually type in a contest, at the level of a 5th or 6th grader: only the basics. Lessons 01 to 16 are self-contained, follow the shape of Lesson 03, and end with 7 Group D problems from the catalogue: two triads of easy problems that cover the lesson, then one medium challenge. Lesson 17 closes the part with 33 more problems in rounds of three, like a real contest.",
+   "blurb": "The C++17 you actually type in a contest, at the level of a 5th or 6th grader. Each lesson ends with 7 Group D problems and 3 Group C challenges; lesson 17 closes the part with contest-style rounds.",
    "lessons": [
     {
      "num": "01",
@@ -191,54 +191,6 @@
      }
     },
     {
-     "num": "09",
-     "slug": "09_Pairs_And_Structs",
-     "status": "done",
-     "title": "Pairs and structs",
-     "summary": "Keeping values that belong together, sorting them, and returning two things from a function.",
-     "covers": [
-      "pair, .first and .second",
-      "sorting pairs: by first, then by second",
-      "{value, number} to remember who is who",
-      "struct with named fields",
-      "sorting structs with a compare function",
-      "returning a pair from a function"
-     ],
-     "filters": {
-      "any_tech": [
-       "Pairs",
-       "Structs"
-      ],
-      "diff": "2-4",
-      "group": "D",
-      "note": "Pairs and Structs are thin in Group D; the lesson selects on shape: positions, (value, number) pairs and records sorted by several rules"
-     }
-    },
-    {
-     "num": "10",
-     "slug": "10_Stacks_Queues_Deques",
-     "status": "done",
-     "title": "Stacks, queues and deques",
-     "summary": "Piles and lines: three containers with one simple rule each.",
-     "covers": [
-      "stack: push, top, pop, empty",
-      "queue: push, front, pop",
-      "deque: both ends",
-      "the circle game with a queue",
-      "checking brackets",
-      "a stack that keeps only what matters"
-     ],
-     "filters": {
-      "any_tech": [
-       "Stacks",
-       "Queues",
-       "Deque"
-      ],
-      "diff": "2-4",
-      "group": "D"
-     }
-    },
-    {
      "num": "11",
      "slug": "11_Sets_And_Maps",
      "status": "done",
@@ -258,29 +210,6 @@
       ],
       "diff": "2-4",
       "group": "D"
-     }
-    },
-    {
-     "num": "12",
-     "slug": "12_Priority_Queues",
-     "status": "done",
-     "title": "Priority queues",
-     "summary": "A box that always hands you the largest - or the smallest - value.",
-     "covers": [
-      "priority_queue: push, top, pop",
-      "smallest first with greater<int>",
-      "joining the two smallest",
-      "pairs in a priority queue",
-      "events in time order",
-      "priority queue or sort?"
-     ],
-     "filters": {
-      "tech": [
-       "Priority queue"
-      ],
-      "diff": "3-5",
-      "group": "D",
-      "note": "only one Group D problem is tagged Priority queue; the lesson selects on shape: problems where the biggest or smallest value is taken out again and again"
      }
     },
     {
@@ -373,7 +302,7 @@
      "slug": "17_Practice_Contests",
      "status": "done",
      "title": "Practice contests - eleven rounds of three",
-     "summary": "All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones.",
+     "summary": "All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones, then 3 Group C challenges.",
      "covers": [
       "a contest at home: three problems and a timer",
       "reading all three, then choosing an order",
@@ -392,9 +321,80 @@
   },
   {
    "id": "algorithms",
-   "title": "Part II - Algorithms and techniques",
-   "blurb": "One technique per lesson, in the order the catalogue rewards. Each assumes Part I and nothing else.",
+   "title": "Part II - Data structures, algorithms and techniques",
+   "blurb": "Three more data structures, then one algorithm or technique per lesson, in the order the catalogue rewards.",
    "lessons": [
+    {
+     "num": "09",
+     "slug": "09_Pairs_And_Structs",
+     "status": "done",
+     "title": "Pairs and structs",
+     "summary": "Keeping values that belong together, sorting them, and returning two things from a function.",
+     "covers": [
+      "pair, .first and .second",
+      "sorting pairs: by first, then by second",
+      "{value, number} to remember who is who",
+      "struct with named fields",
+      "sorting structs with a compare function",
+      "returning a pair from a function"
+     ],
+     "filters": {
+      "any_tech": [
+       "Pairs",
+       "Structs"
+      ],
+      "diff": "2-4",
+      "group": "D",
+      "note": "Pairs and Structs are thin in Group D; the lesson selects on shape: positions, (value, number) pairs and records sorted by several rules"
+     }
+    },
+    {
+     "num": "10",
+     "slug": "10_Stacks_Queues_Deques",
+     "status": "done",
+     "title": "Stacks, queues and deques",
+     "summary": "Piles and lines: three containers with one simple rule each.",
+     "covers": [
+      "stack: push, top, pop, empty",
+      "queue: push, front, pop",
+      "deque: both ends",
+      "the circle game with a queue",
+      "checking brackets",
+      "a stack that keeps only what matters"
+     ],
+     "filters": {
+      "any_tech": [
+       "Stacks",
+       "Queues",
+       "Deque"
+      ],
+      "diff": "2-4",
+      "group": "D"
+     }
+    },
+    {
+     "num": "12",
+     "slug": "12_Priority_Queues",
+     "status": "done",
+     "title": "Priority queues",
+     "summary": "A box that always hands you the largest - or the smallest - value.",
+     "covers": [
+      "priority_queue: push, top, pop",
+      "smallest first with greater<int>",
+      "joining the two smallest",
+      "pairs in a priority queue",
+      "events in time order",
+      "priority queue or sort?"
+     ],
+     "filters": {
+      "tech": [
+       "Priority queue"
+      ],
+      "diff": "3-5",
+      "group": "D",
+      "note": "only one Group D problem is tagged Priority queue; the lesson selects on shape: problems where the biggest or smallest value is taken out again and again"
+     }
+    },
     {
      "num": "18",
      "slug": "18_Brute_Force",
@@ -930,6 +930,99 @@
      "filters": {
       "diff": "1-5",
       "comp": "National"
+     }
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "title": "Part III - Graph traversal: greedy walks, BFS and Dijkstra",
+   "blurb": "Moving around a graph, from the first walk to the cheapest route. Each lesson ends with the 3 easiest problems the catalogue holds for its topic.",
+   "lessons": [
+    {
+     "num": "44",
+     "slug": "44_Greedy_Graph_Traversal",
+     "status": "done",
+     "title": "Graphs and greedy walks",
+     "summary": "What a graph is, how to store it, visiting everything you can reach, and walking it greedily - always the best next step, and when that goes wrong.",
+     "covers": [
+      "vertices, edges, neighbours and degree",
+      "vector<int> g[N]: one list per vertex",
+      "dfs with vis[] and counting the pieces",
+      "the greedy walk: the nearest or smallest next vertex",
+      "two colours, and the better side of each piece",
+      "when greedy is wrong"
+     ],
+     "filters": {
+      "any_alg": [
+       "Graph traversal",
+       "Greedy"
+      ],
+      "diff": "1-3",
+      "group": "D",
+      "note": "greedy walks on graphs are thin in the catalogue; the lesson selects on shape: neighbour lists, the nearest-unvisited walk, and a greedy choice per connected piece"
+     }
+    },
+    {
+     "num": "45",
+     "slug": "45_BFS",
+     "status": "done",
+     "title": "Breadth-first search - the fewest steps",
+     "summary": "Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.",
+     "covers": [
+      "rings of distance 0, 1, 2, ...",
+      "BFS with a queue and dist[] = -1",
+      "pieces and their sizes",
+      "BFS on a grid with dr / dc",
+      "many starts at once",
+      "two BFS runs: a race against the flood"
+     ],
+     "filters": {
+      "alg": "Graph traversal",
+      "any_tech": [
+       "Queues"
+      ],
+      "diff": "1-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "46",
+     "slug": "46_Dijkstra",
+     "status": "done",
+     "title": "Dijkstra's algorithm - the cheapest route",
+     "summary": "Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.",
+     "covers": [
+      "weighted graphs: vector<pair<int, int>> g[N]",
+      "the idea: the nearest unfinished town is final",
+      "Dijkstra with a priority queue",
+      "skipping old queue entries",
+      "Dijkstra on a grid",
+      "what the weight means; no negative costs"
+     ],
+     "filters": {
+      "alg": "Shortest path",
+      "diff": "1-3"
+     }
+    },
+    {
+     "num": "47",
+     "slug": "47_Directed_Dijkstra",
+     "status": "done",
+     "title": "Dijkstra on one-way roads",
+     "summary": "Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for 'everyone to one place', there and back, and arrows that only go forward.",
+     "covers": [
+      "one-way roads: g[a].push_back({b, w}) only",
+      "the same Dijkstra, more unreachable vertices",
+      "prices that depend on the direction",
+      "everyone to one place: reverse the arrows",
+      "there and back: two runs",
+      "arrows that only go forward: a plain loop"
+     ],
+     "filters": {
+      "alg": "Shortest path",
+      "diff": "1-3",
+      "note": "the catalogue does not mark direction; the lesson selects on shape: forward-only stops, and costs that differ between A to B and B to A"
      }
     }
    ]

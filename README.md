@@ -16,14 +16,19 @@ Once GitHub Pages is enabled for this repository (Settings → Pages → deploy 
 
 | | |
 |---|---|
-| **43 lessons planned** | 17 on the language and its data structures, 26 on algorithms and techniques |
-| **17 lessons written** | all of Part I: setup and I/O, numbers, strings, arrays, vectors, counting arrays, grids, sorting, pairs and structs, stacks and queues, sets and maps, priority queues, the `<algorithm>` toolbox, big integers, recursion, time and memory limits, and practice contests |
+| **47 lessons planned** | 14 on the language and its data structures, 29 on more data structures, algorithms and techniques, 4 on graph traversal |
+| **21 lessons written** | all of Part I: setup and I/O, numbers, strings, arrays, vectors, counting arrays, grids, sorting, sets and maps, the `<algorithm>` toolbox, big integers, recursion, time and memory limits, and practice contests; the three data-structure lessons that open Part II: pairs and structs, stacks and queues, priority queues; and all of Part III: greedy walks on graphs, BFS, Dijkstra, and Dijkstra on one-way roads |
 | **768 problems classified** | difficulty 1–5, primary and secondary algorithm, technique tags, a one-line hint and a link to the Arena statement |
 
 Each lesson page carries theory, a cheat sheet, the pitfalls that actually cost marks,
 a complexity table, and 7 practice problems from Group D: two easy triads that cover the
 lesson, then one medium challenge — every practice group mapped back to the theory section that solves it.
-Lesson 17 closes Part I with 33 unused Group D problems in eleven contest-style rounds of three. Progress ticks and the light/dark
+Each Part I lesson then adds 3 Group C challenges, the easiest Group C problems on the topic.
+Lesson 17 closes Part I with 33 unused Group D problems in eleven contest-style rounds of three,
+plus its own 3 Group C challenges. Lessons 09, 10 and 12 open Part II with 3 Group D problems
+each, one per group, followed by their 3 Group C challenges.
+The Part III lessons (44–47) end with 3 sample problems each, the easiest the catalogue holds for
+the topic — Group D where it has them, Group C for Dijkstra. Progress ticks and the light/dark
 theme are stored per browser in `localStorage`.
 
 Lesson pages are also exported to Word (`NN_Topic/NN_Topic.docx`) for printing.
@@ -94,7 +99,7 @@ placed in some lesson so the same problem is not assigned twice.
 [CLAUDE.md](CLAUDE.md) is the working specification: the content conventions (how much
 C++ a 5th-grader may be shown, only the basics, contest style over production style, British
 English), the problem-selection rules (7 Group D problems: two triads of 1★–2★ problems,
-each opening on a 1★, then one 3★ challenge), and the shape of `content.py`. [03_Strings](03_Strings/)
+each opening on a 1★, then one 3★ challenge; then 3 Group C challenges), and the shape of `content.py`. [03_Strings](03_Strings/)
 is the reference lesson — match it.
 
 ## Note on the statements

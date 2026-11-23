@@ -188,8 +188,20 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
 
 ## 6. Problem selection
 
-- **Exactly 7 problems per lesson, all from Group D.** Never Group C. The
-  `group` field of `problems.json` is `"D"`.
+- **Exactly 7 Group D problems per lesson, then 3 Group C challenges.** The
+  `group` field of `problems.json` is `"D"`; the Group C set is one more group,
+  `{"key": "GC", "name": "Group C challenges", "maps": ..., "group": "C"}`,
+  placed last. The renderer reads that per-group `"group"` and words the
+  practice heading as "10 problems: 7 from Group D, 3 from Group C".
+- **The Group C challenges are the easiest Group C problems on the topic.** Take
+  1★ and 2★ first, prefer Municipal rounds among equals, and use 3★ only to
+  fill a set the topic cannot fill with 1★–2★ (13 and 15 have three 3★s). Group C
+  has just 5 1★ and 33 2★ problems, so most sets end on a 3★. Where a topic
+  is thin (heaps), select on shape as below. Each must be solvable with the lesson's
+  own tool in one or two direct steps; the `tech` line says how. Run easiest
+  first, difficulty never dropping. No problem repeats across lessons, and none
+  duplicates a Group D problem already in the course (`tetris`, `difference`
+  have near-identical Group D twins and are left out).
 - **Two triads and one challenge.** Groups A and B hold 3 problems each and
   together cover the whole lesson, following the order of the theory. Each
   triad opens on one or two 1★ problems and holds only 1★ and 2★ problems.
@@ -217,7 +229,23 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
 - **Exception: `17_Practice_Contests`** closes Part I with 33 problems in 11
   rounds of three (A–K), each round mixing difficulties like a real contest and
   the rounds climbing from warm-ups (2, 2, 3) to hard ones (3, 4, 4). Its problems
-  need only Part I tools and appear in no other lesson; keep it that way.
+  need only Part I tools and appear in no other lesson; keep it that way. Its
+  3 Group C challenges follow the same rule.
+- **Exception: lessons 09, 10 and 12 (pairs and structs, stacks and queues,
+  priority queues) belong to Part II.** They keep their numbers and slugs, so
+  Part II opens 09, 10, 12, 18, ... and progress keys stay the same. Each
+  carries 3 Group D problems, one per group A, B and C in theory order, C the
+  3★ challenge, followed by its 3 Group C challenges. Their other easy problems
+  went to Part I lessons where they fit and were easier than what was there
+  (`maxbin` 01, `rabbits` and `seg` 04, `leaders`, `skip` and `third` 05,
+  `board` 07, `stones` 08). Part I lessons must not depend on 09, 10 or 12;
+  lesson 11 explains the `pair` it uses for map walks on the spot.
+- **Exception: Part III (lessons 44–47, graph traversal)** carries 3 sample
+  problems per lesson, the easiest the catalogue holds for the topic: Group D
+  where it has them, otherwise Group C (Dijkstra exists only in Group C, so 46
+  and 47 have `"group": "C"`). Groups A, B and C hold one problem each, easiest
+  first. Problems may repeat across lessons: 46 and 47 share `traffic` and
+  `game`, and 44 reuses `letters` from 11.
 
 ## 7. Design
 

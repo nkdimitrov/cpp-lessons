@@ -7,6 +7,8 @@ A lesson directory must contain:
   content.py    -- SLUG, TITLE, SUBTITLE, BRAND, FOOTER, SECTIONS,
                    CHEATSHEET, PITFALLS, COMPLEXITY
   problems.json -- {"group": "D", "groups": [{key,name,maps}], "problems": [...]}
+                   a group may carry its own "group" ("C") to override the
+                   top-level one, e.g. the Group C challenges of Part I
 
 Section numbers for the four trailing chapters (cheat sheet, pitfalls,
 complexity, practice) are derived from len(SECTIONS), so a lesson may carry any
@@ -35,6 +37,18 @@ _pj    = json.loads((OUT / "problems.json").read_text(encoding="utf-8"))
 SEL    = _pj["problems"]
 GROUPS = [(g["key"], g["name"], g["maps"]) for g in _pj["groups"]]
 PGROUP = _pj.get("group", "D")
+OLYMP  = {g["key"]: g.get("group", PGROUP) for g in _pj["groups"]}
+BYOLY  = []
+for _p in _pj["problems"]:
+    _g = OLYMP.get(_p["section"], PGROUP)
+    for _row in BYOLY:
+        if _row[0] == _g:
+            _row[1] += 1
+            break
+    else:
+        BYOLY.append([_g, 1])
+BYOLY.sort(key=lambda r: r[0] != PGROUP)
+MIXED  = len(BYOLY) > 1
 SLUG   = getattr(C, "SLUG", OUT.name)
 BRAND  = getattr(C, "BRAND", SLUG.replace("_", " "))
 FOOTER = getattr(C, "FOOTER", "Problem links point to arena.olimpiici.com; statements are in "
@@ -44,6 +58,13 @@ PIT_T  = getattr(C, "PITFALLS_TITLE", "%d pitfalls that cost real marks" % len(C
 NSEC   = len(C.SECTIONS)
 N_CHE, N_PIT, N_CPX, N_PRB = NSEC + 1, NSEC + 2, NSEC + 3, NSEC + 4
 NPROB  = len(SEL)
+
+
+def practice_heading():
+    if not MIXED:
+        return "%d problems, Group %s" % (NPROB, PGROUP)
+    return "%d problems: %s" % (NPROB, ", ".join("%d from Group %s" % (n, g) for g, n in BYOLY))
+
 _syl   = json.loads((ROOT / "syllabus.json").read_text(encoding="utf-8"))
 ORDER  = [l for t in _syl["tracks"] for l in t["lessons"]
           if (ROOT / l["slug"] / "content.py").exists()]
@@ -169,6 +190,7 @@ li{margin:4px 0}
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
 .pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
 table.prob td{padding:9px 10px}
 table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
   font-family:Consolas,monospace;font-size:13.5px}
@@ -383,15 +405,11 @@ def build_html():
     a('</tbody></table></div>')
 
     # problems
-    a('<h2 id="problems">%d. Practice &mdash; %d problems, Group %s</h2>'
-      % (N_PRB, NPROB, PGROUP))
-    a('<p>All %d are from the <a href="https://arena.olimpiici.com/#/catalog/1" '
-      'style="color:var(--accent)">Olimpiici Arena catalogue</a>, Group %s, across the National '
-      'Olympiad rounds and the seasonal tournaments. They are ordered easiest first inside each '
-      'group, and the last group is the hardest. Tick a problem when it is '
-      'accepted &mdash; progress is stored in this browser. The full classified catalogue is in '
-      '<a href="../Group C and D problems/index.html" style="color:var(--accent)">'
-      'Group C and D problems</a>.</p>' % (NPROB, PGROUP))
+    a('<h2 id="problems">%d. Practice &mdash; %s</h2>'
+      % (N_PRB, practice_heading()))
+    a('<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" '
+      'style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. '
+      'Tick a problem once it is accepted.</p>')
     a('<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div>'
       '<button id="reset">Reset</button></div>')
 
@@ -601,12 +619,11 @@ def build_docx():
 
     # ---------------- problems
     doc.add_page_break()
-    doc.add_heading('%d. Practice \u2014 %d problems, Group %s' % (N_PRB, NPROB, PGROUP), level=1)
-    para('All %d problems are from the Olimpiici Arena catalogue '
-         '(https://arena.olimpiici.com/#/catalog/1), Group %s, across the National Olympiad rounds '
-         'and the seasonal tournaments. They are ordered easiest first inside each group, and the '
-         'last group is the hardest. Click a problem name to open it.'
-         % (NPROB, PGROUP))
+    doc.add_heading('%d. Practice \u2014 %s' % (N_PRB, practice_heading()), level=1)
+    intro = para('From the Olimpiici Arena (https://arena.olimpiici.com/#/catalog/1), easiest first in '
+                 'each group. Click a problem name to open it.')
+    for r_ in intro.runs:
+        r_.font.color.rgb = MUTED
 
     for key, name, maps in GROUPS:
         doc.add_heading(name, level=2)

@@ -15,6 +15,12 @@
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: section 6"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 3 to 6",
+   "group": "C"
   }
  ],
  "problems": [
@@ -31,6 +37,17 @@
   },
   {
    "section": "A",
+   "pid": 100613,
+   "title": "rabbits",
+   "en": "Rabbits",
+   "tech": "store every cage and every feeder position in two arrays, then keep the largest `|p - q|`",
+   "family": "National round",
+   "year": 2013,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/231/problem/100613"
+  },
+  {
+   "section": "A",
    "pid": 101637,
    "title": "lokmax",
    "en": "Local maxima",
@@ -39,17 +56,6 @@
    "year": 2022,
    "diff": 2,
    "url": "https://arena.olimpiici.com/#/catalog/652/problem/101637"
-  },
-  {
-   "section": "A",
-   "pid": 100240,
-   "title": "temperature",
-   "en": "Temperatures",
-   "tech": "an average per day, then count the rising, falling and flat stretches",
-   "family": "Municipal round",
-   "year": 2011,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/104/problem/100240"
   },
   {
    "section": "B",
@@ -75,14 +81,14 @@
   },
   {
    "section": "B",
-   "pid": 100026,
-   "title": "roads",
-   "en": "Roads",
-   "tech": "a total for each settlement: the settlement number is the index",
-   "family": "Autumn tournament",
-   "year": 2008,
+   "pid": 101367,
+   "title": "seg",
+   "en": "Segments",
+   "tech": "two arrays for the ends; compare every segment with every other - `n < 1000` allows the double loop",
+   "family": "Municipal round",
+   "year": 2020,
    "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/20/problem/100026"
+   "url": "https://arena.olimpiici.com/#/catalog/555/problem/101367"
   },
   {
    "section": "C",
@@ -94,6 +100,39 @@
    "year": 2020,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/476/problem/101295"
+  },
+  {
+   "section": "GC",
+   "pid": 100205,
+   "title": "maxk",
+   "en": "Best k in a row",
+   "tech": "a window of `k` boxes: add the value that comes in, subtract the one that leaves, keep the best sum",
+   "family": "Municipal round",
+   "year": 2009,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/91/problem/100205"
+  },
+  {
+   "section": "GC",
+   "pid": 100607,
+   "title": "seq",
+   "en": "Make them equal",
+   "tech": "adding 1 to all but one is the same as taking 1 away from one: the answer is the sum minus `n` times the smallest",
+   "family": "National round",
+   "year": 2013,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/230/problem/100607"
+  },
+  {
+   "section": "GC",
+   "pid": 100911,
+   "title": "valley",
+   "en": "Valleys",
+   "tech": "build the height of every column from the triangles first, then count the columns lower than both neighbours",
+   "family": "Winter tournament",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/326/problem/100911"
   }
  ]
 }

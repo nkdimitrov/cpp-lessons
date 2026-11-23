@@ -7,8 +7,8 @@ FOOTER = ("Lesson 08 · C++17 sorting. Problem links point to arena.olimpiici.co
           "statements are in Bulgarian and downloadable as PDF from each problem page.")
 
 TITLE = "C++17 Sorting - putting things in order"
-SUBTITLE = ("Lesson 08 | Theory, cheat sheet and 7 practice problems "
-            "from arena.olimpiici.com (Group D)")
+SUBTITLE = ("Lesson 08 | Theory, cheat sheet and 10 practice problems "
+            "from arena.olimpiici.com (7 from Group D, 3 from Group C)")
 
 SECTIONS = [
 
@@ -131,7 +131,7 @@ PITFALLS = [
   "Equal elements must give `false`. Use `<` and `>`, never `<=` or `>=`."),
  ("Sorting loses the original places.",
   "After `sort`, you no longer know where each number came from. If the answer needs the original "
-  "number, keep it next to the value (lesson 09 shows pairs)."),
+  "number, keep it next to the value (lesson 09, in Part II, shows pairs)."),
  ("Sorting again and again inside a loop.",
   "`sort` costs about `n log n` steps every time. Sort once, before the loop."),
  ("Strings sort like a dictionary, not like numbers.",

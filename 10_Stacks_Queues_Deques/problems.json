@@ -4,31 +4,26 @@
   {
    "key": "A",
    "name": "A. A pile of plates: stack",
-   "maps": "Theory: sections 1 and 5"
+   "maps": "Theory: section 1"
   },
   {
    "key": "B",
-   "name": "B. A line, and a line with two ends",
-   "maps": "Theory: sections 2 and 3"
+   "name": "B. A line at the shop: queue",
+   "maps": "Theory: section 2"
   },
   {
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 4 and 5",
+   "group": "C"
   }
  ],
  "problems": [
-  {
-   "section": "A",
-   "pid": 100464,
-   "title": "leaders",
-   "en": "Leaders",
-   "tech": "walk from the right keeping the largest; a stack turns the answer round",
-   "family": "Regional round",
-   "year": 2016,
-   "diff": 1,
-   "url": "https://arena.olimpiici.com/#/catalog/194/problem/100464"
-  },
   {
    "section": "A",
    "pid": 100930,
@@ -39,17 +34,6 @@
    "year": 2010,
    "diff": 2,
    "url": "https://arena.olimpiici.com/#/catalog/333/problem/100930"
-  },
-  {
-   "section": "A",
-   "pid": 100405,
-   "title": "marbles",
-   "en": "Marbles",
-   "tech": "a stack of (colour, count); three or more of one colour vanish",
-   "family": "Regional round",
-   "year": 2012,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/170/problem/100405"
   },
   {
    "section": "B",
@@ -63,28 +47,6 @@
    "url": "https://arena.olimpiici.com/#/catalog/241/problem/100659"
   },
   {
-   "section": "B",
-   "pid": 101638,
-   "title": "skip",
-   "en": "Skipping",
-   "tech": "each round, walk the queue once and keep only the survivors",
-   "family": "Municipal round",
-   "year": 2022,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/652/problem/101638"
-  },
-  {
-   "section": "B",
-   "pid": 101605,
-   "title": "third",
-   "en": "Every third",
-   "tech": "a deque: drop every third letter and turn the rest round",
-   "family": "Autumn tournament",
-   "year": 2021,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/639/problem/101605"
-  },
-  {
    "section": "C",
    "pid": 101941,
    "title": "brackets",
@@ -94,6 +56,39 @@
    "year": 2023,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/751/problem/101941"
+  },
+  {
+   "section": "GC",
+   "pid": 100943,
+   "title": "trick",
+   "en": "The trick",
+   "tech": "push every operation; pop them from the last one and do the opposite to the final result",
+   "family": "Winter tournament",
+   "year": 2011,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/338/problem/100943"
+  },
+  {
+   "section": "GC",
+   "pid": 100295,
+   "title": "sport",
+   "en": "R and L",
+   "tech": "an `'R'` followed by an `'L'` cancel like `(` and `)`: match them with a stack; for the circle, go round once more",
+   "family": "Municipal round",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/127/problem/100295"
+  },
+  {
+   "section": "GC",
+   "pid": 100172,
+   "title": "report",
+   "en": "Report",
+   "tech": "for each value, the nearest earlier smaller one: a stack that throws away everything that is not smaller",
+   "family": "Autumn tournament",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/79/problem/100172"
   }
  ]
 }

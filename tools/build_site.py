@@ -146,15 +146,17 @@ h1{font-family:var(--font-display);font-size:30px;font-weight:700;margin:0 0 6px
 .track > p{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:78ch}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card{padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
 .card .hd{display:flex;align-items:baseline;gap:10px}
 .num{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
 .card h3{font-family:var(--font-display);font-size:17px;margin:0;flex:1 1 auto;line-height:1.25}
 .card h3 a{text-decoration:none}
-.card h3 a:hover{text-decoration:underline}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.card.linked{transition:border-color .15s}
+.card.linked:hover,.card.linked:focus-within{border-color:var(--accent)}
+.card.linked:hover h3 a{text-decoration:underline}
 .badge{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
   padding:3px 8px;border-radius:999px;white-space:nowrap}
-.badge.done{color:var(--ok);background:var(--okb)}
 .badge.plan{color:var(--plan);background:var(--planb)}
 .card .sm{color:var(--muted);font-size:13.5px;margin:0}
 .covers{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
@@ -315,12 +317,12 @@ def main():
             picked = picked_for(slug)
             pool = pool_for(l.get("filters"))
             legacy = ' data-legacy="str_done"' if slug == "03_Strings" else ""
-            a('<article class="panel card" data-slug="%s" data-picked="%d" data-pids="%s"%s>'
-              % (html.escape(slug), picked, ",".join(str(x) for x in pids_for(slug)), legacy))
+            a('<article class="panel card%s" data-slug="%s" data-picked="%d" data-pids="%s"%s>'
+              % (" linked" if is_built else "", html.escape(slug), picked,
+                 ",".join(str(x) for x in pids_for(slug)), legacy))
             a('<div class="hd"><span class="num">%s</span>' % html.escape(l["num"]))
             if is_built:
                 a('<h3><a href="%s/%s.html">%s</a></h3>' % (slug, slug, html.escape(l["title"])))
-                a('<span class="badge done">written</span>')
             else:
                 a('<h3>%s</h3>' % html.escape(l["title"]))
                 a('<span class="badge plan">planned</span>')

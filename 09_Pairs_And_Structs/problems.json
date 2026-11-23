@@ -15,6 +15,12 @@
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3 and 4",
+   "group": "C"
   }
  ],
  "problems": [
@@ -30,39 +36,6 @@
    "url": "https://arena.olimpiici.com/#/catalog/122/problem/100284"
   },
   {
-   "section": "A",
-   "pid": 100087,
-   "title": "board",
-   "en": "Knight's moves",
-   "tech": "store where each number stands as a (row, column) pair, then check each step",
-   "family": "Autumn tournament",
-   "year": 2012,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/44/problem/100087"
-  },
-  {
-   "section": "A",
-   "pid": 101367,
-   "title": "seg",
-   "en": "Segments",
-   "tech": "each segment is a pair; compare every segment with every other",
-   "family": "Municipal round",
-   "year": 2020,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/555/problem/101367"
-  },
-  {
-   "section": "B",
-   "pid": 100613,
-   "title": "rabbits",
-   "en": "Rabbits",
-   "tech": "a struct per rabbit with its cage and its feeder; keep the largest difference",
-   "family": "National round",
-   "year": 2013,
-   "diff": 1,
-   "url": "https://arena.olimpiici.com/#/catalog/231/problem/100613"
-  },
-  {
    "section": "B",
    "pid": 102296,
    "title": "courier",
@@ -74,17 +47,6 @@
    "url": "https://arena.olimpiici.com/#/catalog/857/problem/102296"
   },
   {
-   "section": "B",
-   "pid": 100514,
-   "title": "soil",
-   "en": "Soil",
-   "tech": "a struct per site with its volume and its number, then sort",
-   "family": "National round",
-   "year": 2009,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/211/problem/100514"
-  },
-  {
    "section": "C",
    "pid": 100839,
    "title": "fina",
@@ -94,6 +56,39 @@
    "year": 2014,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/297/problem/100839"
+  },
+  {
+   "section": "GC",
+   "pid": 100067,
+   "title": "triangles",
+   "en": "Triangles",
+   "tech": "a struct per point; try every three points and skip those on one line: `(x2-x1)*(y3-y1) == (y2-y1)*(x3-x1)`",
+   "family": "Autumn tournament",
+   "year": 2011,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/37/problem/100067"
+  },
+  {
+   "section": "GC",
+   "pid": 100039,
+   "title": "formula1",
+   "en": "Formula 1",
+   "tech": "a struct per driver with points and places; sort by points, then by wins, then by second places, and so on",
+   "family": "Autumn tournament",
+   "year": 2009,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/25/problem/100039"
+  },
+  {
+   "section": "GC",
+   "pid": 100371,
+   "title": "box",
+   "en": "Box",
+   "tech": "each plate is a pair (short side, long side); sort the six pairs: they must come in three equal twos that fit together",
+   "family": "Regional round",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/157/problem/100371"
   }
  ]
 }

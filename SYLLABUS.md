@@ -9,27 +9,24 @@ Generated from `syllabus.json` by `tools/build_site.py` - edit the JSON, not thi
 
 ## Part I - Language and data structures
 
-The C++17 you actually type in a contest, at the level of a 5th or 6th grader: only the basics. Lessons 01 to 16 are self-contained, follow the shape of Lesson 03, and end with 7 Group D problems from the catalogue: two triads of easy problems that cover the lesson, then one medium challenge. Lesson 17 closes the part with 33 more problems in rounds of three, like a real contest.
+The C++17 you actually type in a contest, at the level of a 5th or 6th grader. Each lesson ends with 7 Group D problems and 3 Group C challenges; lesson 17 closes the part with contest-style rounds.
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
-| 01 | Setup, I/O and the contest toolkit | **written** | 7 assigned | `I/O parsing · Group D · level 1-3` |
-| 02 | Numbers: int, long long, bool and double | **written** | 7 assigned | `Long long · Group D · level 1-3` |
-| 03 | Strings | **written** | 7 assigned | `String processing · Group D` |
-| 04 | Arrays - a row of numbered boxes | **written** | 7 assigned | `Arrays · Group D · level 1-3` |
-| 05 | std::vector - a list that grows | **written** | 7 assigned | `Vectors · Group D · level 2-4` |
-| 06 | Counting and frequency arrays | **written** | 7 assigned | `Counting / Frequency arrays · Group D · level 2-4` |
-| 07 | Two-dimensional arrays and grids | **written** | 7 assigned | `2D arrays · Group D · level 2-4` |
-| 08 | Sorting | **written** | 7 assigned | `Sorting · Group D · level 2-4` |
-| 09 | Pairs and structs | **written** | 7 assigned | `Pairs / Structs · Group D · level 2-4` |
-| 10 | Stacks, queues and deques | **written** | 7 assigned | `Stacks / Queues / Deque · Group D · level 2-4` |
-| 11 | Sets and maps | **written** | 7 assigned | `Maps / Sets · Group D · level 2-4` |
-| 12 | Priority queues | **written** | 7 assigned | `Priority queue · Group D · level 3-5` |
-| 13 | The <algorithm> toolbox | **written** | 7 assigned | `Vectors · Group D · level 2-3` |
-| 14 | Big integers - arithmetic beyond long long | **written** | 7 assigned | `Big numbers · Group D · level 2-5` |
-| 15 | Recursion | **written** | 7 assigned | `Recursion · Group D · level 2-4` |
-| 16 | Time and memory limits | **written** | 7 assigned | `Memory optimization · Group D · level 3-5` |
-| 17 | Practice contests - eleven rounds of three | **written** | 33 assigned | `Group D · level 2-4` |
+| 01 | Setup, I/O and the contest toolkit | **written** | 10 assigned | `I/O parsing · Group D · level 1-3` |
+| 02 | Numbers: int, long long, bool and double | **written** | 10 assigned | `Long long · Group D · level 1-3` |
+| 03 | Strings | **written** | 10 assigned | `String processing · Group D` |
+| 04 | Arrays - a row of numbered boxes | **written** | 10 assigned | `Arrays · Group D · level 1-3` |
+| 05 | std::vector - a list that grows | **written** | 10 assigned | `Vectors · Group D · level 2-4` |
+| 06 | Counting and frequency arrays | **written** | 10 assigned | `Counting / Frequency arrays · Group D · level 2-4` |
+| 07 | Two-dimensional arrays and grids | **written** | 10 assigned | `2D arrays · Group D · level 2-4` |
+| 08 | Sorting | **written** | 10 assigned | `Sorting · Group D · level 2-4` |
+| 11 | Sets and maps | **written** | 10 assigned | `Maps / Sets · Group D · level 2-4` |
+| 13 | The <algorithm> toolbox | **written** | 10 assigned | `Vectors · Group D · level 2-3` |
+| 14 | Big integers - arithmetic beyond long long | **written** | 10 assigned | `Big numbers · Group D · level 2-5` |
+| 15 | Recursion | **written** | 10 assigned | `Recursion · Group D · level 2-4` |
+| 16 | Time and memory limits | **written** | 10 assigned | `Memory optimization · Group D · level 3-5` |
+| 17 | Practice contests - eleven rounds of three | **written** | 36 assigned | `Group D · level 2-4` |
 
 ### 01. Setup, I/O and the contest toolkit
 
@@ -127,28 +124,6 @@ sort in one line, sorting by your own rule, and the problems that become easy on
 - two sorted lists side by side
 - sort first, then decide
 
-### 09. Pairs and structs
-
-Keeping values that belong together, sorting them, and returning two things from a function.
-
-- pair, .first and .second
-- sorting pairs: by first, then by second
-- {value, number} to remember who is who
-- struct with named fields
-- sorting structs with a compare function
-- returning a pair from a function
-
-### 10. Stacks, queues and deques
-
-Piles and lines: three containers with one simple rule each.
-
-- stack: push, top, pop, empty
-- queue: push, front, pop
-- deque: both ends
-- the circle game with a queue
-- checking brackets
-- a stack that keeps only what matters
-
 ### 11. Sets and maps
 
 Remembering what you have seen, for any values: different values, counts and fast lookups.
@@ -158,17 +133,6 @@ Remembering what you have seen, for any values: different values, counts and fas
 - walking a set or a map in order
 - looking up a partner with S - x
 - array, set or map?
-
-### 12. Priority queues
-
-A box that always hands you the largest - or the smallest - value.
-
-- priority_queue: push, top, pop
-- smallest first with greater<int>
-- joining the two smallest
-- pairs in a priority queue
-- events in time order
-- priority queue or sort?
 
 ### 13. The <algorithm> toolbox
 
@@ -215,7 +179,7 @@ Counting steps and bytes before you write a line, and the shortcuts that make a 
 
 ### 17. Practice contests - eleven rounds of three
 
-All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones.
+All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones, then 3 Group C challenges.
 
 - a contest at home: three problems and a timer
 - reading all three, then choosing an order
@@ -224,12 +188,15 @@ All of Part I at once: 33 new Group D problems in rounds of three, like a real o
 - testing before you send
 - after the round: learning from what you missed
 
-## Part II - Algorithms and techniques
+## Part II - Data structures, algorithms and techniques
 
-One technique per lesson, in the order the catalogue rewards. Each assumes Part I and nothing else.
+Three more data structures, then one algorithm or technique per lesson, in the order the catalogue rewards.
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
+| 09 | Pairs and structs | **written** | 6 assigned | `Pairs / Structs · Group D · level 2-4` |
+| 10 | Stacks, queues and deques | **written** | 6 assigned | `Stacks / Queues / Deque · Group D · level 2-4` |
+| 12 | Priority queues | **written** | 6 assigned | `Priority queue · Group D · level 3-5` |
 | 18 | Brute force and complete search | planned | 50 | `Brute force · level 2-4` |
 | 19 | Simulation and implementation discipline | planned | 81 | `Implementation / Simulation · level 2-4` |
 | 20 | Prefix sums and difference arrays | planned | 70 | `Prefix sums · level 2-5` |
@@ -256,6 +223,39 @@ One technique per lesson, in the order the catalogue rewards. Each assumes Part 
 | 41 | Game theory | planned | 7 | `Game theory · level 3-5` |
 | 42 | Ad hoc, constructive problems and invariants | planned | 28 | `Ad hoc · level 3-5` |
 | 43 | Contest craft: strategy, testing and debugging | planned | 204 | `level 1-5 · National` |
+
+### 09. Pairs and structs
+
+Keeping values that belong together, sorting them, and returning two things from a function.
+
+- pair, .first and .second
+- sorting pairs: by first, then by second
+- {value, number} to remember who is who
+- struct with named fields
+- sorting structs with a compare function
+- returning a pair from a function
+
+### 10. Stacks, queues and deques
+
+Piles and lines: three containers with one simple rule each.
+
+- stack: push, top, pop, empty
+- queue: push, front, pop
+- deque: both ends
+- the circle game with a queue
+- checking brackets
+- a stack that keeps only what matters
+
+### 12. Priority queues
+
+A box that always hands you the largest - or the smallest - value.
+
+- priority_queue: push, top, pop
+- smallest first with greater<int>
+- joining the two smallest
+- pairs in a priority queue
+- events in time order
+- priority queue or sort?
 
 ### 18. Brute force and complete search
 
@@ -575,3 +575,58 @@ The part that is not code. How to spend the five hours, and how to stop losing p
 - partial scoring: taking the subtasks you can
 - debugging with asserts and prints; what to do when you are stuck
 - time management and when to abandon a problem
+
+## Part III - Graph traversal: greedy walks, BFS and Dijkstra
+
+Moving around a graph, from the first walk to the cheapest route. Each lesson ends with the 3 easiest problems the catalogue holds for its topic.
+
+| # | Lesson | Status | Candidate problems | Catalogue filter |
+|---|--------|--------|--------------------|------------------|
+| 44 | Graphs and greedy walks | **written** | 3 assigned | `Graph traversal / Greedy · Group D · level 1-3` |
+| 45 | Breadth-first search - the fewest steps | **written** | 3 assigned | `Graph traversal · Queues · Group D · level 1-3` |
+| 46 | Dijkstra's algorithm - the cheapest route | **written** | 3 assigned | `Shortest path · level 1-3` |
+| 47 | Dijkstra on one-way roads | **written** | 3 assigned | `Shortest path · level 1-3` |
+
+### 44. Graphs and greedy walks
+
+What a graph is, how to store it, visiting everything you can reach, and walking it greedily - always the best next step, and when that goes wrong.
+
+- vertices, edges, neighbours and degree
+- vector<int> g[N]: one list per vertex
+- dfs with vis[] and counting the pieces
+- the greedy walk: the nearest or smallest next vertex
+- two colours, and the better side of each piece
+- when greedy is wrong
+
+### 45. Breadth-first search - the fewest steps
+
+Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.
+
+- rings of distance 0, 1, 2, ...
+- BFS with a queue and dist[] = -1
+- pieces and their sizes
+- BFS on a grid with dr / dc
+- many starts at once
+- two BFS runs: a race against the flood
+
+### 46. Dijkstra's algorithm - the cheapest route
+
+Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.
+
+- weighted graphs: vector<pair<int, int>> g[N]
+- the idea: the nearest unfinished town is final
+- Dijkstra with a priority queue
+- skipping old queue entries
+- Dijkstra on a grid
+- what the weight means; no negative costs
+
+### 47. Dijkstra on one-way roads
+
+Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for 'everyone to one place', there and back, and arrows that only go forward.
+
+- one-way roads: g[a].push_back({b, w}) only
+- the same Dijkstra, more unreachable vertices
+- prices that depend on the direction
+- everyone to one place: reverse the arrows
+- there and back: two runs
+- arrows that only go forward: a plain loop

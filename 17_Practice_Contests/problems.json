@@ -55,6 +55,12 @@
    "key": "K",
    "name": "K. Round 11 - the hardest",
    "maps": "Theory: sections 1–6 · tools from lessons 03, 07, 14 and 15"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1–6 · tools from lessons 02, 03 and 07",
+   "group": "C"
   }
  ],
  "problems": [
@@ -420,6 +426,39 @@
    "year": 2010,
    "diff": 4,
    "url": "https://arena.olimpiici.com/#/catalog/273/problem/100779"
+  },
+  {
+   "section": "GC",
+   "pid": 101635,
+   "title": "vector",
+   "en": "Equal vectors",
+   "tech": "the vector fits `(a - |dx| + 1) * (b - |dy| + 1)` times in the box: one formula, in `long long`",
+   "family": "Municipal round",
+   "year": 2022,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/651/problem/101635"
+  },
+  {
+   "section": "GC",
+   "pid": 102261,
+   "title": "zigzag",
+   "en": "Zigzag",
+   "tech": "walk both snake paths step by step and count the steps where they stand on the same cell",
+   "family": "Municipal round",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/844/problem/102261"
+  },
+  {
+   "section": "GC",
+   "pid": 100446,
+   "title": "packing",
+   "en": "Packing words",
+   "tech": "add each word after the longest end of the result that is also its beginning",
+   "family": "Regional round",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/187/problem/100446"
   }
  ]
 }

@@ -15,31 +15,15 @@
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: section 3"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3 and 4",
+   "group": "C"
   }
  ],
  "problems": [
-  {
-   "section": "A",
-   "pid": 100358,
-   "title": "stones",
-   "en": "Stones",
-   "tech": "push every weight; pop them and count how often the value changes",
-   "family": "Regional round",
-   "year": 2009,
-   "diff": 1,
-   "url": "https://arena.olimpiici.com/#/catalog/152/problem/100358"
-  },
-  {
-   "section": "A",
-   "pid": 100542,
-   "title": "machine",
-   "en": "Time machine",
-   "tech": "the same trick with the digits of a year",
-   "family": "National round",
-   "year": 2010,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/216/problem/100542"
-  },
   {
    "section": "A",
    "pid": 100730,
@@ -50,28 +34,6 @@
    "year": 2018,
    "diff": 2,
    "url": "https://arena.olimpiici.com/#/catalog/255/problem/100730"
-  },
-  {
-   "section": "B",
-   "pid": 100041,
-   "title": "maxbin",
-   "en": "Ones and zeros",
-   "tech": "push every digit into a max-heap and the ones come out first - or just count them",
-   "family": "Autumn tournament",
-   "year": 2009,
-   "diff": 1,
-   "url": "https://arena.olimpiici.com/#/catalog/26/problem/100041"
-  },
-  {
-   "section": "B",
-   "pid": 100959,
-   "title": "clock",
-   "en": "Alarm clock",
-   "tech": "minutes until each alarm go into a min-heap; the top rings first",
-   "family": "Winter tournament",
-   "year": 2012,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/345/problem/100959"
   },
   {
    "section": "B",
@@ -94,6 +56,39 @@
    "year": 2021,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/691/problem/101762"
+  },
+  {
+   "section": "GC",
+   "pid": 101371,
+   "title": "max2",
+   "en": "Two largest",
+   "tech": "a min-heap that never holds more than two values: push, and pop when it grows to three - two variables do the same",
+   "family": "Municipal round",
+   "year": 2020,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/556/problem/101371"
+  },
+  {
+   "section": "GC",
+   "pid": 100326,
+   "title": "set",
+   "en": "Joining segments",
+   "tech": "`(start, end)` pairs come out of a min-heap from the left; join each to the last one when they overlap or touch",
+   "family": "Municipal round",
+   "year": 2017,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/139/problem/100326"
+  },
+  {
+   "section": "GC",
+   "pid": 100702,
+   "title": "comp",
+   "en": "Song contest",
+   "tech": "add up each song's points and first places, then let a max-heap of pairs put the songs in order: points first, first places to break ties",
+   "family": "National round",
+   "year": 2017,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/250/problem/100702"
   }
  ]
 }

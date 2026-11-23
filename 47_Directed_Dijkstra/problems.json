@@ -1,0 +1,55 @@
+{
+ "group": "C",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Arrows that only go forward",
+   "maps": "Theory: sections 1 and 6"
+  },
+  {
+   "key": "B",
+   "name": "B. The price depends on the direction",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: build the arrows yourself",
+   "maps": "Theory: sections 2 and 3"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100252,
+   "title": "bus",
+   "en": "Bus",
+   "tech": "the stops are passed in order, so every arrow points forward; a card is a cheap jump over its route - a plain loop along the stops",
+   "family": "Municipal round",
+   "year": 2012,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/109/problem/100252"
+  },
+  {
+   "section": "B",
+   "pid": 100477,
+   "title": "traffic",
+   "en": "Traffic",
+   "tech": "each cell has its own time, so a step costs differently in each direction: Dijkstra on a directed grid, then the cheapest border cell",
+   "family": "Regional round",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/199/problem/100477"
+  },
+  {
+   "section": "C",
+   "pid": 100447,
+   "title": "game",
+   "en": "Game",
+   "tech": "every move weighs time minus points; add each move only in the direction the statement allows, then Dijkstra",
+   "family": "Regional round",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/187/problem/100447"
+  }
+ ]
+}

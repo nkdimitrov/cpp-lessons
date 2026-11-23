@@ -1,0 +1,55 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Neighbours and degree",
+   "maps": "Theory: sections 1 and 2"
+  },
+  {
+   "key": "B",
+   "name": "B. The greedy walk",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: greedy inside each piece",
+   "maps": "Theory: sections 3 and 5"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100638,
+   "title": "letters",
+   "en": "Letters",
+   "tech": "each person's set of different correspondents is a neighbour list without repeats; count the sets of size at most one",
+   "family": "National round",
+   "year": 2014,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/236/problem/100638"
+  },
+  {
+   "section": "B",
+   "pid": 100086,
+   "title": "postman",
+   "en": "Postman",
+   "tech": "the nearest unvisited house is always just outside the visited block: two pointers `l` and `r`",
+   "family": "Autumn tournament",
+   "year": 2012,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/44/problem/100086"
+  },
+  {
+   "section": "C",
+   "pid": 102724,
+   "title": "coloring",
+   "en": "Colouring",
+   "tech": "two-colour every piece with `paint`, then add the larger of the two reward sums",
+   "family": "Summer tournament",
+   "year": 2026,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/961/problem/102724"
+  }
+ ]
+}

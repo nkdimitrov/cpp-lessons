@@ -8,8 +8,8 @@ FOOTER = ("Lesson 02 · C++17 numbers, characters and truth values. Problem link
           "problem page.")
 
 TITLE = "C++17 Numbers - int, long long, bool and double"
-SUBTITLE = ("Lesson 02 | Theory, cheat sheet and 7 practice problems "
-            "from arena.olimpiici.com (Group D)")
+SUBTITLE = ("Lesson 02 | Theory, cheat sheet and 10 practice problems "
+            "from arena.olimpiici.com (7 from Group D, 3 from Group C)")
 
 SECTIONS = [
 

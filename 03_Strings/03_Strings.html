@@ -88,6 +88,7 @@ li{margin:4px 0}
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
 .pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
 table.prob td{padding:9px 10px}
 table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
   font-family:Consolas,monospace;font-size:13.5px}
@@ -137,17 +138,18 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pitfalls">9. Pitfalls</a>
 <a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">11. 7 problems</a>
+<a href="#problems">11. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Characters are numbers</a>
 <a href="#gB" style="padding-left:16px">B. Runs, counts and palindromes</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
 <div class="pager">
 <a href="../02_Primitive_Types/02_Primitive_Types.html" title="Previous: Lesson 02 &middot; Numbers: int, long long, bool and double">&larr;<small>Lesson 02</small></a>
 <a href="../04_Arrays/04_Arrays.html" title="Next: Lesson 04 &middot; Arrays - a row of numbered boxes">&rarr;<small>Lesson 04</small></a>
 </div>
 </nav>
 <main>
-<header class="top"><h1>C++17 Strings - words, letters and text</h1><div class="sub">Lesson 03 | Theory, cheat sheet and 7 practice problems from arena.olimpiici.com (Group D)</div></header>
+<header class="top"><h1>C++17 Strings - words, letters and text</h1><div class="sub">Lesson 03 | Theory, cheat sheet and 10 practice problems from arena.olimpiici.com (7 from Group D, 3 from Group C)</div></header>
 <h2 id="basics">1. A string is a row of characters</h2>
 <p>A <code>string</code> holds text. Add <code>#include &lt;string&gt;</code> at the top. The characters have numbered places, and counting starts at 0:</p>
 <pre><code>string s = &quot;hello&quot;;
@@ -301,8 +303,8 @@ bool pal = (s == r);</code></pre>
 <tr><td>Counting letters into <code>cnt[26]</code></td><td>O(n)</td></tr>
 <tr><td>Palindrome check</td><td>O(n)</td></tr>
 </tbody></table></div>
-<h2 id="problems">11. Practice &mdash; 7 problems, Group D</h2>
-<p>All 7 are from the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena catalogue</a>, Group D, across the National Olympiad rounds and the seasonal tournaments. They are ordered easiest first inside each group, and the last group is the hardest. Tick a problem when it is accepted &mdash; progress is stored in this browser. The full classified catalogue is in <a href="../Group C and D problems/index.html" style="color:var(--accent)">Group C and D problems</a>.</p>
+<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Characters are numbers</h3><p class="maps">Theory: sections 2, 3 and 4</p>
 <div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
@@ -319,6 +321,12 @@ bool pal = (s == r);</code></pre>
 <div class="pgroup"><h3 id="gC">C. Challenge</h3><p class="maps">Theory: section 7</p>
 <div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
 <tr><td><input type="checkbox" data-pid="70"></td><td><a href="https://arena.olimpiici.com/#/catalog/38/problem/100070" target="_blank" rel="noopener">symmetric</a><br><span class="tech">Make it symmetric</span></td><td class="tech">the longest end piece that is already a palindrome; mirror the rest</td><td class="src">Autumn tournament 2011</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 2, 3 and 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100222"></td><td><a href="https://arena.olimpiici.com/#/catalog/97/problem/100222" target="_blank" rel="noopener">Lubimec13</a><br><span class="tech">Lucky 13</span></td><td class="tech">walk along the digits: once a <code>&#x27;1&#x27;</code> has been seen, a later <code>&#x27;3&#x27;</code> makes the number count</td><td class="src">Municipal round 2010</td><td class="dif">★★☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100267"></td><td><a href="https://arena.olimpiici.com/#/catalog/115/problem/100267" target="_blank" rel="noopener">barcode</a><br><span class="tech">Barcodes</span></td><td class="tech">cut the line into pieces of 8 characters with <code>substr</code>; the middle four digits become a number with <code>c - &#x27;0&#x27;</code>, then test what it divides by</td><td class="src">Municipal round 2013</td><td class="dif">★★☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100341"></td><td><a href="https://arena.olimpiici.com/#/catalog/145/problem/100341" target="_blank" rel="noopener">maxn</a><br><span class="tech">Largest number on a circle</span></td><td class="tech">the digits stand in a circle: every start, both ways round (<code>s + s</code>, <code>substr</code>, <code>reverse</code>), and keep the largest string</td><td class="src">Municipal round 2018</td><td class="dif">★★☆☆☆</td></tr>
 </tbody></table></div></div>
 <footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 03 · C++17 strings. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
 </main></div>

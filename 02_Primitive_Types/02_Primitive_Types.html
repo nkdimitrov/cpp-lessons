@@ -88,6 +88,7 @@ li{margin:4px 0}
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
 .pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
 table.prob td{padding:9px 10px}
 table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
   font-family:Consolas,monospace;font-size:13.5px}
@@ -135,17 +136,18 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pitfalls">7. Pitfalls</a>
 <a href="#complexity">8. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 7 problems</a>
+<a href="#problems">9. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. long long, / and %</a>
 <a href="#gB" style="padding-left:16px">B. Formulas, bool and square roots</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
 <div class="pager">
 <a href="../01_Setup_And_IO/01_Setup_And_IO.html" title="Previous: Lesson 01 &middot; Setup, I/O and the contest toolkit">&larr;<small>Lesson 01</small></a>
 <a href="../03_Strings/03_Strings.html" title="Next: Lesson 03 &middot; Strings">&rarr;<small>Lesson 03</small></a>
 </div>
 </nav>
 <main>
-<header class="top"><h1>C++17 Numbers - int, long long, bool and double</h1><div class="sub">Lesson 02 | Theory, cheat sheet and 7 practice problems from arena.olimpiici.com (Group D)</div></header>
+<header class="top"><h1>C++17 Numbers - int, long long, bool and double</h1><div class="sub">Lesson 02 | Theory, cheat sheet and 10 practice problems from arena.olimpiici.com (7 from Group D, 3 from Group C)</div></header>
 <h2 id="int">1. int and long long</h2>
 <p>An <code>int</code> holds whole numbers from about -2 billion to +2 billion. The exact limits are -2147483648 and 2147483647.</p>
 <p>When a result goes past that limit, it does not stop with an error. It quietly turns into a wrong number. This is called <strong>overflow</strong>.</p>
@@ -249,8 +251,8 @@ if (r * r == n) cout &lt;&lt; &quot;perfect square\n&quot;;</code></pre>
 <tr><td>A formula such as <code>n * (n + 1) / 2</code></td><td>O(1), where a loop would be O(n)</td></tr>
 <tr><td><code>sqrt(x)</code></td><td>O(1)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 7 problems, Group D</h2>
-<p>All 7 are from the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena catalogue</a>, Group D, across the National Olympiad rounds and the seasonal tournaments. They are ordered easiest first inside each group, and the last group is the hardest. Tick a problem when it is accepted &mdash; progress is stored in this browser. The full classified catalogue is in <a href="../Group C and D problems/index.html" style="color:var(--accent)">Group C and D problems</a>.</p>
+<h2 id="problems">9. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. long long, / and %</h3><p class="maps">Theory: sections 1 and 2</p>
 <div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
@@ -267,6 +269,12 @@ if (r * r == n) cout &lt;&lt; &quot;perfect square\n&quot;;</code></pre>
 <div class="pgroup"><h3 id="gC">C. Challenge</h3><p class="maps">Theory: sections 3 and 5</p>
 <div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
 <tr><td><input type="checkbox" data-pid="100746"></td><td><a href="https://arena.olimpiici.com/#/catalog/261/problem/100746" target="_blank" rel="noopener">lamps</a><br><span class="tech">Lamps</span></td><td class="tech">a lamp stays on when its number is a perfect square</td><td class="src">Spring tournament 2008</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1, 3 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100557"></td><td><a href="https://arena.olimpiici.com/#/catalog/220/problem/100557" target="_blank" rel="noopener">clock</a><br><span class="tech">Clock hands</span></td><td class="tech">the angle is <code>|30*H - 5.5*M|</code> in a <code>double</code>; when it is over 180, take <code>360 -</code> it</td><td class="src">National round 2011</td><td class="dif">★☆☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100265"></td><td><a href="https://arena.olimpiici.com/#/catalog/115/problem/100265" target="_blank" rel="noopener">fibseq</a><br><span class="tech">Fibonacci backwards</span></td><td class="tech">from two neighbours <code>a, b</code> the number before them is <code>b - a</code>: step back <code>n - 1</code> times in <code>long long</code></td><td class="src">Municipal round 2013</td><td class="dif">★★☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="102493"></td><td><a href="https://arena.olimpiici.com/#/catalog/900/problem/102493" target="_blank" rel="noopener">tail</a><br><span class="tech">Zeros at the end</span></td><td class="tech">no loop over the range: count the multiples of 10, 100 and 1000 with <code>b/c - (a-1)/c</code>, then subtract the next level</td><td class="src">Municipal round 2026</td><td class="dif">★★☆☆☆</td></tr>
 </tbody></table></div></div>
 <footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 02 · C++17 numbers, characters and truth values. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
 </main></div>

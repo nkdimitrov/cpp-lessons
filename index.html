@@ -55,15 +55,17 @@ h1{font-family:var(--font-display);font-size:30px;font-weight:700;margin:0 0 6px
 .track > p{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:78ch}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card{padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
 .card .hd{display:flex;align-items:baseline;gap:10px}
 .num{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
 .card h3{font-family:var(--font-display);font-size:17px;margin:0;flex:1 1 auto;line-height:1.25}
 .card h3 a{text-decoration:none}
-.card h3 a:hover{text-decoration:underline}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:12px}
+.card.linked{transition:border-color .15s}
+.card.linked:hover,.card.linked:focus-within{border-color:var(--accent)}
+.card.linked:hover h3 a{text-decoration:underline}
 .badge{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
   padding:3px 8px;border-radius:999px;white-space:nowrap}
-.badge.done{color:var(--ok);background:var(--okb)}
 .badge.plan{color:var(--plan);background:var(--planb)}
 .card .sm{color:var(--muted);font-size:13.5px;margin:0}
 .covers{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
@@ -98,20 +100,19 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <a class="chipbtn" href="SYLLABUS.md">Syllabus (markdown)</a>
 </div>
 <div class="summary">
-<div class="panel stat"><b>43</b><span>lessons planned</span></div>
-<div class="panel stat"><b>17</b><span>lessons written</span></div>
-<div class="panel stat"><b>145</b><span>problems assigned</span></div>
+<div class="panel stat"><b>47</b><span>lessons planned</span></div>
+<div class="panel stat"><b>21</b><span>lessons written</span></div>
+<div class="panel stat"><b>196</b><span>problems assigned</span></div>
 <div class="panel stat"><b>768</b><span>in the catalogue</span></div>
 <div class="panel stat" id="solvedStat"><b>0</b><span>problems solved</span></div>
 </div>
 <section class="track">
 <h2>Part I - Language and data structures</h2>
-<p>The C++17 you actually type in a contest, at the level of a 5th or 6th grader: only the basics. Lessons 01 to 16 are self-contained, follow the shape of Lesson 03, and end with 7 Group D problems from the catalogue: two triads of easy problems that cover the lesson, then one medium challenge. Lesson 17 closes the part with 33 more problems in rounds of three, like a real contest.</p>
+<p>The C++17 you actually type in a contest, at the level of a 5th or 6th grader. Each lesson ends with 7 Group D problems and 3 Group C challenges; lesson 17 closes the part with contest-style rounds.</p>
 <div class="grid">
-<article class="panel card" data-slug="01_Setup_And_IO" data-picked="7" data-pids="100283,100389,100225,100748,100027,100315,101259">
+<article class="panel card linked" data-slug="01_Setup_And_IO" data-picked="10" data-pids="100283,100389,100225,100748,100041,100315,101259,100235,101634,100325">
 <div class="hd"><span class="num">01</span>
 <h3><a href="01_Setup_And_IO/01_Setup_And_IO.html">Setup, I/O and the contest toolkit</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">The skeleton of every solution: reading numbers and characters, printing exactly what is asked, and checking before you send.</p>
 <ul class="covers">
@@ -124,14 +125,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li class="more">+2 more</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="02_Primitive_Types" data-picked="7" data-pids="100825,100268,100974,101044,100329,100808,100746">
+<article class="panel card linked" data-slug="02_Primitive_Types" data-picked="10" data-pids="100825,100268,100974,101044,100329,100808,100746,100557,100265,102493">
 <div class="hd"><span class="num">02</span>
 <h3><a href="02_Primitive_Types/02_Primitive_Types.html">Numbers: int, long long, bool and double</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Which number type to use, how / and % take a number apart, and when a formula beats a loop.</p>
 <ul class="covers">
@@ -143,14 +143,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>double, setprecision, and exact square roots</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="03_Strings" data-picked="7" data-pids="208,238,434,100,1486,1894,70" data-legacy="str_done">
+<article class="panel card linked" data-slug="03_Strings" data-picked="10" data-pids="208,238,434,100,1486,1894,70,100222,100267,100341" data-legacy="str_done">
 <div class="hd"><span class="num">03</span>
 <h3><a href="03_Strings/03_Strings.html">Strings</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Words and text: characters as numbers, walking along a string, counting letters and palindromes.</p>
 <ul class="covers">
@@ -163,14 +162,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li class="more">+2 more</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="04_Arrays" data-picked="7" data-pids="100254,101637,100240,100224,100513,100026,101295">
+<article class="panel card linked" data-slug="04_Arrays" data-picked="10" data-pids="100254,100613,101637,100224,100513,101367,101295,100205,100607,100911">
 <div class="hd"><span class="num">04</span>
 <h3><a href="04_Arrays/04_Arrays.html">Arrays - a row of numbered boxes</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Filling and scanning an array, looking at neighbours, going round a circle and sliding a window.</p>
 <ul class="covers">
@@ -183,14 +181,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li class="more">+1 more</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="05_Vectors" data-picked="7" data-pids="100025,100101,100592,100270,100420,100072,100612">
+<article class="panel card linked" data-slug="05_Vectors" data-picked="10" data-pids="100025,100464,100101,100270,101638,101605,100612,100927,100237,100251">
 <div class="hd"><span class="num">05</span>
 <h3><a href="05_Vectors/05_Vectors.html">std::vector - a list that grows</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">When you do not know the size in advance: push_back, digits in a vector, building new lists, and one list per group.</p>
 <ul class="covers">
@@ -203,14 +200,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li class="more">+1 more</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="06_Counting_Arrays" data-picked="7" data-pids="102262,100885,100539,102279,101043,100055,100869">
+<article class="panel card linked" data-slug="06_Counting_Arrays" data-picked="10" data-pids="102262,100885,100539,102279,101043,100055,100869,100370,100280,100340">
 <div class="hd"><span class="num">06</span>
 <h3><a href="06_Counting_Arrays/06_Counting_Arrays.html">Counting and frequency arrays</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">The value becomes the box number: counting, marking, the commonest value and counting sort.</p>
 <ul class="covers">
@@ -223,14 +219,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li class="more">+1 more</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="07_Grids_And_Matrices" data-picked="7" data-pids="102263,100375,100928,102486,100946,100403,100615">
+<article class="panel card linked" data-slug="07_Grids_And_Matrices" data-picked="10" data-pids="102263,100375,100928,102486,100087,100403,100615,100236,100221,100007">
 <div class="hd"><span class="num">07</span>
 <h3><a href="07_Grids_And_Matrices/07_Grids_And_Matrices.html">Two-dimensional arrays and grids</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Tables of rows and columns: row and column scans, neighbours, spirals and diagonals.</p>
 <ul class="covers">
@@ -242,14 +237,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>diagonals and runs along a line</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="08_Sorting" data-picked="7" data-pids="100300,102277,100914,100071,101006,100130,100538">
+<article class="panel card linked" data-slug="08_Sorting" data-picked="10" data-pids="100300,100358,102277,100071,101006,100130,100538,100281,101299,100505">
 <div class="hd"><span class="num">08</span>
 <h3><a href="08_Sorting/08_Sorting.html">Sorting</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">sort in one line, sorting by your own rule, and the problems that become easy once things are in order.</p>
 <ul class="covers">
@@ -261,52 +255,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>sort first, then decide</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="09_Pairs_And_Structs" data-picked="7" data-pids="100284,100087,101367,100613,102296,100514,100839">
-<div class="hd"><span class="num">09</span>
-<h3><a href="09_Pairs_And_Structs/09_Pairs_And_Structs.html">Pairs and structs</a></h3>
-<span class="badge done">written</span>
-</div>
-<p class="sm">Keeping values that belong together, sorting them, and returning two things from a function.</p>
-<ul class="covers">
-<li>pair, .first and .second</li>
-<li>sorting pairs: by first, then by second</li>
-<li>{value, number} to remember who is who</li>
-<li>struct with named fields</li>
-<li>sorting structs with a compare function</li>
-<li>returning a pair from a function</li>
-</ul>
-<div class="foot">
-<span class="plabel">0/7 solved</span>
-<span class="prog"><i></i></span>
-</div>
-</article>
-<article class="panel card" data-slug="10_Stacks_Queues_Deques" data-picked="7" data-pids="100464,100930,100405,100659,101638,101605,101941">
-<div class="hd"><span class="num">10</span>
-<h3><a href="10_Stacks_Queues_Deques/10_Stacks_Queues_Deques.html">Stacks, queues and deques</a></h3>
-<span class="badge done">written</span>
-</div>
-<p class="sm">Piles and lines: three containers with one simple rule each.</p>
-<ul class="covers">
-<li>stack: push, top, pop, empty</li>
-<li>queue: push, front, pop</li>
-<li>deque: both ends</li>
-<li>the circle game with a queue</li>
-<li>checking brackets</li>
-<li>a stack that keeps only what matters</li>
-</ul>
-<div class="foot">
-<span class="plabel">0/7 solved</span>
-<span class="prog"><i></i></span>
-</div>
-</article>
-<article class="panel card" data-slug="11_Sets_And_Maps" data-picked="7" data-pids="101343,100638,102487,100990,100313,100116,101109">
+<article class="panel card linked" data-slug="11_Sets_And_Maps" data-picked="10" data-pids="101343,100638,102487,100990,100313,100116,101109,100250,101046,100475">
 <div class="hd"><span class="num">11</span>
 <h3><a href="11_Sets_And_Maps/11_Sets_And_Maps.html">Sets and maps</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Remembering what you have seen, for any values: different values, counts and fast lookups.</p>
 <ul class="covers">
@@ -317,33 +272,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>array, set or map?</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="12_Priority_Queues" data-picked="7" data-pids="100358,100542,100730,100041,100959,100478,101762">
-<div class="hd"><span class="num">12</span>
-<h3><a href="12_Priority_Queues/12_Priority_Queues.html">Priority queues</a></h3>
-<span class="badge done">written</span>
-</div>
-<p class="sm">A box that always hands you the largest - or the smallest - value.</p>
-<ul class="covers">
-<li>priority_queue: push, top, pop</li>
-<li>smallest first with greater&lt;int&gt;</li>
-<li>joining the two smallest</li>
-<li>pairs in a priority queue</li>
-<li>events in time order</li>
-<li>priority queue or sort?</li>
-</ul>
-<div class="foot">
-<span class="plabel">0/7 solved</span>
-<span class="prog"><i></i></span>
-</div>
-</article>
-<article class="panel card" data-slug="13_Algorithm_Library" data-picked="7" data-pids="102085,100898,100794,100661,101019,101716,100611">
+<article class="panel card linked" data-slug="13_Algorithm_Library" data-picked="10" data-pids="102085,100898,100794,100661,101019,101716,100611,100220,101369,100610">
 <div class="hd"><span class="num">13</span>
 <h3><a href="13_Algorithm_Library/13_Algorithm_Library.html">The &lt;algorithm&gt; toolbox</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Ready-made loops: min, max, count, find, reverse, unique, next_permutation and binary search.</p>
 <ul class="covers">
@@ -355,14 +290,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>binary_search, lower_bound, upper_bound</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="14_Big_Integers" data-picked="7" data-pids="100255,100373,100285,100298,100494,100479,100360">
+<article class="panel card linked" data-slug="14_Big_Integers" data-picked="10" data-pids="100255,100373,100285,100298,100494,100479,100360,100207,100850,102274">
 <div class="hd"><span class="num">14</span>
 <h3><a href="14_Big_Integers/14_Big_Integers.html">Big integers - arithmetic beyond long long</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Numbers with hundreds of digits, handled digit by digit like sums on paper.</p>
 <ul class="covers">
@@ -374,14 +308,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>dividing by a small number, and the remainder</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="15_Recursion" data-picked="7" data-pids="100253,100209,100663,100102,100900,100793,100011">
+<article class="panel card linked" data-slug="15_Recursion" data-picked="10" data-pids="100253,100209,100663,100102,100900,100793,100011,100342,100008,100956">
 <div class="hd"><span class="num">15</span>
 <h3><a href="15_Recursion/15_Recursion.html">Recursion</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">A function that calls itself: the base case, remembering answers, and trying every choice.</p>
 <ul class="covers">
@@ -392,14 +325,13 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>all orders with backtracking</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="16_Complexity_And_Limits" data-picked="7" data-pids="101366,100587,100145,100012,100040,102529,100726">
+<article class="panel card linked" data-slug="16_Complexity_And_Limits" data-picked="10" data-pids="101366,100587,100145,100012,100040,102529,100726,100282,100912,101904">
 <div class="hd"><span class="num">16</span>
 <h3><a href="16_Complexity_And_Limits/16_Complexity_And_Limits.html">Time and memory limits</a></h3>
-<span class="badge done">written</span>
 </div>
 <p class="sm">Counting steps and bytes before you write a line, and the shortcuts that make a slow idea fast.</p>
 <ul class="covers">
@@ -411,16 +343,15 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>a checklist before coding</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/7 solved</span>
+<span class="plabel">0/10 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="17_Practice_Contests" data-picked="33" data-pids="100162,100269,100314,100239,100210,100343,100299,100223,100195,100419,100929,102488,102109,100328,101045,100915,100563,101094,100588,100194,101760,102635,101639,100725,101036,100160,101690,102110,102615,101110,100810,101035,100779">
+<article class="panel card linked" data-slug="17_Practice_Contests" data-picked="36" data-pids="100162,100269,100314,100239,100210,100343,100299,100223,100195,100419,100929,102488,102109,100328,101045,100915,100563,101094,100588,100194,101760,102635,101639,100725,101036,100160,101690,102110,102615,101110,100810,101035,100779,101635,102261,100446">
 <div class="hd"><span class="num">17</span>
 <h3><a href="17_Practice_Contests/17_Practice_Contests.html">Practice contests - eleven rounds of three</a></h3>
-<span class="badge done">written</span>
 </div>
-<p class="sm">All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones.</p>
+<p class="sm">All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones, then 3 Group C challenges.</p>
 <ul class="covers">
 <li>a contest at home: three problems and a timer</li>
 <li>reading all three, then choosing an order</li>
@@ -430,15 +361,69 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <li>after the round: learning from what you missed</li>
 </ul>
 <div class="foot">
-<span class="plabel">0/33 solved</span>
+<span class="plabel">0/36 solved</span>
 <span class="prog"><i></i></span>
 </div>
 </article>
 </div></section>
 <section class="track">
-<h2>Part II - Algorithms and techniques</h2>
-<p>One technique per lesson, in the order the catalogue rewards. Each assumes Part I and nothing else.</p>
+<h2>Part II - Data structures, algorithms and techniques</h2>
+<p>Three more data structures, then one algorithm or technique per lesson, in the order the catalogue rewards.</p>
 <div class="grid">
+<article class="panel card linked" data-slug="09_Pairs_And_Structs" data-picked="6" data-pids="100284,102296,100839,100067,100039,100371">
+<div class="hd"><span class="num">09</span>
+<h3><a href="09_Pairs_And_Structs/09_Pairs_And_Structs.html">Pairs and structs</a></h3>
+</div>
+<p class="sm">Keeping values that belong together, sorting them, and returning two things from a function.</p>
+<ul class="covers">
+<li>pair, .first and .second</li>
+<li>sorting pairs: by first, then by second</li>
+<li>{value, number} to remember who is who</li>
+<li>struct with named fields</li>
+<li>sorting structs with a compare function</li>
+<li>returning a pair from a function</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
+</div>
+</article>
+<article class="panel card linked" data-slug="10_Stacks_Queues_Deques" data-picked="6" data-pids="100930,100659,101941,100943,100295,100172">
+<div class="hd"><span class="num">10</span>
+<h3><a href="10_Stacks_Queues_Deques/10_Stacks_Queues_Deques.html">Stacks, queues and deques</a></h3>
+</div>
+<p class="sm">Piles and lines: three containers with one simple rule each.</p>
+<ul class="covers">
+<li>stack: push, top, pop, empty</li>
+<li>queue: push, front, pop</li>
+<li>deque: both ends</li>
+<li>the circle game with a queue</li>
+<li>checking brackets</li>
+<li>a stack that keeps only what matters</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
+</div>
+</article>
+<article class="panel card linked" data-slug="12_Priority_Queues" data-picked="6" data-pids="100730,100478,101762,101371,100326,100702">
+<div class="hd"><span class="num">12</span>
+<h3><a href="12_Priority_Queues/12_Priority_Queues.html">Priority queues</a></h3>
+</div>
+<p class="sm">A box that always hands you the largest - or the smallest - value.</p>
+<ul class="covers">
+<li>priority_queue: push, top, pop</li>
+<li>smallest first with greater&lt;int&gt;</li>
+<li>joining the two smallest</li>
+<li>pairs in a priority queue</li>
+<li>events in time order</li>
+<li>priority queue or sort?</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
+</div>
+</article>
 <article class="panel card" data-slug="18_Brute_Force" data-picked="0" data-pids="">
 <div class="hd"><span class="num">18</span>
 <h3>Brute force and complete search</h3>
@@ -926,6 +911,83 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 </ul>
 <div class="foot">
 <span class="pool" title="level 1-5 · National">204 candidate problems</span>
+</div>
+</article>
+</div></section>
+<section class="track">
+<h2>Part III - Graph traversal: greedy walks, BFS and Dijkstra</h2>
+<p>Moving around a graph, from the first walk to the cheapest route. Each lesson ends with the 3 easiest problems the catalogue holds for its topic.</p>
+<div class="grid">
+<article class="panel card linked" data-slug="44_Greedy_Graph_Traversal" data-picked="3" data-pids="100638,100086,102724">
+<div class="hd"><span class="num">44</span>
+<h3><a href="44_Greedy_Graph_Traversal/44_Greedy_Graph_Traversal.html">Graphs and greedy walks</a></h3>
+</div>
+<p class="sm">What a graph is, how to store it, visiting everything you can reach, and walking it greedily - always the best next step, and when that goes wrong.</p>
+<ul class="covers">
+<li>vertices, edges, neighbours and degree</li>
+<li>vector&lt;int&gt; g[N]: one list per vertex</li>
+<li>dfs with vis[] and counting the pieces</li>
+<li>the greedy walk: the nearest or smallest next vertex</li>
+<li>two colours, and the better side of each piece</li>
+<li>when greedy is wrong</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
+</div>
+</article>
+<article class="panel card linked" data-slug="45_BFS" data-picked="3" data-pids="100465,100840,101413">
+<div class="hd"><span class="num">45</span>
+<h3><a href="45_BFS/45_BFS.html">Breadth-first search - the fewest steps</a></h3>
+</div>
+<p class="sm">Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.</p>
+<ul class="covers">
+<li>rings of distance 0, 1, 2, ...</li>
+<li>BFS with a queue and dist[] = -1</li>
+<li>pieces and their sizes</li>
+<li>BFS on a grid with dr / dc</li>
+<li>many starts at once</li>
+<li>two BFS runs: a race against the flood</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
+</div>
+</article>
+<article class="panel card linked" data-slug="46_Dijkstra" data-picked="3" data-pids="101132,100477,100447">
+<div class="hd"><span class="num">46</span>
+<h3><a href="46_Dijkstra/46_Dijkstra.html">Dijkstra&#x27;s algorithm - the cheapest route</a></h3>
+</div>
+<p class="sm">Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.</p>
+<ul class="covers">
+<li>weighted graphs: vector&lt;pair&lt;int, int&gt;&gt; g[N]</li>
+<li>the idea: the nearest unfinished town is final</li>
+<li>Dijkstra with a priority queue</li>
+<li>skipping old queue entries</li>
+<li>Dijkstra on a grid</li>
+<li>what the weight means; no negative costs</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
+</div>
+</article>
+<article class="panel card linked" data-slug="47_Directed_Dijkstra" data-picked="3" data-pids="100252,100477,100447">
+<div class="hd"><span class="num">47</span>
+<h3><a href="47_Directed_Dijkstra/47_Directed_Dijkstra.html">Dijkstra on one-way roads</a></h3>
+</div>
+<p class="sm">Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for &#x27;everyone to one place&#x27;, there and back, and arrows that only go forward.</p>
+<ul class="covers">
+<li>one-way roads: g[a].push_back({b, w}) only</li>
+<li>the same Dijkstra, more unreachable vertices</li>
+<li>prices that depend on the direction</li>
+<li>everyone to one place: reverse the arrows</li>
+<li>there and back: two runs</li>
+<li>arrows that only go forward: a plain loop</li>
+</ul>
+<div class="foot">
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
 </div></section>

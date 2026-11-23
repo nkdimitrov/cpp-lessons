@@ -8,7 +8,7 @@ FOOTER = ("Lesson 17 · C++17 practice contests. Problem links point to arena.ol
 
 TITLE = "C++17 Practice contests - eleven rounds of three"
 SUBTITLE = ("Lesson 17 | Contest habits, cheat sheet and 33 practice problems in 11 rounds "
-            "from arena.olimpiici.com (Group D)")
+            "from arena.olimpiici.com (Group D), plus 3 Group C challenges")
 
 SECTIONS = [
 
@@ -17,8 +17,8 @@ SECTIONS = [
  ("p", "In a Group D olympiad round you get three problems and a few hours. The eleven rounds at "
        "the end of this lesson are built the same way: three problems that no earlier lesson "
        "used - an easier one, a middle one and a harder one."),
- ("p", "Every problem can be solved with lessons 01–16. You will not be told which lesson. "
-       "Finding that out is the skill this lesson trains."),
+ ("p", "Every problem can be solved with the Part I lessons before this one. You will not be "
+       "told which lesson. Finding that out is the skill this lesson trains."),
  ("list", ["Pick the next round. Set a timer - three hours is a good start.",
            "Open all three statements on the Arena before you write any code.",
            "Send your solutions to the Arena and let the judge score them.",
@@ -40,7 +40,8 @@ int main() {
 }"""),
  ("note", "Rounds 1–8 are warm-ups: two easy problems and a medium one. Rounds 9–11 are harder: "
           "every problem is medium or hard. Each round is a little harder than the one before, so "
-          "do them in order."),
+          "do them in order. After round 11 come three Group C challenges: the easiest Group C "
+          "problems that still need only Part I."),
 ]),
 
 # ---------------------------------------------------------------- 2
@@ -150,7 +151,7 @@ PITFALLS = [
 COMPLEXITY = [
  ["counting array: add one value, or look one up (lesson 06)", "O(1)"],
  ["`sort` (lesson 08)", "O(n log n)"],
- ["`set` / `map` / priority queue: add or find one value (lessons 11, 12)", "O(log n)"],
+ ["`set` / `map`: add or find one value (lesson 11)", "O(log n)"],
  ["`gcd(a, b)` (lesson 15)", "O(log n)"],
  ["divisors of `n` up to the square root (lesson 16)", "O(sqrt n)"],
  ["big numbers: add, or multiply by a small number (lesson 14)", "O(number of digits)"],

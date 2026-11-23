@@ -15,6 +15,12 @@
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: sections 3 and 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 3 and 5",
+   "group": "C"
   }
  ],
  "problems": [
@@ -94,6 +100,39 @@
    "year": 2008,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/261/problem/100746"
+  },
+  {
+   "section": "GC",
+   "pid": 100557,
+   "title": "clock",
+   "en": "Clock hands",
+   "tech": "the angle is `|30*H - 5.5*M|` in a `double`; when it is over 180, take `360 -` it",
+   "family": "National round",
+   "year": 2011,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/220/problem/100557"
+  },
+  {
+   "section": "GC",
+   "pid": 100265,
+   "title": "fibseq",
+   "en": "Fibonacci backwards",
+   "tech": "from two neighbours `a, b` the number before them is `b - a`: step back `n - 1` times in `long long`",
+   "family": "Municipal round",
+   "year": 2013,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/115/problem/100265"
+  },
+  {
+   "section": "GC",
+   "pid": 102493,
+   "title": "tail",
+   "en": "Zeros at the end",
+   "tech": "no loop over the range: count the multiples of 10, 100 and 1000 with `b/c - (a-1)/c`, then subtract the next level",
+   "family": "Municipal round",
+   "year": 2026,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/900/problem/102493"
   }
  ]
 }

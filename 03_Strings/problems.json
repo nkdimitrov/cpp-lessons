@@ -15,6 +15,12 @@
    "key": "C",
    "name": "C. Challenge",
    "maps": "Theory: section 7"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3 and 4",
+   "group": "C"
   }
  ],
  "problems": [
@@ -94,6 +100,39 @@
    "year": 2011,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/38/problem/100070"
+  },
+  {
+   "section": "GC",
+   "pid": 100222,
+   "title": "Lubimec13",
+   "en": "Lucky 13",
+   "tech": "walk along the digits: once a `'1'` has been seen, a later `'3'` makes the number count",
+   "family": "Municipal round",
+   "year": 2010,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/97/problem/100222"
+  },
+  {
+   "section": "GC",
+   "pid": 100267,
+   "title": "barcode",
+   "en": "Barcodes",
+   "tech": "cut the line into pieces of 8 characters with `substr`; the middle four digits become a number with `c - '0'`, then test what it divides by",
+   "family": "Municipal round",
+   "year": 2013,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/115/problem/100267"
+  },
+  {
+   "section": "GC",
+   "pid": 100341,
+   "title": "maxn",
+   "en": "Largest number on a circle",
+   "tech": "the digits stand in a circle: every start, both ways round (`s + s`, `substr`, `reverse`), and keep the largest string",
+   "family": "Municipal round",
+   "year": 2018,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/145/problem/100341"
   }
  ]
 }
