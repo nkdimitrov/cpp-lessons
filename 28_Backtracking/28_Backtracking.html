@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Backtracking - choose, try, undo</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 28 · Backtracking</div>
+<div class="grp">Theory</div>
+<a href="#skeleton">1. Choose, try, undo</a>
+<a href="#subset">2. Take it or leave it</a>
+<a href="#grow">3. Grow an answer piece by piece</a>
+<a href="#board">4. Placing pieces on a board</a>
+<a href="#prune">5. Stop early when you cannot win</a>
+<a href="#count">6. Count instead of listing</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. Take it or leave it</a>
+<a href="#gB" style="padding-left:16px">B. Grow it piece by piece</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: every order</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../27_Combinatorics/27_Combinatorics.html" title="Previous: Lesson 27 &middot; Combinatorics - counting without listing">&larr;<small>Lesson 27</small></a>
+<a href="../29_Bitmasks/29_Bitmasks.html" title="Next: Lesson 29 &middot; Bitmasks - a set in one number">&rarr;<small>Lesson 29</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Backtracking - choose, try, undo</h1><div class="sub">Lesson 28 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="skeleton">1. Choose, try, undo</h2>
+<p>Lesson 15 built every order of <code>1..n</code> with the pattern <strong>choose, try, undo</strong>. Every backtracking program has the same skeleton:</p>
+<pre><code>void go(int k) {                     // k = how many choices are made
+    if (k == n) {                        // a complete answer
+        // check it, count it or print it
+        return;
+    }
+    for (int x = 0; x &lt; options; x++) {
+        if (!allowed(k, x)) continue;    // breaks a rule: skip it
+        choose(k, x);                    // choose
+        go(k + 1);                       // try everything after it
+        undo(k, x);                      // undo
+    }
+}</code></pre>
+<p><code>allowed</code>, <code>choose</code> and <code>undo</code> stand for the few lines each problem needs - the sections below fill them in.</p>
+<p>Think of it as walking a tree of choices. Each call is a node; each option is a branch. <strong>Undo</strong> brings you back to the node exactly as it was, so the next branch starts clean.</p>
+<h2 id="subset">2. Take it or leave it</h2>
+<p>With two options per item - take or leave - the tree holds every <strong>subset</strong>: <code>2^n</code> of them. Fine for <code>n</code> up to about 20 (lesson 18). Every group of numbers with sum <code>s</code>:</p>
+<pre><code>int n, s, a[20];
+vector&lt;int&gt; cur;
+
+void go(int i, int sum) {
+    if (i == n) {
+        if (sum == s) {
+            for (int x : cur) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;
+            cout &lt;&lt; &#x27;\n&#x27;;
+        }
+        return;
+    }
+    cur.push_back(a[i]);             // take a[i]
+    go(i + 1, sum + a[i]);
+    cur.pop_back();                  // undo
+    go(i + 1, sum);                  // leave a[i]
+}</code></pre>
+<p>Different subsets can give the <strong>same</strong> result - the same string after removing different characters, say. Put the results in a <code>set&lt;string&gt;</code> (lesson 11) and its <code>size()</code> counts the different ones.</p>
+<h2 id="grow">3. Grow an answer piece by piece</h2>
+<p>Often an answer is built from the left, and a <strong>beginning</strong> that is already wrong can never become right. Then check every beginning and stop at once when it fails.</p>
+<p>Numbers where every beginning is prime - like <code>2399</code>: <code>2</code>, <code>23</code>, <code>239</code>, <code>2399</code> are all prime. Start from the one-digit primes and add a digit only while the number stays prime:</p>
+<pre><code>void grow(long long x) {             // x is prime, and so is every beginning of it
+    cout &lt;&lt; x &lt;&lt; &#x27;\n&#x27;;
+    for (int d = 1; d &lt;= 9; d += 2) {      // an even last digit is never prime
+        long long y = x * 10 + d;
+        if (is_prime(y)) grow(y);          // only good beginnings go deeper
+    }
+}
+
+// in main: grow(2); grow(3); grow(5); grow(7);</code></pre>
+<p>Without the check, the tree would hold all numbers up to the length you want. With it, only a few dozen branches survive at each level.</p>
+<h2 id="board">4. Placing pieces on a board</h2>
+<p>Place <code>n</code> queens on an <code>n x n</code> board so that no two attack each other. Put one queen in each row; the choice is its column. Three arrays remember which columns and diagonals are taken, so the check is instant:</p>
+<pre><code>int n, cnt = 0;
+bool col[20], d1[40], d2[40];      // d1: r + c is the same, d2: r - c + n is the same
+
+void place(int r) {
+    if (r == n) { cnt++; return; }
+    for (int c = 0; c &lt; n; c++) {
+        if (col[c] || d1[r + c] || d2[r - c + n]) continue;
+        col[c] = d1[r + c] = d2[r - c + n] = true;      // choose
+        place(r + 1);
+        col[c] = d1[r + c] = d2[r - c + n] = false;     // undo
+    }
+}</code></pre>
+<p>On every square of a diagonal going down to the right, <code>r - c</code> is the same; on every square of the other diagonal, <code>r + c</code> is the same. Adding <code>n</code> keeps the index positive.</p>
+<p>The same mark, recurse, unmark pattern walks a knight or a word across a board: mark the square as used before going on, and free it when you come back.</p>
+<h2 id="prune">5. Stop early when you cannot win</h2>
+<p>When you look for the <strong>best</strong> answer, a branch whose cost is already no better than the best answer found so far can be dropped:</p>
+<pre><code>int n, best = 1000000000;
+int x[10], y[10];                    // points to visit, starting from point 0
+bool used[10];
+
+void tour(int last, int k, int cost) {
+    if (cost &gt;= best) return;        // cannot beat the best: stop here
+    if (k == n) { best = cost; return; }
+    for (int i = 1; i &lt;= n; i++) {
+        if (used[i]) continue;
+        used[i] = true;
+        tour(i, k + 1, cost + abs(x[i] - x[last]) + abs(y[i] - y[last]));
+        used[i] = false;
+    }
+}
+// tour(0, 0, 0) visits points 1..n in every order</code></pre>
+<p>With up to 9 points there are <code>9! = 362 880</code> orders - few enough even without pruning. <code>next_permutation</code> from lesson 13 gives the same orders without recursion.</p>
+<h2 id="count">6. Count instead of listing</h2>
+<p>If you only need <strong>how many</strong> answers there are, do not print them - count them in the base case. And if you know how many answers a whole branch holds, skip it with one addition instead of walking it.</p>
+<p>Example: the <code>k</code>-th order (from 0) of the letters <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code>. Each first letter starts <code>3! = 6</code> orders, so the first letter is number <code>k / 6</code>; continue with <code>k % 6</code> and the remaining 3 letters, <code>2!</code> orders each.</p>
+<pre><code>string letters = &quot;abcd&quot;, r = &quot;&quot;;
+long long f[20];                     // f[i] = i!
+f[0] = 1;
+for (int i = 1; i &lt; 20; i++) f[i] = f[i - 1] * i;
+
+for (int left = letters.size(); left &gt; 0; left--) {
+    int i = k / f[left - 1];
+    r += letters[i];
+    letters.erase(i, 1);             // this letter is used
+    k %= f[left - 1];
+}
+// k = 9 -&gt; &quot;bcda&quot;</code></pre>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Skeleton</td><td>base case; for each option: skip if bad, choose, <code>go(k + 1)</code>, undo</td></tr>
+<tr><td>Every subset</td><td>take: <code>go(i + 1, ...)</code>; leave: <code>go(i + 1, ...)</code></td></tr>
+<tr><td>Different results only</td><td>collect them in a <code>set</code>, then <code>size()</code></td></tr>
+<tr><td>Build from the left</td><td>go deeper only while the beginning is still good</td></tr>
+<tr><td>Queens</td><td><code>col[c]</code>, <code>d1[r + c]</code>, <code>d2[r - c + n]</code></td></tr>
+<tr><td>Walking a board</td><td>mark the square, recurse, unmark it</td></tr>
+<tr><td>Looking for the best</td><td><code>if (cost &gt;= best) return;</code></td></tr>
+<tr><td>Every order of up to about 10</td><td>backtracking with <code>used[]</code>, or <code>next_permutation</code></td></tr>
+<tr><td>Only how many</td><td>count in the base case; skip whole branches you can count</td></tr>
+<tr><td>Size check</td><td><code>2^n</code> subsets, <code>n!</code> orders - count them first</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Forgetting to undo.</b><span class="tech">A <code>used[x] = true</code> or a <code>push_back</code> with no matching undo leaks into every later branch.</span></td></tr>
+<tr><td><b>Undoing in the wrong place.</b><span class="tech">The undo must come right after the recursive call, before the next option is tried.</span></td></tr>
+<tr><td><b>Checking only at the end.</b><span class="tech">Building all <code>2^n</code> or <code>n!</code> answers and testing them at the end is often too slow. Check each beginning and stop early.</span></td></tr>
+<tr><td><b>Pruning with <code>&gt;</code> instead of <code>&gt;=</code>.</b><span class="tech">With <code>&gt;</code>, branches as good as the best are still explored. Use <code>&gt;=</code> when equal is no better.</span></td></tr>
+<tr><td><b>Diagonal index out of range.</b><span class="tech"><code>r - c</code> can be negative. Shift it by <code>n</code>, and make the array <code>2 * n</code> long.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Every subset of <code>n</code></td><td>O(2^n) - up to about <code>n = 20</code></td></tr>
+<tr><td>Every order of <code>n</code></td><td>O(n!) - up to about <code>n = 10</code></td></tr>
+<tr><td>With early stops</td><td>far fewer in practice; the worst case is the same</td></tr>
+<tr><td>One check with marking arrays</td><td>O(1)</td></tr>
+<tr><td>The <code>k</code>-th order by counting</td><td>O(n^2) - no listing at all</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Take it or leave it</h3><p class="maps">Theory: section 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101922"></td><td><a href="https://arena.olimpiici.com/#/catalog/747/problem/101922" target="_blank" rel="noopener">brackets</a><br><span class="tech">Brackets</span></td><td class="tech">keep or remove each of the at most 10 bracket pairs, and put every result in a <code>set</code> to count the different ones</td><td class="src">Regional round 2023</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Grow it piece by piece</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100568"></td><td><a href="https://arena.olimpiici.com/#/catalog/221/problem/100568" target="_blank" rel="noopener">super</a><br><span class="tech">Super primes</span></td><td class="tech">start from 2, 3, 5, 7 and add one digit at a time, going deeper only while the number stays prime</td><td class="src">National round 2011</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: every order</h3><p class="maps">Theory: section 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101020"></td><td><a href="https://arena.olimpiici.com/#/catalog/369/problem/101020" target="_blank" rel="noopener">alarm</a><br><span class="tech">Alarms</span></td><td class="tech">at most 9 alarms: try every order - backtracking or <code>next_permutation</code> - add up the grid distances and keep the smallest</td><td class="src">Winter tournament 2016</td><td class="dif">★★★★☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 2, 4 and 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100761"></td><td><a href="https://arena.olimpiici.com/#/catalog/266/problem/100761" target="_blank" rel="noopener">string</a><br><span class="tech">String</span></td><td class="tech">the <code>k</code>-th order of the letters: each first letter starts <code>(n - 1)!</code> orders, so divide to pick each letter in turn</td><td class="src">Spring tournament 2009</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100082"></td><td><a href="https://arena.olimpiici.com/#/catalog/43/problem/100082" target="_blank" rel="noopener">timetable</a><br><span class="tech">Timetable</span></td><td class="tech">try every set of training weekdays and count the training days between the two dates</td><td class="src">Autumn tournament 2012</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100972"></td><td><a href="https://arena.olimpiici.com/#/catalog/350/problem/100972" target="_blank" rel="noopener">knight</a><br><span class="tech">Knight</span></td><td class="tech">backtrack the knight over the 4 x 5 board, marking and unmarking squares; it is output-only, so the search runs at home</td><td class="src">Winter tournament 2013</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 28 · C++17 backtracking. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="28_Backtracking";var LEGACY_KEY=null;</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

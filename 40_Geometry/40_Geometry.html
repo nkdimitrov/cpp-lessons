@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Geometry - points, rectangles and triangles in whole numbers</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 40 · Geometry</div>
+<div class="grp">Theory</div>
+<a href="#points">1. Points as pairs of numbers</a>
+<a href="#rect">2. Rectangles along the axes</a>
+<a href="#cross">3. Triangles and the cross product</a>
+<a href="#turn">4. Left, right, or on one line</a>
+<a href="#mid">5. Midpoints and mirrors</a>
+<a href="#circle">6. Going round a circle</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. Bounding boxes</a>
+<a href="#gB" style="padding-left:16px">B. Points, rectangles and triangles</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: lines on a triangle</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../39_String_Algorithms/39_String_Algorithms.html" title="Previous: Lesson 39 &middot; Searching in text: occurrences, rotations and fingerprints">&larr;<small>Lesson 39</small></a>
+<a href="../41_Game_Theory/41_Game_Theory.html" title="Next: Lesson 41 &middot; Games - who wins with perfect play?">&rarr;<small>Lesson 41</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Geometry - points, rectangles and triangles in whole numbers</h1><div class="sub">Lesson 40 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="points">1. Points as pairs of numbers</h2>
+<p>A point is two numbers <code>(x, y)</code>. Keep them in two arrays or in a <code>pair</code> (lesson 09). Two kinds of distance appear in problems:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Distance</th>
+<th>Formula</th>
+<th>Example `(1, 2)` to `(4, 6)`</th>
+</tr></thead><tbody>
+<tr><td>straight line</td><td><code>sqrt(dx * dx + dy * dy)</code></td><td>5</td></tr>
+<tr><td>along the grid (Manhattan)</td><td><code>abs(dx) + abs(dy)</code></td><td>7</td></tr>
+</tbody></table></div>
+<p>To <strong>compare</strong> straight-line distances you do not need the square root: compare <code>dx * dx + dy * dy</code>. It stays a whole number, so there is no rounding at all.</p>
+<p>The golden rule of contest geometry: stay with <strong>whole numbers</strong> as long as you can. Instead of a midpoint <code>((x1 + x2) / 2, ...)</code>, keep the doubled point <code>(x1 + x2, y1 + y2)</code>; instead of an area, keep twice the area.</p>
+<h2 id="rect">2. Rectangles along the axes</h2>
+<p>A rectangle with sides along the axes is given by two opposite corners: <code>x1 &lt;= x2</code>, <code>y1 &lt;= y2</code>. Then:</p>
+<pre><code>long long area = (long long)(x2 - x1) * (y2 - y1);
+bool in = x1 &lt;= px &amp;&amp; px &lt;= x2 &amp;&amp; y1 &lt;= py &amp;&amp; py &lt;= y2;   // point (px, py) inside or on it</code></pre>
+<p>The <strong>bounding box</strong> of many points - the smallest such rectangle around all of them - is just the smallest and largest <code>x</code> and <code>y</code>:</p>
+<pre><code>int lx = 1000000000, hx = -1000000000, ly = 1000000000, hy = -1000000000;
+for (int i = 0; i &lt; n; i++) {
+    lx = min(lx, x[i]); hx = max(hx, x[i]);
+    ly = min(ly, y[i]); hy = max(hy, y[i]);
+}</code></pre>
+<p>Two rectangles overlap in the rectangle from <code>max</code> of the left sides to <code>min</code> of the right sides (and the same for top and bottom). If that comes out with negative width or height, they do not overlap.</p>
+<h2 id="cross">3. Triangles and the cross product</h2>
+<p>For the points <code>A</code>, <code>B</code>, <code>C</code>, the <strong>cross product</strong> is one formula worth learning by heart:</p>
+<pre><code>long long cross(long long ax, long long ay, long long bx, long long by,
+                long long cx, long long cy) {
+    return (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+}</code></pre>
+<p>Its absolute value is <strong>twice the area</strong> of the triangle <code>ABC</code>. For <code>(0, 0)</code>, <code>(4, 0)</code>, <code>(0, 3)</code>: <code>4 * 3 - 0 * 0 = 12</code>, and the area is 6. Keep the doubled value to stay with whole numbers.</p>
+<p>A shape with a slanted side often becomes easy as &quot;a rectangle minus some right triangles in its corners&quot; - each of those is half of its own little rectangle.</p>
+<h2 id="turn">4. Left, right, or on one line</h2>
+<p>The <strong>sign</strong> of the cross product says which way you turn when you walk <code>A -&gt; B -&gt; C</code>:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>`cross(A, B, C)`</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr><td><code>&gt; 0</code></td><td>a left turn (counter-clockwise)</td></tr>
+<tr><td><code>&lt; 0</code></td><td>a right turn (clockwise)</td></tr>
+<tr><td><code>== 0</code></td><td><code>A</code>, <code>B</code> and <code>C</code> lie on one straight line</td></tr>
+</tbody></table></div>
+<p>So &quot;are these three points on a line?&quot; is one multiplication and one subtraction - no slopes, no division by zero.</p>
+<p>On special grids, lines have special forms. On a square grid, a horizontal line keeps <code>y</code>, a vertical one keeps <code>x</code>, and the two diagonals keep <code>x - y</code> or <code>x + y</code>. Turn the positions into such coordinates first, then compare.</p>
+<h2 id="mid">5. Midpoints and mirrors</h2>
+<p>Four points form a <strong>parallelogram</strong> exactly when its two diagonals share their midpoint. With doubled midpoints there are no fractions: the pairs <code>(A, C)</code> and <code>(B, D)</code> work when <code>xA + xC == xB + xD</code> and <code>yA + yC == yB + yD</code>.</p>
+<p>To count parallelograms, count pairs of points by their doubled midpoint in a <code>map</code> (lesson 11): <code>k</code> pairs sharing a midpoint give <code>k * (k - 1) / 2</code> parallelograms.</p>
+<p>A <strong>mirror</strong> in the line <code>x = 0</code> sends <code>(x, y)</code> to <code>(-x, y)</code>; in <code>y = 0</code> to <code>(x, -y)</code>. On an <code>n x n</code> board numbered from 0, the mirror of column <code>c</code> is column <code>n - 1 - c</code>.</p>
+<h2 id="circle">6. Going round a circle</h2>
+<p>Angles repeat every 360 degrees. Bring any angle into <code>0..359</code> with the safe remainder from lesson 26:</p>
+<pre><code>int norm(int a) {
+    return ((a % 360) + 360) % 360;
+}</code></pre>
+<p>An arc from <code>a</code> going <code>len</code> degrees may pass 0. The simplest test for &quot;do two arcs overlap?&quot;: check whether either one contains the start of the other, measuring how far past a start a point lies with <code>norm(point - start)</code>.</p>
+<pre><code>bool contains(int start, int len, int p) {   // is p on the arc start .. start + len?
+    return norm(p - start) &lt;= len;
+}
+// arcs (a, la) and (b, lb) overlap: contains(a, la, b) || contains(b, lb, a)</code></pre>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Whole numbers first</td><td>doubled midpoints, doubled areas, squared distances</td></tr>
+<tr><td>Compare distances</td><td><code>dx * dx + dy * dy</code> - no <code>sqrt</code></td></tr>
+<tr><td>Manhattan distance</td><td><code>abs(dx) + abs(dy)</code></td></tr>
+<tr><td>Rectangle area</td><td><code>(x2 - x1) * (y2 - y1)</code> in <code>long long</code></td></tr>
+<tr><td>Bounding box</td><td>smallest and largest <code>x</code> and <code>y</code></td></tr>
+<tr><td>Overlap of two rectangles</td><td><code>max</code> of the lows, <code>min</code> of the highs</td></tr>
+<tr><td>Cross product</td><td><code>(bx - ax) * (cy - ay) - (cx - ax) * (by - ay)</code></td></tr>
+<tr><td>Twice the triangle area</td><td><code>abs(cross(A, B, C))</code></td></tr>
+<tr><td>Left / right / straight</td><td>sign of <code>cross</code>: <code>&gt;0</code> / <code>&lt;0</code> / <code>0</code></td></tr>
+<tr><td>Parallelogram</td><td>diagonals share a doubled midpoint</td></tr>
+<tr><td>Angle in <code>0..359</code></td><td><code>((a % 360) + 360) % 360</code></td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Using <code>double</code> when whole numbers would do.</b><span class="tech"><code>0.1 + 0.2 == 0.3</code> is false in a computer. Compare squared distances and doubled areas.</span></td></tr>
+<tr><td><b>Overflow in the cross product.</b><span class="tech">Coordinates up to <code>10^9</code> make products up to <code>10^18</code>. Use <code>long long</code> everywhere.</span></td></tr>
+<tr><td><b>Forgetting <code>abs</code> for the area.</b><span class="tech">The cross product is negative for a clockwise triangle. The area is its absolute value / 2.</span></td></tr>
+<tr><td><b>Rectangle corners in the wrong order.</b><span class="tech">If the input may give the corners in any order, swap so that <code>x1 &lt;= x2</code> and <code>y1 &lt;= y2</code>.</span></td></tr>
+<tr><td><b>Negative angles.</b><span class="tech"><code>-30 % 360</code> is <code>-30</code> in C++. Use the safe remainder.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Distance, area, cross product</td><td>O(1)</td></tr>
+<tr><td>Bounding box of <code>n</code> points</td><td>O(n)</td></tr>
+<tr><td>Points inside each of <code>q</code> rectangles</td><td>O(n * q) by checking every point</td></tr>
+<tr><td>Counting pairs by midpoint</td><td>O(n^2 log n) with a <code>map</code></td></tr>
+<tr><td>Arc overlap</td><td>O(1)</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Bounding boxes</h3><p class="maps">Theory: section 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100591"></td><td><a href="https://arena.olimpiici.com/#/catalog/226/problem/100591" target="_blank" rel="noopener">goldbox</a><br><span class="tech">Gold box</span></td><td class="tech">for each ingot, the smallest and largest row and column give its bounding box and area; add them up and multiply by <code>G</code></td><td class="src">National round 2012</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Points, rectangles and triangles</h3><p class="maps">Theory: sections 2 and 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100747"></td><td><a href="https://arena.olimpiici.com/#/catalog/261/problem/100747" target="_blank" rel="noopener">numbers</a><br><span class="tech">Numbers</span></td><td class="tech">count the points inside each rectangle, then sort the rectangles by the area of their triangle</td><td class="src">Spring tournament 2008</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: lines on a triangle</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100763"></td><td><a href="https://arena.olimpiici.com/#/catalog/267/problem/100763" target="_blank" rel="noopener">line</a><br><span class="tech">Line</span></td><td class="tech">turn each node number into (row, place) in the triangle, then test the three line directions</td><td class="src">Spring tournament 2009</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 2, 3, 5 and 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100297"></td><td><a href="https://arena.olimpiici.com/#/catalog/127/problem/100297" target="_blank" rel="noopener">two</a><br><span class="tech">Two arcs</span></td><td class="tech">bring both arcs into <code>0..359</code> with <code>%</code>, then test whether either contains the start of the other</td><td class="src">Municipal round 2015</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="101047"></td><td><a href="https://arena.olimpiici.com/#/catalog/381/problem/101047" target="_blank" rel="noopener">lica</a><br><span class="tech">Areas</span></td><td class="tech">the bounding rectangle minus the right triangles in its corners</td><td class="src">Municipal round 2019</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="101033"></td><td><a href="https://arena.olimpiici.com/#/catalog/374/problem/101033" target="_blank" rel="noopener">parallelogram</a><br><span class="tech">Parallelograms</span></td><td class="tech">pairs of points with the same doubled midpoint form parallelograms: count them in a <code>map</code></td><td class="src">Winter tournament 2017</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 40 · C++17 geometry basics. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="40_Geometry";var LEGACY_KEY=null;</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

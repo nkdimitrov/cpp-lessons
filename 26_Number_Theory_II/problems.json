@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Remainders of time",
+   "maps": "Theory: section 1"
+  },
+  {
+   "key": "B",
+   "name": "B. A cycle of nine",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: the Fibonacci period",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 3 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100512,
+   "title": "clock",
+   "en": "Clock",
+   "tech": "the hands meet every `720 / 11` minutes: count in elevenths of a minute and let `%` give the wait",
+   "family": "National round",
+   "year": 2009,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/211/problem/100512"
+  },
+  {
+   "section": "B",
+   "pid": 101382,
+   "title": "suma",
+   "en": "Sum",
+   "tech": "digital roots go `1, 2, ..., 9` again and again, so a range sum is full rounds of 45 plus a short tail",
+   "family": "Regional round",
+   "year": 2021,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/561/problem/101382"
+  },
+  {
+   "section": "C",
+   "pid": 100728,
+   "title": "fib",
+   "en": "Fibonacci",
+   "tech": "Fibonacci numbers modulo `m` repeat: find the period by remembering pairs, reduce `n`, then step",
+   "family": "National round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/255/problem/100728"
+  },
+  {
+   "section": "GC",
+   "pid": 100053,
+   "title": "power",
+   "en": "Power",
+   "tech": "fast power for each `a_i^(i+1) % m`, added up as you go",
+   "family": "Autumn tournament",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/31/problem/100053"
+  },
+  {
+   "section": "GC",
+   "pid": 100068,
+   "title": "substring",
+   "en": "Substring",
+   "tech": "count with a formula, taking the remainder by 123456789 after every step",
+   "family": "Autumn tournament",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/37/problem/100068"
+  },
+  {
+   "section": "GC",
+   "pid": 100188,
+   "title": "cipher",
+   "en": "Cipher",
+   "tech": "each group of four cells is chosen freely: the answer is `4^(n * n / 4) % m` by fast power",
+   "family": "Summer tournament",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/85/problem/100188"
+  }
+ ]
+}

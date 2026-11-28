@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Count by cases",
+   "maps": "Theory: sections 1 and 4"
+  },
+  {
+   "key": "B",
+   "name": "B. Sharing out",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: the k-th code",
+   "maps": "Theory: sections 1 and 6"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 2 and 3",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100344,
+   "title": "kub",
+   "en": "Cube",
+   "tech": "count by cases: corners, edges, faces and the inside of the big cube each have their own formula",
+   "family": "Municipal round",
+   "year": 2018,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/146/problem/100344"
+  },
+  {
+   "section": "B",
+   "pid": 100913,
+   "title": "box",
+   "en": "Box",
+   "tech": "splitting `N` into three positive parts in order: `C(N - 1, 2)` ways",
+   "family": "Winter tournament",
+   "year": 2009,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/327/problem/100913"
+  },
+  {
+   "section": "C",
+   "pid": 101412,
+   "title": "crack",
+   "en": "Crack",
+   "tech": "the wildcard places are odometer wheels of different sizes: take `I % size` from the last place, then divide",
+   "family": "National round",
+   "year": 2021,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/570/problem/101412"
+  },
+  {
+   "section": "GC",
+   "pid": 101048,
+   "title": "seq",
+   "en": "Sequence",
+   "tech": "an increasing sequence is just a choice of `n` values from `k`: `C(k, n)` from Pascal's triangle",
+   "family": "Municipal round",
+   "year": 2019,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/381/problem/101048"
+  },
+  {
+   "section": "GC",
+   "pid": 100112,
+   "title": "substrings",
+   "en": "Substrings",
+   "tech": "glue `P` into one block, then count the orders of the remaining letters",
+   "family": "Autumn tournament",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/55/problem/100112"
+  },
+  {
+   "section": "GC",
+   "pid": 100880,
+   "title": "palindrom",
+   "en": "Palindromes",
+   "tech": "the first half decides a palindrome: count them length by length, then the last, partial length",
+   "family": "Spring tournament",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/314/problem/100880"
+  }
+ ]
+}

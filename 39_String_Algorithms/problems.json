@@ -1,0 +1,72 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Questions about every word",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Patterns inside sentences",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: fingerprints",
+   "maps": "Theory: section 6"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenge",
+   "maps": "Theory: section 4",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100388,
+   "title": "letters",
+   "en": "Letters",
+   "tech": "for each word, test its first letter, its last letter, and whether `find` sees the given letter",
+   "family": "Regional round",
+   "year": 2011,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/164/problem/100388"
+  },
+  {
+   "section": "B",
+   "pid": 100420,
+   "title": "tststsbreh",
+   "en": "Consonants",
+   "tech": "split the text into sentences and count those with a run of four or more consonants",
+   "family": "Regional round",
+   "year": 2013,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/176/problem/100420"
+  },
+  {
+   "section": "C",
+   "pid": 100147,
+   "title": "palin",
+   "en": "Palindrome",
+   "tech": "the longest ending piece that is a palindrome: compare each suffix's fingerprint with its mirror's",
+   "family": "Autumn tournament",
+   "year": 2016,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/68/problem/100147"
+  },
+  {
+   "section": "GC",
+   "pid": 102276,
+   "title": "context",
+   "en": "Context",
+   "tech": "search a lower-case copy for every occurrence, and print the original text around each one",
+   "family": "Winter tournament",
+   "year": 2008,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/849/problem/102276"
+  }
+ ]
+}

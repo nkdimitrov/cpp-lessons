@@ -190,39 +190,39 @@ All of Part I at once: 33 new Group D problems in rounds of three, like a real o
 
 ## Part II - Data structures, algorithms and techniques
 
-Three more data structures, then one algorithm or technique per lesson, in the order the catalogue rewards.
+Three more data structures, then one algorithm or technique per lesson. Each lesson ends with 3 Group D problems and 3 Group C challenges; where the catalogue has no Group D problems on a topic, Group C ones take their place.
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
 | 09 | Pairs and structs | **written** | 6 assigned | `Pairs / Structs · Group D · level 2-4` |
 | 10 | Stacks, queues and deques | **written** | 6 assigned | `Stacks / Queues / Deque · Group D · level 2-4` |
 | 12 | Priority queues | **written** | 6 assigned | `Priority queue · Group D · level 3-5` |
-| 18 | Brute force and complete search | planned | 50 | `Brute force · level 2-4` |
-| 19 | Simulation and implementation discipline | planned | 81 | `Implementation / Simulation · level 2-4` |
-| 20 | Prefix sums and difference arrays | planned | 70 | `Prefix sums · level 2-5` |
-| 21 | Two pointers and sliding window | planned | 43 | `Two pointers · level 2-5` |
-| 22 | Binary search, including binary search on the answer | planned | 32 | `Binary search · level 3-5` |
-| 23 | Greedy - and how to prove it | planned | 116 | `Greedy · level 2-5` |
-| 24 | Sorting-based techniques: sweep line and coordinate compression | planned | 54 | `Sorting · level 3-5` |
-| 25 | Number theory I: divisibility, primes and GCD | planned | 127 | `Number theory · level 2-4` |
-| 26 | Number theory II: modular arithmetic and fast exponentiation | planned | 30 | `Modular arithmetic · level 3-5` |
-| 27 | Combinatorics and counting | planned | 50 | `Combinatorics · level 3-5` |
-| 28 | Backtracking and generating combinatorial objects | planned | 16 | `Recursion / Backtracking · level 3-5` |
-| 29 | Bitmasks and subset enumeration | planned | 21 | `Bit manipulation · level 3-5` |
-| 30 | Dynamic programming I: one dimension | planned | 74 | `Dynamic programming · level 3-4` |
-| 31 | Dynamic programming II: two dimensions and grids | planned | 39 | `Dynamic programming · 2D arrays · level 3-5` |
-| 32 | Dynamic programming III: interval, digit and bitmask DP | planned | 21 | `Dynamic programming · level 5` |
-| 33 | Graphs: representation and traversal | planned | 56 | `Graph traversal · level 3-5` |
-| 34 | Flood fill and grid graphs | planned | 62 | `Flood fill / Grid/Matrix · level 2-5` |
-| 35 | Shortest paths | planned | 14 | `Shortest path · level 3-5` |
-| 36 | Trees | planned | 10 | `Trees · level 3-5` |
-| 37 | Disjoint set union (union-find) | planned | 37 | `Data structures · level 4-5` |
-| 38 | Fenwick and segment trees | planned | 20 | `Data structures · level 5` |
-| 39 | String algorithms: KMP, Z, hashing and tries | planned | 20 | `String processing · level 4-5` |
-| 40 | Geometry basics | planned | 13 | `Geometry · level 3-5` |
-| 41 | Game theory | planned | 7 | `Game theory · level 3-5` |
-| 42 | Ad hoc, constructive problems and invariants | planned | 28 | `Ad hoc · level 3-5` |
-| 43 | Contest craft: strategy, testing and debugging | planned | 204 | `level 1-5 · National` |
+| 18 | Brute force - try every possibility | **written** | 6 assigned | `Brute force · Group D · level 2-3` |
+| 19 | Simulation - do exactly what the statement says | **written** | 6 assigned | `Implementation / Simulation · Group D · level 2-3` |
+| 20 | Prefix sums and difference arrays | **written** | 6 assigned | `Prefix sums · Group D · level 2-3` |
+| 21 | Two pointers and windows | **written** | 6 assigned | `Two pointers · Group D · level 2-3` |
+| 22 | Binary search, and searching for the answer | **written** | 6 assigned | `Binary search · Group D · level 2-3` |
+| 23 | Greedy - and how to check it | **written** | 6 assigned | `Greedy · Group D · level 2-3` |
+| 24 | Sorting techniques - keys, events and pairs | **written** | 6 assigned | `Sorting · Group D · level 2-3` |
+| 25 | Number theory I: divisors, primes and GCD | **written** | 6 assigned | `Number theory · Group D · level 2-3` |
+| 26 | Number theory II: remainders and fast powers | **written** | 6 assigned | `Number theory · Modular arithmetic · Group D · level 2-3` |
+| 27 | Combinatorics - counting without listing | **written** | 6 assigned | `Combinatorics · Group D · level 2-3` |
+| 28 | Backtracking - choose, try, undo | **written** | 6 assigned | `Brute force · Recursion · Group D · level 3-4` |
+| 29 | Bitmasks - a set in one number | **written** | 6 assigned | `Bitmask · Group D · level 2-3` |
+| 30 | Dynamic programming I: one dimension | **written** | 6 assigned | `Dynamic programming · Group D · level 2-3` |
+| 31 | Dynamic programming II: tables with two indices | **written** | 6 assigned | `Dynamic programming · 2D arrays · Group D · level 2-3` |
+| 32 | Dynamic programming III: choosing what to remember | **written** | 6 assigned | `Dynamic programming · Group C · level 3` |
+| 33 | Graphs with one-way arrows | **written** | 4 assigned | `Graph traversal · Group D · level 3-4` |
+| 34 | Flood fill and regions of a grid | **written** | 3 assigned | `Flood fill · Group C · level 2-3` |
+| 35 | Shortest paths II: every pair, the route, and states | **written** | 6 assigned | `Graph traversal · Queues · Group C · level 2-3` |
+| 36 | Trees | **written** | 3 assigned | `Trees · Group C · level 3-4` |
+| 37 | Union-find - which group is it in? | **written** | 3 assigned | `Data structures / Graph traversal · level 2-4` |
+| 38 | Range questions: sparse tables and the Fenwick tree | **written** | 3 assigned | `Data structures · Prefix sums · Group C · level 3-4` |
+| 39 | Searching in text: occurrences, rotations and fingerprints | **written** | 4 assigned | `String processing · Group D · level 2-4` |
+| 40 | Geometry in whole numbers | **written** | 6 assigned | `Geometry · level 2-3` |
+| 41 | Games - who wins with perfect play? | **written** | 3 assigned | `Game theory · level 3-4` |
+| 42 | Ad hoc and constructive problems | **written** | 6 assigned | `Ad hoc / Constructive · Group D · level 2-3` |
+| 43 | Contest craft: testing, debugging and partial points | **written** | 6 assigned | `level 2-3 · National` |
 
 ### 09. Pairs and structs
 
@@ -257,324 +257,276 @@ A box that always hands you the largest - or the smallest - value.
 - events in time order
 - priority queue or sort?
 
-### 18. Brute force and complete search
+### 18. Brute force - try every possibility
 
-Enumerating every candidate - and the arithmetic that tells you whether you are allowed to.
+When the possibilities are few enough, try them all: count them first, loop, and stop early.
 
-- counting the search space before coding
-- nested loops over pairs and triples
-- enumerating subsets and permutations
-- early exit and pruning
-- brute force as a correctness oracle for stress tests
-- meet in the middle (a first look)
+- count the possibilities before you code
+- every pair and every triple once
+- trying every answer: every time, every year
+- one loop fewer: work out the last number
+- stopping early
+- a slow answer you can trust
 
-### 19. Simulation and implementation discipline
+### 19. Simulation - do exactly what the statement says
 
-Problems where the statement is the algorithm. Structuring long implementations so they stay debuggable.
+The statement is the program: the state, one step, clocks and calendars, and states that repeat.
 
-- translating a statement into state + transitions
-- step loops, event loops and termination
-- cycle detection in a simulation
-- dates and calendars
-- decomposing into small tested functions
-- reading a long statement without missing a rule
+- the state and one step
+- step by step until it stops
+- minutes since midnight, days and leap years
+- when the state repeats: jump over the cycles
+- long statements: one rule, one function
 
 ### 20. Prefix sums and difference arrays
 
-Answering range questions in O(1) after one pass.
+The sum of any piece in one step, counting with prefix sums, adding to whole ranges, and rectangles.
 
-- 1D prefix sums and the half-open convention
-- range sum, range count, range average
-- difference arrays for range updates
-- 2D prefix sums and the inclusion-exclusion rectangle
-- prefix XOR, prefix max, prefix products
-- prefix sums plus a hash map: subarrays with a given sum
-- prefix sums modulo k
+- p[i] = p[i - 1] + a[i] and p[r] - p[l - 1]
+- where the left equals the right
+- counting with prefix sums
+- difference arrays: adding to a whole range
+- 2D prefix sums and rectangle sums
 
-### 21. Two pointers and sliding window
+### 21. Two pointers and windows
 
-Turning an O(n^2) scan into O(n) by never moving a pointer backwards.
+Two fingers that never go back: pairs from both ends, windows that grow and shrink, and counting windows.
 
-- opposite-direction pointers on a sorted array
-- same-direction pointers: the window
-- fixed-size and variable-size windows
-- the monotone condition that makes it valid
-- window with a counting array inside
-- merging two sorted sequences
-- three pointers and partitioning
+- a pair from both ends of a sorted row
+- a window that grows and shrinks
+- a window with a counting array inside
+- counting all good windows
+- when two pointers work, and when they do not
 
-### 22. Binary search, including binary search on the answer
+### 22. Binary search, and searching for the answer
 
-The loop invariant that never goes wrong, and the trick of searching over answers rather than over data.
+Halve it and halve it again: the first yes, sorted data by hand, and binary search on the answer.
 
-- the canonical while (lo < hi) template
-- off-by-one: which half to discard
-- lower_bound / upper_bound semantics
-- predicate form: the first true in a monotone sequence
-- binary search on the answer (minimise the maximum)
-- binary search over a real interval with fixed iterations
-- ternary search on a unimodal function
+- guess the number: log2 steps
+- the first yes: one template
+- lower_bound by hand
+- binary search on the answer with a greedy check
+- getting the edges right
 
-### 23. Greedy - and how to prove it
+### 23. Greedy - and how to check it
 
-The most used and most mis-used technique in Group C. A greedy solution is worthless without an argument.
+Take the best step now: sort then take, the biggest and smallest numbers, the farthest jump - and how to break a wrong idea.
 
-- the greedy-choice property and the exchange argument
-- sort-then-scan as the canonical shape
-- interval scheduling and interval covering
-- fractional versus 0/1 choices
-- greedy with a priority queue
-- counterexample hunting: how to disprove your own greedy
-- when greedy fails and DP takes over
+- the best step now: coins
+- sort, then take - and why it is right
+- the largest and the smallest number from digits
+- as far as you can, every time
+- try to break it: a small counterexample
 
-### 24. Sorting-based techniques: sweep line and coordinate compression
+### 24. Sorting techniques - keys, events and pairs
 
-What becomes easy once the data is in the right order.
+What becomes easy in the right order: worked-out keys, several rules, events in time order, and sums over all pairs.
 
-- event sweeps: +1 / -1 at interval ends
-- maximum overlap and the 'how many at once' family
-- coordinate compression of large value ranges
-- sorting by a derived key
-- counting inversions with merge sort
-- offline query processing: sort the queries too
+- sorting by a worked-out key
+- several rules in one compare function
+- events: +1 and -1 in time order
+- a rule that compares two items: a + b > b + a
+- sort, then add up all pairwise distances
 
-### 25. Number theory I: divisibility, primes and GCD
+### 25. Number theory I: divisors, primes and GCD
 
-The arithmetic toolkit behind the largest single family of problems in the catalogue.
+Divisors up to the square root, the sieve, other bases, gcd and lcm, and breaking a number into primes.
 
-- divisibility, divisors in O(sqrt n)
-- primality test in O(sqrt n)
-- sieve of Eratosthenes; smallest-prime-factor sieve
-- factorisation via the sieve
-- gcd, lcm and the Euclidean algorithm
-- number of divisors and sum of divisors from the factorisation
-- digit manipulation: digit sum, reversal, base conversion
-- perfect numbers, palindromic numbers and the usual suspects
+- divisors in pairs up to the square root
+- prime test and the sieve of Eratosthenes
+- other bases: digits with % b
+- gcd, lcm and dividing first
+- factorising, and the number of divisors
 
-### 26. Number theory II: modular arithmetic and fast exponentiation
+### 26. Number theory II: remainders and fast powers
 
-Working under a modulus without overflow, and computing powers in logarithmic time.
+Keeping only the remainder, negative remainders, fast powers, and remainders that repeat.
 
-- the modular identities for +, -, *
-- keeping intermediate values inside long long
-- negative values and the ((x % m) + m) % m idiom
-- binary exponentiation
-- modular inverse via Fermat's little theorem
-- division under a modulus
-- cycles: pow(a, k) mod m repeats
-- when the statement says 'output the answer modulo 10^9+7'
+- (a + b) % m and (a * b) % m
+- ((x % m) + m) % m
+- fast power by halving the exponent
+- remainders repeat: last digits, digital roots, Fibonacci periods
+- "print the answer modulo 10^9 + 7"
 
-### 27. Combinatorics and counting
+### 27. Combinatorics - counting without listing
 
-Counting without enumerating.
+Choices multiply, orders and pairs, Pascal's triangle, counting by cases, sharing out, and the k-th code.
 
 - the product and sum rules
-- permutations, combinations, and C(n, k) by Pascal's triangle
-- counting with repetition; stars and bars
-- inclusion-exclusion on small sets
-- counting complement instead of the thing itself
-- pigeonhole arguments
-- Catalan numbers and where they show up
-- binomials modulo a prime
+- orders, pairs, blocks and equal letters
+- C(n, k) from Pascal's triangle
+- counting by cases, or counting the opposite
+- sharing N into parts: C(N - 1, k - 1)
+- the k-th code: an odometer of mixed sizes
 
-### 28. Backtracking and generating combinatorial objects
+### 28. Backtracking - choose, try, undo
 
-Systematic search with undo. Generating every subset, permutation and arrangement, and cutting the tree early.
+Systematic search with undo: subsets, answers grown piece by piece, boards, early stops and counting.
 
-- the choose / recurse / un-choose skeleton
-- generating subsets, permutations, combinations
-- n-queens and placement problems
-- used[] versus swapping in place
-- pruning: feasibility and bound checks
-- counting solutions versus listing them
-- lexicographic order and next_permutation as an alternative
+- the choose / try / undo skeleton
+- take it or leave it: every subset
+- growing an answer and stopping at a bad beginning
+- placing pieces on a board
+- stopping early when you cannot win
+- counting instead of listing
 
-### 29. Bitmasks and subset enumeration
+### 29. Bitmasks - a set in one number
 
-Representing a set of up to ~20 items in one integer.
+Bits and their operators, every subset with one loop, seven-segment masks, XOR and bitset.
 
-- the operators: & | ^ ~ << >>
-- set, clear, toggle, test a bit
-- popcount, lowest set bit, __builtin_ functions
-- iterating over all 2^n subsets
-- iterating over submasks of a mask
-- bitset for dense boolean arrays
-- XOR properties and the 'find the odd one out' family
-- bitmask as a DP state (preview of Lesson 32)
+- binary and 1 << i
+- &, |, ^, << and >>; test, set, clear and flip a bit
+- every subset with one loop
+- seven-segment digits as masks
+- XOR: pairs cancel
+- bitset: a long row of yes/no in little memory
 
 ### 30. Dynamic programming I: one dimension
 
-State, transition, base case, order of evaluation - on a single axis.
+Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.
 
-- recognising overlapping subproblems
-- memoisation versus bottom-up tables
-- Fibonacci, staircase, and the first transitions
-- coin change: minimum coins and number of ways
-- 0/1 knapsack and its rolling-array form
-- longest increasing subsequence in O(n^2) and O(n log n)
-- maximum subarray (Kadane)
-- reconstructing the answer, not just its value
+- from remembering to a table: the stairs
+- the recipe: meaning, rule, start
+- the cheapest way along a row, and printing it
+- the best piece (maximum sum)
+- coins: the fewest, and how many ways
 
-### 31. Dynamic programming II: two dimensions and grids
+### 31. Dynamic programming II: tables with two indices
 
-Two-index states: grids, pairs of sequences, and the layouts that keep them in memory.
+Paths in grids, steps and places, two strings, and which sums can be made.
 
-- paths in a grid with obstacles
-- longest common subsequence
-- edit distance
-- two-sequence alignment patterns
-- the order of the loops and why it matters
-- rolling rows to cut memory
-- reconstruction by walking the table backwards
+- counting paths in a grid
+- the best path, and the order of filling
+- steps and places: dp[t][i][j]
+- two strings: the longest common subsequence
+- which sums can be made: going down for each item once
 
-### 32. Dynamic programming III: interval, digit and bitmask DP
+### 32. Dynamic programming III: choosing what to remember
 
-The state shapes that appear once the obvious ones stop working.
+Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.
 
-- interval DP: dp[l][r] and the split point
-- palindrome partitioning, matrix chain, stone merging
-- digit DP over the decimal representation
-- bitmask DP over subsets
-- DP on a tree (subtree states)
-- choosing a state: what must be remembered and what must not
+- dp[i][0/1]: remember one more thing
+- counting numbers by their digits: dp[len][sum]
+- the last digit and the direction in the state
+- pieces of a string: dp[l][r]
+- choosing the state, and counting the cells
 
-### 33. Graphs: representation and traversal
+### 33. Graphs with one-way arrows
 
-Adjacency lists, BFS and DFS, and the questions each one answers.
+Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.
 
-- adjacency list vs adjacency matrix vs edge list
-- reading a graph; directed vs undirected
-- DFS recursive and iterative; visited discipline
-- BFS and the layer structure
-- connected components and component sizes
-- cycle detection in both directions
-- bipartite checking by 2-colouring
-- topological sort (Kahn and DFS)
+- arrows: g[a].push_back(b), in- and out-degrees
+- a table adj[a][b] for small graphs
+- one arrow out of each vertex: cycles of a permutation
+- everything reachable: DFS with vis[]
+- who goes first: topological order with a queue
 
-### 34. Flood fill and grid graphs
+### 34. Flood fill and regions of a grid
 
-Treating a grid as a graph - the most common way graph theory appears in Groups C and D.
+Recursive flood fill: one region, counting regions and sizes, eight neighbours, borders, and deep recursion.
 
-- the grid as an implicit graph
-- flood fill by DFS and by BFS
-- counting regions and measuring their size
-- multi-source BFS
-- shortest path on an unweighted grid
-- 0-1 BFS with a deque
-- obstacles, walls and boundary handling
-- stack depth: when recursion is not safe
+- the grid as a map: four neighbours and inside()
+- filling one region with recursion
+- counting regions and their sizes
+- eight neighbours
+- borders, minesweeper, enclosed regions
+- your own stack when recursion goes too deep
 
-### 35. Shortest paths
+### 35. Shortest paths II: every pair, the route, and states
 
-From unweighted BFS to Dijkstra, and how to know which one the weights allow.
+After lessons 45 and 46: one run for many questions, Floyd, rebuilding the route, counting routes, and BFS on states.
 
-- BFS for unit weights
-- 0-1 BFS with a deque
-- Dijkstra with a priority queue
-- path reconstruction via parent arrays
-- Bellman-Ford and negative weights
-- Floyd-Warshall for all pairs on small graphs
-- state-expanded graphs (position plus something else)
+- which tool for which roads
+- one run, many questions
+- every pair at once: Floyd
+- rebuilding the route with from[]
+- counting the shortest routes
+- states: a place plus something more
 
 ### 36. Trees
 
-Graphs with no cycles - and the simplifications that buys.
+Graphs with no cycles: roots and parents, the visiting order, values from the leaves up, and common ancestors.
 
-- properties: n-1 edges, unique paths
-- rooting a tree; parent, depth, subtree size
-- DFS on a tree without a visited array
-- subtree aggregation (DP on trees)
-- diameter in two DFS passes
-- binary trees and traversal orders
-- lowest common ancestor: the simple O(depth) method and binary lifting
+- n - 1 edges, one path between any two
+- a root, parents and children; names with a map
+- DFS from the root and the visiting order
+- from the leaves up: sizes and complete binary trees
+- the deepest vertex and the common ancestor by climbing
 
-### 37. Disjoint set union (union-find)
+### 37. Union-find - which group is it in?
 
-Fifteen lines that answer 'are these two in the same group?' in near-constant time.
+Groups that join: find with path compression, join by size, counting groups, and joining through something shared.
 
-- the parent array and find
-- path compression
-- union by size or rank
-- counting components and component sizes
-- offline connectivity queries
-- Kruskal's minimum spanning tree
-- DSU on a grid
+- the parent array and the leader
+- find with path compression, and join
+- sizes and the number of groups
+- joining through a shared prime, a permutation or a grid
+- union-find or DFS? the cheapest network
 
-### 38. Fenwick and segment trees
+### 38. Range questions: sparse tables and the Fenwick tree
 
-Range queries with updates - the structure to reach for when prefix sums stop working.
+When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.
 
-- why a static prefix sum fails under updates
-- Fenwick tree: update and prefix query
-- Fenwick for counting inversions
-- segment tree: build, query, point update
-- segment tree for min, max, gcd
-- lazy propagation for range updates
-- choosing between Fenwick, segment tree and a sqrt decomposition
+- why prefix sums fail for minimum and for changes
+- the sparse table: range minimum in one step
+- brackets: the balance and its lowest point
+- the Fenwick tree: add and prefix sum
+- counting inversions; which tool when
 
-### 39. String algorithms: KMP, Z, hashing and tries
+### 39. Searching in text: occurrences, rotations and fingerprints
 
-Beyond std::string - the linear-time algorithms for pattern matching and substring comparison.
+Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.
 
-- naive matching and why it is O(nm)
-- the prefix function and KMP
-- the Z function
-- polynomial hashing and O(1) substring comparison
-- collision risk and double hashing
-- tries: insertion, lookup, prefix counting
-- palindromes: Manacher's algorithm (a look)
-- when a plain find() is enough
+- the two-loop search and find
+- questions about every word: first, last, contains
+- patterns inside sentences
+- every occurrence, ignoring case
+- rotations inside s + s
+- fingerprints (hashing) for comparing pieces in one step
 
-### 40. Geometry basics
+### 40. Geometry in whole numbers
 
-Points, vectors and the handful of primitives that cover the school-level geometry tasks.
+Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.
 
-- points and vectors as pairs
-- dot product and cross product
-- orientation of three points
-- area of a triangle and of a polygon (shoelace)
-- distance point-to-point, point-to-line, point-to-segment
-- segment intersection
-- point in polygon
-- integer arithmetic to avoid floating point entirely
+- points, squared and Manhattan distances
+- rectangles, bounding boxes and overlaps
+- the cross product and twice the area
+- left, right or on one line
+- doubled midpoints, parallelograms and mirrors
+- angles round a circle
 
-### 41. Game theory
+### 41. Games - who wins with perfect play?
 
-Two players, perfect information, and deciding who wins from the starting position.
+Winning and losing positions, a W/L table, patterns, max and min, and simulating an obvious best move.
 
-- winning and losing positions
-- computing W/L states by DP
-- the subtraction game and periodicity
-- Nim and the XOR rule
-- Sprague-Grundy numbers for sums of games
-- symmetry and mirroring strategies
+- perfect play, and no luck
+- W and L positions
+- a W/L table by DP; different moves per player
+- looking for a pattern
+- the best score: minimax
+- simulating when the best move is clear
 
-### 42. Ad hoc, constructive problems and invariants
+### 42. Ad hoc and constructive problems
 
-Problems with no named algorithm. What to look for when nothing fits.
+When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.
 
-- finding the invariant: what never changes
-- parity arguments
-- monovariants and termination proofs
-- constructing an example rather than searching for one
-- small-case tables to reveal a pattern
-- extremal arguments
-- proving impossibility
-- recognising when a formula replaces a loop
+- small cases first: let a brute force print the table
+- invariants: what never changes
+- odd and even
+- a small local rule instead of a big check
+- pigeonholes and the majority vote
+- building an answer, and checking it
 
-### 43. Contest craft: strategy, testing and debugging
+### 43. Contest craft: testing, debugging and partial points
 
-The part that is not code. How to spend the five hours, and how to stop losing points you have already earned.
+The part that is not the algorithm: partial points, a slow solution, stress tests, edge cases and finding bugs.
 
-- reading the set and choosing an order
-- constraints as a hint about the intended complexity
-- writing a brute-force oracle
-- stress testing with a random generator
-- edge cases that recur: n=1, all equal, maximum values, empty input
-- reading the output format exactly
-- partial scoring: taking the subtasks you can
-- debugging with asserts and prints; what to do when you are stuck
-- time management and when to abandon a problem
+- limits and partial points
+- a slow solution you trust
+- stress testing with rand()
+- edge cases that come back
+- finding the bug: shrink, print, assert
+- using the time
 
 ## Part III - Graph traversal: greedy walks, BFS and Dijkstra
 

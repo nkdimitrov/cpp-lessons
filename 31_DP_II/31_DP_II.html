@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Dynamic programming II - tables with two indices</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 31 · Dynamic programming II</div>
+<div class="grp">Theory</div>
+<a href="#paths">1. Counting paths in a grid</a>
+<a href="#best">2. The best path in a grid</a>
+<a href="#steps">3. Steps and places</a>
+<a href="#lcs">4. Two strings</a>
+<a href="#subset">5. Which sums can be made</a>
+<div class="grp">Reference</div>
+<a href="#cheat">6. Cheat sheet</a>
+<a href="#pitfalls">7. Pitfalls</a>
+<a href="#complexity">8. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">9. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. The best path, column by column</a>
+<a href="#gB" style="padding-left:16px">B. The best path in a grid</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: steps and places</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../30_DP_I/30_DP_I.html" title="Previous: Lesson 30 &middot; Dynamic programming I: one dimension">&larr;<small>Lesson 30</small></a>
+<a href="../32_DP_III/32_DP_III.html" title="Next: Lesson 32 &middot; Dynamic programming III: choosing what to remember">&rarr;<small>Lesson 32</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Dynamic programming II - tables with two indices</h1><div class="sub">Lesson 31 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="paths">1. Counting paths in a grid</h2>
+<p>A robot walks from the top-left cell of a grid to the bottom-right, only right or down. How many paths are there? A cell is entered either from above or from the left:</p>
+<pre><code>// dp[i][j] = number of paths from (1, 1) to (i, j); &#x27;#&#x27; cells are blocked
+long long dp[105][105];
+dp[1][1] = 1;
+for (int i = 1; i &lt;= n; i++)
+    for (int j = 1; j &lt;= m; j++) {
+        if (g[i][j] == &#x27;#&#x27;) { dp[i][j] = 0; continue; }
+        if (i == 1 &amp;&amp; j == 1) continue;
+        dp[i][j] = dp[i - 1][j] + dp[i][j - 1];   // row 0 and column 0 are 0
+    }</code></pre>
+<p>The recipe from lesson 30 is the same; only <code>dp</code> now has two indices. Row by row, left to right, the cell above and the cell to the left are always ready.</p>
+<h2 id="best">2. The best path in a grid</h2>
+<p>Now each cell holds a value and we want the path with the <strong>largest</strong> sum. Change <code>+</code> of counts into <code>max</code> of sums:</p>
+<pre><code>// moving right or down: dp[i][j] = a[i][j] + max(dp[i - 1][j], dp[i][j - 1])</code></pre>
+<p>The moves decide which cells a value comes from - and so the order of filling. If the robot goes from the left column to the right one and may step to the row above, the same row or the row below, fill <strong>column by column</strong>:</p>
+<pre><code>// dp[i][j] = best sum of a path from column 1 to the cell (i, j)
+const long long NEG = -1000000000000000000LL;
+for (int i = 0; i &lt;= n + 1; i++)
+    for (int j = 0; j &lt;= m; j++) dp[i][j] = NEG;     // outside the grid: impossible
+for (int i = 1; i &lt;= n; i++) dp[i][1] = a[i][1];
+for (int j = 2; j &lt;= m; j++)
+    for (int i = 1; i &lt;= n; i++)
+        dp[i][j] = a[i][j] + max(dp[i - 1][j - 1], max(dp[i][j - 1], dp[i + 1][j - 1]));
+// the answer: the largest dp[i][m]</code></pre>
+<p>The border rows <code>0</code> and <code>n + 1</code> hold a hugely negative value, so a path never comes from outside the grid.</p>
+<h2 id="steps">3. Steps and places</h2>
+<p>How many walks of exactly <code>k</code> steps (up, down, left, right) start at <code>(1, 1)</code> and end at <code>(i, j)</code>? The place alone is not enough to describe the situation - the number of steps taken matters too. So the table gets that as an index: <code>dp[t][i][j]</code>.</p>
+<pre><code>int dr[4] = {-1, 1, 0, 0}, dc[4] = {0, 0, -1, 1};
+long long dp[21][25][25];          // steps up to 20, grid up to 23 x 23 with a border
+
+dp[0][1][1] = 1;
+for (int t = 1; t &lt;= k; t++)
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            for (int d = 0; d &lt; 4; d++)
+                dp[t][i][j] += dp[t - 1][i + dr[d]][j + dc[d]];   // border cells stay 0</code></pre>
+<p>Step <code>t</code> only reads step <code>t - 1</code>. When memory is tight, keep just two layers and swap them - the answer is the same.</p>
+<h2 id="lcs">4. Two strings</h2>
+<p>The longest <strong>common subsequence</strong> of two strings: the longest word you get from both by crossing out letters. <code>dp[i][j]</code> is the answer for the first <code>i</code> letters of <code>s</code> and the first <code>j</code> letters of <code>t</code>:</p>
+<pre><code>int dp[1005][1005];
+int n = s.size(), m = t.size();
+for (int i = 1; i &lt;= n; i++)
+    for (int j = 1; j &lt;= m; j++) {
+        if (s[i - 1] == t[j - 1]) dp[i][j] = dp[i - 1][j - 1] + 1;   // both last letters kept
+        else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);              // drop one of them
+    }
+// &quot;ABCBDAB&quot; and &quot;BDCABA&quot;: dp[n][m] = 4 (for example &quot;BCBA&quot;)</code></pre>
+<p>Many two-sequence questions use the same table with a different rule: how many ways to find a word as a subsequence of a text (add instead of <code>max</code>), or how close two words are.</p>
+<h2 id="subset">5. Which sums can be made</h2>
+<p>Items with weights <code>w[0..n-1]</code>, each used <strong>at most once</strong>. Which totals can be made? The real table is <code>can[i][x]</code>: &quot;with the first <code>i</code> items, can the total be <code>x</code>?&quot;. Item <code>i</code> is either left out, or put in on top of <code>x - w[i]</code>.</p>
+<p>Row <code>i</code> only reads row <code>i - 1</code>, so one row is enough - if <code>x</code> goes <strong>downwards</strong>:</p>
+<pre><code>bool can[100001];
+can[0] = true;                      // the empty choice
+for (int i = 0; i &lt; n; i++)
+    for (int x = S; x &gt;= w[i]; x--)
+        if (can[x - w[i]]) can[x] = true;</code></pre>
+<p>Going down, <code>can[x - w[i]]</code> is still the value from <strong>before</strong> item <code>i</code>, so the item is used once. Going up would let it be used again and again - which is the coin problem of lesson 30.</p>
+<p>Two classic uses: split the items into two groups as equal as possible (the reachable sum closest to half), and &quot;can a load of exactly <code>T</code> be made?&quot;.</p>
+<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Paths right / down</td><td><code>dp[i][j] = dp[i-1][j] + dp[i][j-1]</code>, blocked cells 0</td></tr>
+<tr><td>Best path right / down</td><td><code>a[i][j] + max(dp[i-1][j], dp[i][j-1])</code></td></tr>
+<tr><td>Moves from the left column</td><td>fill column by column; border rows hugely negative</td></tr>
+<tr><td>Fill order</td><td>the cells on the right-hand side must be ready</td></tr>
+<tr><td>Walks of <code>k</code> steps</td><td><code>dp[t][i][j]</code> from <code>dp[t-1][neighbours]</code></td></tr>
+<tr><td>Memory</td><td>if layer <code>t</code> only reads <code>t - 1</code>, keep two layers</td></tr>
+<tr><td>Longest common subsequence</td><td>equal letters: <code>dp[i-1][j-1] + 1</code>, else <code>max(dp[i-1][j], dp[i][j-1])</code></td></tr>
+<tr><td>Prefixes</td><td><code>dp[i][j]</code> uses <code>s[i - 1]</code> and <code>t[j - 1]</code></td></tr>
+<tr><td>Which sums, each item once</td><td>items outside, <code>x</code> going <strong>down</strong>, <code>can[x] |= can[x - w]</code></td></tr>
+<tr><td>Closest to half</td><td>the largest reachable <code>x &lt;= total / 2</code></td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Reading outside the grid.</b><span class="tech"><code>dp[i - 1][j]</code> with <code>i = 0</code> is out of range. Start at 1 and keep a border of zeros (or of hugely negative values for <code>max</code>).</span></td></tr>
+<tr><td><b>The wrong fill order.</b><span class="tech">If moves go up and down between columns, filling row by row reads cells that are not ready. Fill along the direction of the moves.</span></td></tr>
+<tr><td><b>Off by one with strings.</b><span class="tech"><code>dp[i][j]</code> is about the first <code>i</code> letters, and the <code>i</code>-th letter is <code>s[i - 1]</code>.</span></td></tr>
+<tr><td><b>Subset sums going up.</b><span class="tech">With <code>x</code> going up, an item can be used many times. For &quot;at most once&quot;, go down.</span></td></tr>
+<tr><td><b>A table too big for memory.</b><span class="tech"><code>long long dp[5000][5000]</code> is 200 MB. Keep only the rows you need.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">8. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Grid of <code>n x m</code></td><td>O(n * m)</td></tr>
+<tr><td>Walks of <code>k</code> steps on an <code>n x m</code> grid</td><td>O(k * n * m)</td></tr>
+<tr><td>Longest common subsequence</td><td>O(n * m) time, O(n * m) memory (or two rows)</td></tr>
+<tr><td>Which sums, <code>n</code> items, totals up to <code>S</code></td><td>O(n * S) time, O(S) memory</td></tr>
+<tr><td>Memory with two layers / rows</td><td>O(one layer)</td></tr>
+</tbody></table></div>
+<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. The best path, column by column</h3><p class="maps">Theory: section 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100660"></td><td><a href="https://arena.olimpiici.com/#/catalog/241/problem/100660" target="_blank" rel="noopener">table</a><br><span class="tech">Table</span></td><td class="tech">column by column: each cell adds its value to the best of the three cells it can come from</td><td class="src">National round 2015</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. The best path in a grid</h3><p class="maps">Theory: section 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100495"></td><td><a href="https://arena.olimpiici.com/#/catalog/206/problem/100495" target="_blank" rel="noopener">solitaire</a><br><span class="tech">Solitaire</span></td><td class="tech">a grid table from the bottom-left corner to the top-right, taking the larger of the cells you can come from</td><td class="src">Regional round 2018</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: steps and places</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100853"></td><td><a href="https://arena.olimpiici.com/#/catalog/303/problem/100853" target="_blank" rel="noopener">robot</a><br><span class="tech">Robot</span></td><td class="tech"><code>dp[step][i][j]</code> = walks of that length ending at <code>(i, j)</code>; each step adds up the neighbours</td><td class="src">Spring tournament 2015</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1, 4 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100630"></td><td><a href="https://arena.olimpiici.com/#/catalog/235/problem/100630" target="_blank" rel="noopener">deletion</a><br><span class="tech">Deletion</span></td><td class="tech">a table over (place in the long string, letters of <code>2014</code> matched) counts the ways to keep <code>2014</code></td><td class="src">National round 2014</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100159"></td><td><a href="https://arena.olimpiici.com/#/catalog/73/problem/100159" target="_blank" rel="noopener">workshop</a><br><span class="tech">Workshop</span></td><td class="tech">which loads can one machine take? the yes/no table of sums, items outside, sums going down</td><td class="src">Autumn tournament 2017</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="102067"></td><td><a href="https://arena.olimpiici.com/#/catalog/789/problem/102067" target="_blank" rel="noopener">raspberry</a><br><span class="tech">Raspberries</span></td><td class="tech">a table from the far corner: the best value reachable from each cell, then add them up over every start</td><td class="src">Autumn tournament 2023</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 31 · C++17 dynamic programming in two dimensions. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="31_DP_II";var LEGACY_KEY=null;</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Left against right",
+   "maps": "Theory: sections 1 and 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Counting with prefix sums",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: free rectangles",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 3, 4 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 102329,
+   "title": "balance",
+   "en": "Balance",
+   "tech": "prefix sums, then the place where the sum on the left equals the sum on the right",
+   "family": "Regional round",
+   "year": 2025,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/866/problem/102329"
+  },
+  {
+   "section": "B",
+   "pid": 101108,
+   "title": "ants",
+   "en": "Ants",
+   "tech": "prefix counts of the `+` signs: how many stand before each `-` inside the range is one subtraction",
+   "family": "National round",
+   "year": 2019,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/407/problem/101108"
+  },
+  {
+   "section": "C",
+   "pid": 100404,
+   "title": "notice",
+   "en": "Notices",
+   "tech": "mark the taken cells with 1, build 2D prefix sums, and count the `U x W` places whose sum is 0",
+   "family": "Regional round",
+   "year": 2012,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/170/problem/100404"
+  },
+  {
+   "section": "GC",
+   "pid": 101298,
+   "title": "range",
+   "en": "Range",
+   "tech": "count each value in a box, prefix-sum the boxes, and answer each question with one subtraction",
+   "family": "Regional round",
+   "year": 2020,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/477/problem/101298"
+  },
+  {
+   "section": "GC",
+   "pid": 101902,
+   "title": "cover",
+   "en": "Cover",
+   "tech": "a difference array: `+1` where a segment starts, `-1` after it ends; the running sum gives the coverage and its length",
+   "family": "Municipal round",
+   "year": 2023,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/741/problem/101902"
+  },
+  {
+   "section": "GC",
+   "pid": 100385,
+   "title": "roses",
+   "en": "Roses",
+   "tech": "2D prefix sums give every `K x K` square in one step; keep the one with the most roses",
+   "family": "Regional round",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/163/problem/100385"
+  }
+ ]
+}

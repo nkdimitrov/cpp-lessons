@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Number theory II - remainders, fast powers and cycles</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 26 · Remainders and fast powers</div>
+<div class="grp">Theory</div>
+<a href="#rem">1. Keep only the remainder</a>
+<a href="#neg">2. Subtraction and negative numbers</a>
+<a href="#pow">3. Powers, fast</a>
+<a href="#cycle">4. Remainders repeat</a>
+<a href="#big">5. &quot;Print the answer modulo 10^9 + 7&quot;</a>
+<div class="grp">Reference</div>
+<a href="#cheat">6. Cheat sheet</a>
+<a href="#pitfalls">7. Pitfalls</a>
+<a href="#complexity">8. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">9. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. Remainders of time</a>
+<a href="#gB" style="padding-left:16px">B. A cycle of nine</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: the Fibonacci period</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../25_Number_Theory_I/25_Number_Theory_I.html" title="Previous: Lesson 25 &middot; Number theory I: divisors, primes and GCD">&larr;<small>Lesson 25</small></a>
+<a href="../27_Combinatorics/27_Combinatorics.html" title="Next: Lesson 27 &middot; Combinatorics - counting without listing">&rarr;<small>Lesson 27</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Number theory II - remainders, fast powers and cycles</h1><div class="sub">Lesson 26 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="rem">1. Keep only the remainder</h2>
+<p>When a problem asks only for a <strong>remainder</strong> - the last digit, the last three digits, &quot;the answer modulo <code>m</code>&quot; - you never need the huge number itself. Two rules make that possible:</p>
+<pre><code>// (a + b) % m  is the same as  ((a % m) + (b % m)) % m
+// (a * b) % m  is the same as  ((a % m) * (b % m)) % m</code></pre>
+<p>So you may take <code>% m</code> after <strong>every</strong> step, and the numbers stay small. The last digit of <code>1 + 2^2 + 3^3 + ... + n^n</code>:</p>
+<pre><code>int total = 0;
+for (int i = 1; i &lt;= n; i++) {
+    int p = 1;
+    for (int j = 0; j &lt; i; j++) p = p * (i % 10) % 10;   // i^i, last digit only
+    total = (total + p) % 10;
+}</code></pre>
+<p>A number with 1000 digits does not fit in any type, but its remainder does: read it as a string and go digit by digit, <code>r = (r * 10 + d) % m</code>.</p>
+<p>Fractions too: to wait for an event every <code>720 / 11</code> minutes, count in <strong>elevenths</strong> of a minute - then everything is a whole number again, and <code>%</code> works.</p>
+<h2 id="neg">2. Subtraction and negative numbers</h2>
+<p>In C++, <code>%</code> of a negative number is negative or zero: <code>-7 % 3</code> is <code>-1</code>, not <code>2</code>. After a subtraction, push the result back into <code>0 .. m - 1</code>:</p>
+<pre><code>long long x = (a - b) % m;      // may be negative
+x = (x + m) % m;                 // now 0 &lt;= x &lt; m
+
+// the same in one line, for any x:
+long long r = ((x % m) + m) % m;</code></pre>
+<p>This matters for times too: 20 minutes <strong>before</strong> 00:10 is <code>((10 - 20) % 1440 + 1440) % 1440 = 1430</code>, that is 23:50.</p>
+<h2 id="pow">3. Powers, fast</h2>
+<p><code>a^k</code> with a loop takes <code>k</code> steps - too slow for <code>k = 10^18</code>. Halve the exponent instead: <code>a^10 = (a^5)^2</code> and <code>a^5 = a * a^4</code>. The loop version looks at <code>k</code> in binary:</p>
+<pre><code>long long power(long long a, long long k, long long m) {
+    long long r = 1;
+    a %= m;
+    while (k &gt; 0) {
+        if (k % 2 == 1) r = r * a % m;   // this bit of k is 1: use the current a
+        a = a * a % m;                   // a, a^2, a^4, a^8, ...
+        k /= 2;
+    }
+    return r;
+}
+// power(3, 13, 100) = 3^13 % 100 = 1594323 % 100 = 23</code></pre>
+<p>Only about 60 steps for any <code>k</code> up to <code>10^18</code>. The values stay below <code>m</code>, so <code>r * a</code> and <code>a * a</code> fit in <code>long long</code> as long as <code>m</code> is at most about <code>3 * 10^9</code>.</p>
+<h2 id="cycle">4. Remainders repeat</h2>
+<p>Look at the last digit of the powers of 2: 2, 4, 8, 6, 2, 4, 8, 6, ... It repeats every 4 steps. So the last digit of <code>2^k</code> is the <code>(k - 1) % 4</code>-th entry of <code>{2, 4, 8, 6}</code>, counting from 0, for <code>k &gt;= 1</code>.</p>
+<p>Anything built step by step from remainders must repeat sooner or later, because there are only <code>m</code> remainders (lesson 19, section 4). Some useful cycles:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Sequence</th>
+<th>Repeats every</th>
+</tr></thead><tbody>
+<tr><td>last digit of <code>a^k</code></td><td>at most 4 steps</td></tr>
+<tr><td>digital root of <code>1, 2, 3, ...</code> (add the digits until one is left)</td><td>9 steps: 1, 2, ..., 9</td></tr>
+<tr><td>Fibonacci numbers modulo <code>m</code></td><td>some period - find it by remembering pairs</td></tr>
+</tbody></table></div>
+<p>The digital root has a formula: for <code>n &gt;= 1</code> it is <code>(n - 1) % 9 + 1</code>. So a sum of digital roots over <code>1..n</code> is <code>n / 9</code> full rounds of <code>1 + 2 + ... + 9 = 45</code>, plus a short tail.</p>
+<p>For Fibonacci modulo <code>m</code>, the state is the <strong>pair</strong> of the last two values. The pair <code>(0, 1)</code> always comes back; the step at which it does is the period, and <code>F(n) % m</code> equals <code>F(n % period) % m</code>.</p>
+<h2 id="big">5. &quot;Print the answer modulo 10^9 + 7&quot;</h2>
+<p>When the true answer is astronomically large, the statement asks for its remainder modulo a fixed number, often <code>1 000 000 007</code>. Rules of thumb:</p>
+<ul><li>store everything in <code>long long</code>;</li><li>take <code>% MOD</code> after every <code>+</code> and every <code>*</code>;</li><li>two values below <code>10^9 + 7</code> multiply to less than <code>1.1 * 10^18</code> - that fits;</li><li>after a <code>-</code>, add <code>MOD</code> before taking <code>%</code> again (section 2).</li></ul>
+<pre><code>const long long MOD = 1000000007;
+long long ways = 1;
+for (int i = 1; i &lt;= n; i++)
+    ways = ways * i % MOD;        // n! modulo 10^9 + 7</code></pre>
+<div class="note">Division does not work like this: <code>(a / b) % m</code> is not <code>(a % m) / (b % m)</code>. Avoid dividing, or divide while the numbers are still exact.</div>
+<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Sum, remainder only</td><td><code>s = (s + x) % m</code> after every step</td></tr>
+<tr><td>Product, remainder only</td><td><code>p = p * x % m</code> after every step, in <code>long long</code></td></tr>
+<tr><td>Remainder of a huge number as a string</td><td><code>r = (r * 10 + d) % m</code> digit by digit</td></tr>
+<tr><td>Always <code>0..m-1</code></td><td><code>((x % m) + m) % m</code></td></tr>
+<tr><td>Fast power</td><td><code>while (k) { if (k % 2) r = r * a % m; a = a * a % m; k /= 2; }</code></td></tr>
+<tr><td>Last digit of <code>a^k</code></td><td>repeats with period at most 4</td></tr>
+<tr><td>Digital root of <code>n</code></td><td><code>(n - 1) % 9 + 1</code></td></tr>
+<tr><td>Fibonacci modulo <code>m</code></td><td>find the period of the pairs, then use <code>n % period</code></td></tr>
+<tr><td>Answer modulo <code>10^9 + 7</code></td><td><code>long long</code>, <code>% MOD</code> after every <code>+</code> and <code>*</code></td></tr>
+<tr><td>Division</td><td>not with remainders - divide only exact numbers</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Taking <code>%</code> only at the end.</b><span class="tech">By then the number has already overflowed. Take <code>%</code> after every step.</span></td></tr>
+<tr><td><b>A negative remainder.</b><span class="tech"><code>(a - b) % m</code> can be negative in C++. Add <code>m</code> and take <code>%</code> again.</span></td></tr>
+<tr><td><b><code>int</code> in a product.</b><span class="tech"><code>a * b % m</code> with <code>int</code> overflows long before <code>m</code>. Use <code>long long</code> for both.</span></td></tr>
+<tr><td><b>Dividing remainders.</b><span class="tech"><code>(a / b) % m</code> is not <code>(a % m) / (b % m)</code>. Keep divisions out of the remainder world.</span></td></tr>
+<tr><td><b>A cycle that does not start at the beginning.</b><span class="tech">Some sequences enter a cycle only after a few steps. Remember the step when each state was first seen, as in lesson 19.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">8. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td><code>+</code>, <code>*</code>, <code>%</code> on <code>long long</code></td><td>O(1)</td></tr>
+<tr><td>Remainder of a number with <code>d</code> digits</td><td>O(d)</td></tr>
+<tr><td>Fast power <code>a^k % m</code></td><td>O(log k) - about 60 steps</td></tr>
+<tr><td>The same power with a plain loop</td><td>O(k)</td></tr>
+<tr><td>Finding a period among <code>m</code> remainders</td><td>O(m) - or O(m^2) for pairs in the worst case</td></tr>
+</tbody></table></div>
+<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Remainders of time</h3><p class="maps">Theory: section 1</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100512"></td><td><a href="https://arena.olimpiici.com/#/catalog/211/problem/100512" target="_blank" rel="noopener">clock</a><br><span class="tech">Clock</span></td><td class="tech">the hands meet every <code>720 / 11</code> minutes: count in elevenths of a minute and let <code>%</code> give the wait</td><td class="src">National round 2009</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. A cycle of nine</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101382"></td><td><a href="https://arena.olimpiici.com/#/catalog/561/problem/101382" target="_blank" rel="noopener">suma</a><br><span class="tech">Sum</span></td><td class="tech">digital roots go <code>1, 2, ..., 9</code> again and again, so a range sum is full rounds of 45 plus a short tail</td><td class="src">Regional round 2021</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: the Fibonacci period</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100728"></td><td><a href="https://arena.olimpiici.com/#/catalog/255/problem/100728" target="_blank" rel="noopener">fib</a><br><span class="tech">Fibonacci</span></td><td class="tech">Fibonacci numbers modulo <code>m</code> repeat: find the period by remembering pairs, reduce <code>n</code>, then step</td><td class="src">National round 2018</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1, 3 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100053"></td><td><a href="https://arena.olimpiici.com/#/catalog/31/problem/100053" target="_blank" rel="noopener">power</a><br><span class="tech">Power</span></td><td class="tech">fast power for each <code>a_i^(i+1) % m</code>, added up as you go</td><td class="src">Autumn tournament 2010</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100068"></td><td><a href="https://arena.olimpiici.com/#/catalog/37/problem/100068" target="_blank" rel="noopener">substring</a><br><span class="tech">Substring</span></td><td class="tech">count with a formula, taking the remainder by 123456789 after every step</td><td class="src">Autumn tournament 2011</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100188"></td><td><a href="https://arena.olimpiici.com/#/catalog/85/problem/100188" target="_blank" rel="noopener">cipher</a><br><span class="tech">Cipher</span></td><td class="tech">each group of four cells is chosen freely: the answer is <code>4^(n * n / 4) % m</code> by fast power</td><td class="src">Summer tournament 2018</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 26 · C++17 number theory II. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="26_Number_Theory_II";var LEGACY_KEY=null;</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

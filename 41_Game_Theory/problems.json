@@ -1,0 +1,56 @@
+{
+ "group": "C",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. A table of W and L",
+   "maps": "Theory: sections 2 and 3"
+  },
+  {
+   "key": "B",
+   "name": "B. Max and min",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: play it out",
+   "maps": "Theory: section 6",
+   "group": "D"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100790,
+   "title": "game",
+   "en": "Game",
+   "tech": "two `win` tables over the pile size, one for each player's own moves",
+   "family": "Spring tournament",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/278/problem/100790"
+  },
+  {
+   "section": "B",
+   "pid": 100775,
+   "title": "game",
+   "en": "Game on a tree",
+   "tech": "a complete binary tree: fill from the leaves up, alternating `max` and `min` level by level",
+   "family": "Spring tournament",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/272/problem/100775"
+  },
+  {
+   "section": "C",
+   "pid": 102404,
+   "title": "tangerine",
+   "en": "Tangerines",
+   "tech": "only the different values matter: merge equal neighbours, then play both players' best moves from the two ends",
+   "family": "Spring tournament",
+   "year": 2025,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/873/problem/102404"
+  }
+ ]
+}

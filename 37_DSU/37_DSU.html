@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Union-find - which group is it in?</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 37 · Union-find</div>
+<div class="grp">Theory</div>
+<a href="#idea">1. Groups that join</a>
+<a href="#find">2. find and join</a>
+<a href="#size">3. Sizes and the number of groups</a>
+<a href="#shared">4. Joining through something shared</a>
+<a href="#when">5. Union-find or DFS?</a>
+<div class="grp">Reference</div>
+<a href="#cheat">6. Cheat sheet</a>
+<a href="#pitfalls">7. Pitfalls</a>
+<a href="#complexity">8. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">9. 3 problems</a>
+<a href="#gA" style="padding-left:16px">A. Same group?</a>
+<a href="#gB" style="padding-left:16px">B. The size of each group</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: joined by a shared prime</a>
+<div class="pager">
+<a href="../36_Trees/36_Trees.html" title="Previous: Lesson 36 &middot; Trees">&larr;<small>Lesson 36</small></a>
+<a href="../38_Fenwick_Segment_Trees/38_Fenwick_Segment_Trees.html" title="Next: Lesson 38 &middot; Range questions: sparse tables and the Fenwick tree">&rarr;<small>Lesson 38</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Union-find - which group is it in?</h1><div class="sub">Lesson 37 | Theory, cheat sheet and 3 practice problems from arena.olimpiici.com (1 from Group D, 2 from Group C)</div></header>
+<h2 id="idea">1. Groups that join</h2>
+<p><code>n</code> people start alone. Again and again, two of them become friends, and their whole groups of friends join into one. At any moment we want to know: are <code>a</code> and <code>b</code> in the same group?</p>
+<p><strong>Union-find</strong> (also called <strong>DSU</strong>, disjoint set union) keeps every group as a little tree. Each person points to a <strong>parent</strong>; following the parents you reach the group&#x27;s <strong>leader</strong>, whose parent is itself. Two people are in the same group exactly when they have the same leader.</p>
+<pre><code>int par[100005];
+
+for (int i = 1; i &lt;= n; i++) par[i] = i;   // everybody is their own leader</code></pre>
+<h2 id="find">2. find and join</h2>
+<p><code>find(x)</code> climbs to the leader. On the way back it points every person it passed <strong>straight at the leader</strong>, so the next climb is short - this is called <strong>path compression</strong>. <code>join(a, b)</code> makes one leader point at the other:</p>
+<pre><code>int find(int x) {
+    if (par[x] == x) return x;
+    par[x] = find(par[x]);           // remember the leader directly
+    return par[x];
+}
+
+void join(int a, int b) {
+    a = find(a);
+    b = find(b);
+    if (a != b) par[a] = b;          // two different groups become one
+}
+
+// same group?  find(a) == find(b)</code></pre>
+<p>These fifteen lines are the whole structure. With path compression the climbs stay so short that every operation is practically one step.</p>
+<h2 id="size">3. Sizes and the number of groups</h2>
+<p>Keep the size of each group at its leader, and hang the <strong>smaller</strong> group under the bigger one - the trees stay flat. Count the groups as you go: every real join makes one group fewer.</p>
+<pre><code>int sz[100005], groups;
+
+// at the start: par[i] = i, sz[i] = 1, groups = n
+
+void join(int a, int b) {
+    a = find(a);
+    b = find(b);
+    if (a == b) return;              // already together
+    if (sz[a] &gt; sz[b]) swap(a, b);   // a is the smaller group
+    par[a] = b;
+    sz[b] += sz[a];
+    groups--;
+}</code></pre>
+<p>The size of <code>x</code>&#x27;s group is <code>sz[find(x)]</code> - read it at the leader only.</p>
+<h2 id="shared">4. Joining through something shared</h2>
+<p>Often the statement does not list pairs - you have to see what makes two things belong together:</p>
+<ul><li><strong>A permutation `p`</strong>: join <code>i</code> with <code>p[i]</code>. Each group is one cycle (lesson 33), so <code>groups</code> counts the cycles.</li><li><strong>Numbers that share a prime factor</strong>: factorise each number (lesson 25). For every prime, remember the first number that had it, <code>first[p]</code>, and join every later number with that one. Two numbers sharing any prime end up together, even through a chain of others.</li><li><strong>Cells of a grid</strong>: give cell <code>(r, c)</code> the number <code>r * m + c</code> and join it with its free neighbours.</li></ul>
+<pre><code>int first[1000001];                  // 0 = no number had this prime yet
+
+for (int i = 1; i &lt;= n; i++) {
+    int x = a[i];
+    for (int p = 2; p * p &lt;= x; p++) {
+        if (x % p != 0) continue;
+        while (x % p == 0) x /= p;
+        if (first[p] == 0) first[p] = i; else join(i, first[p]);
+    }
+    if (x &gt; 1) {                      // one prime factor is left
+        if (first[x] == 0) first[x] = i; else join(i, first[x]);
+    }
+}</code></pre>
+<h2 id="when">5. Union-find or DFS?</h2>
+<div class="tblwrap"><table><thead><tr>
+<th>Situation</th>
+<th>Use</th>
+</tr></thead><tbody>
+<tr><td>the whole graph is given, then you count its pieces once</td><td>DFS (lesson 33) or union-find</td></tr>
+<tr><td>joins and questions are mixed, one after another</td><td>union-find</td></tr>
+<tr><td>you need distances or the route</td><td>BFS (lesson 45) - union-find knows only &quot;same group&quot;</td></tr>
+<tr><td>things must be split apart again</td><td>neither directly - union-find can only join</td></tr>
+</tbody></table></div>
+<p>One famous use: the <strong>cheapest network</strong>. Sort all possible roads by price (lesson 08) and take each road that joins two different groups. Roads inside a group are skipped, because the towns are already connected. The result connects everything at the least total price.</p>
+<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Start</td><td><code>par[i] = i</code>, <code>sz[i] = 1</code>, <code>groups = n</code></td></tr>
+<tr><td>Leader</td><td><code>find(x)</code>: climb <code>par</code>, pointing every step at the leader</td></tr>
+<tr><td>Same group?</td><td><code>find(a) == find(b)</code></td></tr>
+<tr><td>Join</td><td>leaders <code>a</code>, <code>b</code>; if different, hang the smaller under the bigger</td></tr>
+<tr><td>Size of <code>x</code>&#x27;s group</td><td><code>sz[find(x)]</code></td></tr>
+<tr><td>Number of groups</td><td><code>groups--</code> on every real join</td></tr>
+<tr><td>Permutation cycles</td><td>join <code>i</code> with <code>p[i]</code></td></tr>
+<tr><td>Sharing a prime</td><td>join each number with the first that had the prime</td></tr>
+<tr><td>Grid cell <code>(r, c)</code></td><td>number <code>r * m + c</code></td></tr>
+<tr><td>Cheapest network</td><td>sort roads by price; take a road if it joins two groups</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Joining the people instead of the leaders.</b><span class="tech"><code>par[a] = b</code> without <code>find</code> first breaks the trees. Always join <code>find(a)</code> with <code>find(b)</code>.</span></td></tr>
+<tr><td><b>Reading <code>sz[x]</code> for a non-leader.</b><span class="tech">Only the leader&#x27;s size is kept up to date. Use <code>sz[find(x)]</code>.</span></td></tr>
+<tr><td><b>Counting a join that changed nothing.</b><span class="tech">If <code>a</code> and <code>b</code> already share a leader, <code>groups</code> must not go down.</span></td></tr>
+<tr><td><b>Forgetting to start every <code>par[i] = i</code>.</b><span class="tech">A global array is all 0, so every <code>find</code> climbs to the non-existent vertex 0.</span></td></tr>
+<tr><td><b>Expecting distances.</b><span class="tech">Union-find answers only &quot;same group or not&quot;. For how far apart, use BFS.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">8. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td><code>find</code> and <code>join</code> with path compression</td><td>practically O(1) each</td></tr>
+<tr><td><code>n</code> people and <code>m</code> joins</td><td>about O(n + m)</td></tr>
+<tr><td>Joining numbers through their prime factors</td><td>O(n * sqrt(max value))</td></tr>
+<tr><td>Cheapest network with <code>m</code> roads</td><td>O(m log m) - the sorting</td></tr>
+<tr><td>Memory</td><td>two arrays of size <code>n</code></td></tr>
+</tbody></table></div>
+<h2 id="problems">9. Practice &mdash; 3 problems: 1 from Group D, 2 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Same group?</h3><p class="maps">Theory: sections 1 and 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100415"></td><td><a href="https://arena.olimpiici.com/#/catalog/175/problem/100415" target="_blank" rel="noopener">no112C</a><br><span class="tech">Components</span></td><td class="tech">join the two ends of every road, then each question asks whether two places have the same leader</td><td class="src">Regional round 2013</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. The size of each group</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="102180"></td><td><a href="https://arena.olimpiici.com/#/catalog/817/problem/102180" target="_blank" rel="noopener">community</a><br><span class="tech">Community</span></td><td class="tech">join the friends; a group is stable when its number of friendships is <code>size * (size - 1) / 2</code></td><td class="src">Summer tournament 2024</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: joined by a shared prime</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="102124"></td><td><a href="https://arena.olimpiici.com/#/catalog/802/problem/102124" target="_blank" rel="noopener">gcd3</a><br><span class="tech">GCD 3</span></td><td class="tech">join each number with the first number that had the same prime factor; the answer is the number of groups</td><td class="src">National round 2024</td><td class="dif">★★★★☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 37 · C++17 union-find (disjoint set union). Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="37_DSU";var LEGACY_KEY=null;</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

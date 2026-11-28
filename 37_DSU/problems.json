@@ -1,0 +1,57 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Same group?",
+   "maps": "Theory: sections 1 and 2",
+   "group": "C"
+  },
+  {
+   "key": "B",
+   "name": "B. The size of each group",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: joined by a shared prime",
+   "maps": "Theory: section 4",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100415,
+   "title": "no112C",
+   "en": "Components",
+   "tech": "join the two ends of every road, then each question asks whether two places have the same leader",
+   "family": "Regional round",
+   "year": 2013,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/175/problem/100415"
+  },
+  {
+   "section": "B",
+   "pid": 102180,
+   "title": "community",
+   "en": "Community",
+   "tech": "join the friends; a group is stable when its number of friendships is `size * (size - 1) / 2`",
+   "family": "Summer tournament",
+   "year": 2024,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/817/problem/102180"
+  },
+  {
+   "section": "C",
+   "pid": 102124,
+   "title": "gcd3",
+   "en": "GCD 3",
+   "tech": "join each number with the first number that had the same prime factor; the answer is the number of groups",
+   "family": "National round",
+   "year": 2024,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/802/problem/102124"
+  }
+ ]
+}

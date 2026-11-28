@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. The first yes",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Searching sorted data",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: search the answer",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 4 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 102070,
+   "title": "sum",
+   "en": "Sum",
+   "tech": "binary-search the largest `n` with `1 + ... + n` below `S`, then check that what is left lies in `1..n`",
+   "family": "Autumn tournament",
+   "year": 2023,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/790/problem/102070"
+  },
+  {
+   "section": "B",
+   "pid": 101806,
+   "title": "points",
+   "en": "Points",
+   "tech": "the boxes make a skyline; binary-search the prefix sums of the widths to find the column of each shot, then compare `y` with its height",
+   "family": "Summer tournament",
+   "year": 2022,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/711/problem/101806"
+  },
+  {
+   "section": "C",
+   "pid": 100161,
+   "title": "concert",
+   "en": "Concert",
+   "tech": "binary-search the minutes `T`: in `T` minutes drive `i` burns `T / t[i]` discs - is the total enough?",
+   "family": "Autumn tournament",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/74/problem/100161"
+  },
+  {
+   "section": "GC",
+   "pid": 100037,
+   "title": "rich",
+   "en": "Rich",
+   "tech": "binary-search the final lowest level; for each guess, count the coins needed to lift everyone below it",
+   "family": "Autumn tournament",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/25/problem/100037"
+  },
+  {
+   "section": "GC",
+   "pid": 100925,
+   "title": "sheep",
+   "en": "Sheep",
+   "tech": "binary-search the boat size; for each size, load the boat greedily trip by trip and count the trips",
+   "family": "Winter tournament",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/332/problem/100925"
+  },
+  {
+   "section": "GC",
+   "pid": 101348,
+   "title": "popcorn",
+   "en": "Popcorn",
+   "tech": "binary-search the eating time; cut the row greedily into blocks that fit and check there are at most `K`",
+   "family": "Autumn tournament",
+   "year": 2020,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/545/problem/101348"
+  }
+ ]
+}

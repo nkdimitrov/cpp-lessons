@@ -1,0 +1,55 @@
+{
+ "group": "C",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Counting regions",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "B",
+   "name": "B. One virus per region",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: opening a minesweeper board",
+   "maps": "Theory: sections 4 and 5"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100805,
+   "title": "paper",
+   "en": "Paper",
+   "tech": "one fill for each piece of the cells that are left: count the pieces",
+   "family": "Spring tournament",
+   "year": 2012,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/284/problem/100805"
+  },
+  {
+   "section": "B",
+   "pid": 100431,
+   "title": "viruses",
+   "en": "Viruses",
+   "tech": "one virus spreads over a whole region of unprotected cells, so count the regions",
+   "family": "Regional round",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/181/problem/100431"
+  },
+  {
+   "section": "C",
+   "pid": 101128,
+   "title": "miner",
+   "en": "Minesweeper",
+   "tech": "one click opens a region of zeros with its border: count the zero regions, then add the numbered cells no region opened",
+   "family": "National round",
+   "year": 2019,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/406/problem/101128"
+  }
+ ]
+}

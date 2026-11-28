@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. The best piece",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "B",
+   "name": "B. Coins: the fewest",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: coins, the most",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 2 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100838,
+   "title": "route",
+   "en": "Route",
+   "tech": "the best piece ending here, remembering where it started; on a tie keep the earliest",
+   "family": "Spring tournament",
+   "year": 2014,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/297/problem/100838"
+  },
+  {
+   "section": "B",
+   "pid": 101005,
+   "title": "luggage",
+   "en": "Luggage",
+   "tech": "the fewest containers that add up exactly to `S`: the coin table `dp[x]`",
+   "family": "Winter tournament",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/363/problem/101005"
+  },
+  {
+   "section": "C",
+   "pid": 100729,
+   "title": "maxseq",
+   "en": "Longest sum",
+   "tech": "the coin table again, but keep the **most** summands instead of the fewest",
+   "family": "National round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/255/problem/100729"
+  },
+  {
+   "section": "GC",
+   "pid": 100143,
+   "title": "code",
+   "en": "Code",
+   "tech": "read one digit or two at each step, like the stairs - only pairs that name one of the first `n` letters count",
+   "family": "Autumn tournament",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/67/problem/100143"
+  },
+  {
+   "section": "GC",
+   "pid": 100882,
+   "title": "longnat",
+   "en": "Longest run",
+   "tech": "a table over the values: `len[v] = len[v - 1] + 1` when `v` is present",
+   "family": "Spring tournament",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/314/problem/100882"
+  },
+  {
+   "section": "GC",
+   "pid": 100492,
+   "title": "growingbaby",
+   "en": "Growing baby",
+   "tech": "a table over the weight: `ways[w]` adds up the ways from the weights it can come from, with the remainder taken",
+   "family": "Regional round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/205/problem/100492"
+  }
+ ]
+}

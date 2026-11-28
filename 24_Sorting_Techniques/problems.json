@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. A worked-out key",
+   "maps": "Theory: section 1"
+  },
+  {
+   "key": "B",
+   "name": "B. Several rules",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: a rule for two",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 3 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100914,
+   "title": "digits",
+   "en": "Digits",
+   "tech": "work out each digit's weight, then sort the `(weight, digit)` pairs",
+   "family": "Winter tournament",
+   "year": 2009,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/327/problem/100914"
+  },
+  {
+   "section": "B",
+   "pid": 101021,
+   "title": "sock",
+   "en": "Socks",
+   "tech": "build every pair of socks, then sort by the difference and, on a tie, by the shorter sock",
+   "family": "Winter tournament",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/369/problem/101021"
+  },
+  {
+   "section": "C",
+   "pid": 101409,
+   "title": "maxc",
+   "en": "Largest concatenation",
+   "tech": "sort the numbers as strings with the rule `a + b > b + a`, then glue them together",
+   "family": "National round",
+   "year": 2021,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/570/problem/101409"
+  },
+  {
+   "section": "GC",
+   "pid": 100744,
+   "title": "segm",
+   "en": "Segments",
+   "tech": "mark both sets of points, join the pairs at distance `c`, then measure how much of the line stays uncovered",
+   "family": "Spring tournament",
+   "year": 2008,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/260/problem/100744"
+  },
+  {
+   "section": "GC",
+   "pid": 100357,
+   "title": "diag",
+   "en": "Diagonals",
+   "tech": "number the cells along the diagonals, then sort the values to find the last one above the percentile",
+   "family": "Regional round",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/151/problem/100357"
+  },
+  {
+   "section": "GC",
+   "pid": 100987,
+   "title": "spider",
+   "en": "Spider",
+   "tech": "sort the `x`s and the `y`s separately; each sorted value adds its distance to all smaller ones at once",
+   "family": "Winter tournament",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/356/problem/100987"
+  }
+ ]
+}

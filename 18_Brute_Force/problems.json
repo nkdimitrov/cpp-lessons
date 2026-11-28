@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Try every answer",
+   "maps": "Theory: sections 1 and 3"
+  },
+  {
+   "key": "B",
+   "name": "B. One loop fewer",
+   "maps": "Theory: sections 2 and 4"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: every guess against the evidence",
+   "maps": "Theory: sections 3 and 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100010,
+   "title": "happy",
+   "en": "Happy years",
+   "tech": "try every year in the range, test each one by its digits, and keep the closest pair that passes",
+   "family": "Autumn tournament",
+   "year": 2007,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/14/problem/100010"
+  },
+  {
+   "section": "B",
+   "pid": 101368,
+   "title": "sum",
+   "en": "Sum",
+   "tech": "three loops with `A <= B <= C` and early stops; `D` is worked out, not looped - `X <= 1500` keeps it fast",
+   "family": "Municipal round",
+   "year": 2020,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/555/problem/101368"
+  },
+  {
+   "section": "C",
+   "pid": 101321,
+   "title": "scale",
+   "en": "The scale",
+   "tech": "try all 24 guesses - which coin, heavier or lighter - and keep those that agree with all three weighings",
+   "family": "National round",
+   "year": 2020,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/488/problem/101321"
+  },
+  {
+   "section": "GC",
+   "pid": 100311,
+   "title": "stepen",
+   "en": "Power",
+   "tech": "try every exponent `b`; take the whole `b`-th root of `X` and raise it back to check",
+   "family": "Municipal round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/133/problem/100311"
+  },
+  {
+   "section": "GC",
+   "pid": 101903,
+   "title": "mult",
+   "en": "Product",
+   "tech": "the smallest factor goes up to the cube root, the middle one up to the square root of what is left - the last is worked out",
+   "family": "Municipal round",
+   "year": 2023,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/741/problem/101903"
+  },
+  {
+   "section": "GC",
+   "pid": 100705,
+   "title": "pairs",
+   "en": "Pairs",
+   "tech": "try every pair, count each product in a `map`, then report the commonest products and their pairs",
+   "family": "National round",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/250/problem/100705"
+  }
+ ]
+}

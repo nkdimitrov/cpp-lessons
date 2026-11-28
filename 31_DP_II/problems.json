@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. The best path, column by column",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. The best path in a grid",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: steps and places",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 4 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100660,
+   "title": "table",
+   "en": "Table",
+   "tech": "column by column: each cell adds its value to the best of the three cells it can come from",
+   "family": "National round",
+   "year": 2015,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/241/problem/100660"
+  },
+  {
+   "section": "B",
+   "pid": 100495,
+   "title": "solitaire",
+   "en": "Solitaire",
+   "tech": "a grid table from the bottom-left corner to the top-right, taking the larger of the cells you can come from",
+   "family": "Regional round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/206/problem/100495"
+  },
+  {
+   "section": "C",
+   "pid": 100853,
+   "title": "robot",
+   "en": "Robot",
+   "tech": "`dp[step][i][j]` = walks of that length ending at `(i, j)`; each step adds up the neighbours",
+   "family": "Spring tournament",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/303/problem/100853"
+  },
+  {
+   "section": "GC",
+   "pid": 100630,
+   "title": "deletion",
+   "en": "Deletion",
+   "tech": "a table over (place in the long string, letters of `2014` matched) counts the ways to keep `2014`",
+   "family": "National round",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/235/problem/100630"
+  },
+  {
+   "section": "GC",
+   "pid": 100159,
+   "title": "workshop",
+   "en": "Workshop",
+   "tech": "which loads can one machine take? the yes/no table of sums, items outside, sums going down",
+   "family": "Autumn tournament",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/73/problem/100159"
+  },
+  {
+   "section": "GC",
+   "pid": 102067,
+   "title": "raspberry",
+   "en": "Raspberries",
+   "tech": "a table from the far corner: the best value reachable from each cell, then add them up over every start",
+   "family": "Autumn tournament",
+   "year": 2023,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/789/problem/102067"
+  }
+ ]
+}

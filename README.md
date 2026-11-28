@@ -17,7 +17,7 @@ Once GitHub Pages is enabled for this repository (Settings → Pages → deploy 
 | | |
 |---|---|
 | **47 lessons planned** | 14 on the language and its data structures, 29 on more data structures, algorithms and techniques, 4 on graph traversal |
-| **21 lessons written** | all of Part I: setup and I/O, numbers, strings, arrays, vectors, counting arrays, grids, sorting, sets and maps, the `<algorithm>` toolbox, big integers, recursion, time and memory limits, and practice contests; the three data-structure lessons that open Part II: pairs and structs, stacks and queues, priority queues; and all of Part III: greedy walks on graphs, BFS, Dijkstra, and Dijkstra on one-way roads |
+| **47 lessons written** | all of Part I: setup and I/O, numbers, strings, arrays, vectors, counting arrays, grids, sorting, sets and maps, the `<algorithm>` toolbox, big integers, recursion, time and memory limits, and practice contests; all of Part II: pairs and structs, stacks and queues, priority queues, brute force, simulation, prefix sums, two pointers, binary search, greedy, sorting techniques, number theory, combinatorics, backtracking, bitmasks, three lessons of dynamic programming, one-way graphs, flood fill, shortest paths, trees, union-find, range queries, searching in text, geometry, games, ad hoc problems and contest craft; and all of Part III: greedy walks on graphs, BFS, Dijkstra, and Dijkstra on one-way roads |
 | **768 problems classified** | difficulty 1–5, primary and secondary algorithm, technique tags, a one-line hint and a link to the Arena statement |
 
 Each lesson page carries theory, a cheat sheet, the pitfalls that actually cost marks,
@@ -25,8 +25,9 @@ a complexity table, and 7 practice problems from Group D: two easy triads that c
 lesson, then one medium challenge — every practice group mapped back to the theory section that solves it.
 Each Part I lesson then adds 3 Group C challenges, the easiest Group C problems on the topic.
 Lesson 17 closes Part I with 33 unused Group D problems in eleven contest-style rounds of three,
-plus its own 3 Group C challenges. Lessons 09, 10 and 12 open Part II with 3 Group D problems
-each, one per group, followed by their 3 Group C challenges.
+plus its own 3 Group C challenges. Every Part II lesson carries 3 Group D problems, one per
+group, followed by 3 Group C challenges; where the catalogue has no Group D problems on a topic
+(advanced DP, flood fill, shortest paths, trees, range queries, games), Group C ones take their place.
 The Part III lessons (44–47) end with 3 sample problems each, the easiest the catalogue holds for
 the topic — Group D where it has them, Group C for Dijkstra. Progress ticks and the light/dark
 theme are stored per browser in `localStorage`.

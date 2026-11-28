@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. State and steps",
+   "maps": "Theory: sections 1 and 5"
+  },
+  {
+   "key": "B",
+   "name": "B. Clocks and calendars",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: going round",
+   "maps": "Theory: sections 2 and 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 4 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100026,
+   "title": "roads",
+   "en": "Roads",
+   "tech": "add up the asphalt for each settlement step by step, following the rule for an odd length exactly",
+   "family": "Autumn tournament",
+   "year": 2008,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/20/problem/100026"
+  },
+  {
+   "section": "B",
+   "pid": 100959,
+   "title": "clock",
+   "en": "Alarm clock",
+   "tech": "turn every alarm into minutes from now, wrapping round the week with `%`, and take the smallest",
+   "family": "Winter tournament",
+   "year": 2012,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/345/problem/100959"
+  },
+  {
+   "section": "C",
+   "pid": 100057,
+   "title": "planes",
+   "en": "Planes",
+   "tech": "move both planes round the circle one step at a time, counting the meetings and the crossings",
+   "family": "Autumn tournament",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/32/problem/100057"
+  },
+  {
+   "section": "GC",
+   "pid": 101001,
+   "title": "encryption",
+   "en": "Encryption",
+   "tech": "undo the steps in reverse order: letters went alternately to the front and the back, so take them off a `deque`",
+   "family": "Winter tournament",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/362/problem/101001"
+  },
+  {
+   "section": "GC",
+   "pid": 101803,
+   "title": "xerox",
+   "en": "Xerox",
+   "tech": "simulate the queue at the post office minute by minute, adding up the minutes every clone spends",
+   "family": "Summer tournament",
+   "year": 2022,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/710/problem/101803"
+  },
+  {
+   "section": "GC",
+   "pid": 100701,
+   "title": "binfract",
+   "en": "Binary fraction",
+   "tech": "double the fraction again and again; remember at which step each remainder appeared - when one comes back, the digits repeat",
+   "family": "National round",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/250/problem/100701"
+  }
+ ]
+}

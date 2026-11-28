@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Small cases first",
+   "maps": "Theory: section 1"
+  },
+  {
+   "key": "B",
+   "name": "B. What never changes",
+   "maps": "Theory: sections 2 and 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: a rule for every block",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 5 and 6",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100616,
+   "title": "nine",
+   "en": "Nine",
+   "tech": "print the answers for small numbers to find which ones work, then count those in the window with a formula",
+   "family": "National round",
+   "year": 2013,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/231/problem/100616"
+  },
+  {
+   "section": "B",
+   "pid": 100132,
+   "title": "balls",
+   "en": "Balls",
+   "tech": "each step only flips the sign of the differences, so only whether `K` is odd or even matters",
+   "family": "Autumn tournament",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/62/problem/100132"
+  },
+  {
+   "section": "C",
+   "pid": 100637,
+   "title": "table",
+   "en": "Table",
+   "tech": "all paths are equal exactly when a rule holds in every `2 x 2` block - check the blocks, not the paths",
+   "family": "National round",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/236/problem/100637"
+  },
+  {
+   "section": "GC",
+   "pid": 100128,
+   "title": "swap",
+   "en": "Swap",
+   "tech": "build the swaps bubble-sort style, skipping elements that are already in place",
+   "family": "Autumn tournament",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/61/problem/100128"
+  },
+  {
+   "section": "GC",
+   "pid": 101228,
+   "title": "rating",
+   "en": "Rating",
+   "tech": "a candidate and a counter: different votes cancel in pairs, and the majority survives - no array needed",
+   "family": "Summer tournament",
+   "year": 2019,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/451/problem/101228"
+  },
+  {
+   "section": "GC",
+   "pid": 101130,
+   "title": "missing",
+   "en": "Missing",
+   "tech": "the differences of the sums and of the sums of squares pin down both missing numbers, with no array",
+   "family": "National round",
+   "year": 2019,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/406/problem/101130"
+  }
+ ]
+}

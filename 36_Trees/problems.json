@@ -1,0 +1,55 @@
+{
+ "group": "C",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. The visiting order",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "B",
+   "name": "B. From the leaves up",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: the deepest chain",
+   "maps": "Theory: sections 2 and 5"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100069,
+   "title": "company",
+   "en": "Company",
+   "tech": "a DFS from the top boss lists every team as one unbroken block",
+   "family": "Autumn tournament",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/37/problem/100069"
+  },
+  {
+   "section": "B",
+   "pid": 100775,
+   "title": "game",
+   "en": "Game on a tree",
+   "tech": "a complete binary tree: fill from the leaves up, alternating `max` and `min` level by level",
+   "family": "Spring tournament",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/272/problem/100775"
+  },
+  {
+   "section": "C",
+   "pid": 100400,
+   "title": "dynasty",
+   "en": "Dynasty",
+   "tech": "number the names with a `map`, check for impossible fathers, then find the deepest chain",
+   "family": "Regional round",
+   "year": 2012,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/169/problem/100400"
+  }
+ ]
+}

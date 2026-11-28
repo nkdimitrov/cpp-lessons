@@ -1,0 +1,93 @@
+{
+ "group": "C",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. One run, many questions",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Counting the shortest routes",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: states",
+   "maps": "Theory: section 6"
+  },
+  {
+   "key": "GC",
+   "name": "More challenges",
+   "maps": "Theory: sections 1, 2 and 6"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100942,
+   "title": "runaway",
+   "en": "Runaway",
+   "tech": "one BFS from the exit room; each question is answered from the stored distance",
+   "family": "Winter tournament",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/338/problem/100942"
+  },
+  {
+   "section": "B",
+   "pid": 100835,
+   "title": "paths",
+   "en": "Paths",
+   "tech": "BFS from each city, adding up `ways[]` along shortest edges, then answer the questions",
+   "family": "Spring tournament",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/296/problem/100835"
+  },
+  {
+   "section": "C",
+   "pid": 100490,
+   "title": "maze",
+   "en": "Maze",
+   "tech": "BFS on states `(cell, bomb still unused)`, paying extra for blasting a wall",
+   "family": "Regional round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/205/problem/100490"
+  },
+  {
+   "section": "GC",
+   "pid": 101370,
+   "title": "chess",
+   "en": "Chess",
+   "tech": "a knight BFS from each of the two squares, then the earliest cell both can reach at the same time",
+   "family": "Municipal round",
+   "year": 2020,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/556/problem/101370"
+  },
+  {
+   "section": "GC",
+   "pid": 100023,
+   "title": "peb",
+   "en": "Pebbles",
+   "tech": "BFS over the states `(a, b, c)` of the three piles for the fewest moves",
+   "family": "Autumn tournament",
+   "year": 2008,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/19/problem/100023"
+  },
+  {
+   "section": "GC",
+   "pid": 100606,
+   "title": "teleports",
+   "en": "Teleports",
+   "tech": "number the coordinates with a `map`, then BFS - every teleport costs the same",
+   "family": "National round",
+   "year": 2013,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/230/problem/100606"
+  }
+ ]
+}

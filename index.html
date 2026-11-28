@@ -101,8 +101,8 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 </div>
 <div class="summary">
 <div class="panel stat"><b>47</b><span>lessons planned</span></div>
-<div class="panel stat"><b>21</b><span>lessons written</span></div>
-<div class="panel stat"><b>196</b><span>problems assigned</span></div>
+<div class="panel stat"><b>47</b><span>lessons written</span></div>
+<div class="panel stat"><b>333</b><span>problems assigned</span></div>
 <div class="panel stat"><b>768</b><span>in the catalogue</span></div>
 <div class="panel stat" id="solvedStat"><b>0</b><span>problems solved</span></div>
 </div>
@@ -368,7 +368,7 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 </div></section>
 <section class="track">
 <h2>Part II - Data structures, algorithms and techniques</h2>
-<p>Three more data structures, then one algorithm or technique per lesson, in the order the catalogue rewards.</p>
+<p>Three more data structures, then one algorithm or technique per lesson. Each lesson ends with 3 Group D problems and 3 Group C challenges; where the catalogue has no Group D problems on a topic, Group C ones take their place.</p>
 <div class="grid">
 <article class="panel card linked" data-slug="09_Pairs_And_Structs" data-picked="6" data-pids="100284,102296,100839,100067,100039,100371">
 <div class="hd"><span class="num">09</span>
@@ -424,493 +424,457 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 <span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="18_Brute_Force" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="18_Brute_Force" data-picked="6" data-pids="100010,101368,101321,100311,101903,100705">
 <div class="hd"><span class="num">18</span>
-<h3>Brute force and complete search</h3>
-<span class="badge plan">planned</span>
+<h3><a href="18_Brute_Force/18_Brute_Force.html">Brute force - try every possibility</a></h3>
 </div>
-<p class="sm">Enumerating every candidate - and the arithmetic that tells you whether you are allowed to.</p>
+<p class="sm">When the possibilities are few enough, try them all: count them first, loop, and stop early.</p>
 <ul class="covers">
-<li>counting the search space before coding</li>
-<li>nested loops over pairs and triples</li>
-<li>enumerating subsets and permutations</li>
-<li>early exit and pruning</li>
-<li>brute force as a correctness oracle for stress tests</li>
-<li>meet in the middle (a first look)</li>
+<li>count the possibilities before you code</li>
+<li>every pair and every triple once</li>
+<li>trying every answer: every time, every year</li>
+<li>one loop fewer: work out the last number</li>
+<li>stopping early</li>
+<li>a slow answer you can trust</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Brute force · level 2-4">50 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="19_Simulation" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="19_Simulation" data-picked="6" data-pids="100026,100959,100057,101001,101803,100701">
 <div class="hd"><span class="num">19</span>
-<h3>Simulation and implementation discipline</h3>
-<span class="badge plan">planned</span>
+<h3><a href="19_Simulation/19_Simulation.html">Simulation - do exactly what the statement says</a></h3>
 </div>
-<p class="sm">Problems where the statement is the algorithm. Structuring long implementations so they stay debuggable.</p>
+<p class="sm">The statement is the program: the state, one step, clocks and calendars, and states that repeat.</p>
 <ul class="covers">
-<li>translating a statement into state + transitions</li>
-<li>step loops, event loops and termination</li>
-<li>cycle detection in a simulation</li>
-<li>dates and calendars</li>
-<li>decomposing into small tested functions</li>
-<li>reading a long statement without missing a rule</li>
+<li>the state and one step</li>
+<li>step by step until it stops</li>
+<li>minutes since midnight, days and leap years</li>
+<li>when the state repeats: jump over the cycles</li>
+<li>long statements: one rule, one function</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Implementation / Simulation · level 2-4">81 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="20_Prefix_Sums" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="20_Prefix_Sums" data-picked="6" data-pids="102329,101108,100404,101298,101902,100385">
 <div class="hd"><span class="num">20</span>
-<h3>Prefix sums and difference arrays</h3>
-<span class="badge plan">planned</span>
+<h3><a href="20_Prefix_Sums/20_Prefix_Sums.html">Prefix sums and difference arrays</a></h3>
 </div>
-<p class="sm">Answering range questions in O(1) after one pass.</p>
+<p class="sm">The sum of any piece in one step, counting with prefix sums, adding to whole ranges, and rectangles.</p>
 <ul class="covers">
-<li>1D prefix sums and the half-open convention</li>
-<li>range sum, range count, range average</li>
-<li>difference arrays for range updates</li>
-<li>2D prefix sums and the inclusion-exclusion rectangle</li>
-<li>prefix XOR, prefix max, prefix products</li>
-<li>prefix sums plus a hash map: subarrays with a given sum</li>
-<li class="more">+1 more</li>
+<li>p[i] = p[i - 1] + a[i] and p[r] - p[l - 1]</li>
+<li>where the left equals the right</li>
+<li>counting with prefix sums</li>
+<li>difference arrays: adding to a whole range</li>
+<li>2D prefix sums and rectangle sums</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Prefix sums · level 2-5">70 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="21_Two_Pointers" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="21_Two_Pointers" data-picked="6" data-pids="101225,100192,102468,100745,100189,102471">
 <div class="hd"><span class="num">21</span>
-<h3>Two pointers and sliding window</h3>
-<span class="badge plan">planned</span>
+<h3><a href="21_Two_Pointers/21_Two_Pointers.html">Two pointers and windows</a></h3>
 </div>
-<p class="sm">Turning an O(n^2) scan into O(n) by never moving a pointer backwards.</p>
+<p class="sm">Two fingers that never go back: pairs from both ends, windows that grow and shrink, and counting windows.</p>
 <ul class="covers">
-<li>opposite-direction pointers on a sorted array</li>
-<li>same-direction pointers: the window</li>
-<li>fixed-size and variable-size windows</li>
-<li>the monotone condition that makes it valid</li>
-<li>window with a counting array inside</li>
-<li>merging two sorted sequences</li>
-<li class="more">+1 more</li>
+<li>a pair from both ends of a sorted row</li>
+<li>a window that grows and shrinks</li>
+<li>a window with a counting array inside</li>
+<li>counting all good windows</li>
+<li>when two pointers work, and when they do not</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Two pointers · level 2-5">43 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="22_Binary_Search" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="22_Binary_Search" data-picked="6" data-pids="102070,101806,100161,100037,100925,101348">
 <div class="hd"><span class="num">22</span>
-<h3>Binary search, including binary search on the answer</h3>
-<span class="badge plan">planned</span>
+<h3><a href="22_Binary_Search/22_Binary_Search.html">Binary search, and searching for the answer</a></h3>
 </div>
-<p class="sm">The loop invariant that never goes wrong, and the trick of searching over answers rather than over data.</p>
+<p class="sm">Halve it and halve it again: the first yes, sorted data by hand, and binary search on the answer.</p>
 <ul class="covers">
-<li>the canonical while (lo &lt; hi) template</li>
-<li>off-by-one: which half to discard</li>
-<li>lower_bound / upper_bound semantics</li>
-<li>predicate form: the first true in a monotone sequence</li>
-<li>binary search on the answer (minimise the maximum)</li>
-<li>binary search over a real interval with fixed iterations</li>
-<li class="more">+1 more</li>
+<li>guess the number: log2 steps</li>
+<li>the first yes: one template</li>
+<li>lower_bound by hand</li>
+<li>binary search on the answer with a greedy check</li>
+<li>getting the edges right</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Binary search · level 3-5">32 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="23_Greedy" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="23_Greedy" data-picked="6" data-pids="100542,102469,101226,101636,102491,102338">
 <div class="hd"><span class="num">23</span>
-<h3>Greedy - and how to prove it</h3>
-<span class="badge plan">planned</span>
+<h3><a href="23_Greedy/23_Greedy.html">Greedy - and how to check it</a></h3>
 </div>
-<p class="sm">The most used and most mis-used technique in Group C. A greedy solution is worthless without an argument.</p>
+<p class="sm">Take the best step now: sort then take, the biggest and smallest numbers, the farthest jump - and how to break a wrong idea.</p>
 <ul class="covers">
-<li>the greedy-choice property and the exchange argument</li>
-<li>sort-then-scan as the canonical shape</li>
-<li>interval scheduling and interval covering</li>
-<li>fractional versus 0/1 choices</li>
-<li>greedy with a priority queue</li>
-<li>counterexample hunting: how to disprove your own greedy</li>
-<li class="more">+1 more</li>
+<li>the best step now: coins</li>
+<li>sort, then take - and why it is right</li>
+<li>the largest and the smallest number from digits</li>
+<li>as far as you can, every time</li>
+<li>try to break it: a small counterexample</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Greedy · level 2-5">116 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="24_Sorting_Techniques" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="24_Sorting_Techniques" data-picked="6" data-pids="100914,101021,101409,100744,100357,100987">
 <div class="hd"><span class="num">24</span>
-<h3>Sorting-based techniques: sweep line and coordinate compression</h3>
-<span class="badge plan">planned</span>
+<h3><a href="24_Sorting_Techniques/24_Sorting_Techniques.html">Sorting techniques - keys, events and pairs</a></h3>
 </div>
-<p class="sm">What becomes easy once the data is in the right order.</p>
+<p class="sm">What becomes easy in the right order: worked-out keys, several rules, events in time order, and sums over all pairs.</p>
 <ul class="covers">
-<li>event sweeps: +1 / -1 at interval ends</li>
-<li>maximum overlap and the &#x27;how many at once&#x27; family</li>
-<li>coordinate compression of large value ranges</li>
-<li>sorting by a derived key</li>
-<li>counting inversions with merge sort</li>
-<li>offline query processing: sort the queries too</li>
+<li>sorting by a worked-out key</li>
+<li>several rules in one compare function</li>
+<li>events: +1 and -1 in time order</li>
+<li>a rule that compares two items: a + b &gt; b + a</li>
+<li>sort, then add up all pairwise distances</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Sorting · level 3-5">54 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="25_Number_Theory_I" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="25_Number_Theory_I" data-picked="6" data-pids="100614,100592,100541,100206,100327,102089">
 <div class="hd"><span class="num">25</span>
-<h3>Number theory I: divisibility, primes and GCD</h3>
-<span class="badge plan">planned</span>
+<h3><a href="25_Number_Theory_I/25_Number_Theory_I.html">Number theory I: divisors, primes and GCD</a></h3>
 </div>
-<p class="sm">The arithmetic toolkit behind the largest single family of problems in the catalogue.</p>
+<p class="sm">Divisors up to the square root, the sieve, other bases, gcd and lcm, and breaking a number into primes.</p>
 <ul class="covers">
-<li>divisibility, divisors in O(sqrt n)</li>
-<li>primality test in O(sqrt n)</li>
-<li>sieve of Eratosthenes; smallest-prime-factor sieve</li>
-<li>factorisation via the sieve</li>
-<li>gcd, lcm and the Euclidean algorithm</li>
-<li>number of divisors and sum of divisors from the factorisation</li>
-<li class="more">+2 more</li>
+<li>divisors in pairs up to the square root</li>
+<li>prime test and the sieve of Eratosthenes</li>
+<li>other bases: digits with % b</li>
+<li>gcd, lcm and dividing first</li>
+<li>factorising, and the number of divisors</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Number theory · level 2-4">127 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="26_Number_Theory_II" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="26_Number_Theory_II" data-picked="6" data-pids="100512,101382,100728,100053,100068,100188">
 <div class="hd"><span class="num">26</span>
-<h3>Number theory II: modular arithmetic and fast exponentiation</h3>
-<span class="badge plan">planned</span>
+<h3><a href="26_Number_Theory_II/26_Number_Theory_II.html">Number theory II: remainders and fast powers</a></h3>
 </div>
-<p class="sm">Working under a modulus without overflow, and computing powers in logarithmic time.</p>
+<p class="sm">Keeping only the remainder, negative remainders, fast powers, and remainders that repeat.</p>
 <ul class="covers">
-<li>the modular identities for +, -, *</li>
-<li>keeping intermediate values inside long long</li>
-<li>negative values and the ((x % m) + m) % m idiom</li>
-<li>binary exponentiation</li>
-<li>modular inverse via Fermat&#x27;s little theorem</li>
-<li>division under a modulus</li>
-<li class="more">+2 more</li>
+<li>(a + b) % m and (a * b) % m</li>
+<li>((x % m) + m) % m</li>
+<li>fast power by halving the exponent</li>
+<li>remainders repeat: last digits, digital roots, Fibonacci periods</li>
+<li>&quot;print the answer modulo 10^9 + 7&quot;</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Modular arithmetic · level 3-5">30 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="27_Combinatorics" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="27_Combinatorics" data-picked="6" data-pids="100344,100913,101412,101048,100112,100880">
 <div class="hd"><span class="num">27</span>
-<h3>Combinatorics and counting</h3>
-<span class="badge plan">planned</span>
+<h3><a href="27_Combinatorics/27_Combinatorics.html">Combinatorics - counting without listing</a></h3>
 </div>
-<p class="sm">Counting without enumerating.</p>
+<p class="sm">Choices multiply, orders and pairs, Pascal&#x27;s triangle, counting by cases, sharing out, and the k-th code.</p>
 <ul class="covers">
 <li>the product and sum rules</li>
-<li>permutations, combinations, and C(n, k) by Pascal&#x27;s triangle</li>
-<li>counting with repetition; stars and bars</li>
-<li>inclusion-exclusion on small sets</li>
-<li>counting complement instead of the thing itself</li>
-<li>pigeonhole arguments</li>
-<li class="more">+2 more</li>
+<li>orders, pairs, blocks and equal letters</li>
+<li>C(n, k) from Pascal&#x27;s triangle</li>
+<li>counting by cases, or counting the opposite</li>
+<li>sharing N into parts: C(N - 1, k - 1)</li>
+<li>the k-th code: an odometer of mixed sizes</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Combinatorics · level 3-5">50 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="28_Backtracking" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="28_Backtracking" data-picked="6" data-pids="101922,100568,101020,100761,100082,100972">
 <div class="hd"><span class="num">28</span>
-<h3>Backtracking and generating combinatorial objects</h3>
-<span class="badge plan">planned</span>
+<h3><a href="28_Backtracking/28_Backtracking.html">Backtracking - choose, try, undo</a></h3>
 </div>
-<p class="sm">Systematic search with undo. Generating every subset, permutation and arrangement, and cutting the tree early.</p>
+<p class="sm">Systematic search with undo: subsets, answers grown piece by piece, boards, early stops and counting.</p>
 <ul class="covers">
-<li>the choose / recurse / un-choose skeleton</li>
-<li>generating subsets, permutations, combinations</li>
-<li>n-queens and placement problems</li>
-<li>used[] versus swapping in place</li>
-<li>pruning: feasibility and bound checks</li>
-<li>counting solutions versus listing them</li>
-<li class="more">+1 more</li>
+<li>the choose / try / undo skeleton</li>
+<li>take it or leave it: every subset</li>
+<li>growing an answer and stopping at a bad beginning</li>
+<li>placing pieces on a board</li>
+<li>stopping early when you cannot win</li>
+<li>counting instead of listing</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Recursion / Backtracking · level 3-5">16 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="29_Bitmasks" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="29_Bitmasks" data-picked="6" data-pids="100944,100639,102349,100507,100445,100460">
 <div class="hd"><span class="num">29</span>
-<h3>Bitmasks and subset enumeration</h3>
-<span class="badge plan">planned</span>
+<h3><a href="29_Bitmasks/29_Bitmasks.html">Bitmasks - a set in one number</a></h3>
 </div>
-<p class="sm">Representing a set of up to ~20 items in one integer.</p>
+<p class="sm">Bits and their operators, every subset with one loop, seven-segment masks, XOR and bitset.</p>
 <ul class="covers">
-<li>the operators: &amp; | ^ ~ &lt;&lt; &gt;&gt;</li>
-<li>set, clear, toggle, test a bit</li>
-<li>popcount, lowest set bit, __builtin_ functions</li>
-<li>iterating over all 2^n subsets</li>
-<li>iterating over submasks of a mask</li>
-<li>bitset for dense boolean arrays</li>
-<li class="more">+2 more</li>
+<li>binary and 1 &lt;&lt; i</li>
+<li>&amp;, |, ^, &lt;&lt; and &gt;&gt;; test, set, clear and flip a bit</li>
+<li>every subset with one loop</li>
+<li>seven-segment digits as masks</li>
+<li>XOR: pairs cancel</li>
+<li>bitset: a long row of yes/no in little memory</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Bit manipulation · level 3-5">21 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="30_DP_I" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="30_DP_I" data-picked="6" data-pids="100838,101005,100729,100143,100882,100492">
 <div class="hd"><span class="num">30</span>
-<h3>Dynamic programming I: one dimension</h3>
-<span class="badge plan">planned</span>
+<h3><a href="30_DP_I/30_DP_I.html">Dynamic programming I: one dimension</a></h3>
 </div>
-<p class="sm">State, transition, base case, order of evaluation - on a single axis.</p>
+<p class="sm">Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.</p>
 <ul class="covers">
-<li>recognising overlapping subproblems</li>
-<li>memoisation versus bottom-up tables</li>
-<li>Fibonacci, staircase, and the first transitions</li>
-<li>coin change: minimum coins and number of ways</li>
-<li>0/1 knapsack and its rolling-array form</li>
-<li>longest increasing subsequence in O(n^2) and O(n log n)</li>
-<li class="more">+2 more</li>
+<li>from remembering to a table: the stairs</li>
+<li>the recipe: meaning, rule, start</li>
+<li>the cheapest way along a row, and printing it</li>
+<li>the best piece (maximum sum)</li>
+<li>coins: the fewest, and how many ways</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Dynamic programming · level 3-4">74 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="31_DP_II" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="31_DP_II" data-picked="6" data-pids="100660,100495,100853,100630,100159,102067">
 <div class="hd"><span class="num">31</span>
-<h3>Dynamic programming II: two dimensions and grids</h3>
-<span class="badge plan">planned</span>
+<h3><a href="31_DP_II/31_DP_II.html">Dynamic programming II: tables with two indices</a></h3>
 </div>
-<p class="sm">Two-index states: grids, pairs of sequences, and the layouts that keep them in memory.</p>
+<p class="sm">Paths in grids, steps and places, two strings, and which sums can be made.</p>
 <ul class="covers">
-<li>paths in a grid with obstacles</li>
-<li>longest common subsequence</li>
-<li>edit distance</li>
-<li>two-sequence alignment patterns</li>
-<li>the order of the loops and why it matters</li>
-<li>rolling rows to cut memory</li>
-<li class="more">+1 more</li>
+<li>counting paths in a grid</li>
+<li>the best path, and the order of filling</li>
+<li>steps and places: dp[t][i][j]</li>
+<li>two strings: the longest common subsequence</li>
+<li>which sums can be made: going down for each item once</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Dynamic programming · 2D arrays · level 3-5">39 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="32_DP_III" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="32_DP_III" data-picked="6" data-pids="100430,102326,100722,100633,100461,100704">
 <div class="hd"><span class="num">32</span>
-<h3>Dynamic programming III: interval, digit and bitmask DP</h3>
-<span class="badge plan">planned</span>
+<h3><a href="32_DP_III/32_DP_III.html">Dynamic programming III: choosing what to remember</a></h3>
 </div>
-<p class="sm">The state shapes that appear once the obvious ones stop working.</p>
+<p class="sm">Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.</p>
 <ul class="covers">
-<li>interval DP: dp[l][r] and the split point</li>
-<li>palindrome partitioning, matrix chain, stone merging</li>
-<li>digit DP over the decimal representation</li>
-<li>bitmask DP over subsets</li>
-<li>DP on a tree (subtree states)</li>
-<li>choosing a state: what must be remembered and what must not</li>
+<li>dp[i][0/1]: remember one more thing</li>
+<li>counting numbers by their digits: dp[len][sum]</li>
+<li>the last digit and the direction in the state</li>
+<li>pieces of a string: dp[l][r]</li>
+<li>choosing the state, and counting the cells</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Dynamic programming · level 5">21 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="33_Graphs_Traversal" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="33_Graphs_Traversal" data-picked="4" data-pids="100824,101383,100418,101573">
 <div class="hd"><span class="num">33</span>
-<h3>Graphs: representation and traversal</h3>
-<span class="badge plan">planned</span>
+<h3><a href="33_Graphs_Traversal/33_Graphs_Traversal.html">Graphs with one-way arrows</a></h3>
 </div>
-<p class="sm">Adjacency lists, BFS and DFS, and the questions each one answers.</p>
+<p class="sm">Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.</p>
 <ul class="covers">
-<li>adjacency list vs adjacency matrix vs edge list</li>
-<li>reading a graph; directed vs undirected</li>
-<li>DFS recursive and iterative; visited discipline</li>
-<li>BFS and the layer structure</li>
-<li>connected components and component sizes</li>
-<li>cycle detection in both directions</li>
-<li class="more">+2 more</li>
+<li>arrows: g[a].push_back(b), in- and out-degrees</li>
+<li>a table adj[a][b] for small graphs</li>
+<li>one arrow out of each vertex: cycles of a permutation</li>
+<li>everything reachable: DFS with vis[]</li>
+<li>who goes first: topological order with a queue</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Graph traversal · level 3-5">56 candidate problems</span>
+<span class="plabel">0/4 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="34_Flood_Fill" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="34_Flood_Fill" data-picked="3" data-pids="100805,100431,101128">
 <div class="hd"><span class="num">34</span>
-<h3>Flood fill and grid graphs</h3>
-<span class="badge plan">planned</span>
+<h3><a href="34_Flood_Fill/34_Flood_Fill.html">Flood fill and regions of a grid</a></h3>
 </div>
-<p class="sm">Treating a grid as a graph - the most common way graph theory appears in Groups C and D.</p>
+<p class="sm">Recursive flood fill: one region, counting regions and sizes, eight neighbours, borders, and deep recursion.</p>
 <ul class="covers">
-<li>the grid as an implicit graph</li>
-<li>flood fill by DFS and by BFS</li>
-<li>counting regions and measuring their size</li>
-<li>multi-source BFS</li>
-<li>shortest path on an unweighted grid</li>
-<li>0-1 BFS with a deque</li>
-<li class="more">+2 more</li>
+<li>the grid as a map: four neighbours and inside()</li>
+<li>filling one region with recursion</li>
+<li>counting regions and their sizes</li>
+<li>eight neighbours</li>
+<li>borders, minesweeper, enclosed regions</li>
+<li>your own stack when recursion goes too deep</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Flood fill / Grid/Matrix · level 2-5">62 candidate problems</span>
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="35_Shortest_Paths" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="35_Shortest_Paths" data-picked="6" data-pids="100942,100835,100490,101370,100023,100606">
 <div class="hd"><span class="num">35</span>
-<h3>Shortest paths</h3>
-<span class="badge plan">planned</span>
+<h3><a href="35_Shortest_Paths/35_Shortest_Paths.html">Shortest paths II: every pair, the route, and states</a></h3>
 </div>
-<p class="sm">From unweighted BFS to Dijkstra, and how to know which one the weights allow.</p>
+<p class="sm">After lessons 45 and 46: one run for many questions, Floyd, rebuilding the route, counting routes, and BFS on states.</p>
 <ul class="covers">
-<li>BFS for unit weights</li>
-<li>0-1 BFS with a deque</li>
-<li>Dijkstra with a priority queue</li>
-<li>path reconstruction via parent arrays</li>
-<li>Bellman-Ford and negative weights</li>
-<li>Floyd-Warshall for all pairs on small graphs</li>
-<li class="more">+1 more</li>
+<li>which tool for which roads</li>
+<li>one run, many questions</li>
+<li>every pair at once: Floyd</li>
+<li>rebuilding the route with from[]</li>
+<li>counting the shortest routes</li>
+<li>states: a place plus something more</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Shortest path · level 3-5">14 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="36_Trees" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="36_Trees" data-picked="3" data-pids="100069,100775,100400">
 <div class="hd"><span class="num">36</span>
-<h3>Trees</h3>
-<span class="badge plan">planned</span>
+<h3><a href="36_Trees/36_Trees.html">Trees</a></h3>
 </div>
-<p class="sm">Graphs with no cycles - and the simplifications that buys.</p>
+<p class="sm">Graphs with no cycles: roots and parents, the visiting order, values from the leaves up, and common ancestors.</p>
 <ul class="covers">
-<li>properties: n-1 edges, unique paths</li>
-<li>rooting a tree; parent, depth, subtree size</li>
-<li>DFS on a tree without a visited array</li>
-<li>subtree aggregation (DP on trees)</li>
-<li>diameter in two DFS passes</li>
-<li>binary trees and traversal orders</li>
-<li class="more">+1 more</li>
+<li>n - 1 edges, one path between any two</li>
+<li>a root, parents and children; names with a map</li>
+<li>DFS from the root and the visiting order</li>
+<li>from the leaves up: sizes and complete binary trees</li>
+<li>the deepest vertex and the common ancestor by climbing</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Trees · level 3-5">10 candidate problems</span>
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="37_DSU" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="37_DSU" data-picked="3" data-pids="100415,102180,102124">
 <div class="hd"><span class="num">37</span>
-<h3>Disjoint set union (union-find)</h3>
-<span class="badge plan">planned</span>
+<h3><a href="37_DSU/37_DSU.html">Union-find - which group is it in?</a></h3>
 </div>
-<p class="sm">Fifteen lines that answer &#x27;are these two in the same group?&#x27; in near-constant time.</p>
+<p class="sm">Groups that join: find with path compression, join by size, counting groups, and joining through something shared.</p>
 <ul class="covers">
-<li>the parent array and find</li>
-<li>path compression</li>
-<li>union by size or rank</li>
-<li>counting components and component sizes</li>
-<li>offline connectivity queries</li>
-<li>Kruskal&#x27;s minimum spanning tree</li>
-<li class="more">+1 more</li>
+<li>the parent array and the leader</li>
+<li>find with path compression, and join</li>
+<li>sizes and the number of groups</li>
+<li>joining through a shared prime, a permutation or a grid</li>
+<li>union-find or DFS? the cheapest network</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Data structures · level 4-5">37 candidate problems</span>
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="38_Fenwick_Segment_Trees" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="38_Fenwick_Segment_Trees" data-picked="3" data-pids="102440,101346,100941">
 <div class="hd"><span class="num">38</span>
-<h3>Fenwick and segment trees</h3>
-<span class="badge plan">planned</span>
+<h3><a href="38_Fenwick_Segment_Trees/38_Fenwick_Segment_Trees.html">Range questions: sparse tables and the Fenwick tree</a></h3>
 </div>
-<p class="sm">Range queries with updates - the structure to reach for when prefix sums stop working.</p>
+<p class="sm">When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.</p>
 <ul class="covers">
-<li>why a static prefix sum fails under updates</li>
-<li>Fenwick tree: update and prefix query</li>
-<li>Fenwick for counting inversions</li>
-<li>segment tree: build, query, point update</li>
-<li>segment tree for min, max, gcd</li>
-<li>lazy propagation for range updates</li>
-<li class="more">+1 more</li>
+<li>why prefix sums fail for minimum and for changes</li>
+<li>the sparse table: range minimum in one step</li>
+<li>brackets: the balance and its lowest point</li>
+<li>the Fenwick tree: add and prefix sum</li>
+<li>counting inversions; which tool when</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Data structures · level 5">20 candidate problems</span>
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="39_String_Algorithms" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="39_String_Algorithms" data-picked="4" data-pids="100388,100420,100147,102276">
 <div class="hd"><span class="num">39</span>
-<h3>String algorithms: KMP, Z, hashing and tries</h3>
-<span class="badge plan">planned</span>
+<h3><a href="39_String_Algorithms/39_String_Algorithms.html">Searching in text: occurrences, rotations and fingerprints</a></h3>
 </div>
-<p class="sm">Beyond std::string - the linear-time algorithms for pattern matching and substring comparison.</p>
+<p class="sm">Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.</p>
 <ul class="covers">
-<li>naive matching and why it is O(nm)</li>
-<li>the prefix function and KMP</li>
-<li>the Z function</li>
-<li>polynomial hashing and O(1) substring comparison</li>
-<li>collision risk and double hashing</li>
-<li>tries: insertion, lookup, prefix counting</li>
-<li class="more">+2 more</li>
+<li>the two-loop search and find</li>
+<li>questions about every word: first, last, contains</li>
+<li>patterns inside sentences</li>
+<li>every occurrence, ignoring case</li>
+<li>rotations inside s + s</li>
+<li>fingerprints (hashing) for comparing pieces in one step</li>
 </ul>
 <div class="foot">
-<span class="pool" title="String processing · level 4-5">20 candidate problems</span>
+<span class="plabel">0/4 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="40_Geometry" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="40_Geometry" data-picked="6" data-pids="100591,100747,100763,100297,101047,101033">
 <div class="hd"><span class="num">40</span>
-<h3>Geometry basics</h3>
-<span class="badge plan">planned</span>
+<h3><a href="40_Geometry/40_Geometry.html">Geometry in whole numbers</a></h3>
 </div>
-<p class="sm">Points, vectors and the handful of primitives that cover the school-level geometry tasks.</p>
+<p class="sm">Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.</p>
 <ul class="covers">
-<li>points and vectors as pairs</li>
-<li>dot product and cross product</li>
-<li>orientation of three points</li>
-<li>area of a triangle and of a polygon (shoelace)</li>
-<li>distance point-to-point, point-to-line, point-to-segment</li>
-<li>segment intersection</li>
-<li class="more">+2 more</li>
+<li>points, squared and Manhattan distances</li>
+<li>rectangles, bounding boxes and overlaps</li>
+<li>the cross product and twice the area</li>
+<li>left, right or on one line</li>
+<li>doubled midpoints, parallelograms and mirrors</li>
+<li>angles round a circle</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Geometry · level 3-5">13 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="41_Game_Theory" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="41_Game_Theory" data-picked="3" data-pids="100790,100775,102404">
 <div class="hd"><span class="num">41</span>
-<h3>Game theory</h3>
-<span class="badge plan">planned</span>
+<h3><a href="41_Game_Theory/41_Game_Theory.html">Games - who wins with perfect play?</a></h3>
 </div>
-<p class="sm">Two players, perfect information, and deciding who wins from the starting position.</p>
+<p class="sm">Winning and losing positions, a W/L table, patterns, max and min, and simulating an obvious best move.</p>
 <ul class="covers">
-<li>winning and losing positions</li>
-<li>computing W/L states by DP</li>
-<li>the subtraction game and periodicity</li>
-<li>Nim and the XOR rule</li>
-<li>Sprague-Grundy numbers for sums of games</li>
-<li>symmetry and mirroring strategies</li>
+<li>perfect play, and no luck</li>
+<li>W and L positions</li>
+<li>a W/L table by DP; different moves per player</li>
+<li>looking for a pattern</li>
+<li>the best score: minimax</li>
+<li>simulating when the best move is clear</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Game theory · level 3-5">7 candidate problems</span>
+<span class="plabel">0/3 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="42_Ad_Hoc_Constructive" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="42_Ad_Hoc_Constructive" data-picked="6" data-pids="100616,100132,100637,100128,101228,101130">
 <div class="hd"><span class="num">42</span>
-<h3>Ad hoc, constructive problems and invariants</h3>
-<span class="badge plan">planned</span>
+<h3><a href="42_Ad_Hoc_Constructive/42_Ad_Hoc_Constructive.html">Ad hoc and constructive problems</a></h3>
 </div>
-<p class="sm">Problems with no named algorithm. What to look for when nothing fits.</p>
+<p class="sm">When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.</p>
 <ul class="covers">
-<li>finding the invariant: what never changes</li>
-<li>parity arguments</li>
-<li>monovariants and termination proofs</li>
-<li>constructing an example rather than searching for one</li>
-<li>small-case tables to reveal a pattern</li>
-<li>extremal arguments</li>
-<li class="more">+2 more</li>
+<li>small cases first: let a brute force print the table</li>
+<li>invariants: what never changes</li>
+<li>odd and even</li>
+<li>a small local rule instead of a big check</li>
+<li>pigeonholes and the majority vote</li>
+<li>building an answer, and checking it</li>
 </ul>
 <div class="foot">
-<span class="pool" title="Ad hoc · level 3-5">28 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
-<article class="panel card" data-slug="43_Contest_Craft" data-picked="0" data-pids="">
+<article class="panel card linked" data-slug="43_Contest_Craft" data-picked="6" data-pids="100514,100686,100664,100584,100632,101934">
 <div class="hd"><span class="num">43</span>
-<h3>Contest craft: strategy, testing and debugging</h3>
-<span class="badge plan">planned</span>
+<h3><a href="43_Contest_Craft/43_Contest_Craft.html">Contest craft: testing, debugging and partial points</a></h3>
 </div>
-<p class="sm">The part that is not code. How to spend the five hours, and how to stop losing points you have already earned.</p>
+<p class="sm">The part that is not the algorithm: partial points, a slow solution, stress tests, edge cases and finding bugs.</p>
 <ul class="covers">
-<li>reading the set and choosing an order</li>
-<li>constraints as a hint about the intended complexity</li>
-<li>writing a brute-force oracle</li>
-<li>stress testing with a random generator</li>
-<li>edge cases that recur: n=1, all equal, maximum values, empty input</li>
-<li>reading the output format exactly</li>
-<li class="more">+3 more</li>
+<li>limits and partial points</li>
+<li>a slow solution you trust</li>
+<li>stress testing with rand()</li>
+<li>edge cases that come back</li>
+<li>finding the bug: shrink, print, assert</li>
+<li>using the time</li>
 </ul>
 <div class="foot">
-<span class="pool" title="level 1-5 · National">204 candidate problems</span>
+<span class="plabel">0/6 solved</span>
+<span class="prog"><i></i></span>
 </div>
 </article>
 </div></section>

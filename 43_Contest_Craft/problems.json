@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Rounding and the format",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "B",
+   "name": "B. Slow against fast",
+   "maps": "Theory: sections 2 and 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: every case",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3 and 4",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100514,
+   "title": "soil",
+   "en": "Soil",
+   "tech": "the pit's volume minus the steps, rounded down, then sort the sites - test the rounding on tiny pits by hand",
+   "family": "National round",
+   "year": 2009,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/211/problem/100514"
+  },
+  {
+   "section": "B",
+   "pid": 100686,
+   "title": "scales",
+   "en": "Scales",
+   "tech": "slow: try every pair of weights; fast: count pairs by their sum - compare the two on random small tests",
+   "family": "National round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/246/problem/100686"
+  },
+  {
+   "section": "C",
+   "pid": 100664,
+   "title": "aquarium",
+   "en": "Aquarium",
+   "tech": "a case analysis before and after the water spills over the divider - one small hand-made test per case",
+   "family": "National round",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/241/problem/100664"
+  },
+  {
+   "section": "GC",
+   "pid": 100584,
+   "title": "decomposition",
+   "en": "Decomposition",
+   "tech": "factorise, then count the orders of the prime factors; check the formula against a brute force for small numbers",
+   "family": "National round",
+   "year": 2012,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/225/problem/100584"
+  },
+  {
+   "section": "GC",
+   "pid": 100632,
+   "title": "exams",
+   "en": "Exams",
+   "tech": "slow: try day after day; fast: binary search on the days - send the slow one first for the small tests",
+   "family": "National round",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/235/problem/100632"
+  },
+  {
+   "section": "GC",
+   "pid": 101934,
+   "title": "skobi",
+   "en": "Brackets",
+   "tech": "a stack pass finds the missing brackets; place them for the least and the most nesting, testing tiny strings by hand",
+   "family": "National round",
+   "year": 2023,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/750/problem/101934"
+  }
+ ]
+}

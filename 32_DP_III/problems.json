@@ -1,0 +1,93 @@
+{
+ "group": "C",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. One more thing to remember",
+   "maps": "Theory: section 1"
+  },
+  {
+   "key": "B",
+   "name": "B. Counting by digits",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: pieces of a string",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "More challenges",
+   "maps": "Theory: sections 1, 2 and 3"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100430,
+   "title": "seq",
+   "en": "Sequence",
+   "tech": "`dp[i][0/1]`: the best total up to `i`, with the last number multiplied by 3 or not",
+   "family": "Regional round",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/181/problem/100430"
+  },
+  {
+   "section": "B",
+   "pid": 102326,
+   "title": "count",
+   "en": "Count",
+   "tech": "`dp[digits][sum]`, adding one digit at a time - the first one not 0",
+   "family": "Regional round",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/865/problem/102326"
+  },
+  {
+   "section": "C",
+   "pid": 100722,
+   "title": "kpal",
+   "en": "k-palindrome",
+   "tech": "`dp[l][r]` = the longest palindromic subsequence of the piece; the word works when its length minus that is at most `k`",
+   "family": "National round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/254/problem/100722"
+  },
+  {
+   "section": "GC",
+   "pid": 100633,
+   "title": "jumps",
+   "en": "Jumps",
+   "tech": "`dp[i][0/1]`: the best sum at stone `i`, remembering whether the last jump was a double one",
+   "family": "National round",
+   "year": 2014,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/235/problem/100633"
+  },
+  {
+   "section": "GC",
+   "pid": 100461,
+   "title": "sequences",
+   "en": "Sequences",
+   "tech": "`dp[position][sum so far]`, each new term from 1 to `p`",
+   "family": "Regional round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/193/problem/100461"
+  },
+  {
+   "section": "GC",
+   "pid": 100704,
+   "title": "saw",
+   "en": "Saw",
+   "tech": "`dp[length][last digit][up or down]` counts the zigzag numbers",
+   "family": "National round",
+   "year": 2017,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/250/problem/100704"
+  }
+ ]
+}

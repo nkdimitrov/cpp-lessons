@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Take it or leave it",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Grow it piece by piece",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: every order",
+   "maps": "Theory: section 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 4 and 6",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 101922,
+   "title": "brackets",
+   "en": "Brackets",
+   "tech": "keep or remove each of the at most 10 bracket pairs, and put every result in a `set` to count the different ones",
+   "family": "Regional round",
+   "year": 2023,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/747/problem/101922"
+  },
+  {
+   "section": "B",
+   "pid": 100568,
+   "title": "super",
+   "en": "Super primes",
+   "tech": "start from 2, 3, 5, 7 and add one digit at a time, going deeper only while the number stays prime",
+   "family": "National round",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/221/problem/100568"
+  },
+  {
+   "section": "C",
+   "pid": 101020,
+   "title": "alarm",
+   "en": "Alarms",
+   "tech": "at most 9 alarms: try every order - backtracking or `next_permutation` - add up the grid distances and keep the smallest",
+   "family": "Winter tournament",
+   "year": 2016,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/369/problem/101020"
+  },
+  {
+   "section": "GC",
+   "pid": 100761,
+   "title": "string",
+   "en": "String",
+   "tech": "the `k`-th order of the letters: each first letter starts `(n - 1)!` orders, so divide to pick each letter in turn",
+   "family": "Spring tournament",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/266/problem/100761"
+  },
+  {
+   "section": "GC",
+   "pid": 100082,
+   "title": "timetable",
+   "en": "Timetable",
+   "tech": "try every set of training weekdays and count the training days between the two dates",
+   "family": "Autumn tournament",
+   "year": 2012,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/43/problem/100082"
+  },
+  {
+   "section": "GC",
+   "pid": 100972,
+   "title": "knight",
+   "en": "Knight",
+   "tech": "backtrack the knight over the 4 x 5 board, marking and unmarking squares; it is output-only, so the search runs at home",
+   "family": "Winter tournament",
+   "year": 2013,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/350/problem/100972"
+  }
+ ]
+}

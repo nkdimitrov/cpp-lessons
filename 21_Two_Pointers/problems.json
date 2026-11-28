@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. A window with no repeats",
+   "maps": "Theory: sections 2 and 3"
+  },
+  {
+   "key": "B",
+   "name": "B. Counting windows",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: keep the middle",
+   "maps": "Theory: sections 2 and 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 2 and 3",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 101225,
+   "title": "maxd",
+   "en": "Different",
+   "tech": "a window with a counting array inside: move the left end while the new value is already in the window",
+   "family": "Summer tournament",
+   "year": 2019,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/452/problem/101225"
+  },
+  {
+   "section": "B",
+   "pid": 100192,
+   "title": "binary",
+   "en": "Binary",
+   "tech": "list the places of the zeros; a piece holding `k` of them in a row may stretch left and right up to the next zeros - multiply the choices",
+   "family": "Summer tournament",
+   "year": 2018,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/86/problem/100192"
+  },
+  {
+   "section": "C",
+   "pid": 102468,
+   "title": "removal",
+   "en": "Removal",
+   "tech": "the removed numbers are a piece at the start and a piece at the end, so what stays is one window: slide it and compare its sum",
+   "family": "Autumn tournament",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/894/problem/102468"
+  },
+  {
+   "section": "GC",
+   "pid": 100745,
+   "title": "subseq",
+   "en": "Subsequence",
+   "tech": "all numbers are positive: grow the window on the right, shrink it on the left, count every window with sum `S`",
+   "family": "Spring tournament",
+   "year": 2008,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/260/problem/100745"
+  },
+  {
+   "section": "GC",
+   "pid": 100189,
+   "title": "diffseq",
+   "en": "Different values",
+   "tech": "a window with a `map` of counts inside that never holds more than `K` different values",
+   "family": "Summer tournament",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/85/problem/100189"
+  },
+  {
+   "section": "GC",
+   "pid": 102471,
+   "title": "special",
+   "en": "Special",
+   "tech": "match `s` inside `t` from the front as far as it goes, then from the back; the two fingers meet at the changed place",
+   "family": "Autumn tournament",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/895/problem/102471"
+  }
+ ]
+}

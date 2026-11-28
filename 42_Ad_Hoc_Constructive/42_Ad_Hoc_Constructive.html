@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Ad hoc problems - when no algorithm fits</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 42 · Ad hoc and constructive</div>
+<div class="grp">Theory</div>
+<a href="#small">1. Small cases first</a>
+<a href="#inv">2. What never changes</a>
+<a href="#parity">3. Odd and even</a>
+<a href="#local">4. A small rule instead of a big check</a>
+<a href="#pigeon">5. The worst case: pigeonholes</a>
+<a href="#build">6. Build it instead of searching</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. Small cases first</a>
+<a href="#gB" style="padding-left:16px">B. What never changes</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: a rule for every block</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../41_Game_Theory/41_Game_Theory.html" title="Previous: Lesson 41 &middot; Games - who wins with perfect play?">&larr;<small>Lesson 41</small></a>
+<a href="../43_Contest_Craft/43_Contest_Craft.html" title="Next: Lesson 43 &middot; Contest craft: testing, debugging and partial points">&rarr;<small>Lesson 43</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Ad hoc problems - when no algorithm fits</h1><div class="sub">Lesson 42 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="small">1. Small cases first</h2>
+<p>Some problems have no named algorithm. The answer comes from noticing something about the problem itself - an <strong>ad hoc</strong> idea. The most reliable way to notice it: solve tiny cases, by hand or with a brute force (lesson 18), and <strong>look at the table</strong>.</p>
+<p>In how many ways can a <code>2 x n</code> strip be covered with <code>1 x 2</code> dominoes? Count small cases:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>`n`</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr></thead><tbody>
+<tr><td>ways</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td></tr>
+</tbody></table></div>
+<p>Each number is the sum of the two before it - Fibonacci again. Now the reason is easy to see: the left end is either one upright domino (and <code>n - 1</code> columns are left) or two lying ones (and <code>n - 2</code> are left).</p>
+<p>Let the computer make the table: a brute force printing the answers for <code>n = 1..30</code> often shows the rule in seconds - &quot;exactly the multiples of 9&quot;, &quot;<code>n / 2</code> rounded up&quot;, &quot;powers of two&quot;.</p>
+<h2 id="inv">2. What never changes</h2>
+<p>An <strong>invariant</strong> is something a move can never change. Find one, and you know at once which ends are impossible.</p>
+<p>Example: numbers on a board; a move picks two of them and adds 1 to one and subtracts 1 from the other. The <strong>sum</strong> never changes. So from <code>1, 2, 3</code> (sum 6) you can never reach <code>2, 2, 3</code> (sum 7) - no searching needed.</p>
+<p>An invariant can also be a size that keeps its value while its sign flips. If every move replaces each <code>b[i]</code> by <code>S - b[i]</code>, then each difference <code>b[i] - b[j]</code> just changes sign. After two moves everything is back where it was - only whether the number of moves is odd or even matters.</p>
+<h2 id="parity">3. Odd and even</h2>
+<p><strong>Parity</strong> - odd or even - is the most common invariant. Colour a chessboard: a knight always jumps to the other colour. So after an odd number of jumps it stands on the other colour, after an even number on the same one.</p>
+<ul><li>If each move changes something by exactly 1, after <code>k</code> moves its parity has changed <code>k</code> times: compare <code>k % 2</code>.</li><li>A sum that each move changes by an even amount keeps its parity for ever.</li><li>Huge <code>k</code> (like <code>10^18</code>) with a pattern of period 2: only <code>k % 2</code> matters.</li></ul>
+<pre><code>// every move replaces b by S - b: two moves undo each other
+long long k, b, S;
+cin &gt;&gt; k &gt;&gt; b &gt;&gt; S;
+if (k % 2 == 0) cout &lt;&lt; b &lt;&lt; &#x27;\n&#x27;;         // as at the start
+else cout &lt;&lt; S - b &lt;&lt; &#x27;\n&#x27;;                // as after one move</code></pre>
+<h2 id="local">4. A small rule instead of a big check</h2>
+<p>Some properties of a whole array or grid are true exactly when a <strong>small local rule</strong> holds everywhere. Then you check the rule instead of every path or every piece:</p>
+<ul><li>an array is sorted exactly when every neighbour pair is in order;</li><li>in a grid where you go right or down, two paths that differ only at one corner go round a <code>2 x 2</code> block in two ways: right-then-down or down-then-right. Any path can be turned into any other by switching one corner at a time. So if the two ways round <strong>every</strong> block give the same value, <strong>all</strong> paths give the same value.</li></ul>
+<p>So write out, for the rule of your problem, what each way round one block adds. If a path&#x27;s value is simply the sum of its cells, the two ways differ only in <code>a[i][j + 1]</code> and <code>a[i + 1][j]</code> - all paths are equal exactly when those two are equal in every block. Other rules give other block conditions; work them out on paper.</p>
+<h2 id="pigeon">5. The worst case: pigeonholes</h2>
+<p>Put 5 pigeons into 4 holes and some hole gets two. This <strong>pigeonhole principle</strong> answers &quot;how many must you take to be <strong>sure</strong>&quot;-questions: imagine the unluckiest picks, then add one.</p>
+<p>Socks in 3 colours in a dark drawer: to be sure of a pair, take 4. The unluckiest first 3 are all different; the 4th must match one of them.</p>
+<p>A related trick for votes: if one value appears <strong>more than half</strong> the time, pair each vote with a different one and cancel both. The majority value always survives. One candidate and a counter do this with no array at all:</p>
+<pre><code>int cand = 0, cnt = 0;
+for (int i = 0; i &lt; n; i++) {
+    int x;
+    cin &gt;&gt; x;
+    if (cnt == 0) { cand = x; cnt = 1; }
+    else if (x == cand) cnt++;
+    else cnt--;                    // x and one cand cancel
+}
+// if some value is more than half, it is cand</code></pre>
+<h2 id="build">6. Build it instead of searching</h2>
+<p>A <strong>constructive</strong> problem asks you to produce any answer that works - a list of moves, a number, an arrangement. Searching all possibilities is hopeless; instead find a simple <strong>rule</strong> that always builds a correct answer.</p>
+<ul><li>Sort an array by swapping neighbours: bubble sort (lesson 08) <strong>is</strong> such a rule - print each swap it makes.</li><li>The smallest number with digit sum <code>S</code>: put as many 9s as possible at the end, and what is left in front.</li><li>Two arrays to make equal by moves: fix the first place, then the second, ... and never touch a fixed place again.</li></ul>
+<pre><code>// print the neighbour swaps that sort a[0..n-1]
+for (int i = 0; i &lt; n; i++)
+    for (int j = 0; j + 1 &lt; n - i; j++)
+        if (a[j] &gt; a[j + 1]) {
+            swap(a[j], a[j + 1]);
+            cout &lt;&lt; j + 1 &lt;&lt; &#x27; &#x27; &lt;&lt; j + 2 &lt;&lt; &#x27;\n&#x27;;   // places counted from 1
+        }</code></pre>
+<p>Check a construction with a small program that <strong>verifies</strong> the answer - applies the moves and tests the result. A wrong construction is found at once.</p>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>No algorithm fits</td><td>solve tiny cases, print a table, look for the rule</td></tr>
+<tr><td>Brute force as a microscope</td><td>answers for <code>n = 1..30</code>, then guess and test the formula</td></tr>
+<tr><td>Invariant</td><td>something no move can change; different value = impossible</td></tr>
+<tr><td>Sum invariant</td><td>moves that add to one and subtract from another keep the sum</td></tr>
+<tr><td>Parity</td><td>a move that changes by 1 flips odd/even: compare <code>k % 2</code></td></tr>
+<tr><td>Moves that undo each other</td><td>only <code>k % 2</code> matters</td></tr>
+<tr><td>Whole-grid property</td><td>look for a rule on every <code>2 x 2</code> block or neighbour pair</td></tr>
+<tr><td>To be sure</td><td>pigeonhole: the unluckiest picks, plus one</td></tr>
+<tr><td>Majority with no memory</td><td>a candidate and a counter that cancel pairs</td></tr>
+<tr><td>Constructive</td><td>a simple rule that always works, plus a checker</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Guessing a pattern too early.</b><span class="tech">Five values fit many rules. Print thirty, and test the formula against the brute force.</span></td></tr>
+<tr><td><b>Proving nothing at all.</b><span class="tech">A short reason - an invariant, a parity - turns a guess into a certainty. Look for one.</span></td></tr>
+<tr><td><b>Forgetting the edge cases of a formula.</b><span class="tech"><code>n = 0</code>, <code>n = 1</code>, the smallest and the largest input often break a pattern.</span></td></tr>
+<tr><td><b>Searching where a construction is needed.</b><span class="tech">If the answer is &quot;any valid list of moves&quot;, trying all lists is hopeless. Find a rule.</span></td></tr>
+<tr><td><b>Not checking the construction.</b><span class="tech">Write a checker that applies your moves and tests the result.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Brute force on tiny cases</td><td>anything - it only runs at home</td></tr>
+<tr><td>A formula found from the table</td><td>usually O(1)</td></tr>
+<tr><td>Checking a local rule on an <code>n x m</code> grid</td><td>O(n * m)</td></tr>
+<tr><td>Majority vote</td><td>O(n) time, O(1) memory</td></tr>
+<tr><td>Bubble-sort construction</td><td>O(n^2) swaps at most</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Small cases first</h3><p class="maps">Theory: section 1</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100616"></td><td><a href="https://arena.olimpiici.com/#/catalog/231/problem/100616" target="_blank" rel="noopener">nine</a><br><span class="tech">Nine</span></td><td class="tech">print the answers for small numbers to find which ones work, then count those in the window with a formula</td><td class="src">National round 2013</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. What never changes</h3><p class="maps">Theory: sections 2 and 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100132"></td><td><a href="https://arena.olimpiici.com/#/catalog/62/problem/100132" target="_blank" rel="noopener">balls</a><br><span class="tech">Balls</span></td><td class="tech">each step only flips the sign of the differences, so only whether <code>K</code> is odd or even matters</td><td class="src">Autumn tournament 2015</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: a rule for every block</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100637"></td><td><a href="https://arena.olimpiici.com/#/catalog/236/problem/100637" target="_blank" rel="noopener">table</a><br><span class="tech">Table</span></td><td class="tech">all paths are equal exactly when a rule holds in every <code>2 x 2</code> block - check the blocks, not the paths</td><td class="src">National round 2014</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 2, 5 and 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100128"></td><td><a href="https://arena.olimpiici.com/#/catalog/61/problem/100128" target="_blank" rel="noopener">swap</a><br><span class="tech">Swap</span></td><td class="tech">build the swaps bubble-sort style, skipping elements that are already in place</td><td class="src">Autumn tournament 2015</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="101228"></td><td><a href="https://arena.olimpiici.com/#/catalog/451/problem/101228" target="_blank" rel="noopener">rating</a><br><span class="tech">Rating</span></td><td class="tech">a candidate and a counter: different votes cancel in pairs, and the majority survives - no array needed</td><td class="src">Summer tournament 2019</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="101130"></td><td><a href="https://arena.olimpiici.com/#/catalog/406/problem/101130" target="_blank" rel="noopener">missing</a><br><span class="tech">Missing</span></td><td class="tech">the differences of the sums and of the sums of squares pin down both missing numbers, with no array</td><td class="src">National round 2019</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 42 · C++17 ad hoc and constructive problems. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="42_Ad_Hoc_Constructive";var LEGACY_KEY=null;</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

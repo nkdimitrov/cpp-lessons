@@ -240,6 +240,19 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
   (`maxbin` 01, `rabbits` and `seg` 04, `leaders`, `skip` and `third` 05,
   `board` 07, `stones` 08). Part I lessons must not depend on 09, 10 or 12;
   lesson 11 explains the `pair` it uses for map walks on the spot.
+- **Exception: lessons 18–43 (the rest of Part II)** follow the 09/10/12 shape:
+  3 Group D problems (A, B, C in theory order) and 3 Group C challenges. No
+  unused Group D problem is 1★, so A and B open on 2★ where the topic has one,
+  otherwise 3★. Where the catalogue has no Group D problems on the topic, the
+  easiest Group C ones take their place (32, 34, 35, 36, 38 have
+  `"group": "C"`; 37 and 41 mix the two), and the Group C set is dropped or
+  shortened when nothing else is left (33 and 39 have one). Where nothing at
+  3★ or below fits, the C challenge is the catalogue's easiest 4★ on the topic
+  (`alarm` 28, `wow` 33, `dynasty` 36, `gcd3` 37, `songs` 38, `palin` 39,
+  `tangerine` 41; `stena` is 33's Group C problem); the syllabus `note` says
+  so. `game` (Spring 2010) is shared by 36 and 41. 33–35 teach what Part III
+  does not (one-way arrows and topological order, recursive flood fill, Floyd,
+  routes and states); 35 builds on 45 and 46.
 - **Exception: Part III (lessons 44–47, graph traversal)** carries 3 sample
   problems per lesson, the easiest the catalogue holds for the topic: Group D
   where it has them, otherwise Group C (Dijkstra exists only in Group C, so 46

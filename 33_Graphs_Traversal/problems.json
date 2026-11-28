@@ -1,0 +1,72 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Degrees and chains",
+   "maps": "Theory: sections 1 and 3"
+  },
+  {
+   "key": "B",
+   "name": "B. Cycles of a permutation",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: one arrow out of each vertex",
+   "maps": "Theory: sections 3 and 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenge",
+   "maps": "Theory: section 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100824,
+   "title": "travel",
+   "en": "Travel",
+   "tech": "the degrees show which card is missing; then follow the arrows from city 0 to city `K`",
+   "family": "Spring tournament",
+   "year": 2013,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/291/problem/100824"
+  },
+  {
+   "section": "B",
+   "pid": 101383,
+   "title": "swaps",
+   "en": "Swaps",
+   "tech": "follow `i -> p[i]` to count the cycles; the fewest swaps is `n` minus the number of cycles",
+   "family": "Regional round",
+   "year": 2021,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/561/problem/101383"
+  },
+  {
+   "section": "C",
+   "pid": 100418,
+   "title": "wow",
+   "en": "Wow",
+   "tech": "every vertex has one arrow out: find the vertices on cycles, those that lead into a cycle, and the rest",
+   "family": "Regional round",
+   "year": 2013,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/176/problem/100418"
+  },
+  {
+   "section": "GC",
+   "pid": 101573,
+   "title": "stena",
+   "en": "Wall",
+   "tech": "\"lies on\" arrows never form a cycle: in topological order, the height is the longest chain plus one",
+   "family": "Municipal round",
+   "year": 2021,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/626/problem/101573"
+  }
+ ]
+}

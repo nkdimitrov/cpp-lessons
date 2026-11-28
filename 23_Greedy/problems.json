@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. The largest and the smallest number",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "B",
+   "name": "B. The biggest factors first",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: sort, then pair",
+   "maps": "Theory: sections 2 and 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 1, 3 and 4",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100542,
+   "title": "machine",
+   "en": "Machine",
+   "tech": "take the digits out and sort them both ways for the largest and the smallest number, then wrap the year round its cycle",
+   "family": "National round",
+   "year": 2010,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/216/problem/100542"
+  },
+  {
+   "section": "B",
+   "pid": 102469,
+   "title": "agent",
+   "en": "Agent",
+   "tech": "divide `K` by 9, then 8, ..., down to 2 while it goes, and print the digits from the smallest",
+   "family": "Autumn tournament",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/894/problem/102469"
+  },
+  {
+   "section": "C",
+   "pid": 101226,
+   "title": "frame",
+   "en": "Frame",
+   "tech": "sort the lengths, make pairs of equal sticks, then join neighbouring pairs whose ratio stays within two",
+   "family": "Summer tournament",
+   "year": 2019,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/452/problem/101226"
+  },
+  {
+   "section": "GC",
+   "pid": 101636,
+   "title": "maxnum",
+   "en": "Largest number",
+   "tech": "a 1 costs two segments, so use as many 1s as possible - with a 7 in front when one segment is left over",
+   "family": "Municipal round",
+   "year": 2022,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/651/problem/101636"
+  },
+  {
+   "section": "GC",
+   "pid": 102491,
+   "title": "cowboys",
+   "en": "Cowboys",
+   "tech": "buying costs 2 and selling 1: work out the cheapest way to make the three counts equal",
+   "family": "Municipal round",
+   "year": 2026,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/900/problem/102491"
+  },
+  {
+   "section": "GC",
+   "pid": 102338,
+   "title": "jumps",
+   "en": "Jumps",
+   "tech": "walk forward keeping the farthest place you can reach, and stretch it with every place inside it",
+   "family": "National round",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/868/problem/102338"
+  }
+ ]
+}
