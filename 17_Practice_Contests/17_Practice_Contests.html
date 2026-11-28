@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>C++17 Practice contests - eleven rounds of three</title>
+<title>C++17 Practice contests - two rounds of three</title>
 <style>
 :root{
   --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
@@ -137,18 +137,9 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pitfalls">8. Pitfalls</a>
 <a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 36 problems</a>
+<a href="#problems">10. 9 problems</a>
 <a href="#gA" style="padding-left:16px">A. Round 1 - warm-up</a>
 <a href="#gB" style="padding-left:16px">B. Round 2</a>
-<a href="#gC" style="padding-left:16px">C. Round 3</a>
-<a href="#gD" style="padding-left:16px">D. Round 4</a>
-<a href="#gE" style="padding-left:16px">E. Round 5</a>
-<a href="#gF" style="padding-left:16px">F. Round 6</a>
-<a href="#gG" style="padding-left:16px">G. Round 7</a>
-<a href="#gH" style="padding-left:16px">H. Round 8</a>
-<a href="#gI" style="padding-left:16px">I. Round 9 - harder</a>
-<a href="#gJ" style="padding-left:16px">J. Round 10 - harder</a>
-<a href="#gK" style="padding-left:16px">K. Round 11 - the hardest</a>
 <a href="#gGC" style="padding-left:16px">Group C challenges</a>
 <div class="pager">
 <a href="../16_Complexity_And_Limits/16_Complexity_And_Limits.html" title="Previous: Lesson 16 &middot; Time and memory limits">&larr;<small>Lesson 16</small></a>
@@ -156,9 +147,9 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 </div>
 </nav>
 <main>
-<header class="top"><h1>C++17 Practice contests - eleven rounds of three</h1><div class="sub">Lesson 17 | Contest habits, cheat sheet and 33 practice problems in 11 rounds from arena.olimpiici.com (Group D), plus 3 Group C challenges</div></header>
+<header class="top"><h1>C++17 Practice contests - two rounds of three</h1><div class="sub">Lesson 17 | Contest habits, cheat sheet and 6 practice problems in 2 rounds from arena.olimpiici.com (Group D), plus 3 Group C challenges</div></header>
 <h2 id="home">1. A contest at home</h2>
-<p>In a Group D olympiad round you get three problems and a few hours. The eleven rounds at the end of this lesson are built the same way: three problems that no earlier lesson used - an easier one, a middle one and a harder one.</p>
+<p>In a Group D olympiad round you get three problems and a few hours. The two rounds at the end of this lesson are built the same way: three problems that no earlier lesson used - an easier one, a middle one and a harder one.</p>
 <p>Every problem can be solved with the Part I lessons before this one. You will not be told which lesson. Finding that out is the skill this lesson trains.</p>
 <ul><li>Pick the next round. Set a timer - three hours is a good start.</li><li>Open all three statements on the Arena before you write any code.</li><li>Send your solutions to the Arena and let the judge score them.</li><li>Cover the <strong>Technique</strong> column. It is a hint, and a real round has no hints.</li><li>Stop when the timer rings, even if you are close. Then go to section 6.</li></ul>
 <p>Start every problem from the same skeleton, so that you never forget the fast-input lines from lesson 01:</p>
@@ -174,7 +165,7 @@ int main() {
 
     return 0;
 }</code></pre>
-<div class="note">Rounds 1–8 are warm-ups: two easy problems and a medium one. Rounds 9–11 are harder: every problem is medium or hard. Each round is a little harder than the one before, so do them in order. After round 11 come three Group C challenges: the easiest Group C problems that still need only Part I.</div>
+<div class="note">Both rounds are warm-ups: two easy problems and a medium one. Do round 1 first. After round 2 come three Group C challenges: the easiest Group C problems that still need only Part I.</div>
 <h2 id="order">2. Read all three, then choose</h2>
 <p>Do not start with problem 1 just because it comes first. Read all three statements. For each one ask: do I know how to solve it, and how long will it take to write?</p>
 <ul><li>Start with the problem you are surest about. Points in the bank calm you down.</li><li>Next, the one where you have an idea - even a slow one.</li><li>Leave the one you do not understand for last.</li></ul>
@@ -242,7 +233,7 @@ int main() {
 <tr><td>divisors of <code>n</code> up to the square root (lesson 16)</td><td>O(sqrt n)</td></tr>
 <tr><td>big numbers: add, or multiply by a small number (lesson 14)</td><td>O(number of digits)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 36 problems: 33 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 9 problems: 6 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Round 1 - warm-up</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 03, 06 and 15</p>
@@ -256,60 +247,6 @@ int main() {
 <tr><td><input type="checkbox" data-pid="100239"></td><td><a href="https://arena.olimpiici.com/#/catalog/104/problem/100239" target="_blank" rel="noopener">div</a><br><span class="tech">Divisibility</span></td><td class="tech">the number is a string: the last digit decides 2 and 5, the digit sum decides 3</td><td class="src">Municipal round 2011</td><td class="dif">★★☆☆☆</td></tr>
 <tr><td><input type="checkbox" data-pid="100210"></td><td><a href="https://arena.olimpiici.com/#/catalog/92/problem/100210" target="_blank" rel="noopener">princess</a><br><span class="tech">The princess</span></td><td class="tech"><code>a(a+1)/2</code> flowers in all; try the shares one by one</td><td class="src">Municipal round 2009</td><td class="dif">★★☆☆☆</td></tr>
 <tr><td><input type="checkbox" data-pid="100343"></td><td><a href="https://arena.olimpiici.com/#/catalog/146/problem/100343" target="_blank" rel="noopener">bact</a><br><span class="tech">Bacteria</span></td><td class="tech"><code>K</code> goes up to 10^18, but the count soon stops changing: simulate until it does</td><td class="src">Municipal round 2018</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gC">C. Round 3</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 04 and 16</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="100299"></td><td><a href="https://arena.olimpiici.com/#/catalog/128/problem/100299" target="_blank" rel="noopener">mobile</a><br><span class="tech">Mobile</span></td><td class="tech">days since 1 January 2015 from an array of month lengths, then <code>% 7</code></td><td class="src">Municipal round 2015</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100223"></td><td><a href="https://arena.olimpiici.com/#/catalog/98/problem/100223" target="_blank" rel="noopener">deliteli</a><br><span class="tech">Divisors</span></td><td class="tech">count the divisors of each number, stopping at the square root</td><td class="src">Municipal round 2010</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100195"></td><td><a href="https://arena.olimpiici.com/#/catalog/86/problem/100195" target="_blank" rel="noopener">grump</a><br><span class="tech">Grump</span></td><td class="tech">play the board game move by move: an array for the squares, a counter for skipped turns</td><td class="src">Summer tournament 2018</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gD">D. Round 4</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 03, 04 and 15</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="100419"></td><td><a href="https://arena.olimpiici.com/#/catalog/176/problem/100419" target="_blank" rel="noopener">painting</a><br><span class="tech">Painting</span></td><td class="tech">corners, edges, faces and the inside of the cube: one formula for each</td><td class="src">Regional round 2013</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100929"></td><td><a href="https://arena.olimpiici.com/#/catalog/333/problem/100929" target="_blank" rel="noopener">treasure</a><br><span class="tech">Treasure</span></td><td class="tech"><code>k * a</code> is divisible by <code>b</code> once every <code>b / gcd(a, b)</code> days</td><td class="src">Winter tournament 2010</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="102488"></td><td><a href="https://arena.olimpiici.com/#/catalog/901/problem/102488" target="_blank" rel="noopener">mermaid</a><br><span class="tech">Mermaid</span></td><td class="tech">look at the neighbours of every <code>&#x27;*&#x27;</code> first; otherwise simulate the swim along the string</td><td class="src">Municipal round 2026</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gE">E. Round 5</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 05 and 16</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="102109"></td><td><a href="https://arena.olimpiici.com/#/catalog/799/problem/102109" target="_blank" rel="noopener">rectcut</a><br><span class="tech">Cutting a rectangle</span></td><td class="tech">each cut moves one border: keep the four borders, then multiply in <code>long long</code></td><td class="src">Regional round 2024</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100328"></td><td><a href="https://arena.olimpiici.com/#/catalog/140/problem/100328" target="_blank" rel="noopener">number</a><br><span class="tech">Number</span></td><td class="tech">numbers of the form <code>y(y+1)</code>: count the <code>y</code> that land in <code>[M, N]</code>, in <code>long long</code></td><td class="src">Municipal round 2017</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101045"></td><td><a href="https://arena.olimpiici.com/#/catalog/382/problem/101045" target="_blank" rel="noopener">odd</a><br><span class="tech">Odd digits</span></td><td class="tech">five odd digits count like base 5: take the digits of <code>n</code> in base 5, then turn 0..4 into 1, 3, 5, 7, 9</td><td class="src">Municipal round 2019</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gF">F. Round 6</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 03, 04 and 16</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="100915"></td><td><a href="https://arena.olimpiici.com/#/catalog/327/problem/100915" target="_blank" rel="noopener">shisho</a><br><span class="tech">Shisho</span></td><td class="tech">reverse each four-digit number with <code>/</code> and <code>%</code>, then test it for a prime up to the square root</td><td class="src">Winter tournament 2009</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100563"></td><td><a href="https://arena.olimpiici.com/#/catalog/221/problem/100563" target="_blank" rel="noopener">word</a><br><span class="tech">Words</span></td><td class="tech">turn <code>&#x27;*&#x27;</code> into spaces, drop the punctuation, then check each word against the rules</td><td class="src">National round 2011</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101094"></td><td><a href="https://arena.olimpiici.com/#/catalog/401/problem/101094" target="_blank" rel="noopener">grip</a><br><span class="tech">Flu</span></td><td class="tech">step through the calendar day by day, counting only the weekdays</td><td class="src">Regional round 2019</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gG">G. Round 7</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 06, 07 and 15</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="100588"></td><td><a href="https://arena.olimpiici.com/#/catalog/226/problem/100588" target="_blank" rel="noopener">sum</a><br><span class="tech">Sum</span></td><td class="tech">the multiples of <code>lcm(P, Q)</code> in <code>[A, B]</code>: count them, then add them with the <code>n(n+1)/2</code> idea, in <code>long long</code></td><td class="src">National round 2012</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100194"></td><td><a href="https://arena.olimpiici.com/#/catalog/86/problem/100194" target="_blank" rel="noopener">triplet</a><br><span class="tech">Triplets</span></td><td class="tech">counting as you go: <code>cnt[26]</code> for the letters before and after each middle letter, then multiply</td><td class="src">Summer tournament 2018</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101760"></td><td><a href="https://arena.olimpiici.com/#/catalog/691/problem/101760" target="_blank" rel="noopener">pyramid</a><br><span class="tech">Pyramid</span></td><td class="tech">fill the layers in spiral order with <code>dr</code> / <code>dc</code>, then print level by level</td><td class="src">Summer tournament 2021</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gH">H. Round 8</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 04, 06 and 07</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="102635"></td><td><a href="https://arena.olimpiici.com/#/catalog/934/problem/102635" target="_blank" rel="noopener">segments</a><br><span class="tech">Segments</span></td><td class="tech">do not list the pieces: <code>a[i]</code> lies inside <code>i * (n - i + 1)</code> of them, in <code>long long</code></td><td class="src">National round 2026</td><td class="dif">★★☆☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101639"></td><td><a href="https://arena.olimpiici.com/#/catalog/652/problem/101639" target="_blank" rel="noopener">equation</a><br><span class="tech">The equation</span></td><td class="tech">mark every <code>x*a + y*b</code> up to <code>L</code> in a <code>seen[]</code> array, then count the unmarked values</td><td class="src">Municipal round 2022</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100725"></td><td><a href="https://arena.olimpiici.com/#/catalog/255/problem/100725" target="_blank" rel="noopener">trimino</a><br><span class="tech">Triominoes</span></td><td class="tech">for each piece number collect its cells; check there are three and that they touch</td><td class="src">National round 2018</td><td class="dif">★★★☆☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gI">I. Round 9 - harder</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 03, 07 and 16</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="101036"></td><td><a href="https://arena.olimpiici.com/#/catalog/375/problem/101036" target="_blank" rel="noopener">div3</a><br><span class="tech">Divisible by 3</span></td><td class="tech">digit sum <code>% 3</code>: raise the leftmost digit that can fix it</td><td class="src">Winter tournament 2017</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100160"></td><td><a href="https://arena.olimpiici.com/#/catalog/74/problem/100160" target="_blank" rel="noopener">hidepencil</a><br><span class="tech">Hide the pencil</span></td><td class="tech">for every cell look along the four directions for the tallest neighbour</td><td class="src">Autumn tournament 2017</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101690"></td><td><a href="https://arena.olimpiici.com/#/catalog/670/problem/101690" target="_blank" rel="noopener">parts</a><br><span class="tech">Parts</span></td><td class="tech"><code>K</code> different parts need at least <code>K(K+1)/2</code>; try the divisors of <code>N</code> up to the square root</td><td class="src">Regional round 2022</td><td class="dif">★★★★☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gJ">J. Round 10 - harder</h3><p class="maps">Theory: sections 1–6 · tools from lessons 06, 07 and 14</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="102110"></td><td><a href="https://arena.olimpiici.com/#/catalog/799/problem/102110" target="_blank" rel="noopener">number</a><br><span class="tech">The number</span></td><td class="tech">100 digits in base <code>b</code>: multiply the big number by <code>b</code>, add the next digit, repeat</td><td class="src">Regional round 2024</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="102615"></td><td><a href="https://arena.olimpiici.com/#/catalog/929/problem/102615" target="_blank" rel="noopener">period</a><br><span class="tech">Period</span></td><td class="tech">long division of <code>1 / n</code>; remember where each remainder first appeared to find the repeating part</td><td class="src">Regional round 2026</td><td class="dif">★★★★☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101110"></td><td><a href="https://arena.olimpiici.com/#/catalog/407/problem/101110" target="_blank" rel="noopener">rocks</a><br><span class="tech">Rocks</span></td><td class="tech">drop the stones one at a time on the grid and apply the sliding rules</td><td class="src">National round 2019</td><td class="dif">★★★★☆</td></tr>
-</tbody></table></div></div>
-<div class="pgroup"><h3 id="gK">K. Round 11 - the hardest</h3><p class="maps">Theory: sections 1–6 · tools from lessons 03, 07, 14 and 15</p>
-<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="100810"></td><td><a href="https://arena.olimpiici.com/#/catalog/285/problem/100810" target="_blank" rel="noopener">robo</a><br><span class="tech">Robot</span></td><td class="tech">follow the commands keeping position and direction, then build the shortest command list to the same state</td><td class="src">Spring tournament 2012</td><td class="dif">★★★☆☆</td></tr>
-<tr><td><input type="checkbox" data-pid="101035"></td><td><a href="https://arena.olimpiici.com/#/catalog/375/problem/101035" target="_blank" rel="noopener">like</a><br><span class="tech">Likeness</span></td><td class="tech">try every shift of one word against the other, count matching letters, reduce with <code>gcd</code></td><td class="src">Winter tournament 2017</td><td class="dif">★★★★☆</td></tr>
-<tr><td><input type="checkbox" data-pid="100779"></td><td><a href="https://arena.olimpiici.com/#/catalog/273/problem/100779" target="_blank" rel="noopener">equ</a><br><span class="tech">Equality</span></td><td class="tech">for each base 2..10, add or multiply the long numbers digit by digit and compare with <code>C</code></td><td class="src">Spring tournament 2010</td><td class="dif">★★★★☆</td></tr>
 </tbody></table></div></div>
 <div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 03 and 07</p>
 <div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>

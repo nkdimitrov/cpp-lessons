@@ -1,0 +1,55 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Pieces of a grid",
+   "maps": "Theory: sections 1 and 2"
+  },
+  {
+   "key": "B",
+   "name": "B. What is inside a piece",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: the cycles of a permutation",
+   "maps": "Theory: sections 3 and 5"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100465,
+   "title": "grid",
+   "en": "Grid",
+   "tech": "a `dfs(r, c)` from every white cell not yet marked; each start is one more piece",
+   "family": "Regional round",
+   "year": 2016,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/194/problem/100465"
+  },
+  {
+   "section": "B",
+   "pid": 102180,
+   "title": "community",
+   "en": "Community",
+   "tech": "one `dfs` per piece counts its people and its friendships; a piece is stable when the friendships are `size * (size - 1) / 2`",
+   "family": "Summer tournament",
+   "year": 2024,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/817/problem/102180"
+  },
+  {
+   "section": "C",
+   "pid": 101383,
+   "title": "swaps",
+   "en": "Swaps",
+   "tech": "join `i` with `p[i]`: every piece is one cycle, so count the pieces; the fewest swaps is `n` minus that number",
+   "family": "Regional round",
+   "year": 2021,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/561/problem/101383"
+  }
+ ]
+}

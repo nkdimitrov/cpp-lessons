@@ -100,7 +100,7 @@ for (int i = 1; i <= n; i++) {
 # ---------------------------------------------------------------- 5
 ("when", "5. Union-find or DFS?", [
  ("table", ["Situation", "Use"], [
-   ["the whole graph is given, then you count its pieces once", "DFS (lesson 33) or union-find"],
+   ["the whole graph is given, then you count its pieces once", "DFS (lesson 48) or union-find"],
    ["joins and questions are mixed, one after another", "union-find"],
    ["you need distances or the route", "BFS (lesson 45) - union-find knows only \"same group\""],
    ["things must be split apart again", "neither directly - union-find can only join"],

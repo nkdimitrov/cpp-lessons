@@ -26,7 +26,7 @@ The C++17 you actually type in a contest, at the level of a 5th or 6th grader. E
 | 14 | Big integers - arithmetic beyond long long | **written** | 10 assigned | `Big numbers · Group D · level 2-5` |
 | 15 | Recursion | **written** | 10 assigned | `Recursion · Group D · level 2-4` |
 | 16 | Time and memory limits | **written** | 10 assigned | `Memory optimization · Group D · level 3-5` |
-| 17 | Practice contests - eleven rounds of three | **written** | 36 assigned | `Group D · level 2-4` |
+| 17 | Practice contests - two rounds of three | **written** | 9 assigned | `Group D · level 2-4` |
 
 ### 01. Setup, I/O and the contest toolkit
 
@@ -177,9 +177,9 @@ Counting steps and bytes before you write a line, and the shortcuts that make a 
 - bytes per value and the memory limit
 - a checklist before coding
 
-### 17. Practice contests - eleven rounds of three
+### 17. Practice contests - two rounds of three
 
-All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones, then 3 Group C challenges.
+All of Part I at once: 6 new Group D problems in two rounds of three, like a real olympiad, then 3 Group C challenges.
 
 - a contest at home: three problems and a timer
 - reading all three, then choosing an order
@@ -209,18 +209,9 @@ Three more data structures, then one algorithm or technique per lesson. Each les
 | 27 | Combinatorics - counting without listing | **written** | 6 assigned | `Combinatorics · Group D · level 2-3` |
 | 28 | Backtracking - choose, try, undo | **written** | 6 assigned | `Brute force · Recursion · Group D · level 3-4` |
 | 29 | Bitmasks - a set in one number | **written** | 6 assigned | `Bitmask · Group D · level 2-3` |
-| 30 | Dynamic programming I: one dimension | **written** | 6 assigned | `Dynamic programming · Group D · level 2-3` |
-| 31 | Dynamic programming II: tables with two indices | **written** | 6 assigned | `Dynamic programming · 2D arrays · Group D · level 2-3` |
-| 32 | Dynamic programming III: choosing what to remember | **written** | 6 assigned | `Dynamic programming · Group C · level 3` |
-| 33 | Graphs with one-way arrows | **written** | 4 assigned | `Graph traversal · Group D · level 3-4` |
-| 34 | Flood fill and regions of a grid | **written** | 3 assigned | `Flood fill · Group C · level 2-3` |
-| 35 | Shortest paths II: every pair, the route, and states | **written** | 6 assigned | `Graph traversal · Queues · Group C · level 2-3` |
-| 36 | Trees | **written** | 3 assigned | `Trees · Group C · level 3-4` |
-| 37 | Union-find - which group is it in? | **written** | 3 assigned | `Data structures / Graph traversal · level 2-4` |
 | 38 | Range questions: sparse tables and the Fenwick tree | **written** | 3 assigned | `Data structures · Prefix sums · Group C · level 3-4` |
 | 39 | Searching in text: occurrences, rotations and fingerprints | **written** | 4 assigned | `String processing · Group D · level 2-4` |
 | 40 | Geometry in whole numbers | **written** | 6 assigned | `Geometry · level 2-3` |
-| 41 | Games - who wins with perfect play? | **written** | 3 assigned | `Game theory · level 3-4` |
 | 42 | Ad hoc and constructive problems | **written** | 6 assigned | `Ad hoc / Constructive · Group D · level 2-3` |
 | 43 | Contest craft: testing, debugging and partial points | **written** | 6 assigned | `level 2-3 · National` |
 
@@ -381,88 +372,6 @@ Bits and their operators, every subset with one loop, seven-segment masks, XOR a
 - XOR: pairs cancel
 - bitset: a long row of yes/no in little memory
 
-### 30. Dynamic programming I: one dimension
-
-Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.
-
-- from remembering to a table: the stairs
-- the recipe: meaning, rule, start
-- the cheapest way along a row, and printing it
-- the best piece (maximum sum)
-- coins: the fewest, and how many ways
-
-### 31. Dynamic programming II: tables with two indices
-
-Paths in grids, steps and places, two strings, and which sums can be made.
-
-- counting paths in a grid
-- the best path, and the order of filling
-- steps and places: dp[t][i][j]
-- two strings: the longest common subsequence
-- which sums can be made: going down for each item once
-
-### 32. Dynamic programming III: choosing what to remember
-
-Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.
-
-- dp[i][0/1]: remember one more thing
-- counting numbers by their digits: dp[len][sum]
-- the last digit and the direction in the state
-- pieces of a string: dp[l][r]
-- choosing the state, and counting the cells
-
-### 33. Graphs with one-way arrows
-
-Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.
-
-- arrows: g[a].push_back(b), in- and out-degrees
-- a table adj[a][b] for small graphs
-- one arrow out of each vertex: cycles of a permutation
-- everything reachable: DFS with vis[]
-- who goes first: topological order with a queue
-
-### 34. Flood fill and regions of a grid
-
-Recursive flood fill: one region, counting regions and sizes, eight neighbours, borders, and deep recursion.
-
-- the grid as a map: four neighbours and inside()
-- filling one region with recursion
-- counting regions and their sizes
-- eight neighbours
-- borders, minesweeper, enclosed regions
-- your own stack when recursion goes too deep
-
-### 35. Shortest paths II: every pair, the route, and states
-
-After lessons 45 and 46: one run for many questions, Floyd, rebuilding the route, counting routes, and BFS on states.
-
-- which tool for which roads
-- one run, many questions
-- every pair at once: Floyd
-- rebuilding the route with from[]
-- counting the shortest routes
-- states: a place plus something more
-
-### 36. Trees
-
-Graphs with no cycles: roots and parents, the visiting order, values from the leaves up, and common ancestors.
-
-- n - 1 edges, one path between any two
-- a root, parents and children; names with a map
-- DFS from the root and the visiting order
-- from the leaves up: sizes and complete binary trees
-- the deepest vertex and the common ancestor by climbing
-
-### 37. Union-find - which group is it in?
-
-Groups that join: find with path compression, join by size, counting groups, and joining through something shared.
-
-- the parent array and the leader
-- find with path compression, and join
-- sizes and the number of groups
-- joining through a shared prime, a permutation or a grid
-- union-find or DFS? the cheapest network
-
 ### 38. Range questions: sparse tables and the Fenwick tree
 
 When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.
@@ -495,17 +404,6 @@ Points, rectangles along the axes, triangles and the cross product, left or righ
 - doubled midpoints, parallelograms and mirrors
 - angles round a circle
 
-### 41. Games - who wins with perfect play?
-
-Winning and losing positions, a W/L table, patterns, max and min, and simulating an obvious best move.
-
-- perfect play, and no luck
-- W and L positions
-- a W/L table by DP; different moves per player
-- looking for a pattern
-- the best score: minimax
-- simulating when the best move is clear
-
 ### 42. Ad hoc and constructive problems
 
 When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.
@@ -528,16 +426,22 @@ The part that is not the algorithm: partial points, a slow solution, stress test
 - finding the bug: shrink, print, assert
 - using the time
 
-## Part III - Graph traversal: greedy walks, BFS and Dijkstra
+## Part III - Graphs: DFS, BFS, shortest paths, trees and union-find
 
-Moving around a graph, from the first walk to the cheapest route. Each lesson ends with the 3 easiest problems the catalogue holds for its topic.
+Moving around a graph, from the first walk to the cheapest route, then trees and groups that join. Each lesson ends with 3 problems, the easiest the catalogue holds for its topic; some add Group C challenges.
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
 | 44 | Graphs and greedy walks | **written** | 3 assigned | `Graph traversal / Greedy · Group D · level 1-3` |
+| 48 | Depth-first search - go deep, then come back | **written** | 3 assigned | `Graph traversal · Group D · level 2-3` |
+| 34 | Flood fill and regions of a grid | **written** | 3 assigned | `Flood fill · Group C · level 2-3` |
 | 45 | Breadth-first search - the fewest steps | **written** | 3 assigned | `Graph traversal · Queues · Group D · level 1-3` |
+| 33 | Graphs with one-way arrows | **written** | 4 assigned | `Graph traversal · Group D · level 3-4` |
 | 46 | Dijkstra's algorithm - the cheapest route | **written** | 3 assigned | `Shortest path · level 1-3` |
 | 47 | Dijkstra on one-way roads | **written** | 3 assigned | `Shortest path · level 1-3` |
+| 35 | Shortest paths II: every pair, the route, and states | **written** | 6 assigned | `Graph traversal · Queues · Group C · level 2-3` |
+| 36 | Trees | **written** | 3 assigned | `Trees · Group C · level 3-4` |
+| 37 | Union-find - which group is it in? | **written** | 3 assigned | `Data structures / Graph traversal · level 2-4` |
 
 ### 44. Graphs and greedy walks
 
@@ -550,6 +454,28 @@ What a graph is, how to store it, visiting everything you can reach, and walking
 - two colours, and the better side of each piece
 - when greedy is wrong
 
+### 48. Depth-first search - go deep, then come back
+
+The walk behind every graph lesson: how DFS goes deep and comes back, a grid as a graph, what is inside a piece, finding a way and finding a cycle.
+
+- going deep and coming back: the pile of calls
+- a grid is a graph too: dfs(r, c)
+- the size and the edges of each piece
+- is there a way? par[] and the route back
+- finding a cycle: edges against vertices, and the parent
+- a permutation: every piece is one cycle
+
+### 34. Flood fill and regions of a grid
+
+Recursive flood fill: one region, counting regions and sizes, eight neighbours, borders, and deep recursion.
+
+- the grid as a map: four neighbours and inside()
+- filling one region with recursion
+- counting regions and their sizes
+- eight neighbours
+- borders, minesweeper, enclosed regions
+- your own stack when recursion goes too deep
+
 ### 45. Breadth-first search - the fewest steps
 
 Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.
@@ -560,6 +486,16 @@ Spreading out in rings with a queue: distances when every step costs one, the pi
 - BFS on a grid with dr / dc
 - many starts at once
 - two BFS runs: a race against the flood
+
+### 33. Graphs with one-way arrows
+
+Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.
+
+- arrows: g[a].push_back(b), in- and out-degrees
+- a table adj[a][b] for small graphs
+- one arrow out of each vertex: cycles of a permutation
+- everything reachable: DFS with vis[]
+- who goes first: topological order with a queue
 
 ### 46. Dijkstra's algorithm - the cheapest route
 
@@ -582,3 +518,86 @@ Directed graphs: arrows instead of lines, prices that depend on the direction, t
 - everyone to one place: reverse the arrows
 - there and back: two runs
 - arrows that only go forward: a plain loop
+
+### 35. Shortest paths II: every pair, the route, and states
+
+After lessons 45 and 46: one run for many questions, Floyd, rebuilding the route, counting routes, and BFS on states.
+
+- which tool for which roads
+- one run, many questions
+- every pair at once: Floyd
+- rebuilding the route with from[]
+- counting the shortest routes
+- states: a place plus something more
+
+### 36. Trees
+
+Graphs with no cycles: roots and parents, the visiting order, values from the leaves up, and common ancestors.
+
+- n - 1 edges, one path between any two
+- a root, parents and children; names with a map
+- DFS from the root and the visiting order
+- from the leaves up: sizes and complete binary trees
+- the deepest vertex and the common ancestor by climbing
+
+### 37. Union-find - which group is it in?
+
+Groups that join: find with path compression, join by size, counting groups, and joining through something shared.
+
+- the parent array and the leader
+- find with path compression, and join
+- sizes and the number of groups
+- joining through a shared prime, a permutation or a grid
+- union-find or DFS? the cheapest network
+
+## Part IV - Dynamic programming
+
+Build the answer from the answers to smaller questions: one index, two indices, choosing what to remember, and games won or lost by a table. Each lesson ends with 3 problems; the first three add 3 Group C challenges.
+
+| # | Lesson | Status | Candidate problems | Catalogue filter |
+|---|--------|--------|--------------------|------------------|
+| 30 | Dynamic programming I: one dimension | **written** | 6 assigned | `Dynamic programming · Group D · level 2-3` |
+| 31 | Dynamic programming II: tables with two indices | **written** | 6 assigned | `Dynamic programming · 2D arrays · Group D · level 2-3` |
+| 32 | Dynamic programming III: choosing what to remember | **written** | 6 assigned | `Dynamic programming · Group C · level 3` |
+| 41 | Games - who wins with perfect play? | **written** | 3 assigned | `Game theory · level 3-4` |
+
+### 30. Dynamic programming I: one dimension
+
+Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.
+
+- from remembering to a table: the stairs
+- the recipe: meaning, rule, start
+- the cheapest way along a row, and printing it
+- the best piece (maximum sum)
+- coins: the fewest, and how many ways
+
+### 31. Dynamic programming II: tables with two indices
+
+Paths in grids, steps and places, two strings, and which sums can be made.
+
+- counting paths in a grid
+- the best path, and the order of filling
+- steps and places: dp[t][i][j]
+- two strings: the longest common subsequence
+- which sums can be made: going down for each item once
+
+### 32. Dynamic programming III: choosing what to remember
+
+Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.
+
+- dp[i][0/1]: remember one more thing
+- counting numbers by their digits: dp[len][sum]
+- the last digit and the direction in the state
+- pieces of a string: dp[l][r]
+- choosing the state, and counting the cells
+
+### 41. Games - who wins with perfect play?
+
+Winning and losing positions, a W/L table, patterns, max and min, and simulating an obvious best move.
+
+- perfect play, and no luck
+- W and L positions
+- a W/L table by DP; different moves per player
+- looking for a pattern
+- the best score: minimax
+- simulating when the best move is clear

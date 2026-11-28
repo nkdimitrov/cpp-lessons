@@ -226,11 +226,10 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
   lesson uses problems where the array itself is the difficulty.
 - Check `--not-used` before assigning. A problem may appear in two lessons only
   if it genuinely teaches both techniques.
-- **Exception: `17_Practice_Contests`** closes Part I with 33 problems in 11
-  rounds of three (A–K), each round mixing difficulties like a real contest and
-  the rounds climbing from warm-ups (2, 2, 3) to hard ones (3, 4, 4). Its problems
-  need only Part I tools and appear in no other lesson; keep it that way. Its
-  3 Group C challenges follow the same rule.
+- **Exception: `17_Practice_Contests`** closes Part I with 6 problems in 2
+  rounds of three (A, B), each a warm-up mixing difficulties like a real
+  contest (2, 2, 3). Its problems need only Part I tools and appear in no other
+  lesson; keep it that way. Its 3 Group C challenges follow the same rule.
 - **Exception: lessons 09, 10 and 12 (pairs and structs, stacks and queues,
   priority queues) belong to Part II.** They keep their numbers and slugs, so
   Part II opens 09, 10, 12, 18, ... and progress keys stay the same. Each
@@ -240,25 +239,34 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
   (`maxbin` 01, `rabbits` and `seg` 04, `leaders`, `skip` and `third` 05,
   `board` 07, `stones` 08). Part I lessons must not depend on 09, 10 or 12;
   lesson 11 explains the `pair` it uses for map walks on the spot.
-- **Exception: lessons 18–43 (the rest of Part II)** follow the 09/10/12 shape:
-  3 Group D problems (A, B, C in theory order) and 3 Group C challenges. No
-  unused Group D problem is 1★, so A and B open on 2★ where the topic has one,
-  otherwise 3★. Where the catalogue has no Group D problems on the topic, the
-  easiest Group C ones take their place (32, 34, 35, 36, 38 have
+- **Exception: the rest of Part II (18–29, 38–40, 42, 43)** follows the
+  09/10/12 shape: 3 Group D problems (A, B, C in theory order) and 3 Group C
+  challenges. The same shape is kept by 30–37 and 41, which moved to Parts III
+  and IV. No unused Group D problem is 1★, so A and B open on 2★ where the
+  topic has one, otherwise 3★. Where the catalogue has no Group D problems on
+  the topic, the easiest Group C ones take their place (32, 34, 35, 36, 38 have
   `"group": "C"`; 37 and 41 mix the two), and the Group C set is dropped or
   shortened when nothing else is left (33 and 39 have one). Where nothing at
   3★ or below fits, the C challenge is the catalogue's easiest 4★ on the topic
   (`alarm` 28, `wow` 33, `dynasty` 36, `gcd3` 37, `songs` 38, `palin` 39,
   `tangerine` 41; `stena` is 33's Group C problem); the syllabus `note` says
-  so. `game` (Spring 2010) is shared by 36 and 41. 33–35 teach what Part III
-  does not (one-way arrows and topological order, recursive flood fill, Floyd,
-  routes and states); 35 builds on 45 and 46.
-- **Exception: Part III (lessons 44–47, graph traversal)** carries 3 sample
-  problems per lesson, the easiest the catalogue holds for the topic: Group D
-  where it has them, otherwise Group C (Dijkstra exists only in Group C, so 46
-  and 47 have `"group": "C"`). Groups A, B and C hold one problem each, easiest
-  first. Problems may repeat across lessons: 46 and 47 share `traffic` and
-  `game`, and 44 reuses `letters` from 11.
+  so. `game` (Spring 2010) is shared by 36 and 41.
+- **Parts III and IV.** Part III (graphs) runs 44, 48, 34, 45, 33, 46, 47, 35,
+  36, 37; Part IV (dynamic programming) runs 30, 31, 32, 41. Lessons keep their
+  numbers and slugs, so progress keys stay the same; the hub and the
+  previous/next links follow `syllabus.json` order, not the numbers. 41 sits in
+  Part IV because its W/L table is a DP (lesson 30) and its minimax game runs
+  down a complete binary tree (lesson 36). 33–35 teach what 44, 45 and 48 do
+  not (one-way arrows and topological order, flood fill on grids, Floyd, routes
+  and states); 35 builds on 45 and 46. Part II must not depend on Parts III and
+  IV; lesson 23 only points ahead to lesson 30.
+- **Exception: lessons 44–48 (graph traversal)** carry 3 sample problems per
+  lesson, the easiest the catalogue holds for the topic: Group D where it has
+  them, otherwise Group C (Dijkstra exists only in Group C, so 46 and 47 have
+  `"group": "C"`). Groups A, B and C hold one problem each, easiest first.
+  Problems may repeat across lessons: 46 and 47 share `traffic` and `game`, 44
+  reuses `letters` from 11, and 48 (DFS) reuses `grid` from 45, `community`
+  from 37 and `swaps` from 33.
 
 ## 7. Design
 

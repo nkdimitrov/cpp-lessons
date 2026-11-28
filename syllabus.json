@@ -301,8 +301,8 @@
      "num": "17",
      "slug": "17_Practice_Contests",
      "status": "done",
-     "title": "Practice contests - eleven rounds of three",
-     "summary": "All of Part I at once: 33 new Group D problems in rounds of three, like a real olympiad, from warm-up rounds to hard ones, then 3 Group C challenges.",
+     "title": "Practice contests - two rounds of three",
+     "summary": "All of Part I at once: 6 new Group D problems in two rounds of three, like a real olympiad, then 3 Group C challenges.",
      "covers": [
       "a contest at home: three problems and a timer",
       "reading all three, then choosing an order",
@@ -643,84 +643,160 @@
      }
     },
     {
-     "num": "30",
-     "slug": "30_DP_I",
+     "num": "38",
+     "slug": "38_Fenwick_Segment_Trees",
      "status": "done",
-     "title": "Dynamic programming I: one dimension",
-     "summary": "Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.",
+     "title": "Range questions: sparse tables and the Fenwick tree",
+     "summary": "When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.",
      "covers": [
-      "from remembering to a table: the stairs",
-      "the recipe: meaning, rule, start",
-      "the cheapest way along a row, and printing it",
-      "the best piece (maximum sum)",
-      "coins: the fewest, and how many ways"
+      "why prefix sums fail for minimum and for changes",
+      "the sparse table: range minimum in one step",
+      "brackets: the balance and its lowest point",
+      "the Fenwick tree: add and prefix sum",
+      "counting inversions; which tool when"
      ],
      "filters": {
-      "alg": "Dynamic programming",
-      "diff": "2-3",
-      "group": "D"
+      "alg": "Data structures",
+      "any_tech": [
+       "Prefix sums"
+      ],
+      "diff": "3-4",
+      "group": "C",
+      "note": "range structures exist only in Group C; the challenge is 4 stars"
      }
     },
     {
-     "num": "31",
-     "slug": "31_DP_II",
+     "num": "39",
+     "slug": "39_String_Algorithms",
      "status": "done",
-     "title": "Dynamic programming II: tables with two indices",
-     "summary": "Paths in grids, steps and places, two strings, and which sums can be made.",
+     "title": "Searching in text: occurrences, rotations and fingerprints",
+     "summary": "Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.",
      "covers": [
-      "counting paths in a grid",
-      "the best path, and the order of filling",
-      "steps and places: dp[t][i][j]",
-      "two strings: the longest common subsequence",
-      "which sums can be made: going down for each item once"
+      "the two-loop search and find",
+      "questions about every word: first, last, contains",
+      "patterns inside sentences",
+      "every occurrence, ignoring case",
+      "rotations inside s + s",
+      "fingerprints (hashing) for comparing pieces in one step"
      ],
      "filters": {
-      "alg": "Dynamic programming",
-      "tech": [
-       "2D arrays"
+      "alg": "String processing",
+      "diff": "2-4",
+      "group": "D",
+      "note": "only the challenge (palin) needs hashing; it is the catalogue's easiest such problem, at 4 stars"
+     }
+    },
+    {
+     "num": "40",
+     "slug": "40_Geometry",
+     "status": "done",
+     "title": "Geometry in whole numbers",
+     "summary": "Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.",
+     "covers": [
+      "points, squared and Manhattan distances",
+      "rectangles, bounding boxes and overlaps",
+      "the cross product and twice the area",
+      "left, right or on one line",
+      "doubled midpoints, parallelograms and mirrors",
+      "angles round a circle"
+     ],
+     "filters": {
+      "alg": "Geometry",
+      "diff": "2-3"
+     }
+    },
+    {
+     "num": "42",
+     "slug": "42_Ad_Hoc_Constructive",
+     "status": "done",
+     "title": "Ad hoc and constructive problems",
+     "summary": "When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.",
+     "covers": [
+      "small cases first: let a brute force print the table",
+      "invariants: what never changes",
+      "odd and even",
+      "a small local rule instead of a big check",
+      "pigeonholes and the majority vote",
+      "building an answer, and checking it"
+     ],
+     "filters": {
+      "any_alg": [
+       "Ad hoc",
+       "Constructive"
       ],
       "diff": "2-3",
       "group": "D"
      }
     },
     {
-     "num": "32",
-     "slug": "32_DP_III",
+     "num": "43",
+     "slug": "43_Contest_Craft",
      "status": "done",
-     "title": "Dynamic programming III: choosing what to remember",
-     "summary": "Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.",
+     "title": "Contest craft: testing, debugging and partial points",
+     "summary": "The part that is not the algorithm: partial points, a slow solution, stress tests, edge cases and finding bugs.",
      "covers": [
-      "dp[i][0/1]: remember one more thing",
-      "counting numbers by their digits: dp[len][sum]",
-      "the last digit and the direction in the state",
-      "pieces of a string: dp[l][r]",
-      "choosing the state, and counting the cells"
+      "limits and partial points",
+      "a slow solution you trust",
+      "stress testing with rand()",
+      "edge cases that come back",
+      "finding the bug: shrink, print, assert",
+      "using the time"
      ],
      "filters": {
-      "alg": "Dynamic programming",
-      "diff": "3",
-      "group": "C",
-      "note": "the unused Group D DP problems went to lessons 30 and 31; this lesson uses the easiest Group C ones"
+      "comp": "National",
+      "diff": "2-3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "title": "Part III - Graphs: DFS, BFS, shortest paths, trees and union-find",
+   "blurb": "Moving around a graph, from the first walk to the cheapest route, then trees and groups that join. Each lesson ends with 3 problems, the easiest the catalogue holds for its topic; some add Group C challenges.",
+   "lessons": [
+    {
+     "num": "44",
+     "slug": "44_Greedy_Graph_Traversal",
+     "status": "done",
+     "title": "Graphs and greedy walks",
+     "summary": "What a graph is, how to store it, visiting everything you can reach, and walking it greedily - always the best next step, and when that goes wrong.",
+     "covers": [
+      "vertices, edges, neighbours and degree",
+      "vector<int> g[N]: one list per vertex",
+      "dfs with vis[] and counting the pieces",
+      "the greedy walk: the nearest or smallest next vertex",
+      "two colours, and the better side of each piece",
+      "when greedy is wrong"
+     ],
+     "filters": {
+      "any_alg": [
+       "Graph traversal",
+       "Greedy"
+      ],
+      "diff": "1-3",
+      "group": "D",
+      "note": "greedy walks on graphs are thin in the catalogue; the lesson selects on shape: neighbour lists, the nearest-unvisited walk, and a greedy choice per connected piece"
      }
     },
     {
-     "num": "33",
-     "slug": "33_Graphs_Traversal",
+     "num": "48",
+     "slug": "48_DFS",
      "status": "done",
-     "title": "Graphs with one-way arrows",
-     "summary": "Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.",
+     "title": "Depth-first search - go deep, then come back",
+     "summary": "The walk behind every graph lesson: how DFS goes deep and comes back, a grid as a graph, what is inside a piece, finding a way and finding a cycle.",
      "covers": [
-      "arrows: g[a].push_back(b), in- and out-degrees",
-      "a table adj[a][b] for small graphs",
-      "one arrow out of each vertex: cycles of a permutation",
-      "everything reachable: DFS with vis[]",
-      "who goes first: topological order with a queue"
+      "going deep and coming back: the pile of calls",
+      "a grid is a graph too: dfs(r, c)",
+      "the size and the edges of each piece",
+      "is there a way? par[] and the route back",
+      "finding a cycle: edges against vertices, and the parent",
+      "a permutation: every piece is one cycle"
      ],
      "filters": {
       "alg": "Graph traversal",
-      "diff": "3-4",
+      "diff": "2-3",
       "group": "D",
-      "note": "the easiest graph problems went to Part III; this lesson covers what Part III does not, and its challenge and Group C problem are the catalogue's only ones on the topic (4 stars)"
+      "note": "the 3 easiest Group D problems a dfs solves directly; they also appear in lessons 45, 37 and 33"
      }
     },
     {
@@ -742,6 +818,88 @@
       "diff": "2-3",
       "group": "C",
       "note": "the catalogue has no unused Group D flood-fill problem; the lesson carries the 3 easiest Group C ones"
+     }
+    },
+    {
+     "num": "45",
+     "slug": "45_BFS",
+     "status": "done",
+     "title": "Breadth-first search - the fewest steps",
+     "summary": "Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.",
+     "covers": [
+      "rings of distance 0, 1, 2, ...",
+      "BFS with a queue and dist[] = -1",
+      "pieces and their sizes",
+      "BFS on a grid with dr / dc",
+      "many starts at once",
+      "two BFS runs: a race against the flood"
+     ],
+     "filters": {
+      "alg": "Graph traversal",
+      "any_tech": [
+       "Queues"
+      ],
+      "diff": "1-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "33",
+     "slug": "33_Graphs_Traversal",
+     "status": "done",
+     "title": "Graphs with one-way arrows",
+     "summary": "Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.",
+     "covers": [
+      "arrows: g[a].push_back(b), in- and out-degrees",
+      "a table adj[a][b] for small graphs",
+      "one arrow out of each vertex: cycles of a permutation",
+      "everything reachable: DFS with vis[]",
+      "who goes first: topological order with a queue"
+     ],
+     "filters": {
+      "alg": "Graph traversal",
+      "diff": "3-4",
+      "group": "D",
+      "note": "the easiest graph problems went to lessons 44, 45 and 48; this lesson covers one-way arrows, and its challenge and Group C problem are the catalogue's only ones on the topic (4 stars)"
+     }
+    },
+    {
+     "num": "46",
+     "slug": "46_Dijkstra",
+     "status": "done",
+     "title": "Dijkstra's algorithm - the cheapest route",
+     "summary": "Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.",
+     "covers": [
+      "weighted graphs: vector<pair<int, int>> g[N]",
+      "the idea: the nearest unfinished town is final",
+      "Dijkstra with a priority queue",
+      "skipping old queue entries",
+      "Dijkstra on a grid",
+      "what the weight means; no negative costs"
+     ],
+     "filters": {
+      "alg": "Shortest path",
+      "diff": "1-3"
+     }
+    },
+    {
+     "num": "47",
+     "slug": "47_Directed_Dijkstra",
+     "status": "done",
+     "title": "Dijkstra on one-way roads",
+     "summary": "Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for 'everyone to one place', there and back, and arrows that only go forward.",
+     "covers": [
+      "one-way roads: g[a].push_back({b, w}) only",
+      "the same Dijkstra, more unreachable vertices",
+      "prices that depend on the direction",
+      "everyone to one place: reverse the arrows",
+      "there and back: two runs",
+      "arrows that only go forward: a plain loop"
+     ],
+     "filters": {
+      "alg": "Shortest path",
+      "diff": "1-3",
+      "note": "the catalogue does not mark direction; the lesson selects on shape: forward-only stops, and costs that differ between A to B and B to A"
      }
     },
     {
@@ -809,68 +967,73 @@
       "diff": "2-4",
       "note": "union-find is untagged in Group D; the lesson selects on shape: components, groups and their sizes, with one Group D problem and two Group C ones"
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "dp",
+   "title": "Part IV - Dynamic programming",
+   "blurb": "Build the answer from the answers to smaller questions: one index, two indices, choosing what to remember, and games won or lost by a table. Each lesson ends with 3 problems; the first three add 3 Group C challenges.",
+   "lessons": [
     {
-     "num": "38",
-     "slug": "38_Fenwick_Segment_Trees",
+     "num": "30",
+     "slug": "30_DP_I",
      "status": "done",
-     "title": "Range questions: sparse tables and the Fenwick tree",
-     "summary": "When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.",
+     "title": "Dynamic programming I: one dimension",
+     "summary": "Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.",
      "covers": [
-      "why prefix sums fail for minimum and for changes",
-      "the sparse table: range minimum in one step",
-      "brackets: the balance and its lowest point",
-      "the Fenwick tree: add and prefix sum",
-      "counting inversions; which tool when"
+      "from remembering to a table: the stairs",
+      "the recipe: meaning, rule, start",
+      "the cheapest way along a row, and printing it",
+      "the best piece (maximum sum)",
+      "coins: the fewest, and how many ways"
      ],
      "filters": {
-      "alg": "Data structures",
-      "any_tech": [
-       "Prefix sums"
+      "alg": "Dynamic programming",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "31",
+     "slug": "31_DP_II",
+     "status": "done",
+     "title": "Dynamic programming II: tables with two indices",
+     "summary": "Paths in grids, steps and places, two strings, and which sums can be made.",
+     "covers": [
+      "counting paths in a grid",
+      "the best path, and the order of filling",
+      "steps and places: dp[t][i][j]",
+      "two strings: the longest common subsequence",
+      "which sums can be made: going down for each item once"
+     ],
+     "filters": {
+      "alg": "Dynamic programming",
+      "tech": [
+       "2D arrays"
       ],
-      "diff": "3-4",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "32",
+     "slug": "32_DP_III",
+     "status": "done",
+     "title": "Dynamic programming III: choosing what to remember",
+     "summary": "Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.",
+     "covers": [
+      "dp[i][0/1]: remember one more thing",
+      "counting numbers by their digits: dp[len][sum]",
+      "the last digit and the direction in the state",
+      "pieces of a string: dp[l][r]",
+      "choosing the state, and counting the cells"
+     ],
+     "filters": {
+      "alg": "Dynamic programming",
+      "diff": "3",
       "group": "C",
-      "note": "range structures exist only in Group C; the challenge is 4 stars"
-     }
-    },
-    {
-     "num": "39",
-     "slug": "39_String_Algorithms",
-     "status": "done",
-     "title": "Searching in text: occurrences, rotations and fingerprints",
-     "summary": "Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.",
-     "covers": [
-      "the two-loop search and find",
-      "questions about every word: first, last, contains",
-      "patterns inside sentences",
-      "every occurrence, ignoring case",
-      "rotations inside s + s",
-      "fingerprints (hashing) for comparing pieces in one step"
-     ],
-     "filters": {
-      "alg": "String processing",
-      "diff": "2-4",
-      "group": "D",
-      "note": "only the challenge (palin) needs hashing; it is the catalogue's easiest such problem, at 4 stars"
-     }
-    },
-    {
-     "num": "40",
-     "slug": "40_Geometry",
-     "status": "done",
-     "title": "Geometry in whole numbers",
-     "summary": "Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.",
-     "covers": [
-      "points, squared and Manhattan distances",
-      "rectangles, bounding boxes and overlaps",
-      "the cross product and twice the area",
-      "left, right or on one line",
-      "doubled midpoints, parallelograms and mirrors",
-      "angles round a circle"
-     ],
-     "filters": {
-      "alg": "Geometry",
-      "diff": "2-3"
+      "note": "the unused Group D DP problems went to lessons 30 and 31; this lesson uses the easiest Group C ones"
      }
     },
     {
@@ -891,141 +1054,6 @@
       "alg": "Game theory",
       "diff": "3-4",
       "note": "the catalogue has two Game theory problems at 3 stars, both Group C; game (Spring 2010) is shared with lesson 36, and the challenge is 4 stars"
-     }
-    },
-    {
-     "num": "42",
-     "slug": "42_Ad_Hoc_Constructive",
-     "status": "done",
-     "title": "Ad hoc and constructive problems",
-     "summary": "When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.",
-     "covers": [
-      "small cases first: let a brute force print the table",
-      "invariants: what never changes",
-      "odd and even",
-      "a small local rule instead of a big check",
-      "pigeonholes and the majority vote",
-      "building an answer, and checking it"
-     ],
-     "filters": {
-      "any_alg": [
-       "Ad hoc",
-       "Constructive"
-      ],
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "43",
-     "slug": "43_Contest_Craft",
-     "status": "done",
-     "title": "Contest craft: testing, debugging and partial points",
-     "summary": "The part that is not the algorithm: partial points, a slow solution, stress tests, edge cases and finding bugs.",
-     "covers": [
-      "limits and partial points",
-      "a slow solution you trust",
-      "stress testing with rand()",
-      "edge cases that come back",
-      "finding the bug: shrink, print, assert",
-      "using the time"
-     ],
-     "filters": {
-      "comp": "National",
-      "diff": "2-3"
-     }
-    }
-   ]
-  },
-  {
-   "id": "graphs",
-   "title": "Part III - Graph traversal: greedy walks, BFS and Dijkstra",
-   "blurb": "Moving around a graph, from the first walk to the cheapest route. Each lesson ends with the 3 easiest problems the catalogue holds for its topic.",
-   "lessons": [
-    {
-     "num": "44",
-     "slug": "44_Greedy_Graph_Traversal",
-     "status": "done",
-     "title": "Graphs and greedy walks",
-     "summary": "What a graph is, how to store it, visiting everything you can reach, and walking it greedily - always the best next step, and when that goes wrong.",
-     "covers": [
-      "vertices, edges, neighbours and degree",
-      "vector<int> g[N]: one list per vertex",
-      "dfs with vis[] and counting the pieces",
-      "the greedy walk: the nearest or smallest next vertex",
-      "two colours, and the better side of each piece",
-      "when greedy is wrong"
-     ],
-     "filters": {
-      "any_alg": [
-       "Graph traversal",
-       "Greedy"
-      ],
-      "diff": "1-3",
-      "group": "D",
-      "note": "greedy walks on graphs are thin in the catalogue; the lesson selects on shape: neighbour lists, the nearest-unvisited walk, and a greedy choice per connected piece"
-     }
-    },
-    {
-     "num": "45",
-     "slug": "45_BFS",
-     "status": "done",
-     "title": "Breadth-first search - the fewest steps",
-     "summary": "Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.",
-     "covers": [
-      "rings of distance 0, 1, 2, ...",
-      "BFS with a queue and dist[] = -1",
-      "pieces and their sizes",
-      "BFS on a grid with dr / dc",
-      "many starts at once",
-      "two BFS runs: a race against the flood"
-     ],
-     "filters": {
-      "alg": "Graph traversal",
-      "any_tech": [
-       "Queues"
-      ],
-      "diff": "1-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "46",
-     "slug": "46_Dijkstra",
-     "status": "done",
-     "title": "Dijkstra's algorithm - the cheapest route",
-     "summary": "Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.",
-     "covers": [
-      "weighted graphs: vector<pair<int, int>> g[N]",
-      "the idea: the nearest unfinished town is final",
-      "Dijkstra with a priority queue",
-      "skipping old queue entries",
-      "Dijkstra on a grid",
-      "what the weight means; no negative costs"
-     ],
-     "filters": {
-      "alg": "Shortest path",
-      "diff": "1-3"
-     }
-    },
-    {
-     "num": "47",
-     "slug": "47_Directed_Dijkstra",
-     "status": "done",
-     "title": "Dijkstra on one-way roads",
-     "summary": "Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for 'everyone to one place', there and back, and arrows that only go forward.",
-     "covers": [
-      "one-way roads: g[a].push_back({b, w}) only",
-      "the same Dijkstra, more unreachable vertices",
-      "prices that depend on the direction",
-      "everyone to one place: reverse the arrows",
-      "there and back: two runs",
-      "arrows that only go forward: a plain loop"
-     ],
-     "filters": {
-      "alg": "Shortest path",
-      "diff": "1-3",
-      "note": "the catalogue does not mark direction; the lesson selects on shape: forward-only stops, and costs that differ between A to B and B to A"
      }
     }
    ]

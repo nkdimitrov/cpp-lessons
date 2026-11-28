@@ -6,15 +6,15 @@ BRAND = "Lesson 17 · Practice contests"
 FOOTER = ("Lesson 17 · C++17 practice contests. Problem links point to arena.olimpiici.com; "
           "statements are in Bulgarian and downloadable as PDF from each problem page.")
 
-TITLE = "C++17 Practice contests - eleven rounds of three"
-SUBTITLE = ("Lesson 17 | Contest habits, cheat sheet and 33 practice problems in 11 rounds "
+TITLE = "C++17 Practice contests - two rounds of three"
+SUBTITLE = ("Lesson 17 | Contest habits, cheat sheet and 6 practice problems in 2 rounds "
             "from arena.olimpiici.com (Group D), plus 3 Group C challenges")
 
 SECTIONS = [
 
 # ---------------------------------------------------------------- 1
 ("home", "1. A contest at home", [
- ("p", "In a Group D olympiad round you get three problems and a few hours. The eleven rounds at "
+ ("p", "In a Group D olympiad round you get three problems and a few hours. The two rounds at "
        "the end of this lesson are built the same way: three problems that no earlier lesson "
        "used - an easier one, a middle one and a harder one."),
  ("p", "Every problem can be solved with the Part I lessons before this one. You will not be "
@@ -38,10 +38,9 @@ int main() {
 
     return 0;
 }"""),
- ("note", "Rounds 1–8 are warm-ups: two easy problems and a medium one. Rounds 9–11 are harder: "
-          "every problem is medium or hard. Each round is a little harder than the one before, so "
-          "do them in order. After round 11 come three Group C challenges: the easiest Group C "
-          "problems that still need only Part I."),
+ ("note", "Both rounds are warm-ups: two easy problems and a medium one. Do round 1 first. After "
+          "round 2 come three Group C challenges: the easiest Group C problems that still need "
+          "only Part I."),
 ]),
 
 # ---------------------------------------------------------------- 2

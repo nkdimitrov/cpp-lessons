@@ -120,8 +120,9 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 //   a free cell      -> (nr, nc, b)  at cost 1
 //   a wall and b = 0 -> (nr, nc, 1)  at cost 1 (or the cost of blasting)"""),
  ("p", "Other states: how many litres are in each of three jugs, `(a, b, c)`; a word and the "
-       "letters already swapped; the square of a knight. The question is always the same as in "
-       "lesson 32: what must I know about the past to choose the next move?"),
+       "letters already swapped; the square of a knight. The question is always the same: what "
+       "must I know about the past to choose the next move? Lesson 32 asks it again for dynamic "
+       "programming."),
  ("p", "The number of states is the product of the parts - `1000 * 1000 * 2` here. Check that "
        "it fits in memory before you write the code."),
 ]),

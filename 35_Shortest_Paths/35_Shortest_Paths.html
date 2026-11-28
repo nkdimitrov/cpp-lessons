@@ -143,7 +143,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#gC" style="padding-left:16px">C. Challenge: states</a>
 <a href="#gGC" style="padding-left:16px">More challenges</a>
 <div class="pager">
-<a href="../34_Flood_Fill/34_Flood_Fill.html" title="Previous: Lesson 34 &middot; Flood fill and regions of a grid">&larr;<small>Lesson 34</small></a>
+<a href="../47_Directed_Dijkstra/47_Directed_Dijkstra.html" title="Previous: Lesson 47 &middot; Dijkstra on one-way roads">&larr;<small>Lesson 47</small></a>
 <a href="../36_Trees/36_Trees.html" title="Next: Lesson 36 &middot; Trees">&rarr;<small>Lesson 36</small></a>
 </div>
 </nav>
@@ -230,7 +230,7 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 // from (r, c, b) to a neighbour (nr, nc):
 //   a free cell      -&gt; (nr, nc, b)  at cost 1
 //   a wall and b = 0 -&gt; (nr, nc, 1)  at cost 1 (or the cost of blasting)</code></pre>
-<p>Other states: how many litres are in each of three jugs, <code>(a, b, c)</code>; a word and the letters already swapped; the square of a knight. The question is always the same as in lesson 32: what must I know about the past to choose the next move?</p>
+<p>Other states: how many litres are in each of three jugs, <code>(a, b, c)</code>; a word and the letters already swapped; the square of a knight. The question is always the same: what must I know about the past to choose the next move? Lesson 32 asks it again for dynamic programming.</p>
 <p>The number of states is the product of the parts - <code>1000 * 1000 * 2</code> here. Check that it fits in memory before you write the code.</p>
 <h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
