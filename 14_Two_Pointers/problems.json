@@ -1,0 +1,72 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Two rows, one finger on each",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Rows of totals",
+   "maps": "Theory: sections 2 and 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: a piece from each end",
+   "maps": "Theory: sections 1 and 3"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenge",
+   "maps": "Theory: section 4",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100764,
+   "title": "dist",
+   "en": "Distance",
+   "tech": "both rows never go up: one finger on each row, move the one that is behind, and keep the largest `j - i`",
+   "family": "Spring tournament",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/267/problem/100764"
+  },
+  {
+   "section": "B",
+   "pid": 100359,
+   "title": "king",
+   "en": "King",
+   "tech": "the cheese totals from the west and the bread totals from the east only grow: two sorted rows, one finger on each, to find where they match",
+   "family": "Regional round",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/152/problem/100359"
+  },
+  {
+   "section": "C",
+   "pid": 102468,
+   "title": "removal",
+   "en": "Removal",
+   "tech": "the removed numbers are a piece from the start and a piece from the end: as the start piece grows, the end piece can only shrink - two rows of totals",
+   "family": "Autumn tournament",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/894/problem/102468"
+  },
+  {
+   "section": "GC",
+   "pid": 102471,
+   "title": "special",
+   "en": "Special",
+   "tech": "match `s` inside `t` from the front as far as it goes, then from the back; the two fingers meet at the changed place",
+   "family": "Autumn tournament",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/895/problem/102471"
+  }
+ ]
+}

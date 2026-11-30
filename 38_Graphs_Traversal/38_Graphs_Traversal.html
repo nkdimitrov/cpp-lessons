@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Graphs with one-way arrows - following them, and putting things in order</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 38 · One-way arrows and order</div>
+<div class="grp">Theory</div>
+<a href="#arrows">1. Arrows and how to store them</a>
+<a href="#matrix">2. A table for small graphs</a>
+<a href="#follow">3. One arrow out of every vertex</a>
+<a href="#reach">4. Everything you can reach</a>
+<a href="#topo">5. Who goes first: topological order</a>
+<div class="grp">Reference</div>
+<a href="#cheat">6. Cheat sheet</a>
+<a href="#pitfalls">7. Pitfalls</a>
+<a href="#complexity">8. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">9. 4 problems</a>
+<a href="#gA" style="padding-left:16px">A. Degrees and chains</a>
+<a href="#gB" style="padding-left:16px">B. Cycles of a permutation</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: one arrow out of each vertex</a>
+<a href="#gGC" style="padding-left:16px">Group C challenge</a>
+<div class="pager">
+<a href="../37_Trees/37_Trees.html" title="Previous: Lesson 37 &middot; Trees">&larr;<small>Lesson 37</small></a>
+<a href="../39_DSU/39_DSU.html" title="Next: Lesson 39 &middot; Union-find - which group is it in?">&rarr;<small>Lesson 39</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Graphs with one-way arrows - following them, and putting things in order</h1><div class="sub">Lesson 38 | Theory, cheat sheet and 4 practice problems from arena.olimpiici.com (3 from Group D, 1 from Group C)</div></header>
+<h2 id="arrows">1. Arrows and how to store them</h2>
+<p>A <strong>graph</strong> is a set of points, the <strong>vertices</strong>, joined by lines, the <strong>edges</strong>. In this lesson the edges are <strong>arrows</strong>: <code>a -&gt; b</code> lets you go from <code>a</code> to <code>b</code>, but not back. &quot;<code>a</code> must be done before <code>b</code>&quot;, &quot;<code>a</code> points at <code>b</code>&quot;, &quot;from city <code>a</code> a bus goes to <code>b</code>&quot; are all arrows.</p>
+<p>Store one list per vertex (lesson 06): the vertices its arrows point to. Count arrows going in and coming out as you read:</p>
+<pre><code>const int N = 100005;
+vector&lt;int&gt; g[N];
+int indeg[N], outdeg[N];
+
+int n, m;
+cin &gt;&gt; n &gt;&gt; m;
+for (int i = 0; i &lt; m; i++) {
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    g[a].push_back(b);             // only this direction
+    outdeg[a]++;
+    indeg[b]++;
+}</code></pre>
+<p>Degrees alone answer many questions. In a chain of tickets <code>a -&gt; b -&gt; c -&gt; d</code>, the start is the only vertex with <code>indeg == 0</code> and the end the only one with <code>outdeg == 0</code>. For two-way roads, add both <code>g[a].push_back(b)</code> and <code>g[b].push_back(a)</code> (lesson 33).</p>
+<h2 id="matrix">2. A table for small graphs</h2>
+<p>When there are only a few hundred vertices, a table <code>adj[a][b]</code> - &quot;is there an arrow from <code>a</code> to <code>b</code>?&quot; - is even simpler, and answers that question in one step:</p>
+<pre><code>bool adj[505][505];
+adj[a][b] = true;                  // the arrow a -&gt; b
+
+int cnt = 0;                       // how many arrows go out of v
+for (int u = 1; u &lt;= n; u++)
+    if (adj[v][u]) cnt++;</code></pre>
+<div class="tblwrap"><table><thead><tr>
+<th></th>
+<th>List per vertex</th>
+<th>Table</th>
+</tr></thead><tbody>
+<tr><td>memory</td><td>O(n + m)</td><td>O(n * n) - only for small <code>n</code></td></tr>
+<tr><td>is there an arrow <code>a -&gt; b</code>?</td><td>walk the list of <code>a</code></td><td>O(1)</td></tr>
+<tr><td>all arrows out of <code>a</code></td><td>exactly those</td><td>O(n), even if there are few</td></tr>
+</tbody></table></div>
+<h2 id="follow">3. One arrow out of every vertex</h2>
+<p>Often every vertex has <strong>exactly one</strong> arrow out: &quot;each child passes the ball to <code>p[i]</code>&quot;, &quot;box <code>i</code> holds the key to box <code>p[i]</code>&quot;. Then you do not even need lists - <code>p[i]</code> is the arrow. Following the arrows from <code>x</code> is one line: <code>x = p[x]</code>.</p>
+<p>If <code>p</code> is a <strong>permutation</strong> (every vertex also has exactly one arrow in), the arrows form separate <strong>cycles</strong>. Count them by walking each cycle once and marking it:</p>
+<pre><code>bool vis[N];
+int cycles = 0;
+for (int i = 1; i &lt;= n; i++) {
+    if (vis[i]) continue;
+    cycles++;                      // a new cycle starts at i
+    int x = i;
+    while (!vis[x]) {              // walk round it
+        vis[x] = true;
+        x = p[x];
+    }
+}</code></pre>
+<p>For <code>p = {2, 3, 1, 5, 4}</code> the cycles are <code>1 -&gt; 2 -&gt; 3 -&gt; 1</code> and <code>4 -&gt; 5 -&gt; 4</code>. A useful fact: to sort a permutation by swapping two elements at a time, you need exactly <code>n - cycles</code> swaps.</p>
+<p>If arrows may meet (two vertices pointing at the same one), a walk from any vertex still ends up going round a cycle - but some vertices lead <strong>into</strong> a cycle without being on one.</p>
+<h2 id="reach">4. Everything you can reach</h2>
+<p>Which vertices can be reached from <code>s</code> by following arrows? Visit <code>s</code>, then every vertex its arrows point to, and so on - marking each vertex the first time, so it is visited only once. Recursion (lesson 18) does it in a few lines. This is <strong>depth-first search</strong>, <strong>DFS</strong>:</p>
+<pre><code>bool vis[N];
+int cnt = 0;
+
+void dfs(int v) {
+    vis[v] = true;
+    cnt++;
+    for (int u : g[v])
+        if (!vis[u]) dfs(u);
+}
+
+// dfs(s); now vis[v] says whether v is reachable, and cnt how many are</code></pre>
+<p>With two-way roads, one <code>dfs</code> visits exactly one <strong>piece</strong> of the graph. Start a new <code>dfs</code> from every vertex not yet visited and you count the pieces. Inside <code>dfs</code> you can also add up anything about the piece - how many vertices, how many roads (each road is seen twice, once from each end).</p>
+<h2 id="topo">5. Who goes first: topological order</h2>
+<p>Arrows mean &quot;before&quot;: a task <code>a -&gt; b</code> must be done before <code>b</code>. In what order can all tasks be done? Repeat: take a task with <strong>no arrows coming in</strong> (nothing has to happen before it), do it, and remove its arrows. A queue (lesson 20) keeps the ready tasks:</p>
+<pre><code>queue&lt;int&gt; q;
+for (int v = 1; v &lt;= n; v++)
+    if (indeg[v] == 0) q.push(v);
+
+vector&lt;int&gt; order;
+while (!q.empty()) {
+    int v = q.front();
+    q.pop();
+    order.push_back(v);
+    for (int u : g[v]) {
+        indeg[u]--;                // one requirement of u is done
+        if (indeg[u] == 0) q.push(u);
+    }
+}
+if ((int)order.size() &lt; n) cout &lt;&lt; &quot;there is a cycle\n&quot;;</code></pre>
+<p>If the arrows go round in a <strong>cycle</strong>, none of its tasks ever becomes ready - so fewer than <code>n</code> tasks come out. That is also the simplest test for &quot;is there a cycle?&quot;.</p>
+<p>The order also gives longest chains: going through <code>order</code>, set <code>len[u] = max(len[u], len[v] + 1)</code> for every arrow <code>v -&gt; u</code>.</p>
+<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Store an arrow <code>a -&gt; b</code></td><td><code>g[a].push_back(b);</code> - only this way</td></tr>
+<tr><td>Two-way road</td><td>push both directions</td></tr>
+<tr><td>Arrows in / out</td><td><code>indeg[b]++</code>, <code>outdeg[a]++</code> while reading</td></tr>
+<tr><td>Small graph</td><td><code>bool adj[N][N]</code> - one-step check</td></tr>
+<tr><td>One arrow out of each vertex</td><td><code>p[x]</code>; follow with <code>x = p[x]</code></td></tr>
+<tr><td>Cycles of a permutation</td><td>walk each unvisited <code>i</code> round its cycle, marking</td></tr>
+<tr><td>Swaps to sort a permutation</td><td><code>n - cycles</code></td></tr>
+<tr><td>Reachable from <code>s</code></td><td><code>dfs(s)</code> with <code>vis[]</code></td></tr>
+<tr><td>Pieces of a two-way graph</td><td>a new <code>dfs</code> from every unvisited vertex</td></tr>
+<tr><td>An order that respects every arrow</td><td>queue of <code>indeg == 0</code>, remove arrows</td></tr>
+<tr><td>Is there a cycle?</td><td>fewer than <code>n</code> vertices came out of the queue</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Storing an arrow both ways.</b><span class="tech"><code>a -&gt; b</code> is not <code>b -&gt; a</code>. Push only <code>g[a].push_back(b)</code> unless the roads are two-way.</span></td></tr>
+<tr><td><b>Forgetting <code>vis[]</code>.</b><span class="tech">With a cycle, <code>dfs</code> without marks goes round for ever and crashes.</span></td></tr>
+<tr><td><b>Marking too late.</b><span class="tech">Set <code>vis[v] = true</code> at the start of <code>dfs(v)</code>, before visiting the neighbours.</span></td></tr>
+<tr><td><b>Recursion too deep.</b><span class="tech">A chain of <code>10^5</code> vertices means <code>10^5</code> calls inside each other, which may crash. Then use a loop with your own <code>stack</code> instead of recursion.</span></td></tr>
+<tr><td><b>A table for a big graph.</b><span class="tech"><code>bool adj[100000][100000]</code> is 10 GB. Use lists when <code>n</code> is large.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">8. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Reading <code>m</code> arrows into lists</td><td>O(n + m)</td></tr>
+<tr><td>Table <code>adj[n][n]</code></td><td>O(n * n) memory</td></tr>
+<tr><td>Counting the cycles of a permutation</td><td>O(n)</td></tr>
+<tr><td><code>dfs</code> from one vertex / over all pieces</td><td>O(n + m)</td></tr>
+<tr><td>Topological order</td><td>O(n + m)</td></tr>
+</tbody></table></div>
+<h2 id="problems">9. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Degrees and chains</h3><p class="maps">Theory: sections 1 and 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100824"></td><td><a href="https://arena.olimpiici.com/#/catalog/291/problem/100824" target="_blank" rel="noopener">travel</a><br><span class="tech">Travel</span></td><td class="tech">the degrees show which card is missing; then follow the arrows from city 0 to city <code>K</code></td><td class="src">Spring tournament 2013</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Cycles of a permutation</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101383"></td><td><a href="https://arena.olimpiici.com/#/catalog/561/problem/101383" target="_blank" rel="noopener">swaps</a><br><span class="tech">Swaps</span></td><td class="tech">follow <code>i -&gt; p[i]</code> to count the cycles; the fewest swaps is <code>n</code> minus the number of cycles</td><td class="src">Regional round 2021</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: one arrow out of each vertex</h3><p class="maps">Theory: sections 3 and 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100418"></td><td><a href="https://arena.olimpiici.com/#/catalog/176/problem/100418" target="_blank" rel="noopener">wow</a><br><span class="tech">Wow</span></td><td class="tech">every vertex has one arrow out: find the vertices on cycles, those that lead into a cycle, and the rest</td><td class="src">Regional round 2013</td><td class="dif">★★★★☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenge</h3><p class="maps">Theory: section 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101573"></td><td><a href="https://arena.olimpiici.com/#/catalog/626/problem/101573" target="_blank" rel="noopener">stena</a><br><span class="tech">Wall</span></td><td class="tech">&quot;lies on&quot; arrows never form a cycle: in topological order, the height is the longest chain plus one</td><td class="src">Municipal round 2021</td><td class="dif">★★★★☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 38 · C++17 directed graphs. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="38_Graphs_Traversal";var LEGACY_KEY="cpp_done_33_Graphs_Traversal";</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

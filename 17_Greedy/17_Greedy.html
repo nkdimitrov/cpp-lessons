@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Greedy - take the best step now, and check that it is right</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 17 · Greedy</div>
+<div class="grp">Theory</div>
+<a href="#idea">1. Take the best step now</a>
+<a href="#sort">2. Sort, then take</a>
+<a href="#digits">3. The biggest and the smallest number</a>
+<a href="#far">4. As far as you can, every time</a>
+<a href="#wrong">5. Is it right? Try to break it</a>
+<div class="grp">Reference</div>
+<a href="#cheat">6. Cheat sheet</a>
+<a href="#pitfalls">7. Pitfalls</a>
+<a href="#complexity">8. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">9. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. The largest and the smallest number</a>
+<a href="#gB" style="padding-left:16px">B. The biggest factors first</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: sort, then pair</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../16_Binary_Search/16_Binary_Search.html" title="Previous: Lesson 16 &middot; Binary search, and searching for the answer">&larr;<small>Lesson 16</small></a>
+<a href="../18_Recursion/18_Recursion.html" title="Next: Lesson 18 &middot; Recursion">&rarr;<small>Lesson 18</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Greedy - take the best step now, and check that it is right</h1><div class="sub">Lesson 17 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="idea">1. Take the best step now</h2>
+<p>A <strong>greedy</strong> solution builds the answer one step at a time, and at every step it takes whatever looks best <strong>right now</strong> - without ever going back.</p>
+<p>Paying <code>s</code> with the fewest coins of 1, 2, 5, 10, 20 and 50: take the largest coin that still fits, again and again.</p>
+<pre><code>int coins[6] = {50, 20, 10, 5, 2, 1};
+int s, used = 0;
+cin &gt;&gt; s;
+for (int i = 0; i &lt; 6; i++) {
+    used += s / coins[i];        // as many of this coin as fit
+    s = s % coins[i];            // what is left to pay
+}
+cout &lt;&lt; used &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<p>Greedy solutions are short and fast. Their danger is that they can be <strong>wrong</strong> while looking right - section 5 shows how to catch that.</p>
+<h2 id="sort">2. Sort, then take</h2>
+<p>The most common greedy shape: sort (lesson 07), then walk through and take what you can. With <code>b</code> levs, buy as many items as possible: the cheapest first.</p>
+<pre><code>sort(price, price + n);
+int cnt = 0;
+for (int i = 0; i &lt; n; i++) {
+    if (price[i] &gt; b) break;     // the rest are even dearer
+    b -= price[i];
+    cnt++;
+}</code></pre>
+<p>Why is it right? Take any set of <code>k</code> items you can afford. Swap each one for a cheaper item you skipped: you pay less and still have <code>k</code> items. So the <code>k</code> cheapest are always at least as good.</p>
+<p>That reasoning - &quot;swapping the best answer&#x27;s choice for the greedy one never makes it worse&quot; - is the usual way to convince yourself that a greedy idea is correct.</p>
+<h2 id="digits">3. The biggest and the smallest number</h2>
+<p>A number with more digits is bigger. With the same number of digits, the first digit decides, then the second... So to build the <strong>largest</strong> number from some digits, put the largest digit first: sort them from large to small.</p>
+<pre><code>string d = &quot;30715&quot;;
+sort(d.begin(), d.end(), greater&lt;char&gt;());   // &quot;75310&quot; - the largest
+sort(d.begin(), d.end());                    // &quot;01357&quot;
+// the smallest: no leading zero - swap the first non-zero digit to the front
+int i = 0;
+while (d[i] == &#x27;0&#x27;) i++;
+swap(d[0], d[i]);                            // &quot;10357&quot;</code></pre>
+<p>The smallest number whose digits multiply to <code>k</code>: use as <strong>few</strong> digits as possible, so take the biggest factors first - divide by 9 while you can, then by 8, ..., down to 2. Then print the digits from small to large.</p>
+<pre><code>string r = &quot;&quot;;
+for (int f = 9; f &gt;= 2; f--)
+    while (k % f == 0) {
+        r += char(&#x27;0&#x27; + f);
+        k /= f;
+    }
+reverse(r.begin(), r.end());                 // k = 360 -&gt; &quot;589&quot;
+// if k &gt; 1 is left, it has a prime factor above 7: no answer</code></pre>
+<h2 id="far">4. As far as you can, every time</h2>
+<p>Stones lie at places <code>x[0] &lt; x[1] &lt; ...</code>, and a jump is at most <code>d</code> long. The fewest jumps from the first stone to the last: from where you stand, always jump to the <strong>farthest</strong> stone you can reach.</p>
+<pre><code>int pos = 0, jumps = 0;            // standing on stone 0
+while (pos &lt; n - 1) {
+    int nxt = pos;
+    while (nxt + 1 &lt; n &amp;&amp; x[nxt + 1] - x[pos] &lt;= d) nxt++;
+    if (nxt == pos) { cout &lt;&lt; -1 &lt;&lt; &#x27;\n&#x27;; return 0; }   // stuck
+    pos = nxt;
+    jumps++;
+}
+cout &lt;&lt; jumps &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<p>Why: landing farther never hurts - every stone reachable from a nearer landing place is also reachable from the farther one, or already behind you.</p>
+<h2 id="wrong">5. Is it right? Try to break it</h2>
+<p>Before you code a greedy idea, spend two minutes trying to <strong>break</strong> it with a tiny example. Coins 1, 3 and 4, and the sum 6:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Method</th>
+<th>Coins</th>
+<th>How many</th>
+</tr></thead><tbody>
+<tr><td>greedy: the largest that fits</td><td>4 + 1 + 1</td><td>3</td></tr>
+<tr><td>best</td><td>3 + 3</td><td>2</td></tr>
+</tbody></table></div>
+<p>The largest-coin rule works for 1, 2, 5, 10, 20, 50, but not for 1, 3, 4. One small counterexample is enough to throw an idea away - then try a different greedy rule, or dynamic programming (lesson 43).</p>
+<p>A good habit: write the greedy and a brute force (lesson 11), and compare them on many small inputs.</p>
+<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Greedy</td><td>the best-looking step now, never go back</td></tr>
+<tr><td>Fewest coins (normal coins)</td><td>the largest coin that fits, again and again</td></tr>
+<tr><td>Most items for a budget</td><td>sort, take the cheapest first</td></tr>
+<tr><td>Largest number from digits</td><td>sort the digits from large to small</td></tr>
+<tr><td>Smallest number from digits</td><td>sort small to large, then move the first non-zero digit to the front</td></tr>
+<tr><td>Fewest digits with product <code>k</code></td><td>divide by 9, 8, ..., 2; print the digits from small to large</td></tr>
+<tr><td>Fewest jumps</td><td>always jump to the farthest place you can reach</td></tr>
+<tr><td>Why it is right</td><td>swapping the best answer&#x27;s choice for the greedy one is never worse</td></tr>
+<tr><td>Before coding</td><td>look for a tiny counterexample</td></tr>
+<tr><td>Not sure?</td><td>compare with a brute force on small inputs</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Trusting a greedy rule without testing it.</b><span class="tech">Coins 1, 3, 4 and the sum 6 break &quot;the largest coin first&quot;. Try small cases by hand.</span></td></tr>
+<tr><td><b>Sorting by the wrong thing.</b><span class="tech">&quot;The cheapest first&quot; and &quot;the one that ends first&quot; can give different answers. Ask which order the swapping argument needs.</span></td></tr>
+<tr><td><b>A leading zero.</b><span class="tech">Sorting the digits <code>0, 1, 3</code> from small to large gives <code>013</code>, which is not a three-digit number. Move the first non-zero digit to the front.</span></td></tr>
+<tr><td><b>Getting stuck.</b><span class="tech">If no step is possible (a gap longer than <code>d</code>), the loop must stop and report it, not run forever.</span></td></tr>
+<tr><td><b>Forgetting what is left over.</b><span class="tech">After dividing <code>k</code> by 9, ..., 2, a remainder above 1 means there is no answer.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">8. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Fewest coins with <code>c</code> coin values</td><td>O(c)</td></tr>
+<tr><td>Sort, then take</td><td>O(n log n)</td></tr>
+<tr><td>Largest / smallest number from <code>d</code> digits</td><td>O(d log d)</td></tr>
+<tr><td>Farthest jump each time</td><td>O(n) - each stone is passed once</td></tr>
+<tr><td>Brute force to check a greedy idea</td><td>exponential - only for tiny tests</td></tr>
+</tbody></table></div>
+<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. The largest and the smallest number</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100542"></td><td><a href="https://arena.olimpiici.com/#/catalog/216/problem/100542" target="_blank" rel="noopener">machine</a><br><span class="tech">Machine</span></td><td class="tech">take the digits out and sort them both ways for the largest and the smallest number, then wrap the year round its cycle</td><td class="src">National round 2010</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. The biggest factors first</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="102469"></td><td><a href="https://arena.olimpiici.com/#/catalog/894/problem/102469" target="_blank" rel="noopener">agent</a><br><span class="tech">Agent</span></td><td class="tech">divide <code>K</code> by 9, then 8, ..., down to 2 while it goes, and print the digits from the smallest</td><td class="src">Autumn tournament 2025</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: sort, then pair</h3><p class="maps">Theory: sections 2 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101226"></td><td><a href="https://arena.olimpiici.com/#/catalog/452/problem/101226" target="_blank" rel="noopener">frame</a><br><span class="tech">Frame</span></td><td class="tech">sort the lengths, make pairs of equal sticks, then join neighbouring pairs whose ratio stays within two</td><td class="src">Summer tournament 2019</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1, 3 and 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101636"></td><td><a href="https://arena.olimpiici.com/#/catalog/651/problem/101636" target="_blank" rel="noopener">maxnum</a><br><span class="tech">Largest number</span></td><td class="tech">a 1 costs two segments, so use as many 1s as possible - with a 7 in front when one segment is left over</td><td class="src">Municipal round 2022</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="102491"></td><td><a href="https://arena.olimpiici.com/#/catalog/900/problem/102491" target="_blank" rel="noopener">cowboys</a><br><span class="tech">Cowboys</span></td><td class="tech">buying costs 2 and selling 1: work out the cheapest way to make the three counts equal</td><td class="src">Municipal round 2026</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="102338"></td><td><a href="https://arena.olimpiici.com/#/catalog/868/problem/102338" target="_blank" rel="noopener">jumps</a><br><span class="tech">Jumps</span></td><td class="tech">walk forward keeping the farthest place you can reach, and stretch it with every place inside it</td><td class="src">National round 2025</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 17 · C++17 greedy algorithms. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="17_Greedy";var LEGACY_KEY="cpp_done_23_Greedy";</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

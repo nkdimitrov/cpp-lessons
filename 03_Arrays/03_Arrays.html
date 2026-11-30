@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Arrays - a row of numbered boxes</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 03 · Arrays</div>
+<div class="grp">Theory</div>
+<a href="#what">1. What an array is</a>
+<a href="#fill">2. Filling and printing an array</a>
+<a href="#scan">3. Sum, largest, smallest, count</a>
+<a href="#neigh">4. Neighbours</a>
+<a href="#circle">5. Round in a circle, and windows</a>
+<a href="#passes">6. Several passes, several arrays</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 10 problems</a>
+<a href="#gA" style="padding-left:16px">A. Store, scan, look at the neighbours</a>
+<a href="#gB" style="padding-left:16px">B. Circles, windows and several passes</a>
+<a href="#gC" style="padding-left:16px">C. Challenge</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../02_Primitive_Types/02_Primitive_Types.html" title="Previous: Lesson 02 &middot; Numbers: int, long long, bool and double">&larr;<small>Lesson 02</small></a>
+<a href="../04_Strings/04_Strings.html" title="Next: Lesson 04 &middot; Strings">&rarr;<small>Lesson 04</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Arrays - a row of numbered boxes</h1><div class="sub">Lesson 03 | Theory, cheat sheet and 10 practice problems from arena.olimpiici.com (7 from Group D, 3 from Group C)</div></header>
+<h2 id="what">1. What an array is</h2>
+<p>An array is a row of boxes with one name. Each box holds one value and has a number, its <strong>index</strong>. Counting starts at 0:</p>
+<pre><code>int a[5];          // five boxes: a[0], a[1], a[2], a[3], a[4]
+a[0] = 7;
+a[4] = 2;
+cout &lt;&lt; a[0] + a[4] &lt;&lt; &#x27;\n&#x27;;     // 9</code></pre>
+<p>The size must be a fixed number. Make it a little bigger than the largest <code>n</code> in the statement. If n can be up to 100000, write:</p>
+<pre><code>int a[100005];     // outside main: every box starts at 0
+
+int main() {
+    // ...
+}</code></pre>
+<div class="note">Put big arrays <strong>outside</strong> <code>main</code>. There they start filled with zeros and may be large. An array inside <code>main</code> starts full of rubbish, and a very big one can crash the program.</div>
+<h2 id="fill">2. Filling and printing an array</h2>
+<p>The usual start: read how many numbers there are, then read them into the boxes.</p>
+<pre><code>int n;
+cin &gt;&gt; n;
+for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+
+for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &#x27; &#x27;;       // in order
+cout &lt;&lt; &#x27;\n&#x27;;
+for (int i = n - 1; i &gt;= 0; i--) cout &lt;&lt; a[i] &lt;&lt; &#x27; &#x27;;  // backwards
+cout &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<p>Why store the numbers at all? Because many problems need to look at them <strong>twice</strong>: first to find something out, then to use it. How many numbers are bigger than the average? You need the average before you can count.</p>
+<h2 id="scan">3. Sum, largest, smallest, count</h2>
+<p>Almost every array problem starts with one of these loops:</p>
+<pre><code>long long sum = 0;
+for (int i = 0; i &lt; n; i++) sum += a[i];
+
+int mx = a[0], where = 0;            // the largest, and its index
+for (int i = 1; i &lt; n; i++)
+    if (a[i] &gt; mx) { mx = a[i]; where = i; }
+
+int cnt = 0;                          // how many are even
+for (int i = 0; i &lt; n; i++)
+    if (a[i] % 2 == 0) cnt++;</code></pre>
+<p>Sometimes the index itself means something. If settlement number <code>s</code> gets <code>x</code> more tonnes, write <code>t[s] += x;</code> - the box number is the settlement number.</p>
+<h2 id="neigh">4. Neighbours</h2>
+<p>The neighbours of <code>a[i]</code> are <code>a[i - 1]</code> and <code>a[i + 1]</code>. The first box has no left neighbour and the last has no right one, so the loop must keep away from the ends:</p>
+<pre><code>// a &quot;peak&quot; is bigger than both neighbours
+int peaks = 0;
+for (int i = 1; i &lt; n - 1; i++)
+    if (a[i - 1] &lt; a[i] &amp;&amp; a[i] &gt; a[i + 1]) peaks++;
+
+// how many times does the next number go up?
+int ups = 0;
+for (int i = 0; i + 1 &lt; n; i++)
+    if (a[i] &lt; a[i + 1]) ups++;</code></pre>
+<div class="note">Before writing <code>a[i + 1]</code>, check that <code>i + 1</code> is still a box: the loop must stop at <code>i + 1 &lt; n</code>. Going one box too far does not give an error message - it reads rubbish.</div>
+<h2 id="circle">5. Round in a circle, and windows</h2>
+<p>When the boxes stand in a circle, the box after the last is the first again. <code>%</code> does the wrapping:</p>
+<pre><code>int next = (i + 1) % n;          // after n - 1 comes 0
+int prev = (i - 1 + n) % n;      // before 0 comes n - 1</code></pre>
+<p>The sum of three boxes in a row, going all the way round the circle:</p>
+<pre><code>int best = 0;
+for (int i = 0; i &lt; n; i++) {
+    int s = a[i] + a[(i + 1) % n] + a[(i + 2) % n];
+    if (s &gt; best) best = s;
+}</code></pre>
+<p>A <strong>window</strong> is a block of <code>k</code> boxes in a row. To move it one step right, add the box that comes in and take away the box that goes out - no need to add all <code>k</code> again:</p>
+<pre><code>long long s = 0;
+for (int i = 0; i &lt; k; i++) s += a[i];       // the first window
+long long best = s;
+for (int i = k; i &lt; n; i++) {
+    s += a[i] - a[i - k];                     // a[i] comes in, a[i - k] goes out
+    if (s &gt; best) best = s;
+}</code></pre>
+<h2 id="passes">6. Several passes, several arrays</h2>
+<p>Some questions need two walks over the array. &quot;What is the highest wall to the left of each place?&quot; is one walk from the left; &quot;to the right&quot; is one walk from the right. Keep both answers in arrays (<code>max</code> needs <code>#include &lt;algorithm&gt;</code>):</p>
+<pre><code>int L[100005], R[100005];
+L[0] = a[0];
+for (int i = 1; i &lt; n; i++) L[i] = max(L[i - 1], a[i]);
+R[n - 1] = a[n - 1];
+for (int i = n - 2; i &gt;= 0; i--) R[i] = max(R[i + 1], a[i]);</code></pre>
+<p>Two arrays with the same index can describe the same thing: <code>start[i]</code> and <code>finish[i]</code> for the i-th task. A third array can <strong>mark</strong> places: <code>bad[i] = true</code> when place <code>i</code> is forbidden, then count the places that are not marked.</p>
+<p>When the array is small, comparing every pair is fine. Two loops, the second starting after the first, see each pair once:</p>
+<pre><code>for (int i = 0; i &lt; n; i++)
+    for (int j = i + 1; j &lt; n; j++)
+        if (a[i] + a[j] == 10) cout &lt;&lt; i &lt;&lt; &#x27; &#x27; &lt;&lt; j &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Make an array</td><td><code>int a[100005];</code> outside <code>main</code></td></tr>
+<tr><td>Read <code>n</code> values</td><td><code>for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];</code></td></tr>
+<tr><td>Print backwards</td><td><code>for (int i = n - 1; i &gt;= 0; i--) cout &lt;&lt; a[i] &lt;&lt; &#x27; &#x27;;</code></td></tr>
+<tr><td>Sum</td><td><code>long long s = 0; for (...) s += a[i];</code></td></tr>
+<tr><td>Largest and where it is</td><td><code>mx = a[0]</code>, then <code>if (a[i] &gt; mx) { mx = a[i]; where = i; }</code></td></tr>
+<tr><td>Peak</td><td><code>a[i - 1] &lt; a[i] &amp;&amp; a[i] &gt; a[i + 1]</code>, with <code>i</code> from 1 to <code>n - 2</code></td></tr>
+<tr><td>Next and previous on a circle</td><td><code>(i + 1) % n</code>, <code>(i - 1 + n) % n</code></td></tr>
+<tr><td>Slide a window one step</td><td><code>s += a[i] - a[i - k];</code></td></tr>
+<tr><td>Best to the left of each place</td><td><code>L[i] = max(L[i - 1], a[i]);</code></td></tr>
+<tr><td>Every pair once</td><td><code>for (i ...) for (j = i + 1; ...)</code></td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Reading outside the array.</b><span class="tech"><code>a[n]</code> and <code>a[-1]</code> are not boxes of your array. The program does not stop; it reads rubbish or crashes later. Check the loop limits.</span></td></tr>
+<tr><td><b>An array inside <code>main</code> is not zeroed.</b><span class="tech"><code>int c[100];</code> inside <code>main</code> starts with rubbish. Put it outside <code>main</code>, or write <code>int c[100] = {0};</code>.</span></td></tr>
+<tr><td><b>The array is too small.</b><span class="tech">If <code>n</code> can be 100000 and the array has 1000 boxes, the program fails on the big tests only. Size it from the statement, plus a few spare boxes.</span></td></tr>
+<tr><td><b>Forgetting the ends when you look at neighbours.</b><span class="tech"><code>a[i + 1]</code> for the last <code>i</code> is outside the array. Stop the loop at <code>i + 1 &lt; n</code>.</span></td></tr>
+<tr><td><b><code>(i - 1) % n</code> for <code>i = 0</code>.</b><span class="tech">It gives -1, not <code>n - 1</code>. Write <code>(i - 1 + n) % n</code>.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td><code>a[i]</code> - read or write one box</td><td>O(1)</td></tr>
+<tr><td>One walk over the array (sum, largest, count)</td><td>O(n)</td></tr>
+<tr><td>Sliding a window of <code>k</code> along the array</td><td>O(n), not O(n * k)</td></tr>
+<tr><td>Comparing every pair</td><td>O(n * n) - fine for n up to a few thousand</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Store, scan, look at the neighbours</h3><p class="maps">Theory: sections 2, 3 and 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100254"></td><td><a href="https://arena.olimpiici.com/#/catalog/110/problem/100254" target="_blank" rel="noopener">minipoker</a><br><span class="tech">Mini poker</span></td><td class="tech">five numbers in an array - are they five in a row?</td><td class="src">Municipal round 2012</td><td class="dif">★☆☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100613"></td><td><a href="https://arena.olimpiici.com/#/catalog/231/problem/100613" target="_blank" rel="noopener">rabbits</a><br><span class="tech">Rabbits</span></td><td class="tech">store every cage and every feeder position in two arrays, then keep the largest <code>|p - q|</code></td><td class="src">National round 2013</td><td class="dif">★☆☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="101637"></td><td><a href="https://arena.olimpiici.com/#/catalog/652/problem/101637" target="_blank" rel="noopener">lokmax</a><br><span class="tech">Local maxima</span></td><td class="tech"><code>a[i-1] &lt; a[i] &gt; a[i+1]</code>, plus the smallest gap between neighbours</td><td class="src">Municipal round 2022</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Circles, windows and several passes</h3><p class="maps">Theory: sections 5 and 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100224"></td><td><a href="https://arena.olimpiici.com/#/catalog/98/problem/100224" target="_blank" rel="noopener">harvest</a><br><span class="tech">Harvest</span></td><td class="tech">three in a row round a circle - wrap with <code>%</code></td><td class="src">Municipal round 2010</td><td class="dif">★☆☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100513"></td><td><a href="https://arena.olimpiici.com/#/catalog/211/problem/100513" target="_blank" rel="noopener">product</a><br><span class="tech">Product</span></td><td class="tech">a window of <code>m</code> numbers sliding along the array</td><td class="src">National round 2009</td><td class="dif">★★☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="101367"></td><td><a href="https://arena.olimpiici.com/#/catalog/555/problem/101367" target="_blank" rel="noopener">seg</a><br><span class="tech">Segments</span></td><td class="tech">two arrays for the ends; compare every segment with every other - <code>n &lt; 1000</code> allows the double loop</td><td class="src">Municipal round 2020</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge</h3><p class="maps">Theory: section 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101295"></td><td><a href="https://arena.olimpiici.com/#/catalog/476/problem/101295" target="_blank" rel="noopener">dry</a><br><span class="tech">Dry tubs</span></td><td class="tech">for each gap: the highest wall to its left and to its right</td><td class="src">Regional round 2020</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 3 to 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100205"></td><td><a href="https://arena.olimpiici.com/#/catalog/91/problem/100205" target="_blank" rel="noopener">maxk</a><br><span class="tech">Best k in a row</span></td><td class="tech">a window of <code>k</code> boxes: add the value that comes in, subtract the one that leaves, keep the best sum</td><td class="src">Municipal round 2009</td><td class="dif">★☆☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100607"></td><td><a href="https://arena.olimpiici.com/#/catalog/230/problem/100607" target="_blank" rel="noopener">seq</a><br><span class="tech">Make them equal</span></td><td class="tech">adding 1 to all but one is the same as taking 1 away from one: the answer is the sum minus <code>n</code> times the smallest</td><td class="src">National round 2013</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100911"></td><td><a href="https://arena.olimpiici.com/#/catalog/326/problem/100911" target="_blank" rel="noopener">valley</a><br><span class="tech">Valleys</span></td><td class="tech">build the height of every column from the triangles first, then count the columns lower than both neighbours</td><td class="src">Winter tournament 2009</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 03 · C++17 arrays. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="03_Arrays";var LEGACY_KEY="cpp_done_04_Arrays";</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

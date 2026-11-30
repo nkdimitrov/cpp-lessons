@@ -1,0 +1,313 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Round 1 - warm-up",
+   "maps": "Theory: sections 1–6 · tools from lessons 02, 04, 05 and 18"
+  },
+  {
+   "key": "B",
+   "name": "B. Round 2 - warm-up",
+   "maps": "Theory: sections 1–6 · tools from lessons 02, 04, 10 and 47"
+  },
+  {
+   "key": "C",
+   "name": "C. Round 3 - core techniques",
+   "maps": "Theory: sections 1–6 · tools from lessons 05, 10, 12 and 13"
+  },
+  {
+   "key": "D",
+   "name": "D. Round 4 - techniques and data structures",
+   "maps": "Theory: sections 1–6 · tools from lessons 15, 17, 19 and 20"
+  },
+  {
+   "key": "E",
+   "name": "E. Round 5 - maths",
+   "maps": "Theory: sections 1–6 · tools from lessons 16, 22, 23 and 26"
+  },
+  {
+   "key": "F",
+   "name": "F. Round 6 - the hardest",
+   "maps": "Theory: sections 1–6 · tools from lessons 31, 36, 42, 43 and 45"
+  },
+  {
+   "key": "GC",
+   "name": "Group C round 1",
+   "maps": "Theory: sections 1–6 · tools from lessons 02, 04 and 12",
+   "group": "C"
+  },
+  {
+   "key": "GC2",
+   "name": "Group C round 2",
+   "maps": "Theory: sections 1–6 · tools from lessons 14, 24, 36 and 44",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100162,
+   "title": "palin",
+   "en": "Palindrome",
+   "tech": "count each letter with `cnt[26]`; the letters seen an odd number of times decide the answer",
+   "family": "Autumn tournament",
+   "year": 2017,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/74/problem/100162"
+  },
+  {
+   "section": "A",
+   "pid": 100269,
+   "title": "orange",
+   "en": "Oranges",
+   "tech": "the pieces per orange are `n / gcd(n, m)`",
+   "family": "Municipal round",
+   "year": 2013,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/116/problem/100269"
+  },
+  {
+   "section": "A",
+   "pid": 100314,
+   "title": "paper",
+   "en": "Paper",
+   "tech": "every fold halves one side: halve while the side is even and count the folds",
+   "family": "Municipal round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/134/problem/100314"
+  },
+  {
+   "section": "B",
+   "pid": 100239,
+   "title": "div",
+   "en": "Divisibility",
+   "tech": "the number is a string: the last digit decides 2 and 5, the digit sum decides 3",
+   "family": "Municipal round",
+   "year": 2011,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/104/problem/100239"
+  },
+  {
+   "section": "B",
+   "pid": 100210,
+   "title": "princess",
+   "en": "The princess",
+   "tech": "`a(a+1)/2` flowers in all; try the shares one by one",
+   "family": "Municipal round",
+   "year": 2009,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/92/problem/100210"
+  },
+  {
+   "section": "B",
+   "pid": 100343,
+   "title": "bact",
+   "en": "Bacteria",
+   "tech": "`K` goes up to 10^18, but the count soon stops changing: simulate until it does",
+   "family": "Municipal round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/146/problem/100343"
+  },
+  {
+   "section": "C",
+   "pid": 100299,
+   "title": "mobile",
+   "en": "Mobile",
+   "tech": "count the days from 1 January 2015 month by month, then take the count `% 7`",
+   "family": "Municipal round",
+   "year": 2015,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/128/problem/100299"
+  },
+  {
+   "section": "C",
+   "pid": 101906,
+   "title": "spiral",
+   "en": "Spiral",
+   "tech": "fill the `N x N` spiral step by step with a direction that turns, then add up row `P` in `long long`",
+   "family": "Municipal round",
+   "year": 2023,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/742/problem/101906"
+  },
+  {
+   "section": "C",
+   "pid": 100345,
+   "title": "red",
+   "en": "Row",
+   "tech": "walk once from the left and once from the right with a counting array, so each place knows how many equal values stand before and after it",
+   "family": "Municipal round",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/146/problem/100345"
+  },
+  {
+   "section": "D",
+   "pid": 100405,
+   "title": "marbles",
+   "en": "Marbles",
+   "tech": "keep groups of (colour, count) on a stack and pop a group as soon as it reaches three",
+   "family": "Regional round",
+   "year": 2012,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/170/problem/100405"
+  },
+  {
+   "section": "D",
+   "pid": 101345,
+   "title": "strange",
+   "en": "Strange",
+   "tech": "a sliding window with no repeated letter; the input is 20 MB, so read it one character at a time instead of storing it",
+   "family": "Autumn tournament",
+   "year": 2020,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/542/problem/101345"
+  },
+  {
+   "section": "D",
+   "pid": 101691,
+   "title": "skok",
+   "en": "Jump",
+   "tech": "greedy: jump two planks whenever you can; a rotten plank forces a single step around it",
+   "family": "Regional round",
+   "year": 2022,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/670/problem/101691"
+  },
+  {
+   "section": "E",
+   "pid": 100328,
+   "title": "number",
+   "en": "Number",
+   "tech": "`y(y + 1)` grows fast: find the first and last `y` whose product lies in `[M, N]` with a square root or a binary search, in `long long`",
+   "family": "Municipal round",
+   "year": 2017,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/140/problem/100328"
+  },
+  {
+   "section": "E",
+   "pid": 102086,
+   "title": "product",
+   "en": "Product",
+   "tech": "trailing zeros come from pairs of 2 and 5: count the factors 2 and 5 in the whole range and take the smaller",
+   "family": "Municipal round",
+   "year": 2024,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/792/problem/102086"
+  },
+  {
+   "section": "E",
+   "pid": 100683,
+   "title": "nbinpal",
+   "en": "Binary palindromes",
+   "tech": "the first half of a binary palindrome decides the rest: the count is `2^(ceil(n/2) - 1)`, doubled digit by digit as a big integer",
+   "family": "National round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/246/problem/100683"
+  },
+  {
+   "section": "F",
+   "pid": 100780,
+   "title": "password",
+   "en": "Password",
+   "tech": "BFS over the arrangements of the letters, a state being the whole word; at most seven letters, so a `set` of strings is enough",
+   "family": "Spring tournament",
+   "year": 2010,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/273/problem/100780"
+  },
+  {
+   "section": "F",
+   "pid": 100687,
+   "title": "slalom",
+   "en": "Slalom",
+   "tech": "a DP over the gates in order: pass the gate or skip it and pay its penalty",
+   "family": "National round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/246/problem/100687"
+  },
+  {
+   "section": "F",
+   "pid": 101772,
+   "title": "game18",
+   "en": "Game 18",
+   "tech": "the matchsticks still on the table are a bitmask of 18 bits; a position wins if some move leads to a losing one - remember every answer",
+   "family": "Spring tournament",
+   "year": 2022,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/695/problem/101772"
+  },
+  {
+   "section": "GC",
+   "pid": 101635,
+   "title": "vector",
+   "en": "Equal vectors",
+   "tech": "the vector fits `(a - |dx| + 1) * (b - |dy| + 1)` times in the box: one formula, in `long long`",
+   "family": "Municipal round",
+   "year": 2022,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/651/problem/101635"
+  },
+  {
+   "section": "GC",
+   "pid": 102261,
+   "title": "zigzag",
+   "en": "Zigzag",
+   "tech": "walk both snake paths step by step and count the steps where they stand on the same cell",
+   "family": "Municipal round",
+   "year": 2025,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/844/problem/102261"
+  },
+  {
+   "section": "GC",
+   "pid": 100446,
+   "title": "packing",
+   "en": "Packing words",
+   "tech": "add each word after the longest end of the result that is also its beginning",
+   "family": "Regional round",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/187/problem/100446"
+  },
+  {
+   "section": "GC2",
+   "pid": 100355,
+   "title": "twop",
+   "en": "Two primes",
+   "tech": "sieve to `5 * 10^6`, then count the pairs `p + q = n` with a finger at each end of the list of primes",
+   "family": "Regional round",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/151/problem/100355"
+  },
+  {
+   "section": "GC2",
+   "pid": 100416,
+   "title": "viruses",
+   "en": "Viruses",
+   "tech": "put every virus in the queue at once and run one BFS on the grid; the answer is the largest distance",
+   "family": "Regional round",
+   "year": 2013,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/175/problem/100416"
+  },
+  {
+   "section": "GC2",
+   "pid": 100896,
+   "title": "gold",
+   "en": "Gold",
+   "tech": "a table of which sums can be made from the bars; keep the reachable sum closest to half the total",
+   "family": "Spring tournament",
+   "year": 2018,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/320/problem/100896"
+  }
+ ]
+}

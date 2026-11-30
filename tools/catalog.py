@@ -9,7 +9,7 @@ technique tags, a 1-5 difficulty and a one-line hint).
     python tools/catalog.py vocab
     python tools/catalog.py stats [filters]
     python tools/catalog.py find  [filters] [--limit N] [--sort diff|year|name]
-    python tools/catalog.py pick  [filters] --section A --out 04_Arrays/problems.json
+    python tools/catalog.py pick  [filters] --section A --out 03_Arrays/problems.json
 
 Filters (all optional, all combinable):
     --alg "Prefix sums"        primary OR secondary algorithm (substring match)

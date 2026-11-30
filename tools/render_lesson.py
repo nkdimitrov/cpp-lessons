@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Render one lesson to HTML + DOCX.
 
-Usage:  python tools/render_lesson.py <lesson-dir>        e.g. 03_Strings
+Usage:  python tools/render_lesson.py <lesson-dir>        e.g. 04_Strings
 
 A lesson directory must contain:
   content.py    -- SLUG, TITLE, SUBTITLE, BRAND, FOOTER, SECTIONS,
@@ -21,7 +21,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 _ap = argparse.ArgumentParser()
-_ap.add_argument("lesson", help="lesson directory, e.g. 03_Strings")
+_ap.add_argument("lesson", help="lesson directory, e.g. 04_Strings")
 _ap.add_argument("--html-only", action="store_true", help="skip the DOCX build")
 _args = _ap.parse_args()
 
@@ -248,7 +248,7 @@ var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt'
 var state={};
 try{
   var raw=localStorage.getItem(DONE_KEY);
-  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
   state=JSON.parse(raw||'{}')||{};
 }catch(e){state={}}
 function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}

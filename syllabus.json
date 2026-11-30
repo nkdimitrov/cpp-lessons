@@ -11,7 +11,7 @@
   {
    "id": "core",
    "title": "Part I - Language and data structures",
-   "blurb": "The C++17 you actually type in a contest, at the level of a 5th or 6th grader. Each lesson ends with 7 Group D problems and 3 Group C challenges; lesson 17 closes the part with contest-style rounds.",
+   "blurb": "The C++17 you actually type in a contest, at the level of a 5th or 6th grader. Each lesson ends with 7 Group D problems and 3 Group C challenges.",
    "lessons": [
     {
      "num": "01",
@@ -61,28 +61,7 @@
     },
     {
      "num": "03",
-     "slug": "03_Strings",
-     "status": "done",
-     "title": "Strings",
-     "summary": "Words and text: characters as numbers, walking along a string, counting letters and palindromes.",
-     "covers": [
-      "s[i], s.size(), cin >> s",
-      "characters as numbers: c - 'a', c - '0'",
-      "<cctype> tests and changes",
-      "runs of equal characters, and find",
-      "+=, substr, reverse, comparing words",
-      "getline and cin.ignore()",
-      "counting letters with cnt[26]",
-      "palindromes"
-     ],
-     "filters": {
-      "alg": "String processing",
-      "group": "D"
-     }
-    },
-    {
-     "num": "04",
-     "slug": "04_Arrays",
+     "slug": "03_Arrays",
      "status": "done",
      "title": "Arrays - a row of numbered boxes",
      "summary": "Filling and scanning an array, looking at neighbours, going round a circle and sliding a window.",
@@ -105,8 +84,50 @@
      }
     },
     {
+     "num": "04",
+     "slug": "04_Strings",
+     "status": "done",
+     "title": "Strings",
+     "summary": "Words and text: characters as numbers, walking along a string, counting letters and palindromes.",
+     "covers": [
+      "s[i], s.size(), cin >> s",
+      "characters as numbers: c - 'a', c - '0'",
+      "<cctype> tests and changes",
+      "runs of equal characters, and find",
+      "+=, substr, reverse, comparing words",
+      "getline and cin.ignore()",
+      "counting letters with cnt[26]",
+      "palindromes"
+     ],
+     "filters": {
+      "alg": "String processing",
+      "group": "D"
+     }
+    },
+    {
      "num": "05",
-     "slug": "05_Vectors",
+     "slug": "05_Counting_Arrays",
+     "status": "done",
+     "title": "Counting and frequency arrays",
+     "summary": "The value becomes the box number: counting, marking, the commonest value and counting sort.",
+     "covers": [
+      "cnt[x]++ and choosing the size",
+      "shifting negative values",
+      "seen[] for marking",
+      "the commonest value",
+      "c * (c - 1) / 2 pairs",
+      "counting as you go",
+      "counting sort and the k-th smallest"
+     ],
+     "filters": {
+      "alg": "Counting / Frequency arrays",
+      "diff": "2-4",
+      "group": "D"
+     }
+    },
+    {
+     "num": "06",
+     "slug": "06_Vectors",
      "status": "done",
      "title": "std::vector - a list that grows",
      "summary": "When you do not know the size in advance: push_back, digits in a vector, building new lists, and one list per group.",
@@ -128,51 +149,8 @@
      }
     },
     {
-     "num": "06",
-     "slug": "06_Counting_Arrays",
-     "status": "done",
-     "title": "Counting and frequency arrays",
-     "summary": "The value becomes the box number: counting, marking, the commonest value and counting sort.",
-     "covers": [
-      "cnt[x]++ and choosing the size",
-      "shifting negative values",
-      "seen[] for marking",
-      "the commonest value",
-      "c * (c - 1) / 2 pairs",
-      "counting as you go",
-      "counting sort and the k-th smallest"
-     ],
-     "filters": {
-      "alg": "Counting / Frequency arrays",
-      "diff": "2-4",
-      "group": "D"
-     }
-    },
-    {
      "num": "07",
-     "slug": "07_Grids_And_Matrices",
-     "status": "done",
-     "title": "Two-dimensional arrays and grids",
-     "summary": "Tables of rows and columns: row and column scans, neighbours, spirals and diagonals.",
-     "covers": [
-      "a[i][j]: row first, then column",
-      "row sums and column sums",
-      "grids of characters",
-      "the four neighbours with dr / dc",
-      "snake order, spiral and turning by 90 degrees",
-      "diagonals and runs along a line"
-     ],
-     "filters": {
-      "tech": [
-       "2D arrays"
-      ],
-      "diff": "2-4",
-      "group": "D"
-     }
-    },
-    {
-     "num": "08",
-     "slug": "08_Sorting",
+     "slug": "07_Sorting",
      "status": "done",
      "title": "Sorting",
      "summary": "sort in one line, sorting by your own rule, and the problems that become easy once things are in order.",
@@ -191,8 +169,8 @@
      }
     },
     {
-     "num": "11",
-     "slug": "11_Sets_And_Maps",
+     "num": "08",
+     "slug": "08_Sets_And_Maps",
      "status": "done",
      "title": "Sets and maps",
      "summary": "Remembering what you have seen, for any values: different values, counts and fast lookups.",
@@ -213,8 +191,8 @@
      }
     },
     {
-     "num": "13",
-     "slug": "13_Algorithm_Library",
+     "num": "09",
+     "slug": "09_Algorithm_Library",
      "status": "done",
      "title": "The <algorithm> toolbox",
      "summary": "Ready-made loops: min, max, count, find, reverse, unique, next_permutation and binary search.",
@@ -233,30 +211,178 @@
       "diff": "2-3",
       "group": "D"
      }
+    }
+   ]
+  },
+  {
+   "id": "techniques",
+   "title": "Part II - Core techniques",
+   "blurb": "The techniques a contest asks for again and again, from simulation and brute force to the greedy choice and recursion. Lessons 12 and 18 end with 7 Group D problems and the others with 3; each adds up to 3 Group C challenges.",
+   "lessons": [
+    {
+     "num": "10",
+     "slug": "10_Simulation",
+     "status": "done",
+     "title": "Simulation - do exactly what the statement says",
+     "summary": "The statement is the program: the state, one step, clocks and calendars, and states that repeat.",
+     "covers": [
+      "the state and one step",
+      "step by step until it stops",
+      "minutes since midnight, days and leap years",
+      "when the state repeats: jump over the cycles",
+      "long statements: one rule, one function"
+     ],
+     "filters": {
+      "alg": "Implementation / Simulation",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "11",
+     "slug": "11_Brute_Force",
+     "status": "done",
+     "title": "Brute force - try every possibility",
+     "summary": "When the possibilities are few enough, try them all: count them first, loop, and stop early.",
+     "covers": [
+      "count the possibilities before you code",
+      "every pair and every triple once",
+      "trying every answer: every time, every year",
+      "one loop fewer: work out the last number",
+      "stopping early",
+      "a slow answer you can trust"
+     ],
+     "filters": {
+      "alg": "Brute force",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "12",
+     "slug": "12_Grids_And_Matrices",
+     "status": "done",
+     "title": "Two-dimensional arrays and grids",
+     "summary": "Tables of rows and columns: row and column scans, neighbours, spirals and diagonals.",
+     "covers": [
+      "a[i][j]: row first, then column",
+      "row sums and column sums",
+      "grids of characters",
+      "the four neighbours with dr / dc",
+      "snake order, spiral and turning by 90 degrees",
+      "diagonals and runs along a line"
+     ],
+     "filters": {
+      "tech": [
+       "2D arrays"
+      ],
+      "diff": "2-4",
+      "group": "D"
+     }
+    },
+    {
+     "num": "13",
+     "slug": "13_Prefix_Sums",
+     "status": "done",
+     "title": "Prefix sums and difference arrays",
+     "summary": "The sum of any piece in one step, counting with prefix sums, adding to whole ranges, and rectangles.",
+     "covers": [
+      "p[i] = p[i - 1] + a[i] and p[r] - p[l - 1]",
+      "where the left equals the right",
+      "counting with prefix sums",
+      "difference arrays: adding to a whole range",
+      "2D prefix sums and rectangle sums"
+     ],
+     "filters": {
+      "alg": "Prefix sums",
+      "diff": "2-3",
+      "group": "D"
+     }
     },
     {
      "num": "14",
-     "slug": "14_Big_Integers",
+     "slug": "14_Two_Pointers",
      "status": "done",
-     "title": "Big integers - arithmetic beyond long long",
-     "summary": "Numbers with hundreds of digits, handled digit by digit like sums on paper.",
+     "title": "Two pointers",
+     "summary": "Two fingers that never go back: a pair from both ends, two sorted rows side by side, rows of totals, and matching from the front and from the back.",
      "covers": [
-      "digits stored backwards in a vector",
-      "adding with a carry",
-      "multiplying by a small number",
-      "subtracting and comparing",
-      "multiplying two long numbers",
-      "dividing by a small number, and the remainder"
+      "a pair from both ends of a sorted row",
+      "two sorted rows, one finger on each",
+      "rows of running totals",
+      "a piece from the start and a piece from the end",
+      "matching from the front and from the back",
+      "when two pointers work"
      ],
      "filters": {
-      "alg": "Big numbers",
-      "diff": "2-5",
+      "alg": "Two pointers",
+      "diff": "2-3",
       "group": "D"
      }
     },
     {
      "num": "15",
-     "slug": "15_Recursion",
+     "slug": "15_Sliding_Window",
+     "status": "done",
+     "title": "Sliding windows",
+     "summary": "A piece of the row that moves along: windows of fixed length, windows that grow and shrink, a counting array inside, and counting every good window.",
+     "covers": [
+      "a window of fixed length: one in, one out",
+      "a window that grows and shrinks",
+      "a window with a counting array inside",
+      "at most k different values",
+      "counting all good windows",
+      "a window that allows k mistakes",
+      "when a window works"
+     ],
+     "filters": {
+      "alg": "Two pointers",
+      "q": "window",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "16",
+     "slug": "16_Binary_Search",
+     "status": "done",
+     "title": "Binary search, and searching for the answer",
+     "summary": "Halve it and halve it again: the first yes, sorted data by hand, and binary search on the answer.",
+     "covers": [
+      "guess the number: log2 steps",
+      "the first yes: one template",
+      "lower_bound by hand",
+      "binary search on the answer with a greedy check",
+      "getting the edges right"
+     ],
+     "filters": {
+      "alg": "Binary search",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "17",
+     "slug": "17_Greedy",
+     "status": "done",
+     "title": "Greedy - and how to check it",
+     "summary": "Take the best step now: sort then take, the biggest and smallest numbers, the farthest jump - and how to break a wrong idea.",
+     "covers": [
+      "the best step now: coins",
+      "sort, then take - and why it is right",
+      "the largest and the smallest number from digits",
+      "as far as you can, every time",
+      "try to break it: a small counterexample"
+     ],
+     "filters": {
+      "alg": "Greedy",
+      "diff": "2-3",
+      "group": "D",
+      "note": "no unused Group D greedy problem is 2 stars; the set opens on a digit problem"
+     }
+    },
+    {
+     "num": "18",
+     "slug": "18_Recursion",
      "status": "done",
      "title": "Recursion",
      "summary": "A function that calls itself: the base case, remembering answers, and trying every choice.",
@@ -274,59 +400,17 @@
       "diff": "2-4",
       "group": "D"
      }
-    },
-    {
-     "num": "16",
-     "slug": "16_Complexity_And_Limits",
-     "status": "done",
-     "title": "Time and memory limits",
-     "summary": "Counting steps and bytes before you write a line, and the shortcuts that make a slow idea fast.",
-     "covers": [
-      "counting steps: O(n), O(n * n), O(log n)",
-      "about 10^8 steps per second",
-      "which n allows which solution",
-      "formulas and the square-root shortcut",
-      "bytes per value and the memory limit",
-      "a checklist before coding"
-     ],
-     "filters": {
-      "tech": [
-       "Memory optimization"
-      ],
-      "diff": "3-5",
-      "group": "D"
-     }
-    },
-    {
-     "num": "17",
-     "slug": "17_Practice_Contests",
-     "status": "done",
-     "title": "Practice contests - two rounds of three",
-     "summary": "All of Part I at once: 6 new Group D problems in two rounds of three, like a real olympiad, then 3 Group C challenges.",
-     "covers": [
-      "a contest at home: three problems and a timer",
-      "reading all three, then choosing an order",
-      "spotting which Part I tool a problem needs",
-      "reading the limits before you code",
-      "testing before you send",
-      "after the round: learning from what you missed"
-     ],
-     "filters": {
-      "group": "D",
-      "diff": "2-4",
-      "note": "mixed rounds: problems that need only Part I tools and appear in no other lesson"
-     }
     }
    ]
   },
   {
-   "id": "algorithms",
-   "title": "Part II - Data structures, algorithms and techniques",
-   "blurb": "Three more data structures, then one algorithm or technique per lesson. Each lesson ends with 3 Group D problems and 3 Group C challenges; where the catalogue has no Group D problems on a topic, Group C ones take their place.",
+   "id": "structures",
+   "title": "Part III - More data structures",
+   "blurb": "Three more containers: pairs and structs, stacks and queues, and priority queues. Each lesson ends with 3 Group D problems and 3 Group C challenges.",
    "lessons": [
     {
-     "num": "09",
-     "slug": "09_Pairs_And_Structs",
+     "num": "19",
+     "slug": "19_Pairs_And_Structs",
      "status": "done",
      "title": "Pairs and structs",
      "summary": "Keeping values that belong together, sorting them, and returning two things from a function.",
@@ -349,8 +433,8 @@
      }
     },
     {
-     "num": "10",
-     "slug": "10_Stacks_Queues_Deques",
+     "num": "20",
+     "slug": "20_Stacks_Queues_Deques",
      "status": "done",
      "title": "Stacks, queues and deques",
      "summary": "Piles and lines: three containers with one simple rule each.",
@@ -373,8 +457,8 @@
      }
     },
     {
-     "num": "12",
-     "slug": "12_Priority_Queues",
+     "num": "21",
+     "slug": "21_Priority_Queues",
      "status": "done",
      "title": "Priority queues",
      "summary": "A box that always hands you the largest - or the smallest - value.",
@@ -394,151 +478,43 @@
       "group": "D",
       "note": "only one Group D problem is tagged Priority queue; the lesson selects on shape: problems where the biggest or smallest value is taken out again and again"
      }
-    },
-    {
-     "num": "18",
-     "slug": "18_Brute_Force",
-     "status": "done",
-     "title": "Brute force - try every possibility",
-     "summary": "When the possibilities are few enough, try them all: count them first, loop, and stop early.",
-     "covers": [
-      "count the possibilities before you code",
-      "every pair and every triple once",
-      "trying every answer: every time, every year",
-      "one loop fewer: work out the last number",
-      "stopping early",
-      "a slow answer you can trust"
-     ],
-     "filters": {
-      "alg": "Brute force",
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "19",
-     "slug": "19_Simulation",
-     "status": "done",
-     "title": "Simulation - do exactly what the statement says",
-     "summary": "The statement is the program: the state, one step, clocks and calendars, and states that repeat.",
-     "covers": [
-      "the state and one step",
-      "step by step until it stops",
-      "minutes since midnight, days and leap years",
-      "when the state repeats: jump over the cycles",
-      "long statements: one rule, one function"
-     ],
-     "filters": {
-      "alg": "Implementation / Simulation",
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "20",
-     "slug": "20_Prefix_Sums",
-     "status": "done",
-     "title": "Prefix sums and difference arrays",
-     "summary": "The sum of any piece in one step, counting with prefix sums, adding to whole ranges, and rectangles.",
-     "covers": [
-      "p[i] = p[i - 1] + a[i] and p[r] - p[l - 1]",
-      "where the left equals the right",
-      "counting with prefix sums",
-      "difference arrays: adding to a whole range",
-      "2D prefix sums and rectangle sums"
-     ],
-     "filters": {
-      "alg": "Prefix sums",
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "21",
-     "slug": "21_Two_Pointers",
-     "status": "done",
-     "title": "Two pointers and windows",
-     "summary": "Two fingers that never go back: pairs from both ends, windows that grow and shrink, and counting windows.",
-     "covers": [
-      "a pair from both ends of a sorted row",
-      "a window that grows and shrinks",
-      "a window with a counting array inside",
-      "counting all good windows",
-      "when two pointers work, and when they do not"
-     ],
-     "filters": {
-      "alg": "Two pointers",
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
+    }
+   ]
+  },
+  {
+   "id": "maths",
+   "title": "Part IV - Maths",
+   "blurb": "Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 22 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.",
+   "lessons": [
     {
      "num": "22",
-     "slug": "22_Binary_Search",
+     "slug": "22_Big_Integers",
      "status": "done",
-     "title": "Binary search, and searching for the answer",
-     "summary": "Halve it and halve it again: the first yes, sorted data by hand, and binary search on the answer.",
+     "title": "Big integers - arithmetic beyond long long",
+     "summary": "Numbers with hundreds of digits, handled digit by digit like sums on paper.",
      "covers": [
-      "guess the number: log2 steps",
-      "the first yes: one template",
-      "lower_bound by hand",
-      "binary search on the answer with a greedy check",
-      "getting the edges right"
+      "digits stored backwards in a vector",
+      "adding with a carry",
+      "multiplying by a small number",
+      "subtracting and comparing",
+      "multiplying two long numbers",
+      "dividing by a small number, and the remainder"
      ],
      "filters": {
-      "alg": "Binary search",
-      "diff": "2-3",
+      "alg": "Big numbers",
+      "diff": "2-5",
       "group": "D"
      }
     },
     {
      "num": "23",
-     "slug": "23_Greedy",
-     "status": "done",
-     "title": "Greedy - and how to check it",
-     "summary": "Take the best step now: sort then take, the biggest and smallest numbers, the farthest jump - and how to break a wrong idea.",
-     "covers": [
-      "the best step now: coins",
-      "sort, then take - and why it is right",
-      "the largest and the smallest number from digits",
-      "as far as you can, every time",
-      "try to break it: a small counterexample"
-     ],
-     "filters": {
-      "alg": "Greedy",
-      "diff": "2-3",
-      "group": "D",
-      "note": "no unused Group D greedy problem is 2 stars; the set opens on a digit problem"
-     }
-    },
-    {
-     "num": "24",
-     "slug": "24_Sorting_Techniques",
-     "status": "done",
-     "title": "Sorting techniques - keys, events and pairs",
-     "summary": "What becomes easy in the right order: worked-out keys, several rules, events in time order, and sums over all pairs.",
-     "covers": [
-      "sorting by a worked-out key",
-      "several rules in one compare function",
-      "events: +1 and -1 in time order",
-      "a rule that compares two items: a + b > b + a",
-      "sort, then add up all pairwise distances"
-     ],
-     "filters": {
-      "alg": "Sorting",
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "25",
-     "slug": "25_Number_Theory_I",
+     "slug": "23_Number_Theory_I",
      "status": "done",
      "title": "Number theory I: divisors, primes and GCD",
-     "summary": "Divisors up to the square root, the sieve, other bases, gcd and lcm, and breaking a number into primes.",
+     "summary": "Divisors up to the square root, the prime test, other bases, gcd and lcm, and breaking a number into primes.",
      "covers": [
       "divisors in pairs up to the square root",
-      "prime test and the sieve of Eratosthenes",
+      "testing whether one number is prime",
       "other bases: digits with % b",
       "gcd, lcm and dividing first",
       "factorising, and the number of divisors"
@@ -550,8 +526,30 @@
      }
     },
     {
-     "num": "26",
-     "slug": "26_Number_Theory_II",
+     "num": "24",
+     "slug": "24_Sieve",
+     "status": "done",
+     "title": "The sieve of Eratosthenes",
+     "summary": "All the primes up to N at once: cross out the multiples, count primes with a prefix count, keep a list of primes, and sieve divisor counts and sums for every number.",
+     "covers": [
+      "crossing out multiples",
+      "starting at p * p and stopping at the square root",
+      "counting primes with a prefix count",
+      "a list of the primes",
+      "divisor counts and sums for every number",
+      "the largest prime factor of every number",
+      "when to sieve and when to test one number"
+     ],
+     "filters": {
+      "alg": "Number theory",
+      "q": "sieve",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "25",
+     "slug": "25_Number_Theory_II",
      "status": "done",
      "title": "Number theory II: remainders and fast powers",
      "summary": "Keeping only the remainder, negative remainders, fast powers, and remainders that repeat.",
@@ -575,8 +573,8 @@
      }
     },
     {
-     "num": "27",
-     "slug": "27_Combinatorics",
+     "num": "26",
+     "slug": "26_Combinatorics",
      "status": "done",
      "title": "Combinatorics - counting without listing",
      "summary": "Choices multiply, orders and pairs, Pascal's triangle, counting by cases, sharing out, and the k-th code.",
@@ -595,8 +593,74 @@
      }
     },
     {
+     "num": "27",
+     "slug": "27_Geometry",
+     "status": "done",
+     "title": "Geometry in whole numbers",
+     "summary": "Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.",
+     "covers": [
+      "points, squared and Manhattan distances",
+      "rectangles, bounding boxes and overlaps",
+      "the cross product and twice the area",
+      "left, right or on one line",
+      "doubled midpoints, parallelograms and mirrors",
+      "angles round a circle"
+     ],
+     "filters": {
+      "alg": "Geometry",
+      "diff": "2-3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "algorithms",
+   "title": "Part V - Advanced algorithms",
+   "blurb": "Sorting by clever keys, searching in text, backtracking, bitmasks and range questions. Each lesson ends with 3 problems and up to 3 Group C challenges; where the catalogue has no Group D problems on a topic, Group C ones take their place.",
+   "lessons": [
+    {
      "num": "28",
-     "slug": "28_Backtracking",
+     "slug": "28_Sorting_Techniques",
+     "status": "done",
+     "title": "Sorting techniques - keys, events and pairs",
+     "summary": "What becomes easy in the right order: worked-out keys, several rules, events in time order, and sums over all pairs.",
+     "covers": [
+      "sorting by a worked-out key",
+      "several rules in one compare function",
+      "events: +1 and -1 in time order",
+      "a rule that compares two items: a + b > b + a",
+      "sort, then add up all pairwise distances"
+     ],
+     "filters": {
+      "alg": "Sorting",
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "29",
+     "slug": "29_String_Algorithms",
+     "status": "done",
+     "title": "Searching in text: occurrences, rotations and fingerprints",
+     "summary": "Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.",
+     "covers": [
+      "the two-loop search and find",
+      "questions about every word: first, last, contains",
+      "patterns inside sentences",
+      "every occurrence, ignoring case",
+      "rotations inside s + s",
+      "fingerprints (hashing) for comparing pieces in one step"
+     ],
+     "filters": {
+      "alg": "String processing",
+      "diff": "2-4",
+      "group": "D",
+      "note": "only the challenge (palin) needs hashing; it is the catalogue's easiest such problem, at 4 stars"
+     }
+    },
+    {
+     "num": "30",
+     "slug": "30_Backtracking",
      "status": "done",
      "title": "Backtracking - choose, try, undo",
      "summary": "Systematic search with undo: subsets, answers grown piece by piece, boards, early stops and counting.",
@@ -621,8 +685,8 @@
      }
     },
     {
-     "num": "29",
-     "slug": "29_Bitmasks",
+     "num": "31",
+     "slug": "31_Bitmasks",
      "status": "done",
      "title": "Bitmasks - a set in one number",
      "summary": "Bits and their operators, every subset with one loop, seven-segment masks, XOR and bitset.",
@@ -643,8 +707,8 @@
      }
     },
     {
-     "num": "38",
-     "slug": "38_Fenwick_Segment_Trees",
+     "num": "32",
+     "slug": "32_Fenwick_Segment_Trees",
      "status": "done",
      "title": "Range questions: sparse tables and the Fenwick tree",
      "summary": "When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.",
@@ -664,99 +728,17 @@
       "group": "C",
       "note": "range structures exist only in Group C; the challenge is 4 stars"
      }
-    },
-    {
-     "num": "39",
-     "slug": "39_String_Algorithms",
-     "status": "done",
-     "title": "Searching in text: occurrences, rotations and fingerprints",
-     "summary": "Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.",
-     "covers": [
-      "the two-loop search and find",
-      "questions about every word: first, last, contains",
-      "patterns inside sentences",
-      "every occurrence, ignoring case",
-      "rotations inside s + s",
-      "fingerprints (hashing) for comparing pieces in one step"
-     ],
-     "filters": {
-      "alg": "String processing",
-      "diff": "2-4",
-      "group": "D",
-      "note": "only the challenge (palin) needs hashing; it is the catalogue's easiest such problem, at 4 stars"
-     }
-    },
-    {
-     "num": "40",
-     "slug": "40_Geometry",
-     "status": "done",
-     "title": "Geometry in whole numbers",
-     "summary": "Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.",
-     "covers": [
-      "points, squared and Manhattan distances",
-      "rectangles, bounding boxes and overlaps",
-      "the cross product and twice the area",
-      "left, right or on one line",
-      "doubled midpoints, parallelograms and mirrors",
-      "angles round a circle"
-     ],
-     "filters": {
-      "alg": "Geometry",
-      "diff": "2-3"
-     }
-    },
-    {
-     "num": "42",
-     "slug": "42_Ad_Hoc_Constructive",
-     "status": "done",
-     "title": "Ad hoc and constructive problems",
-     "summary": "When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.",
-     "covers": [
-      "small cases first: let a brute force print the table",
-      "invariants: what never changes",
-      "odd and even",
-      "a small local rule instead of a big check",
-      "pigeonholes and the majority vote",
-      "building an answer, and checking it"
-     ],
-     "filters": {
-      "any_alg": [
-       "Ad hoc",
-       "Constructive"
-      ],
-      "diff": "2-3",
-      "group": "D"
-     }
-    },
-    {
-     "num": "43",
-     "slug": "43_Contest_Craft",
-     "status": "done",
-     "title": "Contest craft: testing, debugging and partial points",
-     "summary": "The part that is not the algorithm: partial points, a slow solution, stress tests, edge cases and finding bugs.",
-     "covers": [
-      "limits and partial points",
-      "a slow solution you trust",
-      "stress testing with rand()",
-      "edge cases that come back",
-      "finding the bug: shrink, print, assert",
-      "using the time"
-     ],
-     "filters": {
-      "comp": "National",
-      "diff": "2-3"
-     }
     }
    ]
   },
   {
    "id": "graphs",
-   "title": "Part III - Graphs: DFS, BFS, shortest paths, trees and union-find",
-   "blurb": "Moving around a graph, from the first walk to the cheapest route, then trees and groups that join. Each lesson ends with 3 problems, the easiest the catalogue holds for its topic; some add Group C challenges.",
+   "title": "Part VI - Graphs: DFS, BFS, shortest paths, trees and union-find",
+   "blurb": "Moving around a graph: the first walks, trees, one-way arrows and groups that join, then the cheapest route. Each lesson ends with 3 problems, the easiest the catalogue holds for its topic; some add Group C challenges.",
    "lessons": [
     {
-     "num": "44",
-     "slug": "44_Greedy_Graph_Traversal",
+     "num": "33",
+     "slug": "33_Greedy_Graph_Traversal",
      "status": "done",
      "title": "Graphs and greedy walks",
      "summary": "What a graph is, how to store it, visiting everything you can reach, and walking it greedily - always the best next step, and when that goes wrong.",
@@ -779,8 +761,8 @@
      }
     },
     {
-     "num": "48",
-     "slug": "48_DFS",
+     "num": "34",
+     "slug": "34_DFS",
      "status": "done",
      "title": "Depth-first search - go deep, then come back",
      "summary": "The walk behind every graph lesson: how DFS goes deep and comes back, a grid as a graph, what is inside a piece, finding a way and finding a cycle.",
@@ -796,12 +778,12 @@
       "alg": "Graph traversal",
       "diff": "2-3",
       "group": "D",
-      "note": "the 3 easiest Group D problems a dfs solves directly; they also appear in lessons 45, 37 and 33"
+      "note": "the 3 easiest Group D problems a dfs solves directly; they also appear in lessons 36, 38 and 39"
      }
     },
     {
-     "num": "34",
-     "slug": "34_Flood_Fill",
+     "num": "35",
+     "slug": "35_Flood_Fill",
      "status": "done",
      "title": "Flood fill and regions of a grid",
      "summary": "Recursive flood fill: one region, counting regions and sizes, eight neighbours, borders, and deep recursion.",
@@ -821,8 +803,8 @@
      }
     },
     {
-     "num": "45",
-     "slug": "45_BFS",
+     "num": "36",
+     "slug": "36_BFS",
      "status": "done",
      "title": "Breadth-first search - the fewest steps",
      "summary": "Spreading out in rings with a queue: distances when every step costs one, the pieces of a graph, grids, many starting points and a race between two searches.",
@@ -844,91 +826,8 @@
      }
     },
     {
-     "num": "33",
-     "slug": "33_Graphs_Traversal",
-     "status": "done",
-     "title": "Graphs with one-way arrows",
-     "summary": "Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.",
-     "covers": [
-      "arrows: g[a].push_back(b), in- and out-degrees",
-      "a table adj[a][b] for small graphs",
-      "one arrow out of each vertex: cycles of a permutation",
-      "everything reachable: DFS with vis[]",
-      "who goes first: topological order with a queue"
-     ],
-     "filters": {
-      "alg": "Graph traversal",
-      "diff": "3-4",
-      "group": "D",
-      "note": "the easiest graph problems went to lessons 44, 45 and 48; this lesson covers one-way arrows, and its challenge and Group C problem are the catalogue's only ones on the topic (4 stars)"
-     }
-    },
-    {
-     "num": "46",
-     "slug": "46_Dijkstra",
-     "status": "done",
-     "title": "Dijkstra's algorithm - the cheapest route",
-     "summary": "Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.",
-     "covers": [
-      "weighted graphs: vector<pair<int, int>> g[N]",
-      "the idea: the nearest unfinished town is final",
-      "Dijkstra with a priority queue",
-      "skipping old queue entries",
-      "Dijkstra on a grid",
-      "what the weight means; no negative costs"
-     ],
-     "filters": {
-      "alg": "Shortest path",
-      "diff": "1-3"
-     }
-    },
-    {
-     "num": "47",
-     "slug": "47_Directed_Dijkstra",
-     "status": "done",
-     "title": "Dijkstra on one-way roads",
-     "summary": "Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for 'everyone to one place', there and back, and arrows that only go forward.",
-     "covers": [
-      "one-way roads: g[a].push_back({b, w}) only",
-      "the same Dijkstra, more unreachable vertices",
-      "prices that depend on the direction",
-      "everyone to one place: reverse the arrows",
-      "there and back: two runs",
-      "arrows that only go forward: a plain loop"
-     ],
-     "filters": {
-      "alg": "Shortest path",
-      "diff": "1-3",
-      "note": "the catalogue does not mark direction; the lesson selects on shape: forward-only stops, and costs that differ between A to B and B to A"
-     }
-    },
-    {
-     "num": "35",
-     "slug": "35_Shortest_Paths",
-     "status": "done",
-     "title": "Shortest paths II: every pair, the route, and states",
-     "summary": "After lessons 45 and 46: one run for many questions, Floyd, rebuilding the route, counting routes, and BFS on states.",
-     "covers": [
-      "which tool for which roads",
-      "one run, many questions",
-      "every pair at once: Floyd",
-      "rebuilding the route with from[]",
-      "counting the shortest routes",
-      "states: a place plus something more"
-     ],
-     "filters": {
-      "alg": "Graph traversal",
-      "any_tech": [
-       "Queues"
-      ],
-      "diff": "2-3",
-      "group": "C",
-      "note": "the catalogue has no unused Group D shortest-path problem; the lesson uses the easiest Group C ones"
-     }
-    },
-    {
-     "num": "36",
-     "slug": "36_Trees",
+     "num": "37",
+     "slug": "37_Trees",
      "status": "done",
      "title": "Trees",
      "summary": "Graphs with no cycles: roots and parents, the visiting order, values from the leaves up, and common ancestors.",
@@ -943,12 +842,32 @@
       "alg": "Trees",
       "diff": "3-4",
       "group": "C",
-      "note": "the catalogue holds only Group C tree problems; game (Spring 2010) is shared with lesson 41, and the challenge is 4 stars"
+      "note": "the catalogue holds only Group C tree problems; game (Spring 2010) is shared with lesson 45, and the challenge is 4 stars"
      }
     },
     {
-     "num": "37",
-     "slug": "37_DSU",
+     "num": "38",
+     "slug": "38_Graphs_Traversal",
+     "status": "done",
+     "title": "Graphs with one-way arrows",
+     "summary": "Arrows and degrees, a table for small graphs, one arrow out of every vertex, DFS, and topological order.",
+     "covers": [
+      "arrows: g[a].push_back(b), in- and out-degrees",
+      "a table adj[a][b] for small graphs",
+      "one arrow out of each vertex: cycles of a permutation",
+      "everything reachable: DFS with vis[]",
+      "who goes first: topological order with a queue"
+     ],
+     "filters": {
+      "alg": "Graph traversal",
+      "diff": "3-4",
+      "group": "D",
+      "note": "the easiest graph problems went to lessons 33, 34 and 36; this lesson covers one-way arrows, and its challenge and Group C problem are the catalogue's only ones on the topic (4 stars)"
+     }
+    },
+    {
+     "num": "39",
+     "slug": "39_DSU",
      "status": "done",
      "title": "Union-find - which group is it in?",
      "summary": "Groups that join: find with path compression, join by size, counting groups, and joining through something shared.",
@@ -967,17 +886,80 @@
       "diff": "2-4",
       "note": "union-find is untagged in Group D; the lesson selects on shape: components, groups and their sizes, with one Group D problem and two Group C ones"
      }
+    },
+    {
+     "num": "40",
+     "slug": "40_Dijkstra",
+     "status": "done",
+     "title": "Dijkstra's algorithm - the cheapest route",
+     "summary": "Roads with lengths: finish the nearest town first, keep the candidates in a priority queue, run it on a grid, and decide what a road really costs.",
+     "covers": [
+      "weighted graphs: vector<pair<int, int>> g[N]",
+      "the idea: the nearest unfinished town is final",
+      "Dijkstra with a priority queue",
+      "skipping old queue entries",
+      "Dijkstra on a grid",
+      "what the weight means; no negative costs"
+     ],
+     "filters": {
+      "alg": "Shortest path",
+      "diff": "1-3"
+     }
+    },
+    {
+     "num": "41",
+     "slug": "41_Directed_Dijkstra",
+     "status": "done",
+     "title": "Dijkstra on one-way roads",
+     "summary": "Directed graphs: arrows instead of lines, prices that depend on the direction, the reversed graph for 'everyone to one place', there and back, and arrows that only go forward.",
+     "covers": [
+      "one-way roads: g[a].push_back({b, w}) only",
+      "the same Dijkstra, more unreachable vertices",
+      "prices that depend on the direction",
+      "everyone to one place: reverse the arrows",
+      "there and back: two runs",
+      "arrows that only go forward: a plain loop"
+     ],
+     "filters": {
+      "alg": "Shortest path",
+      "diff": "1-3",
+      "note": "the catalogue does not mark direction; the lesson selects on shape: forward-only stops, and costs that differ between A to B and B to A"
+     }
+    },
+    {
+     "num": "42",
+     "slug": "42_Shortest_Paths",
+     "status": "done",
+     "title": "Shortest paths II: every pair, the route, and states",
+     "summary": "After lessons 36 and 40: one run for many questions, Floyd, rebuilding the route, counting routes, and BFS on states.",
+     "covers": [
+      "which tool for which roads",
+      "one run, many questions",
+      "every pair at once: Floyd",
+      "rebuilding the route with from[]",
+      "counting the shortest routes",
+      "states: a place plus something more"
+     ],
+     "filters": {
+      "alg": "Graph traversal",
+      "any_tech": [
+       "Queues"
+      ],
+      "diff": "2-3",
+      "group": "C",
+      "note": "the catalogue has no unused Group D shortest-path problem; the lesson uses the easiest Group C ones"
+     }
     }
    ]
   },
   {
    "id": "dp",
-   "title": "Part IV - Dynamic programming",
-   "blurb": "Build the answer from the answers to smaller questions: one index, two indices, choosing what to remember, and games won or lost by a table. Each lesson ends with 3 problems; the first three add 3 Group C challenges.",
+   "title": "Part VII - Dynamic programming",
+   "blurb": "Build the answer from the answers to smaller questions: one index, two indices, games won or lost by a table, and choosing what to remember. Each lesson ends with 3 problems; the three DP lessons add 3 Group C challenges.",
    "lessons": [
     {
-     "num": "30",
-     "slug": "30_DP_I",
+     "num": "43",
+     "slug": "43_DP_I",
      "status": "done",
      "title": "Dynamic programming I: one dimension",
      "summary": "Build the answer from smaller answers: the recipe, the best way along a row, the best piece and coins.",
@@ -995,8 +977,8 @@
      }
     },
     {
-     "num": "31",
-     "slug": "31_DP_II",
+     "num": "44",
+     "slug": "44_DP_II",
      "status": "done",
      "title": "Dynamic programming II: tables with two indices",
      "summary": "Paths in grids, steps and places, two strings, and which sums can be made.",
@@ -1017,28 +999,8 @@
      }
     },
     {
-     "num": "32",
-     "slug": "32_DP_III",
-     "status": "done",
-     "title": "Dynamic programming III: choosing what to remember",
-     "summary": "Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.",
-     "covers": [
-      "dp[i][0/1]: remember one more thing",
-      "counting numbers by their digits: dp[len][sum]",
-      "the last digit and the direction in the state",
-      "pieces of a string: dp[l][r]",
-      "choosing the state, and counting the cells"
-     ],
-     "filters": {
-      "alg": "Dynamic programming",
-      "diff": "3",
-      "group": "C",
-      "note": "the unused Group D DP problems went to lessons 30 and 31; this lesson uses the easiest Group C ones"
-     }
-    },
-    {
-     "num": "41",
-     "slug": "41_Game_Theory",
+     "num": "45",
+     "slug": "45_Game_Theory",
      "status": "done",
      "title": "Games - who wins with perfect play?",
      "summary": "Winning and losing positions, a W/L table, patterns, max and min, and simulating an obvious best move.",
@@ -1053,7 +1015,119 @@
      "filters": {
       "alg": "Game theory",
       "diff": "3-4",
-      "note": "the catalogue has two Game theory problems at 3 stars, both Group C; game (Spring 2010) is shared with lesson 36, and the challenge is 4 stars"
+      "note": "the catalogue has two Game theory problems at 3 stars, both Group C; game (Spring 2010) is shared with lesson 37, and the challenge is 4 stars"
+     }
+    },
+    {
+     "num": "46",
+     "slug": "46_DP_III",
+     "status": "done",
+     "title": "Dynamic programming III: choosing what to remember",
+     "summary": "Richer states: one more flag, counting numbers by their digits, the last digit, pieces of a string.",
+     "covers": [
+      "dp[i][0/1]: remember one more thing",
+      "counting numbers by their digits: dp[len][sum]",
+      "the last digit and the direction in the state",
+      "pieces of a string: dp[l][r]",
+      "choosing the state, and counting the cells"
+     ],
+     "filters": {
+      "alg": "Dynamic programming",
+      "diff": "3",
+      "group": "C",
+      "note": "the unused Group D DP problems went to lessons 43 and 44; this lesson uses the easiest Group C ones"
+     }
+    }
+   ]
+  },
+  {
+   "id": "contest",
+   "title": "Part VIII - Contest skills",
+   "blurb": "Time limits, problems with no standard algorithm, testing and partial points, and to finish, practice rounds over the whole course. Lesson 47 has 7 Group D problems and lessons 48 and 49 have 3, each with 3 Group C challenges; lesson 50 has six Group D rounds and two Group C rounds of three.",
+   "lessons": [
+    {
+     "num": "47",
+     "slug": "47_Complexity_And_Limits",
+     "status": "done",
+     "title": "Time and memory limits",
+     "summary": "Counting steps and bytes before you write a line, and the shortcuts that make a slow idea fast.",
+     "covers": [
+      "counting steps: O(n), O(n * n), O(log n)",
+      "about 10^8 steps per second",
+      "which n allows which solution",
+      "formulas and the square-root shortcut",
+      "bytes per value and the memory limit",
+      "a checklist before coding"
+     ],
+     "filters": {
+      "tech": [
+       "Memory optimization"
+      ],
+      "diff": "3-5",
+      "group": "D"
+     }
+    },
+    {
+     "num": "48",
+     "slug": "48_Ad_Hoc_Constructive",
+     "status": "done",
+     "title": "Ad hoc and constructive problems",
+     "summary": "When no algorithm fits: small cases first, invariants, parity, local rules, pigeonholes and building an answer.",
+     "covers": [
+      "small cases first: let a brute force print the table",
+      "invariants: what never changes",
+      "odd and even",
+      "a small local rule instead of a big check",
+      "pigeonholes and the majority vote",
+      "building an answer, and checking it"
+     ],
+     "filters": {
+      "any_alg": [
+       "Ad hoc",
+       "Constructive"
+      ],
+      "diff": "2-3",
+      "group": "D"
+     }
+    },
+    {
+     "num": "49",
+     "slug": "49_Contest_Craft",
+     "status": "done",
+     "title": "Contest craft: testing, debugging and partial points",
+     "summary": "The part that is not the algorithm: partial points, a slow solution, stress tests, edge cases and finding bugs.",
+     "covers": [
+      "limits and partial points",
+      "a slow solution you trust",
+      "stress testing with rand()",
+      "edge cases that come back",
+      "finding the bug: shrink, print, assert",
+      "using the time"
+     ],
+     "filters": {
+      "comp": "National",
+      "diff": "2-3"
+     }
+    },
+    {
+     "num": "50",
+     "slug": "50_Practice_Contests",
+     "status": "done",
+     "title": "Practice contests - six rounds of three",
+     "summary": "The whole course at once: 18 new Group D problems in six rounds of three, from Part I warm-ups to graphs and DP, then two Group C rounds.",
+     "covers": [
+      "a contest at home: three problems and a timer",
+      "reading all three, then choosing an order",
+      "spotting which tool a problem needs",
+      "reading the limits before you code",
+      "testing before you send",
+      "after the round: learning from what you missed",
+      "rounds that follow the course, the last one with a 4-star problem"
+     ],
+     "filters": {
+      "group": "D",
+      "diff": "2-4",
+      "note": "six mixed rounds that follow the course, then two Group C rounds; every problem appears in no other lesson"
      }
     }
    ]

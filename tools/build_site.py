@@ -69,6 +69,18 @@ def picked_for(slug):
     return len(pids_for(slug))
 
 
+def legacy_keys(slug):
+    """Old progress keys a lesson adopts once (LEGACY_DONE_KEY in its content.py)."""
+    cp = ROOT / slug / "content.py"
+    if not cp.exists():
+        return []
+    spec = importlib.util.spec_from_file_location("c_" + slug, cp)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    k = getattr(mod, "LEGACY_DONE_KEY", None)
+    return [] if not k else ([k] if isinstance(k, str) else list(k))
+
+
 def built(slug):
     return (ROOT / slug / (slug + ".html")).exists()
 
@@ -204,7 +216,8 @@ var totalDone=0, totalPicked=0;
   var n=0;
   try{
     var raw=localStorage.getItem('cpp_done_'+slug);
-    if(raw===null && card.dataset.legacy) raw=localStorage.getItem(card.dataset.legacy);
+    if(raw===null && card.dataset.legacy) card.dataset.legacy.split(',').forEach(function(k){
+      if(raw===null) raw=localStorage.getItem(k);});
     var st=JSON.parse(raw||'{}')||{};
     var ids=(card.dataset.pids||'').split(',');
     for(var i=0;i<ids.length;i++) if(st[ids[i]]) n++;
@@ -316,7 +329,8 @@ def main():
             is_built = built(slug)
             picked = picked_for(slug)
             pool = pool_for(l.get("filters"))
-            legacy = ' data-legacy="str_done"' if slug == "03_Strings" else ""
+            lk = legacy_keys(slug)
+            legacy = ' data-legacy="%s"' % html.escape(",".join(lk)) if lk else ""
             a('<article class="panel card%s" data-slug="%s" data-picked="%d" data-pids="%s"%s>'
               % (" linked" if is_built else "", html.escape(slug), picked,
                  ",".join(str(x) for x in pids_for(slug)), legacy))

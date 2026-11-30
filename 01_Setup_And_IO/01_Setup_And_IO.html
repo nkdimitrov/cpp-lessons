@@ -357,7 +357,7 @@ var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt'
 var state={};
 try{
   var raw=localStorage.getItem(DONE_KEY);
-  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
   state=JSON.parse(raw||'{}')||{};
 }catch(e){state={}}
 function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}

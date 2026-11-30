@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Sliding windows - a piece of the row that moves along</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 15 · Sliding windows</div>
+<div class="grp">Theory</div>
+<a href="#fixed">1. A window of fixed length</a>
+<a href="#grow">2. A window that grows and shrinks</a>
+<a href="#repeat">3. A window with a counting array inside</a>
+<a href="#countall">4. Counting all good windows</a>
+<a href="#mistakes">5. A window that allows k mistakes</a>
+<a href="#why">6. When a window works</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 5 problems</a>
+<a href="#gA" style="padding-left:16px">A. A window with no repeats</a>
+<a href="#gB" style="padding-left:16px">B. Counting windows</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: k mistakes allowed</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../14_Two_Pointers/14_Two_Pointers.html" title="Previous: Lesson 14 &middot; Two pointers">&larr;<small>Lesson 14</small></a>
+<a href="../16_Binary_Search/16_Binary_Search.html" title="Next: Lesson 16 &middot; Binary search, and searching for the answer">&rarr;<small>Lesson 16</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Sliding windows - a piece of the row that moves along</h1><div class="sub">Lesson 15 | Theory, cheat sheet and 5 practice problems from arena.olimpiici.com (3 from Group D, 2 from Group C)</div></header>
+<h2 id="fixed">1. A window of fixed length</h2>
+<p>A <strong>window</strong> is the piece of the array between a left end <code>l</code> and a right end <code>r</code>. In lesson 03 the window had a fixed length <code>k</code>: the sum of every <code>k</code> boxes in a row.</p>
+<p>Adding up <code>k</code> boxes again for every window costs <code>n * k</code> steps. When the window moves one place right, only two boxes change: one comes in on the right, one leaves on the left.</p>
+<pre><code>long long sum = 0;
+for (int i = 0; i &lt; k; i++) sum += a[i];   // the first window
+long long best = sum;
+for (int r = k; r &lt; n; r++) {
+    sum += a[r];          // a[r] comes in on the right
+    sum -= a[r - k];      // a[r - k] leaves on the left
+    best = max(best, sum);
+}</code></pre>
+<p>Each move costs two steps, not <code>k</code>, so all windows together cost O(n).</p>
+<h2 id="grow">2. A window that grows and shrinks</h2>
+<p>Now the length changes. The right end moves forward one place at a time, and the left end catches up when the window breaks a rule. Both ends only move forward - these are the two fingers of lesson 14.</p>
+<p>All numbers positive: how many pieces have sum exactly <code>s</code>?</p>
+<pre><code>long long sum = 0, cnt = 0;
+int l = 0;
+for (int r = 0; r &lt; n; r++) {
+    sum += a[r];                 // a[r] joins the window
+    while (sum &gt; s) {            // too big: drop numbers from the left
+        sum -= a[l];
+        l++;
+    }
+    if (sum == s) cnt++;
+}</code></pre>
+<p>This only works because the numbers are positive: adding makes the sum bigger, dropping makes it smaller. With negative numbers that is no longer true, and you need prefix sums (lesson 13) instead.</p>
+<h2 id="repeat">3. A window with a counting array inside</h2>
+<p>Put a counting array (lesson 05) inside the window. It says how many times each value is in the window <strong>right now</strong>. The longest piece with no value twice:</p>
+<pre><code>int cnt[1000001];                // values up to 10^6
+
+int best = 0, l = 0;
+for (int r = 0; r &lt; n; r++) {
+    cnt[a[r]]++;
+    while (cnt[a[r]] &gt; 1) {      // a[r] is now twice: shrink from the left
+        cnt[a[l]]--;
+        l++;
+    }
+    best = max(best, r - l + 1);
+}</code></pre>
+<p>The longest piece with <strong>at most `k` different values</strong>: keep a counter <code>diff</code> of the values whose <code>cnt</code> is above 0, and shrink while <code>diff &gt; k</code>:</p>
+<pre><code>int diff = 0, best = 0, l = 0;
+for (int r = 0; r &lt; n; r++) {
+    if (cnt[a[r]] == 0) diff++;  // a new value joins
+    cnt[a[r]]++;
+    while (diff &gt; k) {
+        cnt[a[l]]--;
+        if (cnt[a[l]] == 0) diff--;  // that value has left completely
+        l++;
+    }
+    best = max(best, r - l + 1);
+}</code></pre>
+<p>For values too big for an array, use a <code>map&lt;int, int&gt;</code> (lesson 08) instead of <code>cnt[]</code>.</p>
+<h2 id="countall">4. Counting all good windows</h2>
+<p>If a window is good, every smaller window inside it is good too (no repeats, sum not too big...). Then for each right end <code>r</code>, the good windows ending at <code>r</code> are exactly those starting at <code>l, l + 1, ..., r</code> - that is <code>r - l + 1</code> of them:</p>
+<pre><code>long long total = 0;
+// ... inside the loop of section 3, after shrinking:
+total += r - l + 1;</code></pre>
+<p>Another counting trick: write down the <strong>places</strong> of the special items. How many pieces of a 0/1 string hold exactly <code>k</code> zeros? Put the places of the zeros in <code>z[1..c]</code>, and add a pretend zero before the start, <code>z[0] = -1</code>, and one after the end, <code>z[c + 1] = n</code>. A piece holding the zeros number <code>i</code> to <code>i + k - 1</code> may start anywhere after the zero before them and end anywhere before the zero after them:</p>
+<pre><code>long long total = 0;
+for (int i = 1; i + k - 1 &lt;= c; i++) {
+    long long left  = z[i] - z[i - 1];          // places where the piece may start
+    long long right = z[i + k] - z[i + k - 1];  // places where the piece may end
+    total += left * right;
+}</code></pre>
+<p>Example: <code>101101</code> and <code>k = 1</code>. The zeros are at places 1 and 4, so <code>z = -1, 1, 4, 6</code>. The first zero gives <code>2 * 3 = 6</code> pieces, the second <code>3 * 2 = 6</code>: 12 in all. If <code>k</code> can be 0, count the runs of ones instead: a run of <code>L</code> ones holds <code>L * (L + 1) / 2</code> pieces.</p>
+<h2 id="mistakes">5. A window that allows k mistakes</h2>
+<p>The longest piece where all numbers are equal, if you may change at most <code>k</code> of them. Fix the value <code>v</code> the piece should end up as. Then a window is good while it holds at most <code>k</code> numbers that are not <code>v</code> - count those <strong>bad</strong> numbers instead of a sum.</p>
+<p>You do not know <code>v</code> in advance, but when the values are small (say 1 to 30) you can try every one, with a fresh window each time:</p>
+<pre><code>int best = 0;
+for (int v = 1; v &lt;= 30; v++) {      // try every value as the target
+    int bad = 0, l = 0;
+    for (int r = 0; r &lt; n; r++) {
+        if (a[r] != v) bad++;
+        while (bad &gt; k) {
+            if (a[l] != v) bad--;
+            l++;
+        }
+        best = max(best, r - l + 1);
+    }
+}</code></pre>
+<p>That is 30 windows of O(n) each - still fast for <code>n</code> up to <code>10^6</code>.</p>
+<h2 id="why">6. When a window works</h2>
+<p>A window works when shrinking a good window always leaves a good window, and growing a bad window always leaves a bad window. Then the left end never needs to go back:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Works</th>
+<th>Does not work</th>
+</tr></thead><tbody>
+<tr><td>positive numbers and a sum limit</td><td>negative numbers - the sum can grow again; use prefix sums</td></tr>
+<tr><td>&quot;no repeats&quot;, &quot;at most <code>k</code> different&quot;, &quot;at most <code>k</code> bad&quot;</td><td>&quot;exactly <code>k</code> different&quot; directly - count &quot;at most <code>k</code>&quot; minus &quot;at most <code>k - 1</code>&quot;</td></tr>
+<tr><td>one block of neighbouring boxes</td><td>a choice of boxes with gaps between them</td></tr>
+</tbody></table></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Window of fixed length <code>k</code></td><td>add <code>a[r]</code>, subtract <code>a[r - k]</code></td></tr>
+<tr><td>Window loop</td><td><code>for (r = 0; r &lt; n; r++) { add a[r]; while (broken) { remove a[l]; l++; } }</code></td></tr>
+<tr><td>Window length</td><td><code>r - l + 1</code></td></tr>
+<tr><td>Sum window</td><td>only with positive numbers</td></tr>
+<tr><td>No repeats</td><td><code>cnt[a[r]]++</code>, shrink while <code>cnt[a[r]] &gt; 1</code></td></tr>
+<tr><td>At most <code>k</code> different</td><td><code>diff</code> counts values with <code>cnt &gt; 0</code>; shrink while <code>diff &gt; k</code></td></tr>
+<tr><td>Big values in the window</td><td><code>map&lt;int, int&gt;</code> instead of <code>cnt[]</code></td></tr>
+<tr><td>Count all good windows</td><td>add <code>r - l + 1</code> for every <code>r</code></td></tr>
+<tr><td>Exactly <code>k</code> zeros</td><td>places of the zeros; (choices on the left) x (choices on the right)</td></tr>
+<tr><td>At most <code>k</code> mistakes</td><td>count the bad numbers; try every target value</td></tr>
+<tr><td>Exactly <code>k</code> of something</td><td>at most <code>k</code> minus at most <code>k - 1</code></td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 6 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Using a sum window with negative numbers.</b><span class="tech">The window may need to grow again after shrinking, and the answer is missed. Use prefix sums instead.</span></td></tr>
+<tr><td><b>Forgetting to take the left value out.</b><span class="tech">When <code>l</code> moves, the window loses <code>a[l]</code>: subtract it from the sum, or <code>cnt[a[l]]--</code>, before <code>l++</code>.</span></td></tr>
+<tr><td><b>Dropping the wrong box in a fixed window.</b><span class="tech">After <code>a[r]</code> comes in, the window is <code>r - k + 1 ... r</code>, so the box that left is <code>a[r - k]</code>, not <code>a[r - k + 1]</code>.</span></td></tr>
+<tr><td><b>Counting windows in <code>int</code>.</b><span class="tech">There are up to <code>n * (n + 1) / 2</code> windows - about <code>5 * 10^9</code> for <code>n = 10^5</code>. Use <code>long long</code>.</span></td></tr>
+<tr><td><b>Resetting the counting array for every left end.</b><span class="tech">That makes it O(n^2) again. The array follows the window; it is never cleared.</span></td></tr>
+<tr><td><b>Not starting again for each target value.</b><span class="tech">In section 5, <code>bad</code> and <code>l</code> must go back to 0 for every new <code>v</code>. Declare them inside the <code>v</code> loop.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Every window of fixed length <code>k</code></td><td>O(n), instead of O(n * k)</td></tr>
+<tr><td>A growing and shrinking window</td><td>O(n) - each end moves at most <code>n</code> times</td></tr>
+<tr><td>Window with a counting array inside</td><td>O(n)</td></tr>
+<tr><td>Window with a <code>map</code> inside</td><td>O(n log n)</td></tr>
+<tr><td>One window for each of <code>V</code> target values</td><td>O(V * n)</td></tr>
+<tr><td>Every piece instead</td><td>O(n^2)</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 5 problems: 3 from Group D, 2 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. A window with no repeats</h3><p class="maps">Theory: sections 2 and 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101225"></td><td><a href="https://arena.olimpiici.com/#/catalog/452/problem/101225" target="_blank" rel="noopener">maxd</a><br><span class="tech">Different</span></td><td class="tech">a window with a counting array inside: move the left end while the new value is already in the window</td><td class="src">Summer tournament 2019</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Counting windows</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100192"></td><td><a href="https://arena.olimpiici.com/#/catalog/86/problem/100192" target="_blank" rel="noopener">binary</a><br><span class="tech">Binary</span></td><td class="tech">list the places of the zeros; a piece holding <code>k</code> of them in a row may stretch left and right up to the next zeros - multiply the choices</td><td class="src">Summer tournament 2018</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: k mistakes allowed</h3><p class="maps">Theory: section 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="102230"></td><td><a href="https://arena.olimpiici.com/#/catalog/834/problem/102230" target="_blank" rel="noopener">replace</a><br><span class="tech">Replace</span></td><td class="tech">try each of the 30 values as the target; for each one slide a window that holds at most <code>k</code> numbers to replace</td><td class="src">Autumn tournament 2024</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 2 and 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100745"></td><td><a href="https://arena.olimpiici.com/#/catalog/260/problem/100745" target="_blank" rel="noopener">subseq</a><br><span class="tech">Subsequence</span></td><td class="tech">all numbers are positive: grow the window on the right, shrink it on the left, count every window with sum <code>S</code></td><td class="src">Spring tournament 2008</td><td class="dif">★★☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100189"></td><td><a href="https://arena.olimpiici.com/#/catalog/85/problem/100189" target="_blank" rel="noopener">diffseq</a><br><span class="tech">Different values</span></td><td class="tech">a window with a <code>map</code> of counts inside that never holds more than <code>K</code> different values</td><td class="src">Summer tournament 2018</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 15 · C++17 sliding windows. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="15_Sliding_Window";var LEGACY_KEY="cpp_done_49_Sliding_Window";</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+</body></html>

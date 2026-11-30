@@ -16,21 +16,22 @@ Once GitHub Pages is enabled for this repository (Settings → Pages → deploy 
 
 | | |
 |---|---|
-| **48 lessons planned** | 14 on the language and its data structures, 20 on more data structures, algorithms and techniques, 10 on graphs, 4 on dynamic programming |
-| **48 lessons written** | all of Part I: setup and I/O, numbers, strings, arrays, vectors, counting arrays, grids, sorting, sets and maps, the `<algorithm>` toolbox, big integers, recursion, time and memory limits, and practice contests; all of Part II: pairs and structs, stacks and queues, priority queues, brute force, simulation, prefix sums, two pointers, binary search, greedy, sorting techniques, number theory, combinatorics, backtracking, bitmasks, range queries, searching in text, geometry, ad hoc problems and contest craft; all of Part III: greedy walks on graphs, DFS, flood fill, BFS, one-way graphs, Dijkstra, Dijkstra on one-way roads, shortest paths, trees and union-find; and all of Part IV: three lessons of dynamic programming and games |
+| **50 lessons planned** | 9 on the language and its data structures, 9 on core techniques, 3 on more data structures, 6 on maths, 5 on advanced algorithms, 10 on graphs, 4 on dynamic programming, 4 on contest skills |
+| **50 lessons written** | all of Part I (01–09): setup and I/O, numbers, arrays, strings, counting arrays, vectors, sorting, sets and maps and the `<algorithm>` toolbox; all of Part II (10–18): simulation, brute force, grids, prefix sums, two pointers, sliding windows, binary search, greedy and recursion; all of Part III (19–21): pairs and structs, stacks and queues, and priority queues; all of Part IV (22–27): big integers, number theory, the sieve of Eratosthenes, remainders, combinatorics and geometry; all of Part V (28–32): sorting techniques, searching in text, backtracking, bitmasks and range queries; all of Part VI (33–42): greedy walks on graphs, DFS, flood fill, BFS, trees, one-way graphs, union-find, Dijkstra, Dijkstra on one-way roads and shortest paths; all of Part VII (43–46): dynamic programming and games; and all of Part VIII (47–50): time and memory limits, ad hoc problems, contest craft and, last, practice contests over the whole course |
 | **768 problems classified** | difficulty 1–5, primary and secondary algorithm, technique tags, a one-line hint and a link to the Arena statement |
 
 Each lesson page carries theory, a cheat sheet, the pitfalls that actually cost marks,
 a complexity table, and 7 practice problems from Group D: two easy triads that cover the
 lesson, then one medium challenge — every practice group mapped back to the theory section that solves it.
 Each Part I lesson then adds 3 Group C challenges, the easiest Group C problems on the topic.
-Lesson 17 closes Part I with 6 unused Group D problems in two contest-style rounds of three,
-plus its own 3 Group C challenges. Every Part II lesson carries 3 Group D problems, one per
-group, followed by 3 Group C challenges; where the catalogue has no Group D problems on a topic
-(range queries), Group C ones take their place. Parts III (graphs) and IV (dynamic programming)
-end each lesson with 3 problems, the easiest the catalogue holds for the topic — Group D where it
-has them, otherwise Group C — and some add Group C challenges. Progress ticks and the light/dark
-theme are stored per browser in `localStorage`.
+Apart from lessons 12, 18 and 22, which keep the 7 + 3 set, every lesson in Parts II–V carries 3 Group D problems, one per group, followed by 3 Group C
+challenges (fewer for two pointers and sliding windows, where the catalogue runs out); where the catalogue has no Group D problems on a topic (range queries), Group C ones
+take their place. Parts VI (graphs) and VII (dynamic programming) end each lesson with 3 problems,
+the easiest the catalogue holds for the topic — Group D where it has them, otherwise Group C — and
+some add Group C challenges. In Part VIII, lesson 47 has the full set of 7 and lessons 48 and 49 have 3 each, all
+with 3 Group C challenges; lesson 50 closes the course with 18 unused Group D problems in six
+contest-style rounds of three that follow the course, then two Group C rounds of three. Progress ticks and the light/dark theme are stored per browser in
+`localStorage`.
 
 Lesson pages are also exported to Word (`NN_Topic/NN_Topic.docx`) for printing.
 
@@ -64,7 +65,7 @@ Python 3.9+ is all you need. `python-docx` is optional and only used for the Wor
 Render one lesson (add `--html-only` when `python-docx` is not installed):
 
 ```bash
-python tools/render_lesson.py 03_Strings
+python tools/render_lesson.py 04_Strings
 ```
 
 Rebuild the hub and the syllabus after adding a lesson or assigning problems:
@@ -88,7 +89,7 @@ python tools/catalog.py find --any-tech Stacks --any-tech Queues --diff 2-3 --li
 ```
 
 ```bash
-python tools/catalog.py pick --alg "Greedy" --diff 2-3 --limit 6 --section A --out 23_Greedy/problems.json
+python tools/catalog.py pick --alg "Greedy" --diff 2-3 --limit 6 --section A --out 17_Greedy/problems.json
 ```
 
 Filters: `--alg`, `--any-alg`, `--exclude-alg`, `--tech`, `--any-tech`, `--group`,
@@ -100,7 +101,7 @@ placed in some lesson so the same problem is not assigned twice.
 [CLAUDE.md](CLAUDE.md) is the working specification: the content conventions (how much
 C++ a 5th-grader may be shown, only the basics, contest style over production style, British
 English), the problem-selection rules (7 Group D problems: two triads of 1★–2★ problems,
-each opening on a 1★, then one 3★ challenge; then 3 Group C challenges), and the shape of `content.py`. [03_Strings](03_Strings/)
+each opening on a 1★, then one 3★ challenge; then 3 Group C challenges), and the shape of `content.py`. [04_Strings](04_Strings/)
 is the reference lesson — match it.
 
 ## Note on the statements

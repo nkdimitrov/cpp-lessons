@@ -143,7 +143,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#gGC" style="padding-left:16px">Group C challenges</a>
 <div class="pager">
 <a href="../01_Setup_And_IO/01_Setup_And_IO.html" title="Previous: Lesson 01 &middot; Setup, I/O and the contest toolkit">&larr;<small>Lesson 01</small></a>
-<a href="../03_Strings/03_Strings.html" title="Next: Lesson 03 &middot; Strings">&rarr;<small>Lesson 03</small></a>
+<a href="../03_Arrays/03_Arrays.html" title="Next: Lesson 03 &middot; Arrays - a row of numbered boxes">&rarr;<small>Lesson 03</small></a>
 </div>
 </nav>
 <main>
@@ -304,7 +304,7 @@ var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt'
 var state={};
 try{
   var raw=localStorage.getItem(DONE_KEY);
-  if(raw===null && LEGACY_KEY) raw=localStorage.getItem(LEGACY_KEY);  // one-time adopt
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
   state=JSON.parse(raw||'{}')||{};
 }catch(e){state={}}
 function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}

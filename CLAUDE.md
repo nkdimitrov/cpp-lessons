@@ -47,7 +47,7 @@ python tools/catalog.py find --any-tech Stacks --any-tech Queues --diff 2-3 --li
 ```
 
 ```bash
-python tools/catalog.py pick --alg "Greedy" --diff 2-3 --limit 6 --section A --out 23_Greedy/problems.json
+python tools/catalog.py pick --alg "Greedy" --diff 2-3 --limit 6 --section A --out 17_Greedy/problems.json
 ```
 
 Filters: `--alg`, `--any-alg` (OR), `--exclude-alg`, `--tech` (AND, repeatable),
@@ -86,14 +86,14 @@ tools/
 .work/                         scratch from the first lesson; not part of the build
 ```
 
-`03_Strings` is the reference lesson. Match its shape.
+`04_Strings` is the reference lesson. Match its shape.
 
 ---
 
 ## 3. Building
 
 ```bash
-python tools/render_lesson.py 03_Strings
+python tools/render_lesson.py 04_Strings
 ```
 
 `--html-only` skips the DOCX (useful when `python-docx` is missing).
@@ -117,12 +117,12 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
    catalogue `filters`).
 2. `mkdir NN_Topic`.
 3. Write `NN_Topic/content.py`. Copy the structure of
-   [03_Strings/content.py](03_Strings/content.py):
+   [04_Strings/content.py](04_Strings/content.py):
 
    ```python
    SLUG, BRAND, FOOTER, TITLE, SUBTITLE
    PITFALLS_TITLE          # optional; defaults to "<n> pitfalls that cost real marks"
-   LEGACY_DONE_KEY         # optional; only 03_Strings needs it
+   LEGACY_DONE_KEY         # optional; old progress key(s) adopted once after a renumbering
    SECTIONS    = [ (id, "1. Title", [blocks]), ... ] # theory
    CHEATSHEET  = [ (what, how), ... ]
    PITFALLS    = [ (title, explanation), ... ]
@@ -195,7 +195,7 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
   practice heading as "10 problems: 7 from Group D, 3 from Group C".
 - **The Group C challenges are the easiest Group C problems on the topic.** Take
   1★ and 2★ first, prefer Municipal rounds among equals, and use 3★ only to
-  fill a set the topic cannot fill with 1★–2★ (13 and 15 have three 3★s). Group C
+  fill a set the topic cannot fill with 1★–2★ (09 and 18 have three 3★s). Group C
   has just 5 1★ and 33 2★ problems, so most sets end on a 3★. Where a topic
   is thin (heaps), select on shape as below. Each must be solvable with the lesson's
   own tool in one or two direct steps; the `tech` line says how. Run easiest
@@ -211,7 +211,7 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
 - Inside every group the problems run easiest first and the difficulty never
   drops.
 - 1★ problems are scarce in Group D (35, all in use). Where a topic has none,
-  a triad may open on a 2★ — today only the second triad of `15_Recursion`.
+  a triad may open on a 2★ — today only the second triad of `18_Recursion`.
 - Every group maps to a theory section. If a group has no section, either write
   the section or drop the group.
 - Difficulty is judged for 5th–6th graders. A Group D problem whose solution is
@@ -222,51 +222,69 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
   tool, even if the catalogue tags them otherwise. Say how the tool is used in
   the problem's `tech` line.
 - Do not spend a later lesson's flagship problems. Prefix sums, counting arrays,
-  2D grids, sorting and two pointers each have their own lesson; an array
+  2D grids, sorting, two pointers, sliding windows and the sieve each have their own lesson; an array
   lesson uses problems where the array itself is the difficulty.
 - Check `--not-used` before assigning. A problem may appear in two lessons only
   if it genuinely teaches both techniques.
-- **Exception: `17_Practice_Contests`** closes Part I with 6 problems in 2
-  rounds of three (A, B), each a warm-up mixing difficulties like a real
-  contest (2, 2, 3). Its problems need only Part I tools and appear in no other
-  lesson; keep it that way. Its 3 Group C challenges follow the same rule.
-- **Exception: lessons 09, 10 and 12 (pairs and structs, stacks and queues,
-  priority queues) belong to Part II.** They keep their numbers and slugs, so
-  Part II opens 09, 10, 12, 18, ... and progress keys stay the same. Each
-  carries 3 Group D problems, one per group A, B and C in theory order, C the
-  3★ challenge, followed by its 3 Group C challenges. Their other easy problems
-  went to Part I lessons where they fit and were easier than what was there
-  (`maxbin` 01, `rabbits` and `seg` 04, `leaders`, `skip` and `third` 05,
-  `board` 07, `stones` 08). Part I lessons must not depend on 09, 10 or 12;
-  lesson 11 explains the `pair` it uses for map walks on the spot.
-- **Exception: the rest of Part II (18–29, 38–40, 42, 43)** follows the
-  09/10/12 shape: 3 Group D problems (A, B, C in theory order) and 3 Group C
-  challenges. The same shape is kept by 30–37 and 41, which moved to Parts III
-  and IV. No unused Group D problem is 1★, so A and B open on 2★ where the
-  topic has one, otherwise 3★. Where the catalogue has no Group D problems on
-  the topic, the easiest Group C ones take their place (32, 34, 35, 36, 38 have
-  `"group": "C"`; 37 and 41 mix the two), and the Group C set is dropped or
-  shortened when nothing else is left (33 and 39 have one). Where nothing at
-  3★ or below fits, the C challenge is the catalogue's easiest 4★ on the topic
-  (`alarm` 28, `wow` 33, `dynasty` 36, `gcd3` 37, `songs` 38, `palin` 39,
-  `tangerine` 41; `stena` is 33's Group C problem); the syllabus `note` says
-  so. `game` (Spring 2010) is shared by 36 and 41.
-- **Parts III and IV.** Part III (graphs) runs 44, 48, 34, 45, 33, 46, 47, 35,
-  36, 37; Part IV (dynamic programming) runs 30, 31, 32, 41. Lessons keep their
-  numbers and slugs, so progress keys stay the same; the hub and the
-  previous/next links follow `syllabus.json` order, not the numbers. 41 sits in
-  Part IV because its W/L table is a DP (lesson 30) and its minimax game runs
-  down a complete binary tree (lesson 36). 33–35 teach what 44, 45 and 48 do
-  not (one-way arrows and topological order, flood fill on grids, Floyd, routes
-  and states); 35 builds on 45 and 46. Part II must not depend on Parts III and
-  IV; lesson 23 only points ahead to lesson 30.
-- **Exception: lessons 44–48 (graph traversal)** carry 3 sample problems per
-  lesson, the easiest the catalogue holds for the topic: Group D where it has
-  them, otherwise Group C (Dijkstra exists only in Group C, so 46 and 47 have
-  `"group": "C"`). Groups A, B and C hold one problem each, easiest first.
-  Problems may repeat across lessons: 46 and 47 share `traffic` and `game`, 44
-  reuses `letters` from 11, and 48 (DFS) reuses `grid` from 45, `community`
-  from 37 and `swaps` from 33.
+- **Eight parts.** The hub and the previous/next links follow `syllabus.json`
+  order, and the lessons are numbered 01–50 in that order. Inside a part they
+  run thematically, the commonest and easiest topics first. When lessons are
+  renumbered, every renamed lesson sets `LEGACY_DONE_KEY` in its `content.py` to
+  its old `cpp_done_<old slug>`, so pupils keep their ticks.
+  I Language and data structures: 01–09.
+  II Core techniques: 10–18.
+  III More data structures: 19–21.
+  IV Maths: 22–27.
+  V Advanced algorithms: 28–32.
+  VI Graphs: 33–42.
+  VII Dynamic programming: 43–46.
+  VIII Contest skills: 47–50.
+  Lesson 23 tests one number for being prime; the sieve belongs to lesson 24,
+  so no lesson before 24 may need it.
+- **Exception: `50_Practice_Contests`** is the last lesson of the course. It has
+  18 Group D problems in six rounds of three (A–F) that follow the course:
+  rounds 1 and 2 are warm-ups that need little more than Part I, then Part II,
+  Part III, Part IV and Parts V–VII. Each round mixes difficulties like a real
+  contest (2, 3, 3); the last one is (3, 3, 4). Two Group C rounds of three
+  follow (`GC`, `GC2`). Its problems appear in no other lesson; keep it that way.
+- **Exception: lessons 19, 20 and 21 (pairs and structs, stacks and queues,
+  priority queues) form Part III.** Each carries 3 Group D problems, one per
+  group A, B and C in theory order, C the 3★ challenge, followed by its 3
+  Group C challenges. Their other easy problems went to earlier lessons (and 47)
+  where they fit and were easier than what was there (`maxbin` 01, `rabbits` and
+  `seg` 03, `leaders`, `skip` and `third` 06, `stones` 07, `board` 12). Part I
+  lessons depend on no later lesson; lesson 08 explains the `pair` it uses for
+  map walks on the spot. Part II lessons must not depend on 19, 20 or 21: a
+  queue or a deque in a Part II problem is an array with an index at each end.
+- **Exception: Parts II, IV and V, and lessons 48 and 49,** follow the 19/20/21
+  shape (12, 18 and 22 keep the 7 + 3 shape): 3 Group D problems (A, B, C in theory order) and 3 Group C challenges.
+  The same shape is kept by 35, 37–39 and 42–46, in Parts VI and VII. No unused Group D
+  problem is 1★, so A and B open on 2★ where the topic has one, otherwise 3★.
+  Where the catalogue has no Group D problems on the topic, the easiest Group C
+  ones take their place (32, 35, 37, 42 and 46 have `"group": "C"`; 39 and 45 mix
+  the two), and the Group C set is dropped or shortened when nothing else is left
+  (14, 29 and 38 have one, 15 has two). Where nothing at 3★ or below fits, the C challenge is the
+  catalogue's easiest 4★ on the topic (`palin` 29, `alarm` 30, `songs` 32,
+  `dynasty` 37, `wow` 38, `gcd3` 39, `tangerine` 45; `stena` is 38's Group C
+  problem); the syllabus `note` says so. `game` (Spring 2010) is shared by 37
+  and 45.
+- **Parts VI and VII.** Part VI runs: the first walks (33–36), trees (37),
+  one-way arrows (38), union-find (39), then the cheapest routes (40–42). 45
+  sits in Part VII because its W/L table is a DP (lesson 43) and its minimax
+  game runs down a complete binary tree (lesson 37). 35, 38 and 42 teach what
+  33, 34 and 36 do not (flood fill on grids, one-way arrows and topological
+  order, Floyd, routes and states); 42 builds on 36 and 40. Parts II–V must not
+  depend on Parts VI and VII; lesson 17 only points ahead to lesson 43.
+- **Part VIII comes last** because 48 and 49 set problems that use tools from
+  Parts II–V, and 50 closes the course with rounds over all of it. Earlier
+  lessons must not depend on 47–50; lesson 11 only points ahead to lesson 49.
+- **Exception: lessons 33, 34, 36, 40 and 41 (graph traversal)** carry 3 sample
+  problems per lesson, the easiest the catalogue holds for the topic: Group D
+  where it has them, otherwise Group C (Dijkstra exists only in Group C, so 40
+  and 41 have `"group": "C"`). Groups A, B and C hold one problem each, easiest
+  first. Problems may repeat across lessons: 40 and 41 share `traffic` and
+  `game`, 33 reuses `letters` from 08, and 34 (DFS) reuses `grid` from 36,
+  `community` from 39 and `swaps` from 38.
 
 ## 7. Design
 
@@ -286,5 +304,5 @@ Lesson CSS/JS live in `tools/render_lesson.py`; hub CSS/JS in
   `Group C and D problems/` without asking.
 - `.work/` is historical scratch from the strings lesson. Do not add to it, do
   not delete it.
-- Regenerating `03_Strings` must produce a byte-identical page apart from
+- Regenerating `04_Strings` must produce a byte-identical page apart from
   intentional changes; diff before and after when touching the renderer.
