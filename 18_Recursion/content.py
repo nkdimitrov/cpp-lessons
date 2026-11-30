@@ -194,3 +194,41 @@ COMPLEXITY = [
  ["All 0/1 strings or all groups of `n`", "O(2^n)"],
  ["All orders of `n` numbers", "O(n!)"],
 ]
+
+EXERCISE = {
+    "title": "Groups with a given sum",
+    "call": "ways",
+    "text": [
+        "Return in how many ways you can choose some of the numbers `a[i]`, `a[i + 1]`, ... up to the "
+        "end so that they add up to `s`. The tests start with `i = 0`, and all the numbers are "
+        "positive.",
+        "Each number is either taken or left (section 4), so the function calls itself twice: once "
+        "for each choice. When no numbers are left, there is one way if `s` is 0, and none otherwise.",
+    ],
+    "code": r"""int ways(vector<int> a, int i, int s) {
+    int n = a.size();
+    // your code here
+
+    return 0;
+}""",
+    "tests": [
+        (["{1, 2, 3}", "0", "3"], "2"),
+        (["{5}", "0", "5"], "1"),
+        (["{1, 1, 1}", "0", "2"], "3"),
+        (["{2, 4}", "0", "1"], "0"),
+        (["{1, 2, 3, 4, 5}", "0", "5"], "3"),
+        (["{3, 3}", "0", "0"], "1"),
+    ],
+    "hint": "If `i == n`, return 1 when `s == 0` and 0 otherwise. If not, return `ways(a, i + 1, s - "
+            "a[i]) + ways(a, i + 1, s)`: the first call takes `a[i]`, the second leaves it.",
+    "solution": r"""int ways(vector<int> a, int i, int s) {
+    int n = a.size();
+    if (i == n) {
+        if (s == 0) {
+            return 1;
+        }
+        return 0;
+    }
+    return ways(a, i + 1, s - a[i]) + ways(a, i + 1, s);
+}""",
+}

@@ -160,3 +160,42 @@ COMPLEXITY = [
  ["Range up to `10^9` / `10^18`", "about 30 / 60 checks"],
  ["Trying every value instead", "O(R) checks - usually far too many"],
 ]
+
+EXERCISE = {
+    "title": "The whole square root",
+    "call": "wholeSqrt",
+    "text": [
+        "Return the largest whole number `r` with `r * r <= n`; for `n = 20` that is 4. Search for "
+        "the answer with binary search (sections 4 and 5): find the first `r` with `r * r > n`, then "
+        "step back by one.",
+        "The tests go up to `n = 2 000 000 000`, so `mid * mid` must be a `long long`.",
+    ],
+    "code": r"""int wholeSqrt(int n) {
+    long long lo = 0, hi = 50000;
+    // your code here
+
+    return lo - 1;
+}""",
+    "tests": [
+        (["20"], "4"),
+        (["0"], "0"),
+        (["1"], "1"),
+        (["16"], "4"),
+        (["99"], "9"),
+        (["2000000000"], "44721"),
+    ],
+    "hint": "`while (lo < hi)`: take `mid = (lo + hi) / 2`. If `mid * mid > n`, the first yes is "
+            "`mid` or to its left: `hi = mid;`. Otherwise `lo = mid + 1;`.",
+    "solution": r"""int wholeSqrt(int n) {
+    long long lo = 0, hi = 50000;
+    while (lo < hi) {
+        long long mid = (lo + hi) / 2;
+        if (mid * mid > n) {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    return lo - 1;
+}""",
+}

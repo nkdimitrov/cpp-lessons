@@ -156,3 +156,41 @@ COMPLEXITY = [
  ["`dp[l][r]` over a string of length `n`", "O(n^2) time and memory"],
  ["Any DP", "number of cells x work per cell"],
 ]
+
+EXERCISE = {
+    "title": "No two neighbours",
+    "call": "bestNoNeighbours",
+    "text": [
+        "Pick some numbers from `a` so that no two picked numbers stand next to each other, and make "
+        "their sum as big as possible. Return that sum; all the numbers are positive.",
+        "Remember one more thing for every place (section 1): the best sum if you take `a[i]`, and "
+        "the best if you skip it.",
+    ],
+    "code": r"""int bestNoNeighbours(vector<int> a) {
+    int n = a.size();
+    vector<int> take(n), skip(n);
+    // your code here
+
+    return max(take[n - 1], skip[n - 1]);
+}""",
+    "tests": [
+        (["{1, 2, 3, 1}"], "4"),
+        (["{2, 7, 9, 3, 1}"], "12"),
+        (["{5}"], "5"),
+        (["{4, 1, 1, 4}"], "8"),
+        (["{3, 2, 5, 10, 7}"], "15"),
+    ],
+    "hint": "Start with `take[0] = a[0];` and `skip[0] = 0;`. Then for `i` from 1: `take[i] = skip[i "
+            "- 1] + a[i];` and `skip[i] = max(take[i - 1], skip[i - 1]);`.",
+    "solution": r"""int bestNoNeighbours(vector<int> a) {
+    int n = a.size();
+    vector<int> take(n), skip(n);
+    take[0] = a[0];
+    skip[0] = 0;
+    for (int i = 1; i < n; i++) {
+        take[i] = skip[i - 1] + a[i];
+        skip[i] = max(take[i - 1], skip[i - 1]);
+    }
+    return max(take[n - 1], skip[n - 1]);
+}""",
+}

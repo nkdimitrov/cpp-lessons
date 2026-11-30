@@ -170,3 +170,38 @@ COMPLEXITY = [
  ["Building fingerprints", "O(n)"],
  ["Comparing two pieces by fingerprint", "O(1)"],
 ]
+
+EXERCISE = {
+    "title": "Count the occurrences",
+    "call": "countOccurrences",
+    "text": [
+        "Return how many times the word `t` appears inside `s`. Occurrences may overlap: `aa` appears "
+        "3 times in `aaaa` (section 4).",
+    ],
+    "code": r"""int countOccurrences(string s, string t) {
+    int count = 0;
+    // your code here
+
+    return count;
+}""",
+    "tests": [
+        (['"abababa"', '"aba"'], "3"),
+        (['"aaaa"', '"aa"'], "3"),
+        (['"abc"', '"d"'], "0"),
+        (['"banana"', '"an"'], "2"),
+        (['"hello"', '"hello"'], "1"),
+        (['"ab"', '"abc"'], "0"),
+    ],
+    "hint": "`size_t pos = s.find(t);` gives the first place, or `string::npos`. While `pos != "
+            "string::npos`: count it, then look again from the next place: `pos = s.find(t, pos + "
+            "1);`.",
+    "solution": r"""int countOccurrences(string s, string t) {
+    int count = 0;
+    size_t pos = s.find(t);
+    while (pos != string::npos) {
+        count++;
+        pos = s.find(t, pos + 1);
+    }
+    return count;
+}""",
+}

@@ -190,3 +190,43 @@ COMPLEXITY = [
  ["One window for each of `V` target values", "O(V * n)"],
  ["Every piece instead", "O(n^2)"],
 ]
+
+EXERCISE = {
+    "title": "The best window",
+    "call": "bestWindow",
+    "text": [
+        "Return the largest sum of `k` neighbouring numbers in `a`; `k` is between 1 and the size of "
+        "`a`. Slide a window of length `k`: add the number that comes in and subtract the one that "
+        "leaves (section 1).",
+    ],
+    "code": r"""int bestWindow(vector<int> a, int k) {
+    int n = a.size();
+    int sum = 0;
+    // your code here
+
+    return sum;
+}""",
+    "tests": [
+        (["{1, 3, 2, 6, 1}", "2"], "8"),
+        (["{5}", "1"], "5"),
+        (["{-1, -2, -3}", "2"], "-3"),
+        (["{4, 4, 4, 4}", "4"], "16"),
+        (["{2, 9, 1, 1, 8, 2}", "3"], "12"),
+    ],
+    "hint": "Add up the first `k` numbers and call that `best`. Then for `r` from `k` to `n - 1`: "
+            "`sum += a[r] - a[r - k];` and keep the larger of `best` and `sum`. Do not start `best` "
+            "at 0: the numbers can be negative.",
+    "solution": r"""int bestWindow(vector<int> a, int k) {
+    int n = a.size();
+    int sum = 0;
+    for (int i = 0; i < k; i++) {
+        sum += a[i];
+    }
+    int best = sum;
+    for (int r = k; r < n; r++) {
+        sum += a[r] - a[r - k];
+        best = max(best, sum);
+    }
+    return best;
+}""",
+}

@@ -240,3 +240,67 @@ COMPLEXITY = [
  ["Many possible ends", "one Dijkstra, then one look at each end"],
  ["Every road costs the same: BFS", "O(n + m)"],
 ]
+
+EXERCISE = {
+    "title": "The cheapest route",
+    "call": "cheapest",
+    "text": [
+        "`n` towns, numbered 1 to `n`. A road `{a, b, w}` joins towns `a` and `b` both ways and costs "
+        "`w`. Return the cheapest cost from `s` to `t`, or `-1` if there is no way (section 3).",
+    ],
+    "code": r"""long long cheapest(int n, vector<vector<int>> roads, int s, int t) {
+    vector<pair<int, int>> g[105];
+    for (vector<int> r : roads) {
+        g[r[0]].push_back({r[1], r[2]});
+        g[r[1]].push_back({r[0], r[2]});
+    }
+    const long long INF = 1e18;
+    vector<long long> dist(n + 1, INF);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
+    // your code here
+
+    return -1;
+}""",
+    "tests": [
+        (["4", "{{1, 2, 5}, {2, 3, 1}, {1, 3, 10}}", "1", "3"], "6"),
+        (["2", "{}", "1", "2"], "-1"),
+        (["3", "{{1, 2, 4}}", "2", "1"], "4"),
+        (["5", "{{1, 2, 2}, {2, 5, 2}, {1, 3, 1}, {3, 4, 1}, {4, 5, 1}}", "1", "5"], "3"),
+        (["1", "{}", "1", "1"], "0"),
+    ],
+    "hint": "`dist[s] = 0; pq.push({0, s});`. While `pq` is not empty: read the top `{d, v}`, pop it, "
+            "and skip it if `d > dist[v]`. For every road `{u, w}` from `v`: if `dist[v] + w < "
+            "dist[u]`, set `dist[u]` and push `{dist[u], u}`. At the end, `dist[t] == INF` means "
+            "there is no way.",
+    "solution": r"""long long cheapest(int n, vector<vector<int>> roads, int s, int t) {
+    vector<pair<int, int>> g[105];
+    for (vector<int> r : roads) {
+        g[r[0]].push_back({r[1], r[2]});
+        g[r[1]].push_back({r[0], r[2]});
+    }
+    const long long INF = 1e18;
+    vector<long long> dist(n + 1, INF);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
+    dist[s] = 0;
+    pq.push({0, s});
+    while (!pq.empty()) {
+        long long d = pq.top().first;
+        int v = pq.top().second;
+        pq.pop();
+        if (d > dist[v]) {
+            continue;
+        }
+        for (pair<int, int> e : g[v]) {
+            int u = e.first, w = e.second;
+            if (dist[v] + w < dist[u]) {
+                dist[u] = dist[v] + w;
+                pq.push({dist[u], u});
+            }
+        }
+    }
+    if (dist[t] == INF) {
+        return -1;
+    }
+    return dist[t];
+}""",
+}

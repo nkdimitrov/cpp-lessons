@@ -160,3 +160,38 @@ COMPLEXITY = [
  ["Walking back to print the path", "O(n)"],
  ["Trying every way instead", "exponential"],
 ]
+
+EXERCISE = {
+    "title": "Climbing the stairs",
+    "call": "climb",
+    "text": [
+        "You climb a staircase of `n` steps, one or two steps at a time. Return in how many different "
+        "ways you can reach the top. Fill a table from the bottom: `dp[i] = dp[i - 1] + dp[i - 2]` "
+        "(sections 1 and 2). Plain recursion is far too slow for `n = 80`.",
+    ],
+    "code": r"""long long climb(int n) {
+    vector<long long> dp(n + 1);
+    dp[0] = 1;
+    // your code here
+
+    return dp[n];
+}""",
+    "tests": [
+        (["3"], "3"),
+        (["1"], "1"),
+        (["2"], "2"),
+        (["10"], "89"),
+        (["80"], "37889062373143906"),
+    ],
+    "hint": "Set `dp[1] = 1`. Then for `i` from 2 to `n`: `dp[i] = dp[i - 1] + dp[i - 2];`, because "
+            "the last move was either one step or two.",
+    "solution": r"""long long climb(int n) {
+    vector<long long> dp(n + 1);
+    dp[0] = 1;
+    dp[1] = 1;
+    for (int i = 2; i <= n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+    return dp[n];
+}""",
+}

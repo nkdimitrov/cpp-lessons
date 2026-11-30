@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#eight">4. Eight neighbours</a>
 <a href="#border">5. The border of a region</a>
 <a href="#deep">6. When recursion goes too deep</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Count the lakes</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 3 problems</a>
+<a href="#problems">11. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. Counting regions</a>
 <a href="#gB" style="padding-left:16px">B. One virus per region</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: opening a minesweeper board</a>
@@ -261,7 +264,32 @@ while (!st.empty()) {
     }
 }</code></pre>
 <p>With a <code>queue</code> instead of a <code>stack</code>, the same loop is BFS (lesson 36), which also gives distances.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Count the lakes</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>grid</code> is a map: <code>&#x27;.&#x27;</code> is water and <code>&#x27;#&#x27;</code> is land. Water cells that touch by a side belong to one lake. Return how many lakes there are (section 3).</p>
+<p><code>flood</code> may turn the water it visits into land, so that no lake is counted twice.</p>
+<div class="ex-eg"><b>Example</b><code>grid = {&quot;..#&quot;, &quot;###&quot;, &quot;#..&quot;}</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>grid = {&quot;###&quot;}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>vector&lt;string&gt; g;
+int n, m;
+int dr[4] = {-1, 1, 0, 0};
+int dc[4] = {0, 0, -1, 1};
+
+void flood(int r, int c) {
+    // your code here
+}
+
+int countLakes(vector&lt;string&gt; grid) {
+    g = grid;
+    n = g.size();
+    m = g[0].size();
+    int lakes = 0;
+    // your code here
+
+    return lakes;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "35_Flood_Fill", "fn": "countLakes", "params": ["grid"], "code": "vector<string> g;\nint n, m;\nint dr[4] = {-1, 1, 0, 0};\nint dc[4] = {0, 0, -1, 1};\n\nvoid flood(int r, int c) {\n    // your code here\n}\n\nint countLakes(vector<string> grid) {\n    g = grid;\n    n = g.size();\n    m = g[0].size();\n    int lakes = 0;\n    // your code here\n\n    return lakes;\n}", "tests": [{"args": ["{\"..#\", \"###\", \"#..\"}"], "want": "2"}, {"args": ["{\"###\"}"], "want": "0"}, {"args": ["{\".\"}"], "want": "1"}, {"args": ["{\".#.\", \"#.#\", \".#.\"}"], "want": "5"}, {"args": ["{\"....\", \".##.\", \"....\"}"], "want": "1"}], "hint": true, "hintHtml": "<code>flood(r, c)<\/code>: return at once if <code>(r, c)<\/code> is outside the map or is not <code>&#x27;.&#x27;<\/code>. Otherwise set <code>g[r][c] = &#x27;#&#x27;;<\/code> and flood the four neighbours. In <code>countLakes<\/code>, every <code>&#x27;.&#x27;<\/code> you still find starts a new lake.", "solution": "vector<string> g;\nint n, m;\nint dr[4] = {-1, 1, 0, 0};\nint dc[4] = {0, 0, -1, 1};\n\nvoid flood(int r, int c) {\n    if (r < 0 || r >= n || c < 0 || c >= m) {\n        return;\n    }\n    if (g[r][c] != '.') {\n        return;\n    }\n    g[r][c] = '#';\n    for (int d = 0; d < 4; d++) {\n        flood(r + dr[d], c + dc[d]);\n    }\n}\n\nint countLakes(vector<string> grid) {\n    g = grid;\n    n = g.size();\n    m = g[0].size();\n    int lakes = 0;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < m; c++) {\n            if (g[r][c] == '.') {\n                lakes++;\n                flood(r, c);\n            }\n        }\n    }\n    return lakes;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Neighbours</td><td><code>dr[4] = {-1, 1, 0, 0}</code>, <code>dc[4] = {0, 0, -1, 1}</code>, check <code>inside</code></td></tr>
@@ -275,7 +303,7 @@ while (!st.empty()) {
 <tr><td>Very long regions</td><td>your own <code>stack</code> instead of recursion</td></tr>
 <tr><td>Distances too</td><td>a <code>queue</code>: BFS (lesson 36)</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Marking after the recursive calls.</b><span class="tech">Two neighbours call each other for ever. Mark first.</span></td></tr>
 <tr><td><b>Leaving the grid.</b><span class="tech"><code>g[-1][c]</code> reads garbage or crashes. Check <code>inside</code> before reading the cell.</span></td></tr>
@@ -283,7 +311,7 @@ while (!st.empty()) {
 <tr><td><b>Forgetting the size of a region is one cell or more.</b><span class="tech">Start <code>size</code> at 1 for the cell itself, not at 0.</span></td></tr>
 <tr><td><b>Recursion on a huge region.</b><span class="tech">A million calls inside each other may crash. Use a <code>stack</code> for big grids.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Filling one region of <code>k</code> cells</td><td>O(k)</td></tr>
 <tr><td>Counting all regions of an <code>n x m</code> grid</td><td>O(n * m) - each cell is marked once</td></tr>
@@ -291,7 +319,7 @@ while (!st.empty()) {
 <tr><td>Depth of the recursion</td><td>up to the size of the largest region</td></tr>
 <tr><td>Memory</td><td>the grid plus one mark per cell</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 3 problems, Group C</h2>
+<h2 id="problems">11. Practice &mdash; 3 problems, Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Counting regions</h3><p class="maps">Theory: section 3</p>
@@ -395,4 +423,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

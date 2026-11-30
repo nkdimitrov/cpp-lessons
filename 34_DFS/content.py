@@ -240,3 +240,69 @@ COMPLEXITY = [
  ["Rebuilding the way from `par[]`", "O(length of the way)"],
  ["Sorting every neighbour list first", "O(m log m)"],
 ]
+
+EXERCISE = {
+    "title": "The biggest piece",
+    "call": "biggestPiece",
+    "text": [
+        "`n` towns, numbered 1 to `n`, and two-way roads. Return how many towns the biggest piece "
+        "has: count the towns inside `dfs` (section 3).",
+    ],
+    "code": r"""vector<int> g[105];
+bool vis[105];
+int cnt;
+
+void dfs(int v) {
+    // your code here
+}
+
+int biggestPiece(int n, vector<pair<int, int>> roads) {
+    for (pair<int, int> r : roads) {
+        g[r.first].push_back(r.second);
+        g[r.second].push_back(r.first);
+    }
+    int best = 0;
+    // your code here
+
+    return best;
+}""",
+    "tests": [
+        (["6", "{{1, 2}, {2, 3}, {4, 5}}"], "3"),
+        (["3", "{}"], "1"),
+        (["4", "{{1, 2}, {3, 4}, {2, 3}}"], "4"),
+        (["7", "{{1, 2}, {3, 4}, {4, 5}, {5, 3}, {6, 7}}"], "3"),
+        (["5", "{{2, 3}}"], "2"),
+    ],
+    "hint": "`dfs(v)`: mark `v`, do `cnt++`, then go into every unmarked neighbour. Before each new "
+            "start, `cnt = 0;`. After `dfs(v)` returns, `cnt` is the size of that piece: keep the "
+            "largest.",
+    "solution": r"""vector<int> g[105];
+bool vis[105];
+int cnt;
+
+void dfs(int v) {
+    vis[v] = true;
+    cnt++;
+    for (int u : g[v]) {
+        if (!vis[u]) {
+            dfs(u);
+        }
+    }
+}
+
+int biggestPiece(int n, vector<pair<int, int>> roads) {
+    for (pair<int, int> r : roads) {
+        g[r.first].push_back(r.second);
+        g[r.second].push_back(r.first);
+    }
+    int best = 0;
+    for (int v = 1; v <= n; v++) {
+        if (!vis[v]) {
+            cnt = 0;
+            dfs(v);
+            best = max(best, cnt);
+        }
+    }
+    return best;
+}""",
+}

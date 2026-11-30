@@ -215,3 +215,52 @@ COMPLEXITY = [
  ["Comparing", "O(n)"],
  ["Multiplying two numbers of `n` and `m` digits", "O(n * m)"],
 ]
+
+EXERCISE = {
+    "title": "Add two long numbers",
+    "call": "add",
+    "text": [
+        "`a` and `b` are whole numbers with up to 30 digits, too long for `long long`. Return their "
+        "sum as a string. Add digit by digit from the end, with a carry (section 3).",
+    ],
+    "code": r"""string add(string a, string b) {
+    string result = "";
+    int carry = 0;
+    // your code here
+
+    return result;
+}""",
+    "tests": [
+        (['"99"', '"1"'], '"100"'),
+        (['"5"', '"7"'], '"12"'),
+        (['"0"', '"0"'], '"0"'),
+        (['"123456789123456789123"', '"1"'], '"123456789123456789124"'),
+        (['"999999999999999999999999999999"', '"1"'], '"1000000000000000000000000000000"'),
+        (['"250"', '"750"'], '"1000"'),
+    ],
+    "hint": "Walk `i` from the end of `a` and `j` from the end of `b`, while one of them has digits "
+            "left or `carry > 0`. Add the digits (`a[i] - '0'`) and the carry, append `char('0' + s % "
+            "10)` to `result` and keep `s / 10` as the new carry. The digits come out backwards: "
+            "`reverse` at the end.",
+    "solution": r"""string add(string a, string b) {
+    string result = "";
+    int carry = 0;
+    int i = a.size() - 1;
+    int j = b.size() - 1;
+    while (i >= 0 || j >= 0 || carry > 0) {
+        int s = carry;
+        if (i >= 0) {
+            s += a[i] - '0';
+            i--;
+        }
+        if (j >= 0) {
+            s += b[j] - '0';
+            j--;
+        }
+        result += char('0' + s % 10);
+        carry = s / 10;
+    }
+    reverse(result.begin(), result.end());
+    return result;
+}""",
+}

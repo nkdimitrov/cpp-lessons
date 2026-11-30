@@ -157,3 +157,40 @@ COMPLEXITY = [
  ["Farthest jump each time", "O(n) - each stone is passed once"],
  ["Brute force to check a greedy idea", "exponential - only for tiny tests"],
 ]
+
+EXERCISE = {
+    "title": "Fewest coins",
+    "call": "fewestCoins",
+    "text": [
+        "A shop has coins worth 1, 2, 5, 10, 20, 50, 100 and 200. Return the fewest coins that make "
+        "exactly `s`. Take the largest coin that fits, again and again (section 1).",
+    ],
+    "code": r"""int fewestCoins(int s) {
+    int coins[8] = {200, 100, 50, 20, 10, 5, 2, 1};
+    int count = 0;
+    // your code here
+
+    return count;
+}""",
+    "tests": [
+        (["7"], "2"),
+        (["0"], "0"),
+        (["388"], "8"),
+        (["99"], "6"),
+        (["1000"], "5"),
+        (["3"], "2"),
+    ],
+    "hint": "Go through the coins from the largest. While a coin fits (`coins[i] <= s`), take it: `s "
+            "-= coins[i]; count++;`.",
+    "solution": r"""int fewestCoins(int s) {
+    int coins[8] = {200, 100, 50, 20, 10, 5, 2, 1};
+    int count = 0;
+    for (int i = 0; i < 8; i++) {
+        while (coins[i] <= s) {
+            s -= coins[i];
+            count++;
+        }
+    }
+    return count;
+}""",
+}

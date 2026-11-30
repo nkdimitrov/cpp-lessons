@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#route">4. The route, not just its length</a>
 <a href="#ways">5. Counting the shortest routes</a>
 <a href="#states">6. More than a place: states</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The two farthest towns</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. One run, many questions</a>
 <a href="#gB" style="padding-left:16px">B. Counting the shortest routes</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: states</a>
@@ -264,7 +267,31 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 <figure class="fig"><svg class="fsvg" viewBox="0 0 458 132" width="458" height="132" role="img" aria-label="The state is the cell and whether the bomb is used. Blowing up a wall (yellow) moves you from the left copy of the grid to the right one, where no second wall can be blown up."><g transform="translate(0 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="c"/><rect x="30" y="0" width="30" height="30" rx="0" class="c"/><rect x="90" y="0" width="30" height="30" rx="0" class="c"/><rect x="120" y="0" width="30" height="30" rx="0" class="c"/><rect x="0" y="30" width="30" height="30" rx="0" class="c"/><rect x="90" y="30" width="30" height="30" rx="0" class="c"/><rect x="120" y="30" width="30" height="30" rx="0" class="c"/><rect x="0" y="60" width="30" height="30" rx="0" class="c"/><rect x="30" y="60" width="30" height="30" rx="0" class="c"/><rect x="90" y="60" width="30" height="30" rx="0" class="c"/><rect x="120" y="60" width="30" height="30" rx="0" class="c"/><rect x="60" y="0" width="30" height="30" rx="0" class="cw"/><rect x="30" y="30" width="30" height="30" rx="0" class="ca"/><rect x="60" y="30" width="30" height="30" rx="0" class="cw"/><rect x="60" y="60" width="30" height="30" rx="0" class="cw"/><g style="opacity:.55"><polyline points="15,45" class="la" style="stroke-width:3;stroke-linejoin:round"/><path d="M15 45 L38 45" class="la" style="stroke-width:3"/><polygon points="45,45 36.5,49.2 36.5,40.8" class="fa"/><circle cx="15" cy="45" r="4.5" class="fa"/></g></g></g><text x="85" y="120" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">bomb unused</text><path d="M172 55 L278 55" class="la" style="stroke-width:1.8"/><polygon points="285,55 276.5,59.2 276.5,50.8" class="fa"/><text x="228.5" y="42" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">blow up the wall</text><g transform="translate(287 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="c"/><rect x="30" y="0" width="30" height="30" rx="0" class="c"/><rect x="90" y="0" width="30" height="30" rx="0" class="c"/><rect x="120" y="0" width="30" height="30" rx="0" class="c"/><rect x="0" y="30" width="30" height="30" rx="0" class="c"/><rect x="30" y="30" width="30" height="30" rx="0" class="c"/><rect x="90" y="30" width="30" height="30" rx="0" class="c"/><rect x="0" y="60" width="30" height="30" rx="0" class="c"/><rect x="30" y="60" width="30" height="30" rx="0" class="c"/><rect x="90" y="60" width="30" height="30" rx="0" class="c"/><rect x="120" y="60" width="30" height="30" rx="0" class="c"/><rect x="60" y="0" width="30" height="30" rx="0" class="cw"/><rect x="60" y="30" width="30" height="30" rx="0" class="cy"/><rect x="120" y="30" width="30" height="30" rx="0" class="cg"/><rect x="60" y="60" width="30" height="30" rx="0" class="cw"/><g style="opacity:.55"><polyline points="75,45 105,45" class="la" style="stroke-width:3;stroke-linejoin:round"/><path d="M105 45 L128 45" class="la" style="stroke-width:3"/><polygon points="135,45 126.5,49.2 126.5,40.8" class="fa"/><circle cx="75" cy="45" r="4.5" class="fa"/></g></g></g><text x="372" y="120" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">bomb used</text></svg><figcaption>The state is the cell and whether the bomb is used. Blowing up a wall (yellow) moves you from the left copy of the grid to the right one, where no second wall can be blown up.</figcaption></figure>
 <p>Other states: how many litres are in each of three jugs, <code>(a, b, c)</code>; a word and the letters already swapped; the square of a knight. The question is always the same: what must I know about the past to choose the next move? Lesson 46 asks it again for dynamic programming.</p>
 <p>The number of states is the product of the parts - <code>1000 * 1000 * 2</code> here. Check that it fits in memory before you write the code.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: The two farthest towns</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>n</code> towns, numbered 1 to <code>n</code>; every road <code>{a, b, w}</code> goes both ways and has length <code>w</code>, and all the towns are connected. Find the shortest distance between every two towns with Floyd&#x27;s algorithm (section 3), and return the largest of those distances.</p>
+<div class="ex-eg"><b>Example</b><code>n = 3, roads = {{1, 2, 4}, {2, 3, 5}}</code> &rarr; <code>9</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 2, roads = {{1, 2, 7}}</code> &rarr; <code>7</code></div>
+<div class="ex-app"><pre><code>int d[105][105];
+
+int farthest(int n, vector&lt;vector&lt;int&gt;&gt; roads) {
+    const int INF = 1e8;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            d[i][j] = (i == j) ? 0 : INF;
+        }
+    }
+    for (vector&lt;int&gt; r : roads) {
+        d[r[0]][r[1]] = min(d[r[0]][r[1]], r[2]);
+        d[r[1]][r[0]] = min(d[r[1]][r[0]], r[2]);
+    }
+    int best = 0;
+    // your code here
+
+    return best;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "42_Shortest_Paths", "fn": "farthest", "params": ["n", "roads"], "code": "int d[105][105];\n\nint farthest(int n, vector<vector<int>> roads) {\n    const int INF = 1e8;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            d[i][j] = (i == j) ? 0 : INF;\n        }\n    }\n    for (vector<int> r : roads) {\n        d[r[0]][r[1]] = min(d[r[0]][r[1]], r[2]);\n        d[r[1]][r[0]] = min(d[r[1]][r[0]], r[2]);\n    }\n    int best = 0;\n    // your code here\n\n    return best;\n}", "tests": [{"args": ["3", "{{1, 2, 4}, {2, 3, 5}}"], "want": "9"}, {"args": ["2", "{{1, 2, 7}}"], "want": "7"}, {"args": ["1", "{}"], "want": "0"}, {"args": ["4", "{{1, 2, 1}, {2, 3, 1}, {3, 4, 1}, {4, 1, 1}}"], "want": "2"}, {"args": ["4", "{{1, 2, 10}, {1, 3, 1}, {3, 2, 1}, {2, 4, 1}}"], "want": "3"}], "hint": true, "hintHtml": "Floyd: <code>for k<\/code>, then <code>for i<\/code>, then <code>for j<\/code>, all from 1 to <code>n<\/code>: <code>d[i][j] = min(d[i][j], d[i][k] + d[k][j]);<\/code>. Then look at every <code>d[i][j]<\/code> and keep the largest.", "solution": "int d[105][105];\n\nint farthest(int n, vector<vector<int>> roads) {\n    const int INF = 1e8;\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            d[i][j] = (i == j) ? 0 : INF;\n        }\n    }\n    for (vector<int> r : roads) {\n        d[r[0]][r[1]] = min(d[r[0]][r[1]], r[2]);\n        d[r[1]][r[0]] = min(d[r[1]][r[0]], r[2]);\n    }\n    int best = 0;\n    for (int k = 1; k <= n; k++) {\n        for (int i = 1; i <= n; i++) {\n            for (int j = 1; j <= n; j++) {\n                d[i][j] = min(d[i][j], d[i][k] + d[k][j]);\n            }\n        }\n    }\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            best = max(best, d[i][j]);\n        }\n    }\n    return best;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Equal steps</td><td>BFS (lesson 36)</td></tr>
@@ -278,7 +305,7 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 <tr><td>Extra condition (one bomb, keys...)</td><td>BFS on states <code>(place, extra)</code></td></tr>
 <tr><td>Size of a state space</td><td>the product of the parts - must fit in memory</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Running BFS once per question.</b><span class="tech"><code>q</code> questions on a <code>1000 x 1000</code> grid is <code>q</code> million steps each. Run once from the fixed end.</span></td></tr>
 <tr><td><b><code>k</code> not the outer loop in Floyd.</b><span class="tech">With <code>i</code> or <code>j</code> outside, some distances are never improved. <code>k</code> comes first.</span></td></tr>
@@ -286,7 +313,7 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 <tr><td><b>Counting ways too early.</b><span class="tech">Only add <code>ways[v]</code> when <code>dist[u] == dist[v] + 1</code> - a longer way in does not count.</span></td></tr>
 <tr><td><b>A state without the extra part.</b><span class="tech">Marking <code>dist[r][c]</code> without the bomb flag blocks the cell for the other case. Mark the whole state.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>BFS from one place</td><td>O(n + m), or O(rows * cols) on a grid</td></tr>
 <tr><td>Answering each question afterwards</td><td>O(1)</td></tr>
@@ -294,7 +321,7 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 <tr><td>Rebuilding a route</td><td>O(its length)</td></tr>
 <tr><td>BFS on states</td><td>O(number of states x moves per state)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems, Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems, Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. One run, many questions</h3><p class="maps">Theory: section 2</p>
@@ -404,4 +431,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

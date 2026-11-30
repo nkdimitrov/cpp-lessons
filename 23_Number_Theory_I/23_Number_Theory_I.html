@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#base">3. Other bases</a>
 <a href="#gcd">4. gcd and lcm</a>
 <a href="#factor">5. Breaking a number into primes</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Count the divisors</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Counting divisors</a>
 <a href="#gB" style="padding-left:16px">B. Other bases</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: divisors from the factorisation</a>
@@ -238,7 +241,19 @@ if (n &gt; 1) cout &lt;&lt; n &lt;&lt; &quot;^1&quot;;</code></pre>
 <figure class="fig"><svg class="fsvg" viewBox="0 0 324 294" width="324" height="294" role="img" aria-label="Dividing out the primes of 360 one at a time: 360 = 2 * 2 * 2 * 3 * 3 * 5 = 2^3 * 3^2 * 5."><g transform="translate(27 27)"><path d="M234.7 206.8 L224.3 225.2" class="l" style="stroke-width:1.6"/><path d="M251.3 206.8 L261.7 225.2" class="l" style="stroke-width:1.6"/><path d="M191.5 157 L173 179" class="l" style="stroke-width:1.6"/><path d="M213.5 157 L232 179" class="l" style="stroke-width:1.6"/><path d="M143.3 108.1 L119.9 131.9" class="l" style="stroke-width:1.6"/><path d="M167.2 108.1 L190.6 131.9" class="l" style="stroke-width:1.6"/><path d="M92.3 59.7 L66.3 84.3" class="l" style="stroke-width:1.6"/><path d="M117 59.7 L142.9 84.3" class="l" style="stroke-width:1.6"/><path d="M39.8 11.5 L12.5 36.5" class="l" style="stroke-width:1.6"/><path d="M64.8 11.5 L92.1 36.5" class="l" style="stroke-width:1.6"/><circle cx="0" cy="48" r="17" class="cg"/><text x="0" y="48" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="54" cy="96" r="17" class="cg"/><text x="54" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="108" cy="144" r="17" class="cg"/><text x="108" y="144" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="162" cy="192" r="17" class="cg"/><text x="162" y="192" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="216" cy="240" r="17" class="cg"/><text x="216" y="240" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="270" cy="240" r="17" class="cg"/><text x="270" y="240" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="243" cy="192" r="17" class="c"/><text x="243" y="192" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">15</text><circle cx="202.5" cy="144" r="17" class="c"/><text x="202.5" y="144" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">45</text><circle cx="155.2" cy="96" r="17" class="c"/><text x="155.2" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">90</text><circle cx="104.6" cy="48" r="17" class="c"/><text x="104.6" y="48" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">180</text><circle cx="52.3" cy="0" r="17" class="c"/><text x="52.3" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">360</text></g></svg><figcaption>Dividing out the primes of 360 one at a time: <code>360 = 2 * 2 * 2 * 3 * 3 * 5 = 2^3 * 3^2 * 5</code>.</figcaption></figure>
 <p>The factorisation tells you a lot. A divisor of <code>360</code> takes 2 zero to three times, 3 zero to two times and 5 zero or one time - so <code>360</code> has <code>(3 + 1) * (2 + 1) * (1 + 1) = 24</code> divisors.</p>
 <p>For a product of many numbers, factorise each one and <strong>add</strong> the exponents in an array <code>e[p]</code>. You never need to compute the huge product itself.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Count the divisors</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return how many divisors <code>n</code> has, 1 and <code>n</code> included. Go only while <code>d * d &lt;= n</code> and count <code>d</code> and <code>n / d</code> together (section 1). The tests go up to <code>n = 1 000 000 000</code>, where a loop up to <code>n</code> is too slow.</p>
+<div class="ex-eg"><b>Example</b><code>n = 12</code> &rarr; <code>6</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 1</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>int countDivisors(int n) {
+    int count = 0;
+    // your code here
+
+    return count;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "23_Number_Theory_I", "fn": "countDivisors", "params": ["n"], "code": "int countDivisors(int n) {\n    int count = 0;\n    // your code here\n\n    return count;\n}", "tests": [{"args": ["12"], "want": "6"}, {"args": ["1"], "want": "1"}, {"args": ["36"], "want": "9"}, {"args": ["13"], "want": "2"}, {"args": ["1000000000"], "want": "100"}, {"args": ["735134400"], "want": "1344"}], "hint": true, "hintHtml": "<code>for (int d = 1; d * d &lt;= n; d++)<\/code>: when <code>n % d == 0<\/code>, count 2 for the pair <code>d<\/code> and <code>n / d<\/code>, but only 1 if <code>d * d == n<\/code>.", "solution": "int countDivisors(int n) {\n    int count = 0;\n    for (int d = 1; d * d <= n; d++) {\n        if (n % d == 0) {\n            if (d * d == n) {\n                count += 1;\n            } else {\n                count += 2;\n            }\n        }\n    }\n    return count;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Does <code>d</code> divide <code>n</code>?</td><td><code>n % d == 0</code></td></tr>
@@ -251,7 +266,7 @@ if (n &gt; 1) cout &lt;&lt; n &lt;&lt; &quot;^1&quot;;</code></pre>
 <tr><td>Factorise</td><td>divide by <code>p</code> while you can, up to <code>p * p &lt;= n</code>; a leftover <code>&gt; 1</code> is prime</td></tr>
 <tr><td>Number of divisors</td><td>product of <code>(e + 1)</code> over the prime exponents</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Counting the square root twice.</b><span class="tech">For <code>n = 36</code>, <code>d = 6</code> and <code>n / d = 6</code> are the same divisor. Check <code>d != n / d</code>.</span></td></tr>
 <tr><td><b><code>1</code> called prime.</b><span class="tech">1 has only one divisor. <code>is_prime</code> must return <code>false</code> for every <code>n &lt; 2</code>.</span></td></tr>
@@ -259,7 +274,7 @@ if (n &gt; 1) cout &lt;&lt; n &lt;&lt; &quot;^1&quot;;</code></pre>
 <tr><td><b><code>a * b / gcd</code> overflowing.</b><span class="tech">Write <code>a / gcd(a, b) * b</code>. The division is exact, so nothing is lost.</span></td></tr>
 <tr><td><b>Forgetting the last prime factor.</b><span class="tech">After the loop, <code>n</code> may still be a prime bigger than the square root (like 7 in <code>28</code>). Check <code>n &gt; 1</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>All divisors of <code>n</code>, or a prime test</td><td>O(sqrt n)</td></tr>
 <tr><td>A prime test for every number up to <code>N</code></td><td>O(N sqrt N) - too slow for big <code>N</code>; lesson 24 sieves instead</td></tr>
@@ -267,7 +282,7 @@ if (n &gt; 1) cout &lt;&lt; n &lt;&lt; &quot;^1&quot;;</code></pre>
 <tr><td>gcd(a, b)</td><td>O(log) - very few steps</td></tr>
 <tr><td>Factorising <code>n</code> by trial division</td><td>O(sqrt n)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Counting divisors</h3><p class="maps">Theory: section 1</p>
@@ -377,4 +392,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -177,3 +177,45 @@ COMPLEXITY = [
  ["Agree from the front and the back", "O(n)"],
  ["Every pair instead", "O(n^2)"],
 ]
+
+EXERCISE = {
+    "title": "A pair with sum s",
+    "call": "hasPairSum",
+    "text": [
+        "`a` is sorted from small to large. Return `true` if the numbers in two different places add "
+        "up to `s`. Put one finger at each end and move them towards each other (section 1).",
+    ],
+    "code": r"""bool hasPairSum(vector<int> a, int s) {
+    int i = 0;
+    int j = a.size() - 1;
+    // your code here
+
+    return false;
+}""",
+    "tests": [
+        (["{1, 2, 4, 7, 11}", "9"], "true"),
+        (["{1, 2, 4, 7, 11}", "10"], "false"),
+        (["{5}", "10"], "false"),
+        (["{3, 3}", "6"], "true"),
+        (["{-3, 0, 2, 5}", "-1"], "true"),
+        (["{1, 2, 3}", "100"], "false"),
+    ],
+    "hint": "`while (i < j)`: if `a[i] + a[j] == s` you are done. If the sum is too small, `i++`; if "
+            "it is too big, `j--`.",
+    "solution": r"""bool hasPairSum(vector<int> a, int s) {
+    int i = 0;
+    int j = a.size() - 1;
+    while (i < j) {
+        int sum = a[i] + a[j];
+        if (sum == s) {
+            return true;
+        }
+        if (sum < s) {
+            i++;
+        } else {
+            j--;
+        }
+    }
+    return false;
+}""",
+}

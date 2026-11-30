@@ -160,3 +160,40 @@ COMPLEXITY = [
  ["Walking two sorted lists together", "O(n + m)"],
  ["Comparing every pair instead of sorting", "O(n * n) - far slower for big n"],
 ]
+
+EXERCISE = {
+    "title": "How many different values?",
+    "call": "countDifferent",
+    "text": [
+        "Return how many different values there are in `v`. Sort it first: then equal values stand "
+        "next to each other (section 3).",
+    ],
+    "code": r"""int countDifferent(vector<int> v) {
+    int n = v.size();
+    int different = 0;
+    // your code here
+
+    return different;
+}""",
+    "tests": [
+        (["{3, 1, 3, 2, 1}"], "3"),
+        (["{5, 5, 5}"], "1"),
+        (["{7}"], "1"),
+        (["{4, -1, 4, 0}"], "3"),
+        (["{10, 9, 8, 7}"], "4"),
+        (["{}"], "0"),
+    ],
+    "hint": "`sort(v.begin(), v.end());` Then count the places `i` where `i == 0` or `v[i] != v[i - "
+            "1]`: each of them is the first box of a new value.",
+    "solution": r"""int countDifferent(vector<int> v) {
+    int n = v.size();
+    int different = 0;
+    sort(v.begin(), v.end());
+    for (int i = 0; i < n; i++) {
+        if (i == 0 || v[i] != v[i - 1]) {
+            different++;
+        }
+    }
+    return different;
+}""",
+}

@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#greedy">4. Greedy: take the best step now</a>
 <a href="#colour">5. Greedy inside each piece: two colours</a>
 <a href="#wrong">6. When greedy is wrong</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Count the pieces</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 3 problems</a>
+<a href="#problems">11. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. Neighbours and degree</a>
 <a href="#gB" style="padding-left:16px">B. The greedy walk</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: greedy inside each piece</a>
@@ -319,7 +322,31 @@ for (int v = 1; v &lt;= n; v++) {
 <tr><td>shortest road first, to reach a town</td><td>the example above</td><td>no</td></tr>
 </tbody></table></div>
 <p>Before you trust a greedy rule, try it on small examples by hand, especially ones built to trick it. Lesson 40 fixes the road problem: Dijkstra&#x27;s algorithm is greedy too, but it chooses the nearest <strong>town</strong> to finish, not the shortest road to walk.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Count the pieces</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>There are <code>n</code> towns, numbered 1 to <code>n</code>, and two-way roads between some of them. Return how many separate pieces the map falls into: towns that can reach each other belong to one piece (section 3).</p>
+<p>The roads are already stored in <code>g</code>. Write <code>dfs</code>, then start it from every town that is not visited yet.</p>
+<div class="ex-eg"><b>Example</b><code>n = 5, roads = {{1, 2}, {2, 3}, {4, 5}}</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 3, roads = {}</code> &rarr; <code>3</code></div>
+<div class="ex-app"><pre><code>vector&lt;int&gt; g[105];
+bool vis[105];
+
+void dfs(int v) {
+    // your code here
+}
+
+int countPieces(int n, vector&lt;pair&lt;int, int&gt;&gt; roads) {
+    for (pair&lt;int, int&gt; r : roads) {
+        g[r.first].push_back(r.second);
+        g[r.second].push_back(r.first);
+    }
+    int pieces = 0;
+    // your code here
+
+    return pieces;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "33_Greedy_Graph_Traversal", "fn": "countPieces", "params": ["n", "roads"], "code": "vector<int> g[105];\nbool vis[105];\n\nvoid dfs(int v) {\n    // your code here\n}\n\nint countPieces(int n, vector<pair<int, int>> roads) {\n    for (pair<int, int> r : roads) {\n        g[r.first].push_back(r.second);\n        g[r.second].push_back(r.first);\n    }\n    int pieces = 0;\n    // your code here\n\n    return pieces;\n}", "tests": [{"args": ["5", "{{1, 2}, {2, 3}, {4, 5}}"], "want": "2"}, {"args": ["3", "{}"], "want": "3"}, {"args": ["4", "{{1, 2}, {3, 4}, {2, 3}}"], "want": "1"}, {"args": ["1", "{}"], "want": "1"}, {"args": ["6", "{{1, 6}, {2, 5}}"], "want": "4"}], "hint": true, "hintHtml": "In <code>dfs(v)<\/code>: <code>vis[v] = true;<\/code>, then call <code>dfs(u)<\/code> for every <code>u<\/code> in <code>g[v]<\/code> that is not visited. In <code>countPieces<\/code>, every town from 1 to <code>n<\/code> that is still not visited starts a new piece.", "solution": "vector<int> g[105];\nbool vis[105];\n\nvoid dfs(int v) {\n    vis[v] = true;\n    for (int u : g[v]) {\n        if (!vis[u]) {\n            dfs(u);\n        }\n    }\n}\n\nint countPieces(int n, vector<pair<int, int>> roads) {\n    for (pair<int, int> r : roads) {\n        g[r.first].push_back(r.second);\n        g[r.second].push_back(r.first);\n    }\n    int pieces = 0;\n    for (int v = 1; v <= n; v++) {\n        if (!vis[v]) {\n            pieces++;\n            dfs(v);\n        }\n    }\n    return pieces;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Store a graph</td><td><code>vector&lt;int&gt; g[N];</code> then <code>g[a].push_back(b); g[b].push_back(a);</code></td></tr>
@@ -333,7 +360,7 @@ for (int v = 1; v &lt;= n; v++) {
 <tr><td>Two colours</td><td>a neighbour gets <code>1 - c</code>; the same colour twice means impossible</td></tr>
 <tr><td>The better side of each piece</td><td><code>sum[0] = sum[1] = 0; paint(v, 0); best += max(sum[0], sum[1]);</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 6 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 6 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Adding an edge only one way.</b><span class="tech">For a two-way edge push it to both <code>g[a]</code> and <code>g[b]</code>. Otherwise half of the walks are missing and the pieces come out wrong.</span></td></tr>
 <tr><td><b>Marking a vertex too late.</b><span class="tech"><code>vis[v] = true</code> must be the first line of <code>dfs</code>. Mark it later and the walk can come back to <code>v</code> and loop until the program crashes.</span></td></tr>
@@ -342,7 +369,7 @@ for (int v = 1; v &lt;= n; v++) {
 <tr><td><b>Forgetting to reset before each piece.</b><span class="tech"><code>sum[0]</code> and <code>sum[1]</code> must go back to 0 before every new piece. The total needs <code>long long</code>.</span></td></tr>
 <tr><td><b>Trusting a greedy rule without testing it.</b><span class="tech">&quot;Shortest road first&quot; looks right and is wrong. Try a small example built to trick the rule before you write the code.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Reading <code>n</code> vertices and <code>m</code> edges into lists</td><td>O(n + m)</td></tr>
 <tr><td><code>dfs</code> over the whole graph, or counting the pieces</td><td>O(n + m) - every vertex once, every edge twice</td></tr>
@@ -350,7 +377,7 @@ for (int v = 1; v &lt;= n; v++) {
 <tr><td>Nearest unvisited house on a street</td><td>O(n log n) to sort, then O(n) for the walk</td></tr>
 <tr><td>Two colours and the better side of each piece</td><td>O(n + m)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 3 problems, Group D</h2>
+<h2 id="problems">11. Practice &mdash; 3 problems, Group D</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Neighbours and degree</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -454,4 +481,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

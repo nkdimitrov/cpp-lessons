@@ -89,11 +89,20 @@ Contest_Skills/                interactive Part VIII pages with C++, no problems
     *.html                     generated
 tools/
     catalog.py                 query the classification
-    render_lesson.py           content.py + problems.json -> HTML + DOCX
+    render_lesson.py           content.py + problems.json -> HTML + DOCX (+ assets/)
     figures.py                 the ("fig", ...) blocks -> inline SVG
     render_maths.py            <dir>/<key>.py -> <dir>/<key>.html (both folders above)
     dbgtrace.py                records the pauses of a snippet for the "dbg" widget
     build_site.py              syllabus.json -> index.html + SYLLABUS.md
+    check_exercises.py         runs every EXERCISE through the runner (needs Node)
+    js/
+        cppi.js                C++ subset interpreter: compile, run, trace, watch
+        runner.js, runner.css  the exercise box on lesson pages
+        dbg.js, dbg.css, hl.js the mock VS Code debugger and the highlighter,
+                               shared by Contest_Skills pages and the exercise box
+        check_exercises.js     Node side of check_exercises.py
+assets/
+    runner.js, runner.css      generated from tools/js by render_lesson.py
 .work/                         scratch from the first lesson; not part of the build
 ```
 
@@ -107,7 +116,20 @@ tools/
 python tools/render_lesson.py 04_Strings
 ```
 
-`--html-only` skips the DOCX (useful when `python-docx` is missing).
+`--html-only` skips the DOCX (useful when `python-docx` is missing). A lesson
+with an `EXERCISE` also rewrites `assets/runner.js` (`tools/js/cppi.js`, `hl.js`,
+`dbg.js`, `runner.js`) and `assets/runner.css` (`runner.css`, `dbg.css`) when they
+changed; the page loads them from `../assets/`. Edit the files in `tools/js/`.
+`render_maths.py` inlines `hl.js`, `dbg.js` and `dbg.css` into the Contest_Skills
+pages, so rebuild those too after touching them.
+
+```bash
+python tools/check_exercises.py
+```
+
+Runs every lesson's exercise in Node with the same interpreter as the page: the
+solution must pass every test and the starting code must compile and fail at least
+one. Run it after writing or changing an exercise, or after touching `cppi.js`.
 
 ```bash
 python tools/build_site.py
@@ -165,6 +187,7 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
    CHEATSHEET  = [ (what, how), ... ]
    PITFALLS    = [ (title, explanation), ... ]
    COMPLEXITY  = [ (operation, cost), ... ]
+   EXERCISE    = { title, call, text, code, tests, hint, solution }
    ```
 
    Block kinds inside a section: `("p", text)`, `("code", text)`,
@@ -174,7 +197,10 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
    `("fig", kind, spec, caption)` draws a small picture of the section's idea
    (see "Figures" below). Put it right after the code or paragraph it explains.
 
-   The four trailing chapters (cheat sheet, pitfalls, complexity, practice) are
+   `EXERCISE` is the "Your turn" chapter right after the theory: one small
+   LeetCode-style problem typed and run on the page (see "The exercise" below).
+
+   The trailing chapters (your turn, cheat sheet, pitfalls, complexity, practice) are
    numbered automatically from `len(SECTIONS)` — do not hardcode their numbers.
    There is no "How to use this lesson" section; the page opens straight on
    section 1.
@@ -226,6 +252,48 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
 - Pitfalls are concrete failures that cost marks, not style advice.
 - Problem statements on the Arena are **in Bulgarian**; the `hint` field and the
   `en` field carry the English gloss. Keep lesson prose in English.
+
+### The exercise
+
+Every lesson ends its theory with one exercise. The pupil gets a function whose
+input is already in its brackets, writes the mechanics of the lesson in its body,
+and returns the answer; **Run the tests** calls it once per test, and **Debug**
+steps through the pupil's own code in the VS Code debugger box of Contest_Skills,
+with Variables, Watch, Call stack and breakpoints. Code and the solved tick are kept
+in `localStorage` under `cpp_ex_<SLUG>`.
+
+```python
+EXERCISE = {
+    "title": "Count the peaks",                 # heading "N. Your turn: ..."
+    "call": "countPeaks",                       # the function the tests call
+    "text": ["paragraph", ...],                 # inline markup as anywhere else
+    "code": r"""int countPeaks(int a[], int n) { ... }""",   # the starting code
+    "tests": [(["{1, 3, 2, 4, 1}", "5"], "2"), ...],         # C++ values per parameter
+    "hint": "...",
+    "solution": r"""...""",
+}
+```
+
+- **One direct use of the lesson's tool**, easy for the audience: a one-line
+  formula up to one short loop, or two functions where the lesson is about
+  recursion or graphs. The text names the theory section it uses.
+- The starting code compiles, keeps the signature, sets up what is not the point
+  (reading a graph into `g`, a ready Fenwick tree) and returns a placeholder, so
+  that it fails at least one test. `// your code here` marks the gap.
+- 4–6 tests: the first two are shown as examples, the rest are edge cases the
+  lesson's pitfalls warn about (0, one element, all equal, overflow, too slow for a
+  loop). An answer is written as the runner shows it: `5`, `true`, `"text"`,
+  `'c'`, `{1, 2, 3}`, `{1, 2}` for a pair. Test values are C++ literals; an
+  `int a[]` parameter takes a `{...}` list. Each test runs on fresh globals.
+- Use `int`, `long long`, `bool`, `string`, `char`, `vector` and `pair` in the
+  signature. Doubles are not compared, so do not return one.
+- The runner is a C++17 subset written for the course (`tools/js/cppi.js`): no
+  pointers, `new`, lambdas, templates, classes with methods, `cin` or `printf`;
+  `cout` goes to the Terminal box. It reports what real compilers leave undefined:
+  an index outside an array or vector, a variable read before it has a value, a
+  function that ends without `return`. It stops after 20 million steps
+  (shown as too slow) and around 1000 nested calls, so keep recursion shallow.
+- After writing one, run `python tools/check_exercises.py`.
 
 ## 6. Problem selection
 

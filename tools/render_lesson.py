@@ -56,8 +56,15 @@ FOOTER = getattr(C, "FOOTER", "Problem links point to arena.olimpiici.com; state
                               "Bulgarian and downloadable as PDF from each problem page.")
 
 PIT_T  = getattr(C, "PITFALLS_TITLE", "%d pitfalls that cost real marks" % len(C.PITFALLS))
+EX     = getattr(C, "EXERCISE", None)
 NSEC   = len(C.SECTIONS)
-N_CHE, N_PIT, N_CPX, N_PRB = NSEC + 1, NSEC + 2, NSEC + 3, NSEC + 4
+N_EX   = NSEC + 1
+_X     = 1 if EX else 0
+N_CHE, N_PIT, N_CPX, N_PRB = NSEC + 1 + _X, NSEC + 2 + _X, NSEC + 3 + _X, NSEC + 4 + _X
+JSDIR  = ROOT / "tools" / "js"
+EX_LEAD = ("Write the body of the function in the box and press **Run the tests**. Each test calls your "
+           "function with the data shown and compares what it gives back with the expected answer. "
+           "**Debug** goes through your code one line at a time, like the VS Code debugger.")
 NPROB  = len(SEL)
 
 
@@ -104,6 +111,61 @@ def h_inline(text):
 
 def stars(n):
     return '\u2605' * n + '\u2606' * (5 - n)
+
+# =============================================================== exercise
+def split_top(s):
+    out, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '<([{':
+            depth += 1
+        elif ch in '>)]}':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur)
+    return out
+
+def ex_params(code, fn):
+    m = re.search(r'\b' + re.escape(fn) + r'\s*\(', code)
+    if not m:
+        sys.exit('EXERCISE: no function %s in the code' % fn)
+    i = j = m.end()
+    depth = 1
+    while depth:
+        depth += {'(': 1, ')': -1}.get(code[j], 0)
+        j += 1
+    names = []
+    for p in split_top(code[i:j - 1]):
+        p = re.sub(r'=.*$', '', p).strip()
+        p = re.sub(r'(\[[^\]]*\])+$', '', p).strip()
+        names.append(re.findall(r'[A-Za-z_]\w*', p)[-1])
+    return names
+
+def ex_spec():
+    tests = [{"args": list(a), "want": w} for a, w in EX["tests"]]
+    return {"slug": SLUG, "fn": EX["call"], "params": ex_params(EX["code"], EX["call"]),
+            "code": EX["code"].strip("\n"), "tests": tests, "hint": bool(EX.get("hint")),
+            "hintHtml": h_inline(EX.get("hint", "")), "solution": EX["solution"].strip("\n")}
+
+def ex_examples(spec, k=2):
+    return [(', '.join('%s = %s' % (n, a) for n, a in zip(spec["params"], t["args"])), t["want"])
+            for t in spec["tests"][:k]]
+
+def write_assets():
+    def rd(n):
+        return (JSDIR / n).read_text(encoding="utf-8").rstrip("\n") + "\n"
+    js = (rd("cppi.js") + "(function () {\nvar W = window.W || (window.W = {});\n" + rd("hl.js") + rd("dbg.js") +
+          rd("runner.js") + "})();\n")
+    css = rd("runner.css") + rd("dbg.css")
+    (ROOT / "assets").mkdir(exist_ok=True)
+    for name, text in (("runner.js", js), ("runner.css", css)):
+        path = ROOT / "assets" / name
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8", newline="\n")
 
 # =============================================================== HTML
 CSS = """
@@ -350,6 +412,8 @@ def build_html():
     a('<meta name="viewport" content="width=device-width,initial-scale=1">')
     a('<title>%s</title>' % html.escape(C.TITLE))
     a('<style>%s</style>' % CSS)
+    if EX:
+        a('<link rel="stylesheet" href="../assets/runner.css">')
     a('</head><body>')
     a('<button id="themeBtn" title="Toggle light / dark">&#9681;</button>')
     a('<div class="wrap">')
@@ -363,6 +427,9 @@ def build_html():
     a('<div class="grp">Theory</div>')
     for sid, title, _ in C.SECTIONS:
         a('<a href="#%s">%s</a>' % (sid, html.escape(title)))
+    if EX:
+        a('<div class="grp">Your turn</div>')
+        a('<a href="#exercise">%d. Code it: %s</a>' % (N_EX, html.escape(EX["title"])))
     a('<div class="grp">Reference</div>')
     a('<a href="#cheat">%d. Cheat sheet</a>' % N_CHE)
     a('<a href="#pitfalls">%d. Pitfalls</a>' % N_PIT)
@@ -414,6 +481,19 @@ def build_html():
                 for row in rows:
                     a('<tr>' + ''.join('<td>%s</td>' % h_inline(c) for c in row) + '</tr>')
                 a('</tbody></table></div>')
+
+    if EX:
+        spec = ex_spec()
+        a('<h2 id="exercise">%d. Your turn: %s</h2>' % (N_EX, html.escape(EX["title"])))
+        a('<div class="ex"><p class="ex-lead">%s</p>' % h_inline(EX_LEAD))
+        for ptext in EX["text"]:
+            a('<p>%s</p>' % h_inline(ptext))
+        for inp, want in ex_examples(spec):
+            a('<div class="ex-eg"><b>Example</b><code>%s</code> &rarr; <code>%s</code></div>'
+              % (html.escape(inp), html.escape(want)))
+        a('<div class="ex-app"><pre><code>%s</code></pre></div>' % html.escape(spec["code"]))
+        a('<script type="application/json" class="ex-data">%s</script></div>'
+          % json.dumps(spec).replace('</', '<\\/'))
 
     # cheat sheet
     a('<h2 id="cheat">%d. Cheat sheet &mdash; memorise this page</h2>' % N_CHE)
@@ -471,6 +551,8 @@ def build_html():
     a('<script>var LESSON_SLUG=%s;var LEGACY_KEY=%s;</script>'
       % (json.dumps(SLUG), json.dumps(getattr(C, "LEGACY_DONE_KEY", None))))
     a('<script>%s</script>' % JS)
+    if EX:
+        a('<script src="../assets/runner.js"></script>')
     a('</body></html>')
 
     path = OUT / (SLUG + ".html")
@@ -629,6 +711,19 @@ def build_docx():
                 make_table(head, rows, w)
                 doc.add_paragraph()
 
+    # ---------------- exercise
+    if EX:
+        spec = ex_spec()
+        doc.add_page_break()
+        doc.add_heading('%d. Your turn: %s' % (N_EX, EX["title"]), level=1)
+        para("Write the body of the function and test it on the lesson page, or on your own computer "
+             "with a main that calls it and prints the answer.")
+        for ptext in EX["text"]:
+            para(ptext)
+        code_block(spec["code"])
+        for inp, want in ex_examples(spec):
+            para('Example: `%s` gives `%s`' % (inp, want))
+
     # ---------------- cheat sheet
     doc.add_page_break()
     doc.add_heading('%d. Cheat sheet \u2014 memorise this page' % N_CHE, level=1)
@@ -700,6 +795,8 @@ def build_docx():
 
 
 if __name__ == '__main__':
+    if EX:
+        write_assets()
     hp = build_html()
     print('HTML ->', hp, hp.stat().st_size, 'bytes')
     if not _args.html_only:

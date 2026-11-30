@@ -33,6 +33,13 @@ with 3 Group C challenges; lesson 50 closes the course with 18 unused Group D pr
 contest-style rounds of three that follow the course, then two Group C rounds of three. Progress ticks and the light/dark theme are stored per browser in
 `localStorage`.
 
+Right after the theory, every lesson has a **Your turn** exercise: one small problem in the
+style of LeetCode, typed and run on the page. The input is already in the brackets of a
+function; the pupil writes the body, presses **Run the tests**, and sees each test pass or
+fail. **Debug** steps through their own code in the same mock VS Code debugger as the
+Contest_Skills pages. The code runs in the browser, offline, in a small C++17 interpreter
+written for the course (`tools/js/cppi.js`), so nothing is sent anywhere.
+
 Lesson pages are also exported to Word (`NN_Topic/NN_Topic.docx`) for printing.
 
 Two parts also carry interactive pages with questions and no problems: maths basics in Part IV
@@ -54,10 +61,14 @@ NN_Topic/                      one directory per lesson
     problems.json              problem selection         <- build with tools/catalog.py
     NN_Topic.html              generated
     NN_Topic.docx              generated
+assets/
+    runner.js, runner.css      the exercise box      (generated from tools/js)
 tools/
     catalog.py                 query the classification
     render_lesson.py           content.py + problems.json -> HTML + DOCX
     build_site.py              syllabus.json -> index.html + SYLLABUS.md
+    check_exercises.py         run every exercise's solution and starting code (needs Node.js)
+    js/                        the C++ interpreter, the exercise box and the debugger widget
 ```
 
 Generated files are committed so the site can be served straight from the repository.
@@ -77,6 +88,12 @@ Rebuild the hub and the syllabus after adding a lesson or assigning problems:
 
 ```bash
 python tools/build_site.py
+```
+
+Check the exercises after writing or changing one (needs Node.js):
+
+```bash
+python tools/check_exercises.py
 ```
 
 ## Querying the problem catalogue

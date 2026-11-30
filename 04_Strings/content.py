@@ -220,3 +220,43 @@ COMPLEXITY = [
  ["Counting letters into `cnt[26]`", "O(n)"],
  ["Palindrome check", "O(n)"],
 ]
+
+EXERCISE = {
+    "title": "Is it a palindrome?",
+    "call": "isPalindrome",
+    "text": [
+        "A word is a **palindrome** when it reads the same from both ends, like `level` or `abba`. "
+        "Return `true` if the word `s` is a palindrome and `false` if it is not.",
+        "Use two places, as in section 7: `i` starts at the first character and `j` at the last. "
+        "Compare them, then move both inwards.",
+    ],
+    "code": r"""bool isPalindrome(string s) {
+    int i = 0;
+    int j = s.size() - 1;
+    // your code here
+
+    return true;
+}""",
+    "tests": [
+        (['"level"'], "true"),
+        (['"abca"'], "false"),
+        (['"a"'], "true"),
+        (['"abba"'], "true"),
+        (['"ab"'], "false"),
+        (['"racecar"'], "true"),
+    ],
+    "hint": "While `i < j`: if `s[i] != s[j]`, return `false` at once. Otherwise move both: `i++` and "
+            "`j--`. If the loop ends, every pair matched.",
+    "solution": r"""bool isPalindrome(string s) {
+    int i = 0;
+    int j = s.size() - 1;
+    while (i < j) {
+        if (s[i] != s[j]) {
+            return false;
+        }
+        i++;
+        j--;
+    }
+    return true;
+}""",
+}

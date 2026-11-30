@@ -169,3 +169,68 @@ COMPLEXITY = [
  ["Complete binary tree, leaves up", "O(number of vertices)"],
  ["Common ancestor by climbing", "O(depth) per question"],
 ]
+
+EXERCISE = {
+    "title": "How deep is the tree?",
+    "call": "depth",
+    "text": [
+        "A family tree has people numbered 0 to `n - 1`. `parent[v]` is the parent of `v`, and the "
+        "root has `parent = -1`. The root has depth 0, and a child is one deeper than its parent. "
+        "Return the largest depth (section 3).",
+        "The children are already listed in `ch`. Only `walk` is missing.",
+    ],
+    "code": r"""vector<int> ch[105];
+int best;
+
+void walk(int v, int d) {
+    // your code here
+}
+
+int depth(vector<int> parent) {
+    int n = parent.size();
+    int root = 0;
+    for (int v = 0; v < n; v++) {
+        if (parent[v] == -1) {
+            root = v;
+        } else {
+            ch[parent[v]].push_back(v);
+        }
+    }
+    best = 0;
+    walk(root, 0);
+    return best;
+}""",
+    "tests": [
+        (["{-1, 0, 0, 1, 3}"], "3"),
+        (["{-1}"], "0"),
+        (["{1, -1, 1, 1}"], "1"),
+        (["{-1, 0, 1, 2, 3, 4}"], "5"),
+        (["{2, 2, -1, 0, 0}"], "2"),
+    ],
+    "hint": "`walk(v, d)`: keep `best = max(best, d);`, then call `walk(c, d + 1)` for every child "
+            "`c` in `ch[v]`.",
+    "solution": r"""vector<int> ch[105];
+int best;
+
+void walk(int v, int d) {
+    best = max(best, d);
+    for (int c : ch[v]) {
+        walk(c, d + 1);
+    }
+}
+
+int depth(vector<int> parent) {
+    int n = parent.size();
+    int root = 0;
+    for (int v = 0; v < n; v++) {
+        if (parent[v] == -1) {
+            root = v;
+        } else {
+            ch[parent[v]].push_back(v);
+        }
+    }
+    best = 0;
+    walk(root, 0);
+    return best;
+}""",
+}

@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#shortcut">3. Too slow? Find a shortcut</a>
 <a href="#memory">4. Memory</a>
 <a href="#plan">5. Before you write code</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The sum of the divisors, fast</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 10 problems</a>
+<a href="#problems">10. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Count the steps first</a>
 <a href="#gB" style="padding-left:16px">B. Shortcuts, and too big to store</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -230,7 +233,19 @@ for (long long i = 1; i * i &lt;= n; i++) {
 <h2 id="plan">5. Before you write code</h2>
 <ul><li>Find the biggest <code>n</code> (and the biggest values) in the statement.</li><li>Count the steps of your idea for that <code>n</code>. Under 10^8? Go ahead.</li><li>Count the memory: how many numbers will you store, and of which type?</li><li>Check whether the answer fits in an <code>int</code>, or needs <code>long long</code>.</li><li>Only then start typing.</li></ul>
 <p>Two minutes of counting can save an hour of writing a solution that was never going to pass.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: The sum of the divisors, fast</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return the sum of all divisors of <code>n</code>, 1 and <code>n</code> included. <code>n</code> can be as big as <code>10^12</code>: a loop up to <code>n</code> would take hours, so go only while <code>i * i &lt;= n</code> (section 3). That is at most a million steps.</p>
+<div class="ex-eg"><b>Example</b><code>n = 12</code> &rarr; <code>28</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 1</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>long long sumDivisors(long long n) {
+    long long total = 0;
+    // your code here
+
+    return total;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "47_Complexity_And_Limits", "fn": "sumDivisors", "params": ["n"], "code": "long long sumDivisors(long long n) {\n    long long total = 0;\n    // your code here\n\n    return total;\n}", "tests": [{"args": ["12"], "want": "28"}, {"args": ["1"], "want": "1"}, {"args": ["28"], "want": "56"}, {"args": ["999999937"], "want": "999999938"}, {"args": ["1000000000000"], "want": "2499694822171"}], "hint": true, "hintHtml": "<code>for (long long i = 1; i * i &lt;= n; i++)<\/code>: if <code>n % i == 0<\/code>, add <code>i<\/code> and <code>n / i<\/code>, but add <code>i<\/code> only once when <code>i * i == n<\/code>.", "solution": "long long sumDivisors(long long n) {\n    long long total = 0;\n    for (long long i = 1; i * i <= n; i++) {\n        if (n % i == 0) {\n            total += i;\n            if (i * i != n) {\n                total += n / i;\n            }\n        }\n    }\n    return total;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>One loop over n</td><td>O(n)</td></tr>
@@ -244,7 +259,7 @@ for (long long i = 1; i * i &lt;= n; i++) {
 <tr><td>Memory per value</td><td><code>char</code> 1, <code>int</code> 4, <code>long long</code> 8 bytes</td></tr>
 <tr><td>Too big to store</td><td>keep only what you need while reading, or count instead</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Never looking at the limits.</b><span class="tech">An O(n * n) solution for <code>n = 100000</code> gets &quot;Time limit exceeded&quot; on the big tests, however correct it is.</span></td></tr>
 <tr><td><b>Something clever where a simple loop would do.</b><span class="tech">If <code>n</code> is small, trying everything is fast enough, and it is much easier to get right.</span></td></tr>
@@ -252,7 +267,7 @@ for (long long i = 1; i * i &lt;= n; i++) {
 <tr><td><b>An array that does not fit.</b><span class="tech">Count the bytes before you declare it: number of values times bytes per value.</span></td></tr>
 <tr><td><b>Forgetting that reading takes time too.</b><span class="tech">A million numbers with slow <code>cin</code> can cost a second on its own. Use the two fast-input lines from lesson 01.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>O(1), O(log n)</td><td>instant, even for n = 10^18</td></tr>
 <tr><td>O(n), O(n log n)</td><td>fine up to a few million</td></tr>
@@ -260,7 +275,7 @@ for (long long i = 1; i * i &lt;= n; i++) {
 <tr><td>O(n^3)</td><td>fine up to about 500</td></tr>
 <tr><td>O(2^n), O(n!)</td><td>only for about 20 and about 10</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Count the steps first</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -374,4 +389,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

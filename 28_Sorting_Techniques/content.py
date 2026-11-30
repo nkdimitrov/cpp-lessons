@@ -158,3 +158,45 @@ COMPLEXITY = [
  ["Comparing glued strings of length `L`", "O(L) per comparison: O(n log n * L)"],
  ["Sum of all pairwise distances after sorting", "O(n)"],
 ]
+
+EXERCISE = {
+    "title": "The largest glued number",
+    "call": "largestNumber",
+    "text": [
+        "Glue all the numbers in `a` together, in any order you like, to make the largest possible "
+        "number, and return it as a string. Sort them with your own rule: `x` goes before `y` when `x "
+        "+ y > y + x` (section 4).",
+    ],
+    "code": r"""bool before(string x, string y) {
+    // your code here
+    return false;
+}
+
+string largestNumber(vector<string> a) {
+    string result = "";
+    // your code here
+
+    return result;
+}""",
+    "tests": [
+        (['{"3", "30", "34", "5", "9"}'], '"9534330"'),
+        (['{"10", "2"}'], '"210"'),
+        (['{"7"}'], '"7"'),
+        (['{"12", "121"}'], '"12121"'),
+        (['{"8", "89", "898"}'], '"898988"'),
+    ],
+    "hint": "In `before`: `return x + y > y + x;`. Then `sort(a.begin(), a.end(), before);` and add "
+            "the strings to `result` in that order.",
+    "solution": r"""bool before(string x, string y) {
+    return x + y > y + x;
+}
+
+string largestNumber(vector<string> a) {
+    string result = "";
+    sort(a.begin(), a.end(), before);
+    for (string s : a) {
+        result += s;
+    }
+    return result;
+}""",
+}

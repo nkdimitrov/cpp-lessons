@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#sorted">3. Searching sorted data by hand</a>
 <a href="#answer">4. Binary search on the answer</a>
 <a href="#edges">5. Getting the edges right</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The whole square root</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. The first yes</a>
 <a href="#gB" style="padding-left:16px">B. Searching sorted data</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: search the answer</a>
@@ -241,7 +244,20 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <h2 id="edges">5. Getting the edges right</h2>
 <ul><li><strong>Choose `lo` and `hi` so the answer is surely inside.</strong> If unsure, make <code>hi</code> bigger - it costs only a few more steps.</li><li><strong>Check the very end.</strong> If even <code>hi</code> might be a &quot;no&quot;, test it after the loop and print &quot;impossible&quot;.</li><li><strong>Avoid overflow.</strong> With huge <code>lo</code> and <code>hi</code>, write <code>mid = lo + (hi - lo) / 2</code>, and stop adding inside the check as soon as you have enough.</li><li><strong>For &quot;the last yes&quot;</strong> (yes, yes, no, no), search for the first no and subtract 1.</li></ul>
 <div class="note">If <code>lo = mid</code> appears in your loop, it can run forever when <code>hi = lo + 1</code>. Stick to <code>hi = mid</code> and <code>lo = mid + 1</code>.</div>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: The whole square root</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return the largest whole number <code>r</code> with <code>r * r &lt;= n</code>; for <code>n = 20</code> that is 4. Search for the answer with binary search (sections 4 and 5): find the first <code>r</code> with <code>r * r &gt; n</code>, then step back by one.</p>
+<p>The tests go up to <code>n = 2 000 000 000</code>, so <code>mid * mid</code> must be a <code>long long</code>.</p>
+<div class="ex-eg"><b>Example</b><code>n = 20</code> &rarr; <code>4</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 0</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int wholeSqrt(int n) {
+    long long lo = 0, hi = 50000;
+    // your code here
+
+    return lo - 1;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "16_Binary_Search", "fn": "wholeSqrt", "params": ["n"], "code": "int wholeSqrt(int n) {\n    long long lo = 0, hi = 50000;\n    // your code here\n\n    return lo - 1;\n}", "tests": [{"args": ["20"], "want": "4"}, {"args": ["0"], "want": "0"}, {"args": ["1"], "want": "1"}, {"args": ["16"], "want": "4"}, {"args": ["99"], "want": "9"}, {"args": ["2000000000"], "want": "44721"}], "hint": true, "hintHtml": "<code>while (lo &lt; hi)<\/code>: take <code>mid = (lo + hi) / 2<\/code>. If <code>mid * mid &gt; n<\/code>, the first yes is <code>mid<\/code> or to its left: <code>hi = mid;<\/code>. Otherwise <code>lo = mid + 1;<\/code>.", "solution": "int wholeSqrt(int n) {\n    long long lo = 0, hi = 50000;\n    while (lo < hi) {\n        long long mid = (lo + hi) / 2;\n        if (mid * mid > n) {\n            hi = mid;\n        } else {\n            lo = mid + 1;\n        }\n    }\n    return lo - 1;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>When</td><td>a yes/no question that is no, no, ..., yes, yes</td></tr>
@@ -255,7 +271,7 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <tr><td>The last yes</td><td>find the first no, then subtract 1</td></tr>
 <tr><td>Number of steps</td><td>about <code>log2(hi - lo)</code>: 60 for <code>10^18</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>The question is not monotone.</b><span class="tech">If the answers go no, yes, no, binary search jumps over the right place. Check that a yes can never be followed by a no.</span></td></tr>
 <tr><td><b><code>hi</code> too small.</b><span class="tech">If the true answer is bigger than <code>hi</code>, the loop returns <code>hi</code> and looks correct. Make <code>hi</code> generous and test it.</span></td></tr>
@@ -263,7 +279,7 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <tr><td><b>Overflow in the check.</b><span class="tech">Adding <code>T / t[i]</code> for a huge <code>T</code> passes <code>10^18</code> quickly. Stop as soon as the sum is enough.</span></td></tr>
 <tr><td><b>Overflow in the middle.</b><span class="tech"><code>lo + hi</code> can pass the <code>long long</code> limit near <code>10^18</code>. Write <code>lo + (hi - lo) / 2</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Binary search over a range of <code>R</code> values</td><td>O(log R) checks</td></tr>
 <tr><td>In a sorted array of <code>n</code></td><td>O(log n)</td></tr>
@@ -271,7 +287,7 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <tr><td>Range up to <code>10^9</code> / <code>10^18</code></td><td>about 30 / 60 checks</td></tr>
 <tr><td>Trying every value instead</td><td>O(R) checks - usually far too many</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. The first yes</h3><p class="maps">Theory: section 2</p>
@@ -381,4 +397,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

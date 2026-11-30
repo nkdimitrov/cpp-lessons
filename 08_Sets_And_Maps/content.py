@@ -142,3 +142,43 @@ COMPLEXITY = [
  ["Walking a whole set or map", "O(n)"],
  ["The same jobs with an array", "O(1) each"],
 ]
+
+EXERCISE = {
+    "title": "The most frequent word",
+    "call": "mostFrequent",
+    "text": [
+        "Return the word that appears most often in `words`. If several words tie, return the one "
+        "that comes first in the dictionary (sections 2 and 3).",
+    ],
+    "code": r"""string mostFrequent(vector<string> words) {
+    map<string, int> cnt;
+    // your code here
+
+    return "";
+}""",
+    "tests": [
+        (['{"cat", "dog", "cat"}'], '"cat"'),
+        (['{"b", "a"}'], '"a"'),
+        (['{"x"}'], '"x"'),
+        (['{"sun", "moon", "moon", "sun", "star"}'], '"moon"'),
+        (['{"pear", "apple", "pear", "fig", "apple", "pear"}'], '"pear"'),
+    ],
+    "hint": "Count with `cnt[w]++` for every word `w`. Then walk the map with `for (pair<string, int> "
+            "p : cnt)`. It goes in dictionary order, so take a new best only when `p.second` is "
+            "**bigger**.",
+    "solution": r"""string mostFrequent(vector<string> words) {
+    map<string, int> cnt;
+    for (string w : words) {
+        cnt[w]++;
+    }
+    string best = "";
+    int bestCount = 0;
+    for (pair<string, int> p : cnt) {
+        if (p.second > bestCount) {
+            bestCount = p.second;
+            best = p.first;
+        }
+    }
+    return best;
+}""",
+}

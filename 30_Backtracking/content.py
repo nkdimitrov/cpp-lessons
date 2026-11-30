@@ -194,3 +194,62 @@ COMPLEXITY = [
  ["One check with marking arrays", "O(1)"],
  ["The `k`-th order by counting", "O(n^2) - no listing at all"],
 ]
+
+EXERCISE = {
+    "title": "Queens on a board",
+    "call": "queens",
+    "text": [
+        "Return in how many ways `n` queens fit on an `n x n` board so that no two attack each other: "
+        "no two in the same row, column or diagonal. Place one queen in each row and go back when you "
+        "are stuck (section 4).",
+        "Only `place` is missing. The arrays remember which columns and diagonals are taken.",
+    ],
+    "code": r"""int n, ways;
+bool col[20], d1[40], d2[40];
+
+void place(int r) {
+    // your code here
+}
+
+int queens(int size) {
+    n = size;
+    ways = 0;
+    place(0);
+    return ways;
+}""",
+    "tests": [
+        (["4"], "2"),
+        (["1"], "1"),
+        (["2"], "0"),
+        (["3"], "0"),
+        (["6"], "4"),
+        (["8"], "92"),
+    ],
+    "hint": "If `r == n`, every row has its queen: `ways++` and return. Otherwise try each column `c` "
+            "whose `col[c]`, `d1[r + c]` and `d2[r - c + n]` are all free: mark the three, call "
+            "`place(r + 1)`, then unmark them.",
+    "solution": r"""int n, ways;
+bool col[20], d1[40], d2[40];
+
+void place(int r) {
+    if (r == n) {
+        ways++;
+        return;
+    }
+    for (int c = 0; c < n; c++) {
+        if (col[c] || d1[r + c] || d2[r - c + n]) {
+            continue;
+        }
+        col[c] = d1[r + c] = d2[r - c + n] = true;
+        place(r + 1);
+        col[c] = d1[r + c] = d2[r - c + n] = false;
+    }
+}
+
+int queens(int size) {
+    n = size;
+    ways = 0;
+    place(0);
+    return ways;
+}""",
+}

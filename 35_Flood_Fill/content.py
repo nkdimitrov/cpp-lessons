@@ -185,3 +185,74 @@ COMPLEXITY = [
  ["Depth of the recursion", "up to the size of the largest region"],
  ["Memory", "the grid plus one mark per cell"],
 ]
+
+EXERCISE = {
+    "title": "Count the lakes",
+    "call": "countLakes",
+    "text": [
+        "`grid` is a map: `'.'` is water and `'#'` is land. Water cells that touch by a side belong "
+        "to one lake. Return how many lakes there are (section 3).",
+        "`flood` may turn the water it visits into land, so that no lake is counted twice.",
+    ],
+    "code": r"""vector<string> g;
+int n, m;
+int dr[4] = {-1, 1, 0, 0};
+int dc[4] = {0, 0, -1, 1};
+
+void flood(int r, int c) {
+    // your code here
+}
+
+int countLakes(vector<string> grid) {
+    g = grid;
+    n = g.size();
+    m = g[0].size();
+    int lakes = 0;
+    // your code here
+
+    return lakes;
+}""",
+    "tests": [
+        (['{"..#", "###", "#.."}'], "2"),
+        (['{"###"}'], "0"),
+        (['{"."}'], "1"),
+        (['{".#.", "#.#", ".#."}'], "5"),
+        (['{"....", ".##.", "...."}'], "1"),
+    ],
+    "hint": "`flood(r, c)`: return at once if `(r, c)` is outside the map or is not `'.'`. Otherwise "
+            "set `g[r][c] = '#';` and flood the four neighbours. In `countLakes`, every `'.'` you "
+            "still find starts a new lake.",
+    "solution": r"""vector<string> g;
+int n, m;
+int dr[4] = {-1, 1, 0, 0};
+int dc[4] = {0, 0, -1, 1};
+
+void flood(int r, int c) {
+    if (r < 0 || r >= n || c < 0 || c >= m) {
+        return;
+    }
+    if (g[r][c] != '.') {
+        return;
+    }
+    g[r][c] = '#';
+    for (int d = 0; d < 4; d++) {
+        flood(r + dr[d], c + dc[d]);
+    }
+}
+
+int countLakes(vector<string> grid) {
+    g = grid;
+    n = g.size();
+    m = g[0].size();
+    int lakes = 0;
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            if (g[r][c] == '.') {
+                lakes++;
+                flood(r, c);
+            }
+        }
+    }
+    return lakes;
+}""",
+}

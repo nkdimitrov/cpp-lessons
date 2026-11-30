@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#neigh">4. Neighbours</a>
 <a href="#walk">5. Walking round the grid</a>
 <a href="#lines">6. Lines through the grid</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Lonely trees</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 10 problems</a>
+<a href="#problems">11. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Rows and columns</a>
 <a href="#gB" style="padding-left:16px">B. Neighbours and walking round</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -285,7 +288,24 @@ for (int i = 0; i &lt; n; i++) {
     }
 }</code></pre>
 <p>For columns, swap the two loops: <code>j</code> outside, <code>i</code> inside.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Lonely trees</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>g</code> is a map: <code>&#x27;#&#x27;</code> is a tree and <code>&#x27;.&#x27;</code> is grass. A tree is <strong>lonely</strong> when none of its four neighbours (up, down, left, right) is a tree. Return how many lonely trees there are (section 4).</p>
+<p>Cells outside the map are not neighbours.</p>
+<div class="ex-eg"><b>Example</b><code>g = {&quot;#.#&quot;, &quot;...&quot;, &quot;#..&quot;}</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>g = {&quot;##&quot;}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int lonelyTrees(vector&lt;string&gt; g) {
+    int n = g.size();
+    int m = g[0].size();
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+    int lonely = 0;
+    // your code here
+
+    return lonely;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "12_Grids_And_Matrices", "fn": "lonelyTrees", "params": ["g"], "code": "int lonelyTrees(vector<string> g) {\n    int n = g.size();\n    int m = g[0].size();\n    int dr[4] = {-1, 1, 0, 0};\n    int dc[4] = {0, 0, -1, 1};\n    int lonely = 0;\n    // your code here\n\n    return lonely;\n}", "tests": [{"args": ["{\"#.#\", \"...\", \"#..\"}"], "want": "3"}, {"args": ["{\"##\"}"], "want": "0"}, {"args": ["{\"#\"}"], "want": "1"}, {"args": ["{\"...\", \".#.\", \"...\"}"], "want": "1"}, {"args": ["{\"#.#.\", \".#.#\"}"], "want": "4"}, {"args": ["{\"###\", \"#.#\", \"###\"}"], "want": "0"}], "hint": true, "hintHtml": "For every tree at <code>(r, c)<\/code>, look at <code>nr = r + dr[d]<\/code>, <code>nc = c + dc[d]<\/code> for <code>d<\/code> from 0 to 3. Skip the neighbour if it is outside: <code>nr &lt; 0 || nr &gt;= n || nc &lt; 0 || nc &gt;= m<\/code>.", "solution": "int lonelyTrees(vector<string> g) {\n    int n = g.size();\n    int m = g[0].size();\n    int dr[4] = {-1, 1, 0, 0};\n    int dc[4] = {0, 0, -1, 1};\n    int lonely = 0;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < m; c++) {\n            if (g[r][c] != '#') {\n                continue;\n            }\n            bool alone = true;\n            for (int d = 0; d < 4; d++) {\n                int nr = r + dr[d], nc = c + dc[d];\n                if (nr < 0 || nr >= n || nc < 0 || nc >= m) {\n                    continue;\n                }\n                if (g[nr][nc] == '#') {\n                    alone = false;\n                }\n            }\n            if (alone) {\n                lonely++;\n            }\n        }\n    }\n    return lonely;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Make a grid</td><td><code>int a[105][105];</code> outside <code>main</code></td></tr>
@@ -299,7 +319,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Main / other diagonal</td><td><code>i == j</code> / <code>i + j == n - 1</code></td></tr>
 <tr><td>Longest run in a row</td><td><code>run++</code> while it holds, <code>run = 0</code> when it breaks</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Row and column swapped.</b><span class="tech"><code>a[j][i]</code> instead of <code>a[i][j]</code> works on square grids and fails on the others. Always the row first.</span></td></tr>
 <tr><td><b>Looking at a neighbour before checking it is inside.</b><span class="tech"><code>g[-1][c]</code> is outside the grid. Test the bounds first, then look.</span></td></tr>
@@ -307,14 +327,14 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td><b>Turning the grid inside the same array.</b><span class="tech">Writing the turned grid into <code>a</code> while you still read from <code>a</code> destroys boxes you need. Use a second array.</span></td></tr>
 <tr><td><b>A big grid inside <code>main</code>.</b><span class="tech"><code>int a[1000][1000];</code> is a million boxes. Put it outside <code>main</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>a[i][j]</code> - one box</td><td>O(1)</td></tr>
 <tr><td>Reading or walking the whole grid</td><td>O(n * m)</td></tr>
 <tr><td>Checking the four neighbours of one box</td><td>O(1)</td></tr>
 <tr><td>Every row sum and every column sum</td><td>O(n * m)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Rows and columns</h3><p class="maps">Theory: sections 1, 2 and 3</p>
@@ -428,4 +448,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -161,3 +161,54 @@ COMPLEXITY = [
  ["Which sums, `n` items, totals up to `S`", "O(n * S) time, O(S) memory"],
  ["Memory with two layers / rows", "O(one layer)"],
 ]
+
+EXERCISE = {
+    "title": "Paths through a grid",
+    "call": "countPaths",
+    "text": [
+        "`g` is a grid of free cells `'.'` and blocked cells `'#'`. A robot starts in the top-left "
+        "cell and moves only right or down, never into a blocked cell. Return in how many ways it can "
+        "reach the bottom-right cell (section 1).",
+    ],
+    "code": r"""long long countPaths(vector<string> g) {
+    int n = g.size();
+    int m = g[0].size();
+    vector<vector<long long>> dp(n, vector<long long>(m, 0));
+    // your code here
+
+    return dp[n - 1][m - 1];
+}""",
+    "tests": [
+        (['{"..", ".."}'], "2"),
+        (['{"...", "...", "..."}'], "6"),
+        (['{".#", ".."}'], "1"),
+        (['{".#", "#."}'], "0"),
+        (['{"....", ".#..", "...."}'], "4"),
+        (['{"#."}'], "0"),
+    ],
+    "hint": "`dp[i][j]` is the number of ways to reach `(i, j)`. A blocked cell stays 0. The start "
+            "gets 1 if it is free; every other free cell adds the cell above (when `i > 0`) and the "
+            "cell to the left (when `j > 0`).",
+    "solution": r"""long long countPaths(vector<string> g) {
+    int n = g.size();
+    int m = g[0].size();
+    vector<vector<long long>> dp(n, vector<long long>(m, 0));
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            if (g[i][j] == '#') {
+                continue;
+            }
+            if (i == 0 && j == 0) {
+                dp[i][j] = 1;
+            }
+            if (i > 0) {
+                dp[i][j] += dp[i - 1][j];
+            }
+            if (j > 0) {
+                dp[i][j] += dp[i][j - 1];
+            }
+        }
+    }
+    return dp[n - 1][m - 1];
+}""",
+}

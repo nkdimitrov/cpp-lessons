@@ -183,3 +183,68 @@ COMPLEXITY = [
  ["Rebuilding a route", "O(its length)"],
  ["BFS on states", "O(number of states x moves per state)"],
 ]
+
+EXERCISE = {
+    "title": "The two farthest towns",
+    "call": "farthest",
+    "text": [
+        "`n` towns, numbered 1 to `n`; every road `{a, b, w}` goes both ways and has length `w`, and "
+        "all the towns are connected. Find the shortest distance between every two towns with Floyd's "
+        "algorithm (section 3), and return the largest of those distances.",
+    ],
+    "code": r"""int d[105][105];
+
+int farthest(int n, vector<vector<int>> roads) {
+    const int INF = 1e8;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            d[i][j] = (i == j) ? 0 : INF;
+        }
+    }
+    for (vector<int> r : roads) {
+        d[r[0]][r[1]] = min(d[r[0]][r[1]], r[2]);
+        d[r[1]][r[0]] = min(d[r[1]][r[0]], r[2]);
+    }
+    int best = 0;
+    // your code here
+
+    return best;
+}""",
+    "tests": [
+        (["3", "{{1, 2, 4}, {2, 3, 5}}"], "9"),
+        (["2", "{{1, 2, 7}}"], "7"),
+        (["1", "{}"], "0"),
+        (["4", "{{1, 2, 1}, {2, 3, 1}, {3, 4, 1}, {4, 1, 1}}"], "2"),
+        (["4", "{{1, 2, 10}, {1, 3, 1}, {3, 2, 1}, {2, 4, 1}}"], "3"),
+    ],
+    "hint": "Floyd: `for k`, then `for i`, then `for j`, all from 1 to `n`: `d[i][j] = min(d[i][j], "
+            "d[i][k] + d[k][j]);`. Then look at every `d[i][j]` and keep the largest.",
+    "solution": r"""int d[105][105];
+
+int farthest(int n, vector<vector<int>> roads) {
+    const int INF = 1e8;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            d[i][j] = (i == j) ? 0 : INF;
+        }
+    }
+    for (vector<int> r : roads) {
+        d[r[0]][r[1]] = min(d[r[0]][r[1]], r[2]);
+        d[r[1]][r[0]] = min(d[r[1]][r[0]], r[2]);
+    }
+    int best = 0;
+    for (int k = 1; k <= n; k++) {
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n; j++) {
+                d[i][j] = min(d[i][j], d[i][k] + d[k][j]);
+            }
+        }
+    }
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            best = max(best, d[i][j]);
+        }
+    }
+    return best;
+}""",
+}

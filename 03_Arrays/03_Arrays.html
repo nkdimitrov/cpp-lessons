@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#neigh">4. Neighbours</a>
 <a href="#circle">5. Round in a circle, and windows</a>
 <a href="#passes">6. Several passes, several arrays</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Count the peaks</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 10 problems</a>
+<a href="#problems">11. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Store, scan, look at the neighbours</a>
 <a href="#gB" style="padding-left:16px">B. Circles, windows and several passes</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -262,7 +265,19 @@ for (int i = n - 2; i &gt;= 0; i--) R[i] = max(R[i + 1], a[i]);</code></pre>
 <pre><code>for (int i = 0; i &lt; n; i++)
     for (int j = i + 1; j &lt; n; j++)
         if (a[i] + a[j] == 10) cout &lt;&lt; i &lt;&lt; &#x27; &#x27; &lt;&lt; j &lt;&lt; &#x27;\n&#x27;;</code></pre>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Count the peaks</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>The array <code>a</code> holds <code>n</code> heights, from <code>a[0]</code> to <code>a[n - 1]</code>. A <strong>peak</strong> is a place with a neighbour on both sides that is higher than both of them (section 4). Return how many peaks there are.</p>
+<div class="ex-eg"><b>Example</b><code>a = {1, 3, 2, 4, 1}, n = 5</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 3}, n = 3</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int countPeaks(int a[], int n) {
+    int peaks = 0;
+    // your code here
+
+    return peaks;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "03_Arrays", "fn": "countPeaks", "params": ["a", "n"], "code": "int countPeaks(int a[], int n) {\n    int peaks = 0;\n    // your code here\n\n    return peaks;\n}", "tests": [{"args": ["{1, 3, 2, 4, 1}", "5"], "want": "2"}, {"args": ["{1, 2, 3}", "3"], "want": "0"}, {"args": ["{5}", "1"], "want": "0"}, {"args": ["{2, 7, 2, 7, 2, 7, 2}", "7"], "want": "3"}, {"args": ["{4, 4, 4}", "3"], "want": "0"}, {"args": ["{1, 5, 5, 1}", "4"], "want": "0"}], "hint": true, "hintHtml": "Only the places from <code>1<\/code> to <code>n - 2<\/code> have a neighbour on both sides. Place <code>i<\/code> is a peak when <code>a[i - 1] &lt; a[i] &amp;&amp; a[i] &gt; a[i + 1]<\/code>.", "solution": "int countPeaks(int a[], int n) {\n    int peaks = 0;\n    for (int i = 1; i <= n - 2; i++) {\n        if (a[i - 1] < a[i] && a[i] > a[i + 1]) {\n            peaks++;\n        }\n    }\n    return peaks;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Make an array</td><td><code>int a[100005];</code> outside <code>main</code></td></tr>
@@ -276,7 +291,7 @@ for (int i = n - 2; i &gt;= 0; i--) R[i] = max(R[i + 1], a[i]);</code></pre>
 <tr><td>Best to the left of each place</td><td><code>L[i] = max(L[i - 1], a[i]);</code></td></tr>
 <tr><td>Every pair once</td><td><code>for (i ...) for (j = i + 1; ...)</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Reading outside the array.</b><span class="tech"><code>a[n]</code> and <code>a[-1]</code> are not boxes of your array. The program does not stop; it reads rubbish or crashes later. Check the loop limits.</span></td></tr>
 <tr><td><b>An array inside <code>main</code> is not zeroed.</b><span class="tech"><code>int c[100];</code> inside <code>main</code> starts with rubbish. Put it outside <code>main</code>, or write <code>int c[100] = {0};</code>.</span></td></tr>
@@ -284,14 +299,14 @@ for (int i = n - 2; i &gt;= 0; i--) R[i] = max(R[i + 1], a[i]);</code></pre>
 <tr><td><b>Forgetting the ends when you look at neighbours.</b><span class="tech"><code>a[i + 1]</code> for the last <code>i</code> is outside the array. Stop the loop at <code>i + 1 &lt; n</code>.</span></td></tr>
 <tr><td><b><code>(i - 1) % n</code> for <code>i = 0</code>.</b><span class="tech">It gives -1, not <code>n - 1</code>. Write <code>(i - 1 + n) % n</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>a[i]</code> - read or write one box</td><td>O(1)</td></tr>
 <tr><td>One walk over the array (sum, largest, count)</td><td>O(n)</td></tr>
 <tr><td>Sliding a window of <code>k</code> along the array</td><td>O(n), not O(n * k)</td></tr>
 <tr><td>Comparing every pair</td><td>O(n * n) - fine for n up to a few thousand</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Store, scan, look at the neighbours</h3><p class="maps">Theory: sections 2, 3 and 4</p>
@@ -405,4 +420,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

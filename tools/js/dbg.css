@@ -1,0 +1,61 @@
+.dbg{outline:none}
+.dbg:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.dtool{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.dtool button{display:inline-flex;align-items:center;gap:6px;padding:4px 9px}
+.dtool .ic{font-size:14px;line-height:1;width:14px;text-align:center}
+.dtool .ic.go{color:var(--c2)}.dtool .ic.red{color:var(--c4)}
+.dtool button kbd{font-size:10.5px;color:var(--muted)}
+.dtool button:disabled{opacity:.42;cursor:default}
+.dtool button:disabled:hover{border-color:var(--line);color:var(--ink)}
+.dstat{margin:0 0 8px;padding:6px 11px;border-radius:6px;background:var(--accent-soft)}
+.dstat.err{background:var(--bad-soft);color:var(--bad);font-weight:600}
+.dstat.end{background:var(--ok-soft);color:var(--ok)}
+.dmain{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:10px;align-items:start}
+@media(max-width:760px){.dmain{grid-template-columns:minmax(0,1fr)}}
+.dcode{border:1px solid var(--line);border-radius:7px;background:var(--m-bg);padding:6px 0;overflow-x:auto}
+.dl{display:flex;align-items:center;min-width:max-content;font:13px/1.7 "JetBrains Mono",Consolas,monospace;
+  color:var(--code-ink);padding-right:14px}
+.dl .gut{flex:0 0 22px;align-self:stretch;position:relative;cursor:pointer}
+.dl .gut::before{content:"";position:absolute;left:6px;top:50%;width:10px;height:10px;margin-top:-5px;
+  border-radius:50%;background:var(--bp);opacity:0}
+.dl .gut:hover::before{opacity:.35}
+.dl.bp .gut::before{opacity:1}
+.dl.bp.off .gut::before{background:var(--muted);opacity:.7}
+.dl.bp.cnd .gut::before{background:linear-gradient(var(--bp) 0 30%,var(--bp-ink) 30% 42%,var(--bp) 42% 58%,
+  var(--bp-ink) 58% 70%,var(--bp) 70%)}
+.dl.cur .gut::after{content:"";position:absolute;left:3px;top:50%;margin-top:-6px;border:6px solid transparent;
+  border-left:10px solid var(--cur-mark)}
+.dl .lno{flex:0 0 30px;text-align:right;padding-right:14px;color:var(--muted);user-select:none}
+.dl.cursor .lno{color:var(--accent);font-weight:700}
+.dl.cur{background:var(--cur)}
+.dl.cur .lno{color:var(--ink);font-weight:700}
+.dl.crash{background:var(--bad-soft)}
+.dl .id{cursor:help}
+.dside{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dp{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.dp h4,.dterm h4{margin:0;padding:3px 9px;font:700 10.5px/1.7 system-ui,sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);background:var(--accent-soft)}
+.dp .db{padding:5px 9px 6px;font:12.5px/1.6 "JetBrains Mono",Consolas,monospace;max-height:190px;overflow:auto}
+.dv,.dw{display:flex;gap:6px;align-items:baseline}
+.dv .k,.dw .k{color:var(--c3)}
+.dv .v,.dw .v{color:var(--ink);word-break:break-all}
+.dv.chg .v{color:var(--accent);font-weight:700}
+.dw .er{color:var(--bad);font-style:italic;font-family:system-ui,sans-serif;font-size:12px}
+.dw button{margin-left:auto;border:none;padding:0 3px;background:none;color:var(--muted);font-size:13px}
+.dadd,.dbr input{font:12px "JetBrains Mono",Consolas,monospace;border:1px solid var(--line);border-radius:5px;
+  background:var(--bg);color:var(--ink);padding:3px 6px}
+.dadd{width:100%;margin-top:5px;border-style:dashed}
+.dbr{display:flex;gap:6px;align-items:center;margin:2px 0}
+.dbr input[type=text]{flex:1 1 60px;min-width:0}
+.dbr input[type=checkbox]{accent-color:var(--bp);margin:0}
+.dsm{color:var(--muted);font:12px/1.5 system-ui,sans-serif}
+.dterm{margin-top:10px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.dterm pre{margin:0;border:none;border-radius:0;min-height:36px;max-height:170px;background:var(--panel);
+  padding:7px 11px}
+.dtrace{margin-top:10px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:7px}
+.dtrace table{margin:0;font-size:13px}
+.dtrace th{position:sticky;top:0;background:var(--panel)}
+.dtrace td{font-family:"JetBrains Mono",Consolas,monospace;padding:4px 10px}
+.dtrace td.nt{font-family:system-ui,sans-serif;color:var(--muted)}
+.dtrace tr.now td{background:var(--cur)}
+.dtrace td.chg{color:var(--accent);font-weight:700}

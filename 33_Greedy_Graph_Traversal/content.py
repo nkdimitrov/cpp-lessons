@@ -260,3 +260,68 @@ COMPLEXITY = [
  ["Nearest unvisited house on a street", "O(n log n) to sort, then O(n) for the walk"],
  ["Two colours and the better side of each piece", "O(n + m)"],
 ]
+
+EXERCISE = {
+    "title": "Count the pieces",
+    "call": "countPieces",
+    "text": [
+        "There are `n` towns, numbered 1 to `n`, and two-way roads between some of them. Return how "
+        "many separate pieces the map falls into: towns that can reach each other belong to one piece "
+        "(section 3).",
+        "The roads are already stored in `g`. Write `dfs`, then start it from every town that is not "
+        "visited yet.",
+    ],
+    "code": r"""vector<int> g[105];
+bool vis[105];
+
+void dfs(int v) {
+    // your code here
+}
+
+int countPieces(int n, vector<pair<int, int>> roads) {
+    for (pair<int, int> r : roads) {
+        g[r.first].push_back(r.second);
+        g[r.second].push_back(r.first);
+    }
+    int pieces = 0;
+    // your code here
+
+    return pieces;
+}""",
+    "tests": [
+        (["5", "{{1, 2}, {2, 3}, {4, 5}}"], "2"),
+        (["3", "{}"], "3"),
+        (["4", "{{1, 2}, {3, 4}, {2, 3}}"], "1"),
+        (["1", "{}"], "1"),
+        (["6", "{{1, 6}, {2, 5}}"], "4"),
+    ],
+    "hint": "In `dfs(v)`: `vis[v] = true;`, then call `dfs(u)` for every `u` in `g[v]` that is not "
+            "visited. In `countPieces`, every town from 1 to `n` that is still not visited starts a "
+            "new piece.",
+    "solution": r"""vector<int> g[105];
+bool vis[105];
+
+void dfs(int v) {
+    vis[v] = true;
+    for (int u : g[v]) {
+        if (!vis[u]) {
+            dfs(u);
+        }
+    }
+}
+
+int countPieces(int n, vector<pair<int, int>> roads) {
+    for (pair<int, int> r : roads) {
+        g[r.first].push_back(r.second);
+        g[r.second].push_back(r.first);
+    }
+    int pieces = 0;
+    for (int v = 1; v <= n; v++) {
+        if (!vis[v]) {
+            pieces++;
+            dfs(v);
+        }
+    }
+    return pieces;
+}""",
+}

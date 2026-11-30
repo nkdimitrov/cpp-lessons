@@ -153,3 +153,41 @@ COMPLEXITY = [
  ["The `I`-th code with `m` positions", "O(m)"],
  ["Listing everything instead", "as many steps as there are things to count"],
 ]
+
+EXERCISE = {
+    "title": "Choose k of n",
+    "call": "choose",
+    "text": [
+        "Return `C(n, k)`: the number of ways to choose `k` things out of `n`. Build Pascal's "
+        "triangle with `C[i][j] = C[i - 1][j - 1] + C[i - 1][j]` (section 3). `n` is at most 60, so "
+        "the numbers need `long long`.",
+    ],
+    "code": r"""long long C[61][61];
+
+long long choose(int n, int k) {
+    // your code here
+
+    return C[n][k];
+}""",
+    "tests": [
+        (["5", "2"], "10"),
+        (["10", "0"], "1"),
+        (["4", "4"], "1"),
+        (["6", "3"], "20"),
+        (["30", "15"], "155117520"),
+        (["60", "30"], "118264581564861424"),
+    ],
+    "hint": "For every row `i` from 0 to `n`: `C[i][0] = 1`, and for `j` from 1 to `i`: `C[i][j] = "
+            "C[i - 1][j - 1] + C[i - 1][j];`.",
+    "solution": r"""long long C[61][61];
+
+long long choose(int n, int k) {
+    for (int i = 0; i <= n; i++) {
+        C[i][0] = 1;
+        for (int j = 1; j <= i; j++) {
+            C[i][j] = C[i - 1][j - 1] + C[i - 1][j];
+        }
+    }
+    return C[n][k];
+}""",
+}

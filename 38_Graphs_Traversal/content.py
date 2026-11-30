@@ -192,3 +192,65 @@ COMPLEXITY = [
  ["`dfs` from one vertex / over all pieces", "O(n + m)"],
  ["Topological order", "O(n + m)"],
 ]
+
+EXERCISE = {
+    "title": "Is there a cycle?",
+    "call": "hasCycle",
+    "text": [
+        "There are `n` tasks, numbered 1 to `n`. An arrow `{a, b}` means that task `a` must be done "
+        "before task `b`. Return `true` if the arrows go round in a circle, so that no order of the "
+        "tasks can respect them all.",
+        "Take out the tasks with no arrows coming in, one by one, as in section 5. If some tasks are "
+        "never taken out, there is a cycle.",
+    ],
+    "code": r"""bool hasCycle(int n, vector<pair<int, int>> arrows) {
+    vector<int> g[105];
+    int indeg[105] = {0};
+    for (pair<int, int> e : arrows) {
+        g[e.first].push_back(e.second);
+        indeg[e.second]++;
+    }
+    queue<int> q;
+    int removed = 0;
+    // your code here
+
+    return removed < n;
+}""",
+    "tests": [
+        (["3", "{{1, 2}, {2, 3}}"], "false"),
+        (["3", "{{1, 2}, {2, 3}, {3, 1}}"], "true"),
+        (["1", "{}"], "false"),
+        (["4", "{{1, 2}, {2, 1}, {3, 4}}"], "true"),
+        (["4", "{{1, 2}, {1, 3}, {2, 4}, {3, 4}}"], "false"),
+    ],
+    "hint": "Push every task with `indeg == 0`. While the queue is not empty: take the front task "
+            "`v`, do `removed++`, and for every `u` in `g[v]` do `indeg[u]--`; when it reaches 0, "
+            "push `u`.",
+    "solution": r"""bool hasCycle(int n, vector<pair<int, int>> arrows) {
+    vector<int> g[105];
+    int indeg[105] = {0};
+    for (pair<int, int> e : arrows) {
+        g[e.first].push_back(e.second);
+        indeg[e.second]++;
+    }
+    queue<int> q;
+    int removed = 0;
+    for (int v = 1; v <= n; v++) {
+        if (indeg[v] == 0) {
+            q.push(v);
+        }
+    }
+    while (!q.empty()) {
+        int v = q.front();
+        q.pop();
+        removed++;
+        for (int u : g[v]) {
+            indeg[u]--;
+            if (indeg[u] == 0) {
+                q.push(u);
+            }
+        }
+    }
+    return removed < n;
+}""",
+}

@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#brackets">3. Brackets: the balance and its lowest point</a>
 <a href="#fenwick">4. Sums that change: the Fenwick tree</a>
 <a href="#inv">5. How many bigger ones came before?</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: How many bigger ones came before?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 3 problems</a>
+<a href="#problems">10. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. The tallest in a range</a>
 <a href="#gB" style="padding-left:16px">B. Brackets in a range</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: pairs in the wrong order</a>
@@ -242,7 +245,41 @@ for (int j = 0; j &lt; n; j++) {
 <tr><td>range sum</td><td>yes</td><td>Fenwick tree</td></tr>
 <tr><td>range minimum with changes</td><td>yes</td><td>a segment tree - a later step</td></tr>
 </tbody></table></div>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: How many bigger ones came before?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>a</code> holds the numbers 1 to <code>n</code> in some order. For every place, count the numbers <strong>before</strong> it that are <strong>bigger</strong>, and return the total (section 5).</p>
+<p>The Fenwick tree is ready: <code>add(x, 1)</code> records that you have met <code>x</code>, and <code>sum(x)</code> says how many of the numbers met so far are at most <code>x</code>.</p>
+<div class="ex-eg"><b>Example</b><code>a = {3, 1, 2}</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 3}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int t[100005];
+int n;
+
+void add(int i, int v) {
+    for (; i &lt;= n; i += i &amp; -i) {
+        t[i] += v;
+    }
+}
+
+int sum(int i) {
+    int s = 0;
+    for (; i &gt; 0; i -= i &amp; -i) {
+        s += t[i];
+    }
+    return s;
+}
+
+long long inversions(vector&lt;int&gt; a) {
+    n = a.size();
+    for (int i = 0; i &lt;= n; i++) {
+        t[i] = 0;
+    }
+    long long total = 0;
+    // your code here
+
+    return total;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "32_Fenwick_Segment_Trees", "fn": "inversions", "params": ["a"], "code": "int t[100005];\nint n;\n\nvoid add(int i, int v) {\n    for (; i <= n; i += i & -i) {\n        t[i] += v;\n    }\n}\n\nint sum(int i) {\n    int s = 0;\n    for (; i > 0; i -= i & -i) {\n        s += t[i];\n    }\n    return s;\n}\n\nlong long inversions(vector<int> a) {\n    n = a.size();\n    for (int i = 0; i <= n; i++) {\n        t[i] = 0;\n    }\n    long long total = 0;\n    // your code here\n\n    return total;\n}", "tests": [{"args": ["{3, 1, 2}"], "want": "2"}, {"args": ["{1, 2, 3}"], "want": "0"}, {"args": ["{3, 2, 1}"], "want": "3"}, {"args": ["{2, 4, 1, 3, 5}"], "want": "3"}, {"args": ["{1}"], "want": "0"}, {"args": ["{5, 4, 3, 2, 1}"], "want": "10"}], "hint": true, "hintHtml": "Walk <code>j<\/code> from 0. Before place <code>j<\/code> you have met <code>j<\/code> numbers, and <code>sum(a[j])<\/code> of them are not bigger, so <code>total += j - sum(a[j]);<\/code>. Then <code>add(a[j], 1);<\/code>.", "solution": "int t[100005];\nint n;\n\nvoid add(int i, int v) {\n    for (; i <= n; i += i & -i) {\n        t[i] += v;\n    }\n}\n\nint sum(int i) {\n    int s = 0;\n    for (; i > 0; i -= i & -i) {\n        s += t[i];\n    }\n    return s;\n}\n\nlong long inversions(vector<int> a) {\n    n = a.size();\n    for (int i = 0; i <= n; i++) {\n        t[i] = 0;\n    }\n    long long total = 0;\n    for (int j = 0; j < n; j++) {\n        total += j - sum(a[j]);\n        add(a[j], 1);\n    }\n    return total;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Prefix sums fail when</td><td>you need a minimum, or values change</td></tr>
@@ -256,7 +293,7 @@ for (int j = 0; j &lt; n; j++) {
 <tr><td>Inversions</td><td>left to right: <code>inv += seen - sum(a[j])</code>, then <code>add(a[j], 1)</code></td></tr>
 <tr><td>Large values</td><td>replace by ranks: sort a copy, <code>lower_bound</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Fenwick from index 0.</b><span class="tech"><code>0 &amp; -0</code> is 0, so <code>add(0, v)</code> never stops. Count from 1.</span></td></tr>
 <tr><td><b>A sparse table too big.</b><span class="tech"><code>20 * 10^6</code> <code>int</code>s is 80 MB. Check the memory limit; use <code>K</code> just big enough.</span></td></tr>
@@ -264,7 +301,7 @@ for (int j = 0; j &lt; n; j++) {
 <tr><td><b>Overflow in counts.</b><span class="tech">There can be <code>n * (n - 1) / 2</code> inversions. Use <code>long long</code>.</span></td></tr>
 <tr><td><b>Changing a value in a sparse table.</b><span class="tech">It is built once. If values change, it needs a different tool.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Sparse table: build / one question</td><td>O(n log n) / O(1)</td></tr>
 <tr><td>Fenwick: one <code>add</code> / one <code>sum</code></td><td>O(log n)</td></tr>
@@ -272,7 +309,7 @@ for (int j = 0; j &lt; n; j++) {
 <tr><td>Counting inversions</td><td>O(n log n)</td></tr>
 <tr><td>Prefix sums rebuilt after every change</td><td>O(n) per change - too slow</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 3 problems, Group C</h2>
+<h2 id="problems">10. Practice &mdash; 3 problems, Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. The tallest in a range</h3><p class="maps">Theory: section 2</p>
@@ -376,4 +413,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

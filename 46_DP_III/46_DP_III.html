@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#last">3. When the rule looks at the last digit</a>
 <a href="#interval">4. Pieces of a string</a>
 <a href="#state">5. Choosing the state</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: No two neighbours</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. One more thing to remember</a>
 <a href="#gB" style="padding-left:16px">B. Counting by digits</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: pieces of a string</a>
@@ -241,7 +244,21 @@ for (int len = 2; len &lt;= n; len++)
 <tr><td>walks of <code>k</code> steps on a grid</td><td>steps taken, current cell</td><td><code>dp[t][i][j]</code></td></tr>
 </tbody></table></div>
 <p>Then count the cells: the product of the index ranges must fit in memory, and cells x work per cell must fit in the time limit.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: No two neighbours</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Pick some numbers from <code>a</code> so that no two picked numbers stand next to each other, and make their sum as big as possible. Return that sum; all the numbers are positive.</p>
+<p>Remember one more thing for every place (section 1): the best sum if you take <code>a[i]</code>, and the best if you skip it.</p>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 3, 1}</code> &rarr; <code>4</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {2, 7, 9, 3, 1}</code> &rarr; <code>12</code></div>
+<div class="ex-app"><pre><code>int bestNoNeighbours(vector&lt;int&gt; a) {
+    int n = a.size();
+    vector&lt;int&gt; take(n), skip(n);
+    // your code here
+
+    return max(take[n - 1], skip[n - 1]);
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "46_DP_III", "fn": "bestNoNeighbours", "params": ["a"], "code": "int bestNoNeighbours(vector<int> a) {\n    int n = a.size();\n    vector<int> take(n), skip(n);\n    // your code here\n\n    return max(take[n - 1], skip[n - 1]);\n}", "tests": [{"args": ["{1, 2, 3, 1}"], "want": "4"}, {"args": ["{2, 7, 9, 3, 1}"], "want": "12"}, {"args": ["{5}"], "want": "5"}, {"args": ["{4, 1, 1, 4}"], "want": "8"}, {"args": ["{3, 2, 5, 10, 7}"], "want": "15"}], "hint": true, "hintHtml": "Start with <code>take[0] = a[0];<\/code> and <code>skip[0] = 0;<\/code>. Then for <code>i<\/code> from 1: <code>take[i] = skip[i - 1] + a[i];<\/code> and <code>skip[i] = max(take[i - 1], skip[i - 1]);<\/code>.", "solution": "int bestNoNeighbours(vector<int> a) {\n    int n = a.size();\n    vector<int> take(n), skip(n);\n    take[0] = a[0];\n    skip[0] = 0;\n    for (int i = 1; i < n; i++) {\n        take[i] = skip[i - 1] + a[i];\n        skip[i] = max(take[i - 1], skip[i - 1]);\n    }\n    return max(take[n - 1], skip[n - 1]);\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Key question</td><td>what must I know about the past to choose the next step?</td></tr>
@@ -255,7 +272,7 @@ for (int len = 2; len &lt;= n; len++)
 <tr><td>Table size</td><td>product of the index ranges</td></tr>
 <tr><td>Time</td><td>cells x work per cell</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Too little in the state.</b><span class="tech">If the rule needs &quot;was the last one taken?&quot; and the state does not have it, no formula will work. Add the flag.</span></td></tr>
 <tr><td><b>Too much in the state.</b><span class="tech">Remembering the whole past makes the table explode. Keep only what the next choice needs.</span></td></tr>
@@ -263,7 +280,7 @@ for (int len = 2; len &lt;= n; len++)
 <tr><td><b>Leading zeros.</b><span class="tech">When counting numbers, the first digit runs from 1, the others from 0.</span></td></tr>
 <tr><td><b>Overflow in counts.</b><span class="tech">Counts of numbers or sequences grow fast. Use <code>long long</code>, or the remainder the statement asks for (lesson 25).</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>dp[i][0/1]</code> over <code>n</code> items</td><td>O(n)</td></tr>
 <tr><td>Digit counting, length <code>L</code>, sum up to <code>S</code></td><td>O(L * S * 10)</td></tr>
@@ -271,7 +288,7 @@ for (int len = 2; len &lt;= n; len++)
 <tr><td><code>dp[l][r]</code> over a string of length <code>n</code></td><td>O(n^2) time and memory</td></tr>
 <tr><td>Any DP</td><td>number of cells x work per cell</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems, Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems, Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. One more thing to remember</h3><p class="maps">Theory: section 1</p>
@@ -381,4 +398,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

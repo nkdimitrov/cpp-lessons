@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pow">3. Powers, fast</a>
 <a href="#cycle">4. Remainders repeat</a>
 <a href="#big">5. &quot;Print the answer modulo 10^9 + 7&quot;</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: A fast power</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Remainders of time</a>
 <a href="#gB" style="padding-left:16px">B. A cycle of nine</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: the Fibonacci period</a>
@@ -235,7 +238,20 @@ long long ways = 1;
 for (int i = 1; i &lt;= n; i++)
     ways = ways * i % MOD;        // n! modulo 10^9 + 7</code></pre>
 <div class="note">Division does not work like this: <code>(a / b) % m</code> is not <code>(a % m) / (b % m)</code>. Avoid dividing, or divide while the numbers are still exact.</div>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: A fast power</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return <code>a</code> to the power <code>k</code>, modulo <code>m</code>: the remainder when <code>a^k</code> is divided by <code>m</code>. <code>k</code> can be as big as <code>10^18</code>, so multiplying <code>k</code> times is far too slow. Square and halve instead (section 3).</p>
+<div class="ex-eg"><b>Example</b><code>a = 2, k = 10, m = 1000</code> &rarr; <code>24</code></div>
+<div class="ex-eg"><b>Example</b><code>a = 3, k = 0, m = 7</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>long long powMod(long long a, long long k, long long m) {
+    long long result = 1 % m;
+    a %= m;
+    // your code here
+
+    return result;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "25_Number_Theory_II", "fn": "powMod", "params": ["a", "k", "m"], "code": "long long powMod(long long a, long long k, long long m) {\n    long long result = 1 % m;\n    a %= m;\n    // your code here\n\n    return result;\n}", "tests": [{"args": ["2", "10", "1000"], "want": "24"}, {"args": ["3", "0", "7"], "want": "1"}, {"args": ["5", "3", "13"], "want": "8"}, {"args": ["2", "1000000000", "1000000007"], "want": "140625001"}, {"args": ["10", "1000000000000000000", "1000000007"], "want": "2401"}, {"args": ["7", "1", "1"], "want": "0"}], "hint": true, "hintHtml": "<code>while (k &gt; 0)<\/code>: if <code>k<\/code> is odd, <code>result = result * a % m;<\/code>. Then <code>a = a * a % m;<\/code> and <code>k /= 2;<\/code>.", "solution": "long long powMod(long long a, long long k, long long m) {\n    long long result = 1 % m;\n    a %= m;\n    while (k > 0) {\n        if (k % 2 == 1) {\n            result = result * a % m;\n        }\n        a = a * a % m;\n        k /= 2;\n    }\n    return result;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Sum, remainder only</td><td><code>s = (s + x) % m</code> after every step</td></tr>
@@ -249,7 +265,7 @@ for (int i = 1; i &lt;= n; i++)
 <tr><td>Answer modulo <code>10^9 + 7</code></td><td><code>long long</code>, <code>% MOD</code> after every <code>+</code> and <code>*</code></td></tr>
 <tr><td>Division</td><td>not with remainders - divide only exact numbers</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Taking <code>%</code> only at the end.</b><span class="tech">By then the number has already overflowed. Take <code>%</code> after every step.</span></td></tr>
 <tr><td><b>A negative remainder.</b><span class="tech"><code>(a - b) % m</code> can be negative in C++. Add <code>m</code> and take <code>%</code> again.</span></td></tr>
@@ -257,7 +273,7 @@ for (int i = 1; i &lt;= n; i++)
 <tr><td><b>Dividing remainders.</b><span class="tech"><code>(a / b) % m</code> is not <code>(a % m) / (b % m)</code>. Keep divisions out of the remainder world.</span></td></tr>
 <tr><td><b>A cycle that does not start at the beginning.</b><span class="tech">Some sequences enter a cycle only after a few steps. Remember the step when each state was first seen, as in lesson 10.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>+</code>, <code>*</code>, <code>%</code> on <code>long long</code></td><td>O(1)</td></tr>
 <tr><td>Remainder of a number with <code>d</code> digits</td><td>O(d)</td></tr>
@@ -265,7 +281,7 @@ for (int i = 1; i &lt;= n; i++)
 <tr><td>The same power with a plain loop</td><td>O(k)</td></tr>
 <tr><td>Finding a period among <code>m</code> remainders</td><td>O(m) - or O(m^2) for pairs in the worst case</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Remainders of time</h3><p class="maps">Theory: section 1</p>
@@ -375,4 +391,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

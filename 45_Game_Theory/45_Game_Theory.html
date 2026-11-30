@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pattern">4. Look for a pattern</a>
 <a href="#minimax">5. The best score: max and min</a>
 <a href="#sim">6. When the best move is clear: simulate</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Who wins the stones?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 3 problems</a>
+<a href="#problems">11. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. A table of W and L</a>
 <a href="#gB" style="padding-left:16px">B. Max and min</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: play it out</a>
@@ -231,7 +234,21 @@ cout &lt;&lt; val[1] &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <p>Sometimes a little thinking shows that each player has an obviously best move at every turn - take the bigger end, take the largest pile. Then you do not need a table: just <strong>play the game</strong> with a loop, making the best move for whoever is on turn.</p>
 <p>Before simulating, simplify the position: if equal neighbouring values behave like a single one, merge them first. A shorter game is faster to play and easier to reason about.</p>
 <div class="note">Always check such an &quot;obvious&quot; move with the W/L table on small cases. Obvious moves are wrong surprisingly often.</div>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Who wins the stones?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>There are <code>n</code> stones. Two players take turns, and a move takes 1, 3 or 4 stones. The player who takes the last stone wins. Return <code>true</code> if the first player wins with perfect play.</p>
+<p>Fill a table of winning and losing positions (section 3): a position is winning when some move leads to a losing one.</p>
+<div class="ex-eg"><b>Example</b><code>n = 1</code> &rarr; <code>true</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 2</code> &rarr; <code>false</code></div>
+<div class="ex-app"><pre><code>bool firstWins(int n) {
+    vector&lt;bool&gt; win(n + 1, false);
+    int moves[3] = {1, 3, 4};
+    // your code here
+
+    return win[n];
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "45_Game_Theory", "fn": "firstWins", "params": ["n"], "code": "bool firstWins(int n) {\n    vector<bool> win(n + 1, false);\n    int moves[3] = {1, 3, 4};\n    // your code here\n\n    return win[n];\n}", "tests": [{"args": ["1"], "want": "true"}, {"args": ["2"], "want": "false"}, {"args": ["3"], "want": "true"}, {"args": ["7"], "want": "false"}, {"args": ["50"], "want": "true"}, {"args": ["100"], "want": "false"}], "hint": true, "hintHtml": "<code>win[0]<\/code> is false: with no stones left, you have already lost. For <code>x<\/code> from 1 to <code>n<\/code>: <code>win[x]<\/code> is true if some move <code>m<\/code> with <code>m &lt;= x<\/code> has <code>!win[x - m]<\/code>.", "solution": "bool firstWins(int n) {\n    vector<bool> win(n + 1, false);\n    int moves[3] = {1, 3, 4};\n    for (int x = 1; x <= n; x++) {\n        for (int k = 0; k < 3; k++) {\n            int m = moves[k];\n            if (m <= x && !win[x - m]) {\n                win[x] = true;\n            }\n        }\n    }\n    return win[n];\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Perfect play</td><td>your move must work against every answer</td></tr>
@@ -245,7 +262,7 @@ cout &lt;&lt; val[1] &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <tr><td>Game on a complete binary tree</td><td>fill from the leaves up, alternating <code>max</code> and <code>min</code></td></tr>
 <tr><td>An obviously best move</td><td>simulate - but check it on small cases</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Hoping the opponent makes a mistake.</b><span class="tech">A position is W only if you win against <strong>every</strong> reply.</span></td></tr>
 <tr><td><b>Getting the end wrong.</b><span class="tech">&quot;The one who cannot move loses&quot; and &quot;the one who takes the last stone loses&quot; give different tables. Read which one it is.</span></td></tr>
@@ -253,7 +270,7 @@ cout &lt;&lt; val[1] &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <tr><td><b>Trusting a pattern after five values.</b><span class="tech">Print at least a few dozen, and compare the formula with the table.</span></td></tr>
 <tr><td><b>An &quot;obvious&quot; greedy move.</b><span class="tech">Taking the most now can lose later. Test it against the table.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>W/L table up to <code>n</code> with <code>k</code> moves</td><td>O(n * k)</td></tr>
 <tr><td>The same with two players&#x27; own moves</td><td>O(n * k), two tables</td></tr>
@@ -261,7 +278,7 @@ cout &lt;&lt; val[1] &lt;&lt; &#x27;\n&#x27;;</code></pre>
 <tr><td>Minimax on a complete binary tree</td><td>O(number of vertices)</td></tr>
 <tr><td>Simulating a game of <code>n</code> turns</td><td>O(n)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 3 problems: 2 from Group C, 1 from Group D</h2>
+<h2 id="problems">11. Practice &mdash; 3 problems: 2 from Group C, 1 from Group D</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. A table of W and L</h3><p class="maps">Theory: sections 2 and 3</p>
@@ -365,4 +382,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

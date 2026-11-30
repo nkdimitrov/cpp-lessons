@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#struct">3. struct: your own record</a>
 <a href="#structsort">4. Sorting structs by several rules</a>
 <a href="#return">5. A function that gives back two things</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The finishing order</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Two values in one: pair</a>
 <a href="#gB" style="padding-left:16px">B. Your own record: struct</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -255,7 +258,21 @@ pair&lt;int, int&gt; place(int k, int m) {
 
 pair&lt;int, int&gt; p = place(7, 3);
 cout &lt;&lt; p.first &lt;&lt; &#x27; &#x27; &lt;&lt; p.second &lt;&lt; &#x27;\n&#x27;;     // 2 0</code></pre>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: The finishing order</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Runner number <code>i + 1</code> finished the race in <code>times[i]</code> seconds. Return the runners&#x27; numbers from the fastest to the slowest; when two runners have the same time, the smaller number comes first. Store pairs <code>{time, number}</code> and sort them (sections 1 and 2).</p>
+<div class="ex-eg"><b>Example</b><code>times = {30, 10, 20}</code> &rarr; <code>{2, 3, 1}</code></div>
+<div class="ex-eg"><b>Example</b><code>times = {5, 5, 1}</code> &rarr; <code>{3, 1, 2}</code></div>
+<div class="ex-app"><pre><code>vector&lt;int&gt; finishOrder(vector&lt;int&gt; times) {
+    int n = times.size();
+    vector&lt;pair&lt;int, int&gt;&gt; p;
+    vector&lt;int&gt; order;
+    // your code here
+
+    return order;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "19_Pairs_And_Structs", "fn": "finishOrder", "params": ["times"], "code": "vector<int> finishOrder(vector<int> times) {\n    int n = times.size();\n    vector<pair<int, int>> p;\n    vector<int> order;\n    // your code here\n\n    return order;\n}", "tests": [{"args": ["{30, 10, 20}"], "want": "{2, 3, 1}"}, {"args": ["{5, 5, 1}"], "want": "{3, 1, 2}"}, {"args": ["{7}"], "want": "{1}"}, {"args": ["{9, 8, 7, 6}"], "want": "{4, 3, 2, 1}"}, {"args": ["{4, 4, 4}"], "want": "{1, 2, 3}"}], "hint": true, "hintHtml": "<code>p.push_back({times[i], i + 1});<\/code> for every runner, then <code>sort(p.begin(), p.end());<\/code>. Pairs are sorted by <code>first<\/code>, then by <code>second<\/code>. Last, put every <code>p[i].second<\/code> into <code>order<\/code>.", "solution": "vector<int> finishOrder(vector<int> times) {\n    int n = times.size();\n    vector<pair<int, int>> p;\n    vector<int> order;\n    for (int i = 0; i < n; i++) {\n        p.push_back({times[i], i + 1});\n    }\n    sort(p.begin(), p.end());\n    for (int i = 0; i < n; i++) {\n        order.push_back(p[i].second);\n    }\n    return order;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Make a pair</td><td><code>pair&lt;int, int&gt; p = {3, 7};</code></td></tr>
@@ -269,7 +286,7 @@ cout &lt;&lt; p.first &lt;&lt; &#x27; &#x27; &lt;&lt; p.second &lt;&lt; &#x27;\n
 <tr><td>Sort structs</td><td><code>bool cmp(Site x, Site y)</code> with one <code>if</code> per rule; <code>sort(s, s + n, cmp)</code></td></tr>
 <tr><td>Return two values</td><td><code>pair&lt;int, int&gt; f(...) { return {a, b}; }</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Forgetting the semicolon after a struct.</b><span class="tech"><code>struct Site { ... };</code> - without the <code>;</code> the compiler reports a confusing error a few lines further down.</span></td></tr>
 <tr><td><b>The important rule in <code>second</code>.</b><span class="tech">Pairs sort by <code>first</code> first. If you want to sort by time, the time must be in <code>first</code>.</span></td></tr>
@@ -277,13 +294,13 @@ cout &lt;&lt; p.first &lt;&lt; &#x27; &#x27; &lt;&lt; p.second &lt;&lt; &#x27;\n
 <tr><td><b>A missing tie rule.</b><span class="tech">If two records are equal by every rule you wrote, their order is not fixed. When the statement says &quot;on a tie, the smaller number first&quot;, that is one more rule.</span></td></tr>
 <tr><td><b><code>first</code> and <code>second</code> mixed up.</b><span class="tech">Write a comment next to the array: <code>// (time, number)</code>. It saves a lot of guessing later.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Reading or changing <code>p.first</code>, <code>s[i].depth</code></td><td>O(1)</td></tr>
 <tr><td>Comparing two pairs</td><td>O(1)</td></tr>
 <tr><td>Sorting <code>n</code> pairs or structs</td><td>O(n log n)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Two values in one: pair</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -393,4 +410,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

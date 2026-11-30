@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#walk">3. Walking through a set or a map</a>
 <a href="#lookup">4. Is it there? Fast lookups</a>
 <a href="#choose">5. Array, set or map?</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The most frequent word</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 10 problems</a>
+<a href="#problems">10. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Each value once: set</a>
 <a href="#gB" style="padding-left:16px">B. Counting with a map</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -240,7 +243,19 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>huge, negative or words</td><td>how many times each appeared</td><td><code>map</code></td></tr>
 </tbody></table></div>
 <p>An array is the fastest. A set or map is a little slower - each step costs about <code>log n</code> - but it works for any values and keeps them sorted.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: The most frequent word</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return the word that appears most often in <code>words</code>. If several words tie, return the one that comes first in the dictionary (sections 2 and 3).</p>
+<div class="ex-eg"><b>Example</b><code>words = {&quot;cat&quot;, &quot;dog&quot;, &quot;cat&quot;}</code> &rarr; <code>&quot;cat&quot;</code></div>
+<div class="ex-eg"><b>Example</b><code>words = {&quot;b&quot;, &quot;a&quot;}</code> &rarr; <code>&quot;a&quot;</code></div>
+<div class="ex-app"><pre><code>string mostFrequent(vector&lt;string&gt; words) {
+    map&lt;string, int&gt; cnt;
+    // your code here
+
+    return &quot;&quot;;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "08_Sets_And_Maps", "fn": "mostFrequent", "params": ["words"], "code": "string mostFrequent(vector<string> words) {\n    map<string, int> cnt;\n    // your code here\n\n    return \"\";\n}", "tests": [{"args": ["{\"cat\", \"dog\", \"cat\"}"], "want": "\"cat\""}, {"args": ["{\"b\", \"a\"}"], "want": "\"a\""}, {"args": ["{\"x\"}"], "want": "\"x\""}, {"args": ["{\"sun\", \"moon\", \"moon\", \"sun\", \"star\"}"], "want": "\"moon\""}, {"args": ["{\"pear\", \"apple\", \"pear\", \"fig\", \"apple\", \"pear\"}"], "want": "\"pear\""}], "hint": true, "hintHtml": "Count with <code>cnt[w]++<\/code> for every word <code>w<\/code>. Then walk the map with <code>for (pair&lt;string, int&gt; p : cnt)<\/code>. It goes in dictionary order, so take a new best only when <code>p.second<\/code> is <strong>bigger<\/strong>.", "solution": "string mostFrequent(vector<string> words) {\n    map<string, int> cnt;\n    for (string w : words) {\n        cnt[w]++;\n    }\n    string best = \"\";\n    int bestCount = 0;\n    for (pair<string, int> p : cnt) {\n        if (p.second > bestCount) {\n            bestCount = p.second;\n            best = p.first;\n        }\n    }\n    return best;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>A set of numbers</td><td><code>set&lt;int&gt; s;</code> (<code>#include &lt;set&gt;</code>)</td></tr>
@@ -254,21 +269,21 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Partner with sum S seen before?</td><td><code>seen.count(S - x)</code>, then <code>seen.insert(x)</code></td></tr>
 <tr><td>Small numbers</td><td>a plain array is faster than both</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 4 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 4 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Checking with <code>m[key]</code> adds the key.</b><span class="tech"><code>if (m[x] &gt; 0)</code> creates <code>x</code> with value 0. The map grows, and <code>m.size()</code> becomes wrong. Use <code>m.count(x)</code>.</span></td></tr>
 <tr><td><b>A set forgets repeats.</b><span class="tech"><code>{5, 5, 5}</code> becomes <code>{5}</code>. If you need to know how many times, use a map with counts.</span></td></tr>
 <tr><td><b>Changing <code>p</code> in the loop does not change the map.</b><span class="tech"><code>for (pair&lt;int, int&gt; p : m) p.second = 0;</code> changes a copy. Write <code>m[p.first] = 0;</code> instead.</span></td></tr>
 <tr><td><b>Using a map where an array would do.</b><span class="tech">For values up to a million, <code>cnt[x]</code> is several times faster than <code>m[x]</code>. With a lot of input, that can decide the time limit.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>insert</code>, <code>erase</code>, <code>count</code> on a set of <code>n</code> values</td><td>O(log n)</td></tr>
 <tr><td><code>m[key]</code>, <code>m.count(key)</code> on a map</td><td>O(log n)</td></tr>
 <tr><td>Walking a whole set or map</td><td>O(n)</td></tr>
 <tr><td>The same jobs with an array</td><td>O(1) each</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Each value once: set</h3><p class="maps">Theory: sections 1, 3 and 4</p>
@@ -382,4 +397,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

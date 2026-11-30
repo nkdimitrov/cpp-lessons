@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#reorder">3. reverse, rotate and unique</a>
 <a href="#perm">4. Every order: next_permutation</a>
 <a href="#bsearch">5. Searching sorted data</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Where is the largest?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 10 problems</a>
+<a href="#problems">10. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. min, max, count, find and reverse</a>
 <a href="#gB" style="padding-left:16px">B. unique, and searching sorted data</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -244,7 +247,18 @@ cout &lt;&lt; hi - lo &lt;&lt; &#x27;\n&#x27;;                      // 3 - how m
 cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;                           // 1 - how many values are smaller than 4</code></pre>
 <figure class="fig"><svg class="fsvg" viewBox="0 0 230 126" width="230" height="126" role="img" aria-label="lower_bound finds the first 4 (place 1); upper_bound finds the first value after the 4s (place 4). 4 - 1 = 3 counts the 4s."><g transform="translate(27.1 10.8)"><rect x="0" y="38" width="32" height="34" rx="0" class="c"/><text x="16" y="55" dy=".35em" text-anchor="middle" class="v">2</text><rect x="128" y="38" width="32" height="34" rx="0" class="c"/><text x="144" y="55" dy=".35em" text-anchor="middle" class="v">7</text><rect x="160" y="38" width="32" height="34" rx="0" class="c"/><text x="176" y="55" dy=".35em" text-anchor="middle" class="v">9</text><rect x="32" y="38" width="32" height="34" rx="0" class="ca"/><text x="48" y="55" dy=".35em" text-anchor="middle" class="v">4</text><rect x="64" y="38" width="32" height="34" rx="0" class="ca"/><text x="80" y="55" dy=".35em" text-anchor="middle" class="v">4</text><rect x="96" y="38" width="32" height="34" rx="0" class="ca"/><text x="112" y="55" dy=".35em" text-anchor="middle" class="v">4</text><text x="16" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="-10" y="55" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">a</text><path d="M48 89 L48 82" class="la"/><polygon points="48,75 52.2,83.5 43.8,83.5" class="fa"/><text x="48" y="97" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">lower_bound</text><path d="M144 89 L144 82" class="lb"/><polygon points="144,75 148.2,83.5 139.8,83.5" class="fb"/><text x="144" y="97" dy=".35em" text-anchor="middle" class="tb" style="font-weight:600">upper_bound</text><path d="M35 21 V16 H125 V21" class="la"/><text x="80" y="7" dy=".35em" text-anchor="middle" class="ta">three 4s</text></g></svg><figcaption><code>lower_bound</code> finds the first 4 (place 1); <code>upper_bound</code> finds the first value after the 4s (place 4). <code>4 - 1 = 3</code> counts the 4s.</figcaption></figure>
 <p>If every number is smaller than the one you search for, <code>lower_bound</code> gives <code>n</code>. Check for that before you read <code>a[lo]</code>.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Where is the largest?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return the place (the index) of the largest value in <code>v</code>. If it appears more than once, return the first of those places. One line with <code>max_element</code> is enough (section 2).</p>
+<div class="ex-eg"><b>Example</b><code>v = {3, 9, 2, 9}</code> &rarr; <code>1</code></div>
+<div class="ex-eg"><b>Example</b><code>v = {5}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int whereLargest(vector&lt;int&gt; v) {
+    // your code here
+
+    return 0;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "09_Algorithm_Library", "fn": "whereLargest", "params": ["v"], "code": "int whereLargest(vector<int> v) {\n    // your code here\n\n    return 0;\n}", "tests": [{"args": ["{3, 9, 2, 9}"], "want": "1"}, {"args": ["{5}"], "want": "0"}, {"args": ["{-4, -2, -8}"], "want": "1"}, {"args": ["{1, 2, 3, 4}"], "want": "3"}, {"args": ["{7, 7, 7}"], "want": "0"}], "hint": true, "hintHtml": "<code>max_element(v.begin(), v.end())<\/code> points at the largest value. Subtract <code>v.begin()<\/code> to turn that into a place.", "solution": "int whereLargest(vector<int> v) {\n    return max_element(v.begin(), v.end()) - v.begin();\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>The whole array / vector</td><td><code>a, a + n</code> / <code>v.begin(), v.end()</code></td></tr>
@@ -259,7 +273,7 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;                           // 1 - how m
 <tr><td>Is <code>x</code> in a sorted array?</td><td><code>binary_search(a, a + n, x)</code></td></tr>
 <tr><td>First <code>&gt;= x</code> / first <code>&gt; x</code></td><td><code>lower_bound(a, a + n, x) - a</code> / <code>upper_bound(a, a + n, x) - a</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Forgetting to sort first.</b><span class="tech"><code>unique</code>, <code>binary_search</code>, <code>lower_bound</code> and the full <code>next_permutation</code> loop all expect sorted data. On unsorted data they give wrong answers without any warning.</span></td></tr>
 <tr><td><b><code>max_element</code> gives a place, not a value.</b><span class="tech">Write <code>*max_element(...)</code> for the value and <code>max_element(...) - a</code> for the index.</span></td></tr>
@@ -267,7 +281,7 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;                           // 1 - how m
 <tr><td><b><code>unique</code> does not shrink anything by itself.</b><span class="tech">Use the number it gives back, or <code>erase</code> the tail of a vector.</span></td></tr>
 <tr><td><b>Trying every order for too many things.</b><span class="tech">11 things already have almost 40 million orders. Count <code>n!</code> before you start.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>min</code>, <code>max</code>, <code>swap</code></td><td>O(1)</td></tr>
 <tr><td><code>count</code>, <code>find</code>, <code>max_element</code>, <code>reverse</code>, <code>rotate</code>, <code>unique</code></td><td>O(n)</td></tr>
@@ -275,7 +289,7 @@ cout &lt;&lt; lo &lt;&lt; &#x27;\n&#x27;;                           // 1 - how m
 <tr><td><code>binary_search</code>, <code>lower_bound</code>, <code>upper_bound</code></td><td>O(log n) - about 20 steps for a million</td></tr>
 <tr><td>All orders with <code>next_permutation</code></td><td>O(n!) - only for small n</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. min, max, count, find and reverse</h3><p class="maps">Theory: sections 2 and 3</p>
@@ -389,4 +403,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

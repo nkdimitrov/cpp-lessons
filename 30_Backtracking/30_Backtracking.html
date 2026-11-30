@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#board">4. Placing pieces on a board</a>
 <a href="#prune">5. Stop early when you cannot win</a>
 <a href="#count">6. Count instead of listing</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Queens on a board</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Take it or leave it</a>
 <a href="#gB" style="padding-left:16px">B. Grow it piece by piece</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: every order</a>
@@ -277,7 +280,27 @@ for (int left = letters.size(); left &gt; 0; left--) {
     k %= f[left - 1];
 }
 // k = 9 -&gt; &quot;bcda&quot;</code></pre>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Queens on a board</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return in how many ways <code>n</code> queens fit on an <code>n x n</code> board so that no two attack each other: no two in the same row, column or diagonal. Place one queen in each row and go back when you are stuck (section 4).</p>
+<p>Only <code>place</code> is missing. The arrays remember which columns and diagonals are taken.</p>
+<div class="ex-eg"><b>Example</b><code>size = 4</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>size = 1</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>int n, ways;
+bool col[20], d1[40], d2[40];
+
+void place(int r) {
+    // your code here
+}
+
+int queens(int size) {
+    n = size;
+    ways = 0;
+    place(0);
+    return ways;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "30_Backtracking", "fn": "queens", "params": ["size"], "code": "int n, ways;\nbool col[20], d1[40], d2[40];\n\nvoid place(int r) {\n    // your code here\n}\n\nint queens(int size) {\n    n = size;\n    ways = 0;\n    place(0);\n    return ways;\n}", "tests": [{"args": ["4"], "want": "2"}, {"args": ["1"], "want": "1"}, {"args": ["2"], "want": "0"}, {"args": ["3"], "want": "0"}, {"args": ["6"], "want": "4"}, {"args": ["8"], "want": "92"}], "hint": true, "hintHtml": "If <code>r == n<\/code>, every row has its queen: <code>ways++<\/code> and return. Otherwise try each column <code>c<\/code> whose <code>col[c]<\/code>, <code>d1[r + c]<\/code> and <code>d2[r - c + n]<\/code> are all free: mark the three, call <code>place(r + 1)<\/code>, then unmark them.", "solution": "int n, ways;\nbool col[20], d1[40], d2[40];\n\nvoid place(int r) {\n    if (r == n) {\n        ways++;\n        return;\n    }\n    for (int c = 0; c < n; c++) {\n        if (col[c] || d1[r + c] || d2[r - c + n]) {\n            continue;\n        }\n        col[c] = d1[r + c] = d2[r - c + n] = true;\n        place(r + 1);\n        col[c] = d1[r + c] = d2[r - c + n] = false;\n    }\n}\n\nint queens(int size) {\n    n = size;\n    ways = 0;\n    place(0);\n    return ways;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Skeleton</td><td>base case; for each option: skip if bad, choose, <code>go(k + 1)</code>, undo</td></tr>
@@ -291,7 +314,7 @@ for (int left = letters.size(); left &gt; 0; left--) {
 <tr><td>Only how many</td><td>count in the base case; skip whole branches you can count</td></tr>
 <tr><td>Size check</td><td><code>2^n</code> subsets, <code>n!</code> orders - count them first</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Forgetting to undo.</b><span class="tech">A <code>used[x] = true</code> or a <code>push_back</code> with no matching undo leaks into every later branch.</span></td></tr>
 <tr><td><b>Undoing in the wrong place.</b><span class="tech">The undo must come right after the recursive call, before the next option is tried.</span></td></tr>
@@ -299,7 +322,7 @@ for (int left = letters.size(); left &gt; 0; left--) {
 <tr><td><b>Pruning with <code>&gt;</code> instead of <code>&gt;=</code>.</b><span class="tech">With <code>&gt;</code>, branches as good as the best are still explored. Use <code>&gt;=</code> when equal is no better.</span></td></tr>
 <tr><td><b>Diagonal index out of range.</b><span class="tech"><code>r - c</code> can be negative. Shift it by <code>n</code>, and make the array <code>2 * n</code> long.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Every subset of <code>n</code></td><td>O(2^n) - up to about <code>n = 20</code></td></tr>
 <tr><td>Every order of <code>n</code></td><td>O(n!) - up to about <code>n = 10</code></td></tr>
@@ -307,7 +330,7 @@ for (int left = letters.size(); left &gt; 0; left--) {
 <tr><td>One check with marking arrays</td><td>O(1)</td></tr>
 <tr><td>The <code>k</code>-th order by counting</td><td>O(n^2) - no listing at all</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Take it or leave it</h3><p class="maps">Theory: section 2</p>
@@ -417,4 +440,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

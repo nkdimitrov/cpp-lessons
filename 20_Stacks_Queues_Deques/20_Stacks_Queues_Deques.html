@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#deque">3. deque: a line with two ends</a>
 <a href="#brackets">4. Brackets</a>
 <a href="#keep">5. A stack that keeps only what matters</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Matching brackets</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. A pile of plates: stack</a>
 <a href="#gB" style="padding-left:16px">B. A line at the shop: queue</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -269,7 +272,19 @@ for (int i = 0; i &lt; n; i++) {
 }</code></pre>
 <figure class="fig"><svg class="fsvg" viewBox="0 0 500 138" width="500" height="138" role="img" aria-label="The stack after each number of 5 3 1 4 6. Before a number is pushed (orange), the smaller ones are popped; the top that is left is the answer written under the stack."><g transform="translate(16 14)"><path d="M-5 0 V90 H49 V0" class="l" style="stroke-width:2.2"/><rect x="0" y="60" width="44" height="26" rx="3" class="ca"/><text x="22" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><text x="22" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">5: -1</text><path d="M56 45 L79 45" class="la"/><polygon points="86,45 77.5,49.2 77.5,40.8" class="fa"/><path d="M93 0 V90 H147 V0" class="l" style="stroke-width:2.2"/><rect x="98" y="60" width="44" height="26" rx="3" class="c"/><text x="120" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="98" y="32" width="44" height="26" rx="3" class="ca"/><text x="120" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><text x="120" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">3: 5</text><path d="M154 45 L177 45" class="la"/><polygon points="184,45 175.5,49.2 175.5,40.8" class="fa"/><path d="M191 0 V90 H245 V0" class="l" style="stroke-width:2.2"/><rect x="196" y="60" width="44" height="26" rx="3" class="c"/><text x="218" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="196" y="32" width="44" height="26" rx="3" class="c"/><text x="218" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><rect x="196" y="4" width="44" height="26" rx="3" class="ca"/><text x="218" y="17" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><text x="218" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">1: 3</text><path d="M252 45 L290.8 45" class="la"/><polygon points="297.8,45 289.3,49.2 289.3,40.8" class="fa"/><text x="274.9" y="32" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">pop 1, 3</text><path d="M304.8 0 V90 H358.8 V0" class="l" style="stroke-width:2.2"/><rect x="309.8" y="60" width="44" height="26" rx="3" class="c"/><text x="331.8" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="309.8" y="32" width="44" height="26" rx="3" class="ca"/><text x="331.8" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">4</text><text x="331.8" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">4: 5</text><path d="M365.8 45 L404.6 45" class="la"/><polygon points="411.6,45 403.1,49.2 403.1,40.8" class="fa"/><text x="388.7" y="32" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">pop 4, 5</text><path d="M418.6 0 V90 H472.6 V0" class="l" style="stroke-width:2.2"/><rect x="423.6" y="60" width="44" height="26" rx="3" class="ca"/><text x="445.6" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">6</text><text x="445.6" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">6: -1</text></g></svg><figcaption>The stack after each number of <code>5 3 1 4 6</code>. Before a number is pushed (orange), the smaller ones are popped; the top that is left is the answer written under the stack.</figcaption></figure>
 <p>For <code>5 3 1 4 6</code> this prints <code>-1 5 3 5 -1</code>. Every number is pushed once and popped at most once, so the whole loop is fast even though there is a <code>while</code> inside.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Matching brackets</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>s</code> holds only the brackets <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>{</code> and <code>}</code>. Return <code>true</code> if every bracket is closed by its own partner in the right order, like <code>([]{})</code>, and <code>false</code> otherwise (section 4).</p>
+<div class="ex-eg"><b>Example</b><code>s = &quot;([]{})&quot;</code> &rarr; <code>true</code></div>
+<div class="ex-eg"><b>Example</b><code>s = &quot;(]&quot;</code> &rarr; <code>false</code></div>
+<div class="ex-app"><pre><code>bool balanced(string s) {
+    stack&lt;char&gt; st;
+    // your code here
+
+    return st.empty();
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "20_Stacks_Queues_Deques", "fn": "balanced", "params": ["s"], "code": "bool balanced(string s) {\n    stack<char> st;\n    // your code here\n\n    return st.empty();\n}", "tests": [{"args": ["\"([]{})\""], "want": "true"}, {"args": ["\"(]\""], "want": "false"}, {"args": ["\"((\""], "want": "false"}, {"args": ["\"\""], "want": "true"}, {"args": ["\"())(\""], "want": "false"}, {"args": ["\"{[()()]}\""], "want": "true"}], "hint": true, "hintHtml": "Push every opening bracket. For a closing one, the stack must not be empty and <code>st.top()<\/code> must be its partner; then <code>pop()<\/code>. At the end the stack must be empty.", "solution": "bool balanced(string s) {\n    stack<char> st;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') {\n            st.push(c);\n        } else {\n            if (st.empty()) {\n                return false;\n            }\n            char t = st.top();\n            st.pop();\n            if (c == ')' && t != '(') {\n                return false;\n            }\n            if (c == ']' && t != '[') {\n                return false;\n            }\n            if (c == '}' && t != '{') {\n                return false;\n            }\n        }\n    }\n    return st.empty();\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Stack: add, look, remove</td><td><code>st.push(x)</code>, <code>st.top()</code>, <code>st.pop()</code></td></tr>
@@ -282,7 +297,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Brackets</td><td>push openers; a closer must match <code>top()</code>; empty at the end</td></tr>
 <tr><td>Nearest bigger to the left</td><td>pop while <code>top() &lt;= a[i]</code>, then <code>top()</code> is the answer</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b><code>top()</code>, <code>front()</code> or <code>pop()</code> on an empty container.</b><span class="tech">The program crashes. Always check <code>.empty()</code> first.</span></td></tr>
 <tr><td><b><code>pop()</code> gives nothing back.</b><span class="tech"><code>int x = st.pop();</code> does not compile. Read <code>top()</code> first, then <code>pop()</code>.</span></td></tr>
@@ -290,14 +305,14 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td><b>Forgetting the last check for brackets.</b><span class="tech"><code>((</code> never meets a wrong closer, but it is not balanced. The stack must be empty at the end.</span></td></tr>
 <tr><td><b>Old values left from the previous test.</b><span class="tech">A stack or queue keeps its contents. Empty it, or make a new one, before each test.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>push</code>, <code>pop</code>, <code>top</code>, <code>front</code>, <code>back</code>, <code>empty</code>, <code>size</code></td><td>O(1)</td></tr>
 <tr><td><code>push_front</code>, <code>pop_front</code> on a deque</td><td>O(1)</td></tr>
 <tr><td>Checking a bracket string of length <code>n</code></td><td>O(n)</td></tr>
 <tr><td>The keep-only-what-matters loop</td><td>O(n) - each value is pushed once and popped once</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. A pile of plates: stack</h3><p class="maps">Theory: section 1</p>
@@ -407,4 +422,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

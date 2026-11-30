@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#inside">3. What is inside a piece</a>
 <a href="#way">4. Is there a way, and which one?</a>
 <a href="#cycle">5. Finding a cycle</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The biggest piece</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 3 problems</a>
+<a href="#problems">10. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. Pieces of a grid</a>
 <a href="#gB" style="padding-left:16px">B. What is inside a piece</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: the cycles of a permutation</a>
@@ -314,7 +317,31 @@ void dfs(int v, int from) {
 // start with dfs(s, 0): the vertices are numbered from 1, so 0 is nobody</code></pre>
 <p>One special case is worth knowing. When every vertex has exactly two edges, every piece <strong>is</strong> one ring. A permutation <code>p</code> is like that: join <code>i</code> with <code>p[i]</code> for every <code>i</code>. For <code>p = 2 3 1 5 4</code> the pieces are the rings 1-2-3 and 4-5, and a number already in its place is a ring of one. So counting the cycles of a permutation is just counting the pieces.</p>
 <figure class="fig"><svg class="fsvg" viewBox="0 0 268 112" width="268" height="112" role="img" aria-label="The permutation 2 3 1 5 4 drawn as arrows i -&gt; p[i]: two rings, 1-2-3 and 4-5."><g transform="translate(26 26)"><path d="M16 0 L47 0" class="l" style="stroke-width:1.6"/><polygon points="54,0 45.5,4.2 45.5,-4.2" class="f"/><path d="M63.8 13.7 L48.9 38.6" class="l" style="stroke-width:1.6"/><polygon points="45.3,44.6 46,35.1 53.2,39.4" class="f"/><path d="M27.8 46.3 L12.9 21.4" class="l" style="stroke-width:1.6"/><polygon points="9.3,15.4 17.2,20.6 10,24.9" class="f"/><path d="M159 35.4 Q180 43 192.5 38.5" class="l" style="stroke-width:1.6"/><polygon points="199.1,36.1 192.5,43 189.6,35.1" class="f"/><path d="M201 24.6 Q180 17 167.5 21.5" class="l" style="stroke-width:1.6"/><polygon points="160.9,23.9 167.5,17 170.4,24.9" class="f"/><circle cx="0" cy="0" r="16" class="ca"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="72" cy="0" r="16" class="ca"/><text x="72" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="36" cy="60" r="16" class="ca"/><text x="36" y="60" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="144" cy="30" r="16" class="cb"/><text x="144" y="30" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="216" cy="30" r="16" class="cb"/><text x="216" y="30" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text></g></svg><figcaption>The permutation <code>2 3 1 5 4</code> drawn as arrows <code>i -&gt; p[i]</code>: two rings, 1-2-3 and 4-5.</figcaption></figure>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: The biggest piece</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>n</code> towns, numbered 1 to <code>n</code>, and two-way roads. Return how many towns the biggest piece has: count the towns inside <code>dfs</code> (section 3).</p>
+<div class="ex-eg"><b>Example</b><code>n = 6, roads = {{1, 2}, {2, 3}, {4, 5}}</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 3, roads = {}</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>vector&lt;int&gt; g[105];
+bool vis[105];
+int cnt;
+
+void dfs(int v) {
+    // your code here
+}
+
+int biggestPiece(int n, vector&lt;pair&lt;int, int&gt;&gt; roads) {
+    for (pair&lt;int, int&gt; r : roads) {
+        g[r.first].push_back(r.second);
+        g[r.second].push_back(r.first);
+    }
+    int best = 0;
+    // your code here
+
+    return best;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "34_DFS", "fn": "biggestPiece", "params": ["n", "roads"], "code": "vector<int> g[105];\nbool vis[105];\nint cnt;\n\nvoid dfs(int v) {\n    // your code here\n}\n\nint biggestPiece(int n, vector<pair<int, int>> roads) {\n    for (pair<int, int> r : roads) {\n        g[r.first].push_back(r.second);\n        g[r.second].push_back(r.first);\n    }\n    int best = 0;\n    // your code here\n\n    return best;\n}", "tests": [{"args": ["6", "{{1, 2}, {2, 3}, {4, 5}}"], "want": "3"}, {"args": ["3", "{}"], "want": "1"}, {"args": ["4", "{{1, 2}, {3, 4}, {2, 3}}"], "want": "4"}, {"args": ["7", "{{1, 2}, {3, 4}, {4, 5}, {5, 3}, {6, 7}}"], "want": "3"}, {"args": ["5", "{{2, 3}}"], "want": "2"}], "hint": true, "hintHtml": "<code>dfs(v)<\/code>: mark <code>v<\/code>, do <code>cnt++<\/code>, then go into every unmarked neighbour. Before each new start, <code>cnt = 0;<\/code>. After <code>dfs(v)<\/code> returns, <code>cnt<\/code> is the size of that piece: keep the largest.", "solution": "vector<int> g[105];\nbool vis[105];\nint cnt;\n\nvoid dfs(int v) {\n    vis[v] = true;\n    cnt++;\n    for (int u : g[v]) {\n        if (!vis[u]) {\n            dfs(u);\n        }\n    }\n}\n\nint biggestPiece(int n, vector<pair<int, int>> roads) {\n    for (pair<int, int> r : roads) {\n        g[r.first].push_back(r.second);\n        g[r.second].push_back(r.first);\n    }\n    int best = 0;\n    for (int v = 1; v <= n; v++) {\n        if (!vis[v]) {\n            cnt = 0;\n            dfs(v);\n            best = max(best, cnt);\n        }\n    }\n    return best;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>The walk</td><td><code>vis[v] = true;</code> then <code>dfs(u)</code> for every unmarked <code>u</code> in <code>g[v]</code></td></tr>
@@ -329,7 +356,7 @@ void dfs(int v, int from) {
 <tr><td>A cycle in a piece</td><td>edges &gt;= vertices, or a marked neighbour that is not <code>from</code></td></tr>
 <tr><td>The cycles of a permutation</td><td>join <code>i</code> with <code>p[i]</code>, then count the pieces</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 6 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 6 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Counters not reset before each piece.</b><span class="tech"><code>cntV</code> and <code>cntE</code> must go back to 0 before every new <code>dfs</code>. Otherwise each piece also counts all the pieces before it.</span></td></tr>
 <tr><td><b>Forgetting that every edge is counted twice.</b><span class="tech"><code>cntE</code> is the sum of the degrees. Compare <code>cntE</code> itself with <code>k * (k - 1) / 2</code> and every check fails. Halve it first.</span></td></tr>
@@ -338,7 +365,7 @@ void dfs(int v, int from) {
 <tr><td><b>Taking the DFS way for the shortest one.</b><span class="tech">DFS finds <strong>a</strong> way. When the statement asks for the fewest steps, use BFS (lesson 36).</span></td></tr>
 <tr><td><b>Recursion too deep.</b><span class="tech">A snake-shaped region of a <code>1000 x 1000</code> map is a million calls deep and can crash the program. Lesson 35 replaces the recursion with your own <code>stack</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>dfs</code> over <code>n</code> vertices and <code>m</code> edges</td><td>O(n + m) - every vertex once, every edge twice</td></tr>
 <tr><td><code>dfs</code> over an R x C grid</td><td>O(R x C) - every cell once, four neighbours each</td></tr>
@@ -346,7 +373,7 @@ void dfs(int v, int from) {
 <tr><td>Rebuilding the way from <code>par[]</code></td><td>O(length of the way)</td></tr>
 <tr><td>Sorting every neighbour list first</td><td>O(m log m)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 3 problems, Group D</h2>
+<h2 id="problems">10. Practice &mdash; 3 problems, Group D</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Pieces of a grid</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -450,4 +477,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#rule">4. Your own order</a>
 <a href="#two">5. Two sorted lists side by side</a>
 <a href="#decide">6. Sort first, then decide</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: How many different values?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 10 problems</a>
+<a href="#problems">11. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Sort, then look</a>
 <a href="#gB" style="padding-left:16px">B. Two sorted lists, and sort first</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -252,7 +255,20 @@ for (int i = 0; i &lt; n; i++) {
     bought++;
 }</code></pre>
 <p>Ask yourself: if I process the things in sorted order, can I decide about each one straight away? Very often the answer is yes.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: How many different values?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return how many different values there are in <code>v</code>. Sort it first: then equal values stand next to each other (section 3).</p>
+<div class="ex-eg"><b>Example</b><code>v = {3, 1, 3, 2, 1}</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>v = {5, 5, 5}</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>int countDifferent(vector&lt;int&gt; v) {
+    int n = v.size();
+    int different = 0;
+    // your code here
+
+    return different;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "07_Sorting", "fn": "countDifferent", "params": ["v"], "code": "int countDifferent(vector<int> v) {\n    int n = v.size();\n    int different = 0;\n    // your code here\n\n    return different;\n}", "tests": [{"args": ["{3, 1, 3, 2, 1}"], "want": "3"}, {"args": ["{5, 5, 5}"], "want": "1"}, {"args": ["{7}"], "want": "1"}, {"args": ["{4, -1, 4, 0}"], "want": "3"}, {"args": ["{10, 9, 8, 7}"], "want": "4"}, {"args": ["{}"], "want": "0"}], "hint": true, "hintHtml": "<code>sort(v.begin(), v.end());<\/code> Then count the places <code>i<\/code> where <code>i == 0<\/code> or <code>v[i] != v[i - 1]<\/code>: each of them is the first box of a new value.", "solution": "int countDifferent(vector<int> v) {\n    int n = v.size();\n    int different = 0;\n    sort(v.begin(), v.end());\n    for (int i = 0; i < n; i++) {\n        if (i == 0 || v[i] != v[i - 1]) {\n            different++;\n        }\n    }\n    return different;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Sort an array / a vector / a string</td><td><code>sort(a, a + n)</code> / <code>sort(v.begin(), v.end())</code> / <code>sort(s.begin(), s.end())</code></td></tr>
@@ -265,7 +281,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Two sorted lists</td><td>one index in each, both only move forward</td></tr>
 <tr><td>Both ends of one list</td><td><code>i = 0</code>, <code>j = n - 1</code>, move towards each other</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b><code>sort(a, a + n - 1)</code> leaves the last box out.</b><span class="tech">The end is one past the last box: <code>a + n</code>.</span></td></tr>
 <tr><td><b><code>&lt;=</code> inside a compare function.</b><span class="tech">Equal elements must give <code>false</code>. Use <code>&lt;</code> and <code>&gt;</code>, never <code>&lt;=</code> or <code>&gt;=</code>.</span></td></tr>
@@ -273,14 +289,14 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td><b>Sorting again and again inside a loop.</b><span class="tech"><code>sort</code> costs about <code>n log n</code> steps every time. Sort once, before the loop.</span></td></tr>
 <tr><td><b>Strings sort like a dictionary, not like numbers.</b><span class="tech"><code>&quot;10&quot; &lt; &quot;9&quot;</code> is true. Sort numbers as numbers.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>sort</code> of <code>n</code> elements</td><td>O(n log n) - about 2 million steps for n = 100000</td></tr>
 <tr><td>Looking at all neighbours after sorting</td><td>O(n)</td></tr>
 <tr><td>Walking two sorted lists together</td><td>O(n + m)</td></tr>
 <tr><td>Comparing every pair instead of sorting</td><td>O(n * n) - far slower for big n</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Sort, then look</h3><p class="maps">Theory: sections 1 to 4</p>
@@ -394,4 +410,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

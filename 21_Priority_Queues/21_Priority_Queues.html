@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -159,12 +160,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#min">2. The smallest first</a>
 <a href="#pairs">3. Pairs in the queue</a>
 <a href="#when">4. Priority queue or sort?</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">5. Code it: Join the ropes</a>
 <div class="grp">Reference</div>
-<a href="#cheat">5. Cheat sheet</a>
-<a href="#pitfalls">6. Pitfalls</a>
-<a href="#complexity">7. Complexity</a>
+<a href="#cheat">6. Cheat sheet</a>
+<a href="#pitfalls">7. Pitfalls</a>
+<a href="#complexity">8. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">8. 6 problems</a>
+<a href="#problems">9. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. The largest, or the smallest, on top</a>
 <a href="#gB" style="padding-left:16px">B. Pairs in the queue - or just sort?</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -240,7 +243,20 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>You only need the best one, once</td><td>a single loop with <code>max</code></td></tr>
 </tbody></table></div>
 <p>A priority queue can only show you the top. You cannot look at the second one without popping the first, and you cannot search inside it.</p>
-<h2 id="cheat">5. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">5. Your turn: Join the ropes</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>You have ropes of the lengths in <code>a</code>. Joining two ropes of lengths <code>x</code> and <code>y</code> costs <code>x + y</code> and gives one rope of length <code>x + y</code>. Join them all into one rope as cheaply as possible by always joining the two shortest (section 2). Return the total cost.</p>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 3}</code> &rarr; <code>9</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {5}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>long long joinCost(vector&lt;int&gt; a) {
+    priority_queue&lt;long long, vector&lt;long long&gt;, greater&lt;long long&gt;&gt; pq;
+    long long cost = 0;
+    // your code here
+
+    return cost;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "21_Priority_Queues", "fn": "joinCost", "params": ["a"], "code": "long long joinCost(vector<int> a) {\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    long long cost = 0;\n    // your code here\n\n    return cost;\n}", "tests": [{"args": ["{1, 2, 3}"], "want": "9"}, {"args": ["{5}"], "want": "0"}, {"args": ["{4, 4, 4, 4}"], "want": "32"}, {"args": ["{1, 1, 1}"], "want": "5"}, {"args": ["{8, 4, 6, 12}"], "want": "58"}], "hint": true, "hintHtml": "Push every length. While <code>pq.size() &gt; 1<\/code>: take the top twice (with a <code>pop()<\/code> after each), add their sum to <code>cost<\/code>, and push the sum back.", "solution": "long long joinCost(vector<int> a) {\n    priority_queue<long long, vector<long long>, greater<long long>> pq;\n    long long cost = 0;\n    for (int x : a) {\n        pq.push(x);\n    }\n    while (pq.size() > 1) {\n        long long x = pq.top();\n        pq.pop();\n        long long y = pq.top();\n        pq.pop();\n        cost += x + y;\n        pq.push(x + y);\n    }\n    return cost;\n}"}</script></div>
+<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Largest on top</td><td><code>priority_queue&lt;int&gt; pq;</code> (<code>#include &lt;queue&gt;</code>)</td></tr>
@@ -252,7 +268,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Earliest event first</td><td><code>priority_queue&lt;pair&lt;int, int&gt;, vector&lt;pair&lt;int, int&gt;&gt;, greater&lt;pair&lt;int, int&gt;&gt;&gt;</code></td></tr>
 <tr><td>Join the two smallest</td><td>pop two, push their sum, repeat while <code>size() &gt; 1</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">6. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Expecting the smallest on top.</b><span class="tech">A plain <code>priority_queue&lt;int&gt;</code> gives the <strong>largest</strong>. For the smallest, add <code>greater&lt;int&gt;</code> or push negative numbers.</span></td></tr>
 <tr><td><b><code>top()</code> or <code>pop()</code> on an empty queue.</b><span class="tech">The program crashes. Check <code>!pq.empty()</code> first.</span></td></tr>
@@ -260,13 +276,13 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td><b>Overflow when adding.</b><span class="tech">Joined piles get big quickly. Use <code>long long</code> for sums.</span></td></tr>
 <tr><td><b>Looking for a value inside.</b><span class="tech">A priority queue shows only its top. If you need to find or remove any value, use a <code>set</code> (lesson 08).</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">7. Complexity reference</h2>
+<h2 id="complexity">8. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>top()</code>, <code>empty()</code>, <code>size()</code></td><td>O(1)</td></tr>
 <tr><td><code>push(x)</code>, <code>pop()</code> with <code>n</code> values inside</td><td>O(log n)</td></tr>
 <tr><td>Putting in <code>n</code> values and taking them all out</td><td>O(n log n) - the same as sorting</td></tr>
 </tbody></table></div>
-<h2 id="problems">8. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. The largest, or the smallest, on top</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -376,4 +392,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

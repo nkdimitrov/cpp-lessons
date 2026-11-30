@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#local">4. A small rule instead of a big check</a>
 <a href="#pigeon">5. The worst case: pigeonholes</a>
 <a href="#build">6. Build it instead of searching</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The majority</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Small cases first</a>
 <a href="#gB" style="padding-left:16px">B. What never changes</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: a rule for every block</a>
@@ -238,7 +241,19 @@ for (int i = 0; i &lt; n; i++)
             cout &lt;&lt; j + 1 &lt;&lt; &#x27; &#x27; &lt;&lt; j + 2 &lt;&lt; &#x27;\n&#x27;;   // places counted from 1
         }</code></pre>
 <p>Check a construction with a small program that <strong>verifies</strong> the answer - applies the moves and tests the result. A wrong construction is found at once.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: The majority</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>More than half of the numbers in <code>a</code> are equal. Return that number, using only a candidate and a counter in one pass (section 5): two different numbers cancel each other out, and the majority always survives.</p>
+<div class="ex-eg"><b>Example</b><code>a = {3, 3, 4}</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {7}</code> &rarr; <code>7</code></div>
+<div class="ex-app"><pre><code>int majority(vector&lt;int&gt; a) {
+    int candidate = 0, count = 0;
+    // your code here
+
+    return candidate;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "48_Ad_Hoc_Constructive", "fn": "majority", "params": ["a"], "code": "int majority(vector<int> a) {\n    int candidate = 0, count = 0;\n    // your code here\n\n    return candidate;\n}", "tests": [{"args": ["{3, 3, 4}"], "want": "3"}, {"args": ["{7}"], "want": "7"}, {"args": ["{1, 2, 1, 2, 1}"], "want": "1"}, {"args": ["{5, 5, 5, 2, 2}"], "want": "5"}, {"args": ["{9, 8, 9, 8, 9, 8, 9}"], "want": "9"}], "hint": true, "hintHtml": "For each <code>x<\/code>: if <code>count == 0<\/code>, make <code>x<\/code> the new candidate. Then <code>count++<\/code> if <code>x == candidate<\/code>, and <code>count--<\/code> otherwise.", "solution": "int majority(vector<int> a) {\n    int candidate = 0, count = 0;\n    for (int x : a) {\n        if (count == 0) {\n            candidate = x;\n        }\n        if (x == candidate) {\n            count++;\n        } else {\n            count--;\n        }\n    }\n    return candidate;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>No algorithm fits</td><td>solve tiny cases, print a table, look for the rule</td></tr>
@@ -252,7 +267,7 @@ for (int i = 0; i &lt; n; i++)
 <tr><td>Majority with no memory</td><td>a candidate and a counter that cancel pairs</td></tr>
 <tr><td>Constructive</td><td>a simple rule that always works, plus a checker</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Guessing a pattern too early.</b><span class="tech">Five values fit many rules. Print thirty, and test the formula against the brute force.</span></td></tr>
 <tr><td><b>Proving nothing at all.</b><span class="tech">A short reason - an invariant, a parity - turns a guess into a certainty. Look for one.</span></td></tr>
@@ -260,7 +275,7 @@ for (int i = 0; i &lt; n; i++)
 <tr><td><b>Searching where a construction is needed.</b><span class="tech">If the answer is &quot;any valid list of moves&quot;, trying all lists is hopeless. Find a rule.</span></td></tr>
 <tr><td><b>Not checking the construction.</b><span class="tech">Write a checker that applies your moves and tests the result.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Brute force on tiny cases</td><td>anything - it only runs at home</td></tr>
 <tr><td>A formula found from the table</td><td>usually O(1)</td></tr>
@@ -268,7 +283,7 @@ for (int i = 0; i &lt; n; i++)
 <tr><td>Majority vote</td><td>O(n) time, O(1) memory</td></tr>
 <tr><td>Bubble-sort construction</td><td>O(n^2) swaps at most</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Small cases first</h3><p class="maps">Theory: section 1</p>
@@ -378,4 +393,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

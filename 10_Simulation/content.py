@@ -187,3 +187,40 @@ COMPLEXITY = [
  ["Finding a cycle among `m` states", "O(m) steps and an array of size `m`"],
  ["`k` steps after the cycle is found", "O(m), whatever `k` is"],
 ]
+
+EXERCISE = {
+    "title": "Steps to reach 1",
+    "call": "stepsToOne",
+    "text": [
+        "Start from `n` and repeat one rule until the number is 1: an even number is halved, and an "
+        "odd number `x` becomes `3 * x + 1`. Return how many steps that takes (section 2).",
+        "For `6` the numbers are 6, 3, 10, 5, 16, 8, 4, 2, 1: that is 8 steps.",
+    ],
+    "code": r"""int stepsToOne(int n) {
+    int steps = 0;
+    // your code here
+
+    return steps;
+}""",
+    "tests": [
+        (["6"], "8"),
+        (["1"], "0"),
+        (["7"], "16"),
+        (["16"], "4"),
+        (["27"], "111"),
+    ],
+    "hint": "`while (n != 1)`: one step changes `n` and adds 1 to `steps`. A number is even when `n % "
+            "2 == 0`.",
+    "solution": r"""int stepsToOne(int n) {
+    int steps = 0;
+    while (n != 1) {
+        if (n % 2 == 0) {
+            n = n / 2;
+        } else {
+            n = 3 * n + 1;
+        }
+        steps++;
+    }
+    return steps;
+}""",
+}

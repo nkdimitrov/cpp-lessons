@@ -162,3 +162,80 @@ COMPLEXITY = [
  ["Counting inversions", "O(n log n)"],
  ["Prefix sums rebuilt after every change", "O(n) per change - too slow"],
 ]
+
+EXERCISE = {
+    "title": "How many bigger ones came before?",
+    "call": "inversions",
+    "text": [
+        "`a` holds the numbers 1 to `n` in some order. For every place, count the numbers **before** "
+        "it that are **bigger**, and return the total (section 5).",
+        "The Fenwick tree is ready: `add(x, 1)` records that you have met `x`, and `sum(x)` says how "
+        "many of the numbers met so far are at most `x`.",
+    ],
+    "code": r"""int t[100005];
+int n;
+
+void add(int i, int v) {
+    for (; i <= n; i += i & -i) {
+        t[i] += v;
+    }
+}
+
+int sum(int i) {
+    int s = 0;
+    for (; i > 0; i -= i & -i) {
+        s += t[i];
+    }
+    return s;
+}
+
+long long inversions(vector<int> a) {
+    n = a.size();
+    for (int i = 0; i <= n; i++) {
+        t[i] = 0;
+    }
+    long long total = 0;
+    // your code here
+
+    return total;
+}""",
+    "tests": [
+        (["{3, 1, 2}"], "2"),
+        (["{1, 2, 3}"], "0"),
+        (["{3, 2, 1}"], "3"),
+        (["{2, 4, 1, 3, 5}"], "3"),
+        (["{1}"], "0"),
+        (["{5, 4, 3, 2, 1}"], "10"),
+    ],
+    "hint": "Walk `j` from 0. Before place `j` you have met `j` numbers, and `sum(a[j])` of them are "
+            "not bigger, so `total += j - sum(a[j]);`. Then `add(a[j], 1);`.",
+    "solution": r"""int t[100005];
+int n;
+
+void add(int i, int v) {
+    for (; i <= n; i += i & -i) {
+        t[i] += v;
+    }
+}
+
+int sum(int i) {
+    int s = 0;
+    for (; i > 0; i -= i & -i) {
+        s += t[i];
+    }
+    return s;
+}
+
+long long inversions(vector<int> a) {
+    n = a.size();
+    for (int i = 0; i <= n; i++) {
+        t[i] = 0;
+    }
+    long long total = 0;
+    for (int j = 0; j < n; j++) {
+        total += j - sum(a[j]);
+        add(a[j], 1);
+    }
+    return total;
+}""",
+}

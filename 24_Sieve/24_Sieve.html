@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#list">4. A list of the primes</a>
 <a href="#more">5. Sieving more than yes or no</a>
 <a href="#when">6. Sieve or test?</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Count the primes</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Look it up in the sieve</a>
 <a href="#gB" style="padding-left:16px">B. Counting primes</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: divisor sums for every number</a>
@@ -253,7 +256,21 @@ for (int p = 2; p &lt;= N; p++)
 <tr><td>how many primes in <code>a..b</code>, many times</td><td>the sieve and a prefix count</td></tr>
 <tr><td>divisor counts or sums for every number</td><td>the divisor loop, about <code>N * ln N</code> steps</td></tr>
 </tbody></table></div>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Count the primes</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return how many prime numbers there are from 1 to <code>n</code>, with the sieve of Eratosthenes (sections 1 to 3). The tests go up to <code>n = 100 000</code>.</p>
+<div class="ex-eg"><b>Example</b><code>n = 10</code> &rarr; <code>4</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 1</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>bool composite[100001];
+
+int countPrimes(int n) {
+    int count = 0;
+    // your code here
+
+    return count;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "24_Sieve", "fn": "countPrimes", "params": ["n"], "code": "bool composite[100001];\n\nint countPrimes(int n) {\n    int count = 0;\n    // your code here\n\n    return count;\n}", "tests": [{"args": ["10"], "want": "4"}, {"args": ["1"], "want": "0"}, {"args": ["2"], "want": "1"}, {"args": ["100"], "want": "25"}, {"args": ["100000"], "want": "9592"}], "hint": true, "hintHtml": "Cross out 0 and 1. For <code>p<\/code> from 2 while <code>p * p &lt;= n<\/code>: if <code>p<\/code> is not crossed out, cross out <code>p * p<\/code>, <code>p * p + p<\/code>, ... up to <code>n<\/code>. Then count the numbers from 2 to <code>n<\/code> that are left.", "solution": "bool composite[100001];\n\nint countPrimes(int n) {\n    int count = 0;\n    composite[0] = composite[1] = true;\n    for (int p = 2; p * p <= n; p++) {\n        if (!composite[p]) {\n            for (int m = p * p; m <= n; m += p) {\n                composite[m] = true;\n            }\n        }\n    }\n    for (int x = 2; x <= n; x++) {\n        if (!composite[x]) {\n            count++;\n        }\n    }\n    return count;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Sieve</td><td><code>if (!comp[p]) for (m = p * p; m &lt;= N; m += p) comp[m] = true;</code></td></tr>
@@ -267,7 +284,7 @@ for (int p = 2; p &lt;= N; p++)
 <tr><td>Largest prime factor</td><td>write <code>p</code> into every multiple of every prime <code>p</code></td></tr>
 <tr><td>Different primes of <code>x</code></td><td><code>np[m]++</code> for every multiple <code>m</code> of every prime</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b><code>1</code> called prime.</b><span class="tech">Nothing crosses out 0 and 1. Set <code>comp[0] = comp[1] = true</code> before the loop.</span></td></tr>
 <tr><td><b>Crossing out the prime itself.</b><span class="tech">Starting the inner loop at <code>m = p</code> marks <code>p</code> as not prime. Start at <code>p * p</code> (or <code>2 * p</code>).</span></td></tr>
@@ -275,7 +292,7 @@ for (int p = 2; p &lt;= N; p++)
 <tr><td><b>Collecting primes only up to the square root.</b><span class="tech">With the fast outer loop <code>p * p &lt;= N</code>, primes above the square root are never visited. Collect the list in a separate loop up to <code>N</code>.</span></td></tr>
 <tr><td><b>Sieving again for every question.</b><span class="tech">One sieve costs a few times <code>N</code>. Doing it for each of <code>10^5</code> questions is far too slow. Sieve once, before reading the questions.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Prime test for one number</td><td>O(sqrt n)</td></tr>
 <tr><td>The sieve up to <code>N</code></td><td>about O(N log log N) - a few times <code>N</code></td></tr>
@@ -283,7 +300,7 @@ for (int p = 2; p &lt;= N; p++)
 <tr><td>Primes in <code>a..b</code> with a prefix count</td><td>O(1) per question, after O(N) to build</td></tr>
 <tr><td>Divisor counts or sums for every number</td><td>O(N log N)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Look it up in the sieve</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -393,4 +410,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

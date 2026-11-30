@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#steps">3. Steps and places</a>
 <a href="#lcs">4. Two strings</a>
 <a href="#subset">5. Which sums can be made</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Paths through a grid</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. The best path, column by column</a>
 <a href="#gB" style="padding-left:16px">B. The best path in a grid</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: steps and places</a>
@@ -239,7 +242,21 @@ for (int i = 0; i &lt; n; i++)
 <figure class="fig"><svg class="fsvg" viewBox="0 0 390 150" width="390" height="150" role="img" aria-label="Totals that can be made (green) from the weights 2, 3 and 5, each used at most once, after each item."><g transform="translate(71.5 10)"><rect x="0" y="0" width="28" height="28" rx="0" class="cg"/><text x="14" y="14" dy=".35em" text-anchor="middle" class="v">0</text><rect x="28" y="0" width="28" height="28" rx="0" class="cd"/><text x="42" y="14" dy=".35em" text-anchor="middle" class="v td">1</text><rect x="56" y="0" width="28" height="28" rx="0" class="cd"/><text x="70" y="14" dy=".35em" text-anchor="middle" class="v td">2</text><rect x="84" y="0" width="28" height="28" rx="0" class="cd"/><text x="98" y="14" dy=".35em" text-anchor="middle" class="v td">3</text><rect x="112" y="0" width="28" height="28" rx="0" class="cd"/><text x="126" y="14" dy=".35em" text-anchor="middle" class="v td">4</text><rect x="140" y="0" width="28" height="28" rx="0" class="cd"/><text x="154" y="14" dy=".35em" text-anchor="middle" class="v td">5</text><rect x="168" y="0" width="28" height="28" rx="0" class="cd"/><text x="182" y="14" dy=".35em" text-anchor="middle" class="v td">6</text><rect x="196" y="0" width="28" height="28" rx="0" class="cd"/><text x="210" y="14" dy=".35em" text-anchor="middle" class="v td">7</text><rect x="224" y="0" width="28" height="28" rx="0" class="cd"/><text x="238" y="14" dy=".35em" text-anchor="middle" class="v td">8</text><rect x="252" y="0" width="28" height="28" rx="0" class="cd"/><text x="266" y="14" dy=".35em" text-anchor="middle" class="v td">9</text><rect x="280" y="0" width="28" height="28" rx="0" class="cd"/><text x="294" y="14" dy=".35em" text-anchor="middle" class="v td">10</text><text x="-10" y="14" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">start</text><rect x="0" y="34" width="28" height="28" rx="0" class="cg"/><text x="14" y="48" dy=".35em" text-anchor="middle" class="v">0</text><rect x="28" y="34" width="28" height="28" rx="0" class="cd"/><text x="42" y="48" dy=".35em" text-anchor="middle" class="v td">1</text><rect x="56" y="34" width="28" height="28" rx="0" class="cg"/><text x="70" y="48" dy=".35em" text-anchor="middle" class="v">2</text><rect x="84" y="34" width="28" height="28" rx="0" class="cd"/><text x="98" y="48" dy=".35em" text-anchor="middle" class="v td">3</text><rect x="112" y="34" width="28" height="28" rx="0" class="cd"/><text x="126" y="48" dy=".35em" text-anchor="middle" class="v td">4</text><rect x="140" y="34" width="28" height="28" rx="0" class="cd"/><text x="154" y="48" dy=".35em" text-anchor="middle" class="v td">5</text><rect x="168" y="34" width="28" height="28" rx="0" class="cd"/><text x="182" y="48" dy=".35em" text-anchor="middle" class="v td">6</text><rect x="196" y="34" width="28" height="28" rx="0" class="cd"/><text x="210" y="48" dy=".35em" text-anchor="middle" class="v td">7</text><rect x="224" y="34" width="28" height="28" rx="0" class="cd"/><text x="238" y="48" dy=".35em" text-anchor="middle" class="v td">8</text><rect x="252" y="34" width="28" height="28" rx="0" class="cd"/><text x="266" y="48" dy=".35em" text-anchor="middle" class="v td">9</text><rect x="280" y="34" width="28" height="28" rx="0" class="cd"/><text x="294" y="48" dy=".35em" text-anchor="middle" class="v td">10</text><text x="-10" y="48" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">+ item 2</text><rect x="0" y="68" width="28" height="28" rx="0" class="cg"/><text x="14" y="82" dy=".35em" text-anchor="middle" class="v">0</text><rect x="28" y="68" width="28" height="28" rx="0" class="cd"/><text x="42" y="82" dy=".35em" text-anchor="middle" class="v td">1</text><rect x="56" y="68" width="28" height="28" rx="0" class="cg"/><text x="70" y="82" dy=".35em" text-anchor="middle" class="v">2</text><rect x="84" y="68" width="28" height="28" rx="0" class="cg"/><text x="98" y="82" dy=".35em" text-anchor="middle" class="v">3</text><rect x="112" y="68" width="28" height="28" rx="0" class="cd"/><text x="126" y="82" dy=".35em" text-anchor="middle" class="v td">4</text><rect x="140" y="68" width="28" height="28" rx="0" class="cg"/><text x="154" y="82" dy=".35em" text-anchor="middle" class="v">5</text><rect x="168" y="68" width="28" height="28" rx="0" class="cd"/><text x="182" y="82" dy=".35em" text-anchor="middle" class="v td">6</text><rect x="196" y="68" width="28" height="28" rx="0" class="cd"/><text x="210" y="82" dy=".35em" text-anchor="middle" class="v td">7</text><rect x="224" y="68" width="28" height="28" rx="0" class="cd"/><text x="238" y="82" dy=".35em" text-anchor="middle" class="v td">8</text><rect x="252" y="68" width="28" height="28" rx="0" class="cd"/><text x="266" y="82" dy=".35em" text-anchor="middle" class="v td">9</text><rect x="280" y="68" width="28" height="28" rx="0" class="cd"/><text x="294" y="82" dy=".35em" text-anchor="middle" class="v td">10</text><text x="-10" y="82" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">+ item 3</text><rect x="0" y="102" width="28" height="28" rx="0" class="cg"/><text x="14" y="116" dy=".35em" text-anchor="middle" class="v">0</text><rect x="28" y="102" width="28" height="28" rx="0" class="cd"/><text x="42" y="116" dy=".35em" text-anchor="middle" class="v td">1</text><rect x="56" y="102" width="28" height="28" rx="0" class="cg"/><text x="70" y="116" dy=".35em" text-anchor="middle" class="v">2</text><rect x="84" y="102" width="28" height="28" rx="0" class="cg"/><text x="98" y="116" dy=".35em" text-anchor="middle" class="v">3</text><rect x="112" y="102" width="28" height="28" rx="0" class="cd"/><text x="126" y="116" dy=".35em" text-anchor="middle" class="v td">4</text><rect x="140" y="102" width="28" height="28" rx="0" class="cg"/><text x="154" y="116" dy=".35em" text-anchor="middle" class="v">5</text><rect x="168" y="102" width="28" height="28" rx="0" class="cd"/><text x="182" y="116" dy=".35em" text-anchor="middle" class="v td">6</text><rect x="196" y="102" width="28" height="28" rx="0" class="cg"/><text x="210" y="116" dy=".35em" text-anchor="middle" class="v">7</text><rect x="224" y="102" width="28" height="28" rx="0" class="cg"/><text x="238" y="116" dy=".35em" text-anchor="middle" class="v">8</text><rect x="252" y="102" width="28" height="28" rx="0" class="cd"/><text x="266" y="116" dy=".35em" text-anchor="middle" class="v td">9</text><rect x="280" y="102" width="28" height="28" rx="0" class="cg"/><text x="294" y="116" dy=".35em" text-anchor="middle" class="v">10</text><text x="-10" y="116" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">+ item 5</text></g></svg><figcaption>Totals that can be made (green) from the weights 2, 3 and 5, each used at most once, after each item.</figcaption></figure>
 <p>Going down, <code>can[x - w[i]]</code> is still the value from <strong>before</strong> item <code>i</code>, so the item is used once. Going up would let it be used again and again - which is the coin problem of lesson 43.</p>
 <p>Two classic uses: split the items into two groups as equal as possible (the reachable sum closest to half), and &quot;can a load of exactly <code>T</code> be made?&quot;.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Paths through a grid</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>g</code> is a grid of free cells <code>&#x27;.&#x27;</code> and blocked cells <code>&#x27;#&#x27;</code>. A robot starts in the top-left cell and moves only right or down, never into a blocked cell. Return in how many ways it can reach the bottom-right cell (section 1).</p>
+<div class="ex-eg"><b>Example</b><code>g = {&quot;..&quot;, &quot;..&quot;}</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>g = {&quot;...&quot;, &quot;...&quot;, &quot;...&quot;}</code> &rarr; <code>6</code></div>
+<div class="ex-app"><pre><code>long long countPaths(vector&lt;string&gt; g) {
+    int n = g.size();
+    int m = g[0].size();
+    vector&lt;vector&lt;long long&gt;&gt; dp(n, vector&lt;long long&gt;(m, 0));
+    // your code here
+
+    return dp[n - 1][m - 1];
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "44_DP_II", "fn": "countPaths", "params": ["g"], "code": "long long countPaths(vector<string> g) {\n    int n = g.size();\n    int m = g[0].size();\n    vector<vector<long long>> dp(n, vector<long long>(m, 0));\n    // your code here\n\n    return dp[n - 1][m - 1];\n}", "tests": [{"args": ["{\"..\", \"..\"}"], "want": "2"}, {"args": ["{\"...\", \"...\", \"...\"}"], "want": "6"}, {"args": ["{\".#\", \"..\"}"], "want": "1"}, {"args": ["{\".#\", \"#.\"}"], "want": "0"}, {"args": ["{\"....\", \".#..\", \"....\"}"], "want": "4"}, {"args": ["{\"#.\"}"], "want": "0"}], "hint": true, "hintHtml": "<code>dp[i][j]<\/code> is the number of ways to reach <code>(i, j)<\/code>. A blocked cell stays 0. The start gets 1 if it is free; every other free cell adds the cell above (when <code>i &gt; 0<\/code>) and the cell to the left (when <code>j &gt; 0<\/code>).", "solution": "long long countPaths(vector<string> g) {\n    int n = g.size();\n    int m = g[0].size();\n    vector<vector<long long>> dp(n, vector<long long>(m, 0));\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < m; j++) {\n            if (g[i][j] == '#') {\n                continue;\n            }\n            if (i == 0 && j == 0) {\n                dp[i][j] = 1;\n            }\n            if (i > 0) {\n                dp[i][j] += dp[i - 1][j];\n            }\n            if (j > 0) {\n                dp[i][j] += dp[i][j - 1];\n            }\n        }\n    }\n    return dp[n - 1][m - 1];\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Paths right / down</td><td><code>dp[i][j] = dp[i-1][j] + dp[i][j-1]</code>, blocked cells 0</td></tr>
@@ -253,7 +270,7 @@ for (int i = 0; i &lt; n; i++)
 <tr><td>Which sums, each item once</td><td>items outside, <code>x</code> going <strong>down</strong>, <code>can[x] |= can[x - w]</code></td></tr>
 <tr><td>Closest to half</td><td>the largest reachable <code>x &lt;= total / 2</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Reading outside the grid.</b><span class="tech"><code>dp[i - 1][j]</code> with <code>i = 0</code> is out of range. Start at 1 and keep a border of zeros (or of hugely negative values for <code>max</code>).</span></td></tr>
 <tr><td><b>The wrong fill order.</b><span class="tech">If moves go up and down between columns, filling row by row reads cells that are not ready. Fill along the direction of the moves.</span></td></tr>
@@ -261,7 +278,7 @@ for (int i = 0; i &lt; n; i++)
 <tr><td><b>Subset sums going up.</b><span class="tech">With <code>x</code> going up, an item can be used many times. For &quot;at most once&quot;, go down.</span></td></tr>
 <tr><td><b>A table too big for memory.</b><span class="tech"><code>long long dp[5000][5000]</code> is 200 MB. Keep only the rows you need.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Grid of <code>n x m</code></td><td>O(n * m)</td></tr>
 <tr><td>Walks of <code>k</code> steps on an <code>n x m</code> grid</td><td>O(k * n * m)</td></tr>
@@ -269,7 +286,7 @@ for (int i = 0; i &lt; n; i++)
 <tr><td>Which sums, <code>n</code> items, totals up to <code>S</code></td><td>O(n * S) time, O(S) memory</td></tr>
 <tr><td>Memory with two layers / rows</td><td>O(one layer)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. The best path, column by column</h3><p class="maps">Theory: section 2</p>
@@ -379,4 +396,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#follow">3. One arrow out of every vertex</a>
 <a href="#reach">4. Everything you can reach</a>
 <a href="#topo">5. Who goes first: topological order</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Is there a cycle?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 4 problems</a>
+<a href="#problems">10. 4 problems</a>
 <a href="#gA" style="padding-left:16px">A. Degrees and chains</a>
 <a href="#gB" style="padding-left:16px">B. Cycles of a permutation</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: one arrow out of each vertex</a>
@@ -264,7 +267,27 @@ if ((int)order.size() &lt; n) cout &lt;&lt; &quot;there is a cycle\n&quot;;</cod
 <figure class="fig"><svg class="fsvg" viewBox="0 0 220 183" width="220" height="183" role="img" aria-label="Each time, take a task with no arrows coming in. 1 and 2 are ready at the start; 3 and 5 become ready once 1 and 2 are done; 4 comes last."><g transform="translate(26 43.1)"><path d="M15.4 4.4 L60 17.1" class="l" style="stroke-width:1.6"/><polygon points="66.7,19.1 57.4,20.8 59.7,12.7" class="f"/><path d="M13.5 69.3 L63 37.5" class="l" style="stroke-width:1.6"/><polygon points="68.9,33.7 64,41.9 59.4,34.8" class="f"/><path d="M99.1 29.4 L144.5 45.6" class="l" style="stroke-width:1.6"/><polygon points="151,47.9 141.6,49 144.5,41.1" class="f"/><path d="M15.6 81.4 L59.6 90.8" class="l" style="stroke-width:1.6"/><polygon points="66.4,92.2 57.2,94.6 59,86.3" class="f"/><path d="M98.3 88.8 L145.6 65.2" class="l" style="stroke-width:1.6"/><polygon points="151.9,62 146.2,69.6 142.4,62.1" class="f"/><circle cx="0" cy="0" r="16" class="c"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="0" cy="78" r="16" class="c"/><text x="0" y="78" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="84" cy="24" r="16" class="c"/><text x="84" y="24" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="84" cy="96" r="16" class="c"/><text x="84" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="168" cy="54" r="16" class="c"/><text x="168" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><text x="0" y="-25" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1st</text><text x="0" y="103" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2nd</text><text x="84" y="-1" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">3rd</text><text x="84" y="121" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">4th</text><text x="168" y="29" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">5th</text></g></svg><figcaption>Each time, take a task with no arrows coming in. 1 and 2 are ready at the start; 3 and 5 become ready once 1 and 2 are done; 4 comes last.</figcaption></figure>
 <p>If the arrows go round in a <strong>cycle</strong>, none of its tasks ever becomes ready - so fewer than <code>n</code> tasks come out. That is also the simplest test for &quot;is there a cycle?&quot;.</p>
 <p>The order also gives longest chains: going through <code>order</code>, set <code>len[u] = max(len[u], len[v] + 1)</code> for every arrow <code>v -&gt; u</code>.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Is there a cycle?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>There are <code>n</code> tasks, numbered 1 to <code>n</code>. An arrow <code>{a, b}</code> means that task <code>a</code> must be done before task <code>b</code>. Return <code>true</code> if the arrows go round in a circle, so that no order of the tasks can respect them all.</p>
+<p>Take out the tasks with no arrows coming in, one by one, as in section 5. If some tasks are never taken out, there is a cycle.</p>
+<div class="ex-eg"><b>Example</b><code>n = 3, arrows = {{1, 2}, {2, 3}}</code> &rarr; <code>false</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 3, arrows = {{1, 2}, {2, 3}, {3, 1}}</code> &rarr; <code>true</code></div>
+<div class="ex-app"><pre><code>bool hasCycle(int n, vector&lt;pair&lt;int, int&gt;&gt; arrows) {
+    vector&lt;int&gt; g[105];
+    int indeg[105] = {0};
+    for (pair&lt;int, int&gt; e : arrows) {
+        g[e.first].push_back(e.second);
+        indeg[e.second]++;
+    }
+    queue&lt;int&gt; q;
+    int removed = 0;
+    // your code here
+
+    return removed &lt; n;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "38_Graphs_Traversal", "fn": "hasCycle", "params": ["n", "arrows"], "code": "bool hasCycle(int n, vector<pair<int, int>> arrows) {\n    vector<int> g[105];\n    int indeg[105] = {0};\n    for (pair<int, int> e : arrows) {\n        g[e.first].push_back(e.second);\n        indeg[e.second]++;\n    }\n    queue<int> q;\n    int removed = 0;\n    // your code here\n\n    return removed < n;\n}", "tests": [{"args": ["3", "{{1, 2}, {2, 3}}"], "want": "false"}, {"args": ["3", "{{1, 2}, {2, 3}, {3, 1}}"], "want": "true"}, {"args": ["1", "{}"], "want": "false"}, {"args": ["4", "{{1, 2}, {2, 1}, {3, 4}}"], "want": "true"}, {"args": ["4", "{{1, 2}, {1, 3}, {2, 4}, {3, 4}}"], "want": "false"}], "hint": true, "hintHtml": "Push every task with <code>indeg == 0<\/code>. While the queue is not empty: take the front task <code>v<\/code>, do <code>removed++<\/code>, and for every <code>u<\/code> in <code>g[v]<\/code> do <code>indeg[u]--<\/code>; when it reaches 0, push <code>u<\/code>.", "solution": "bool hasCycle(int n, vector<pair<int, int>> arrows) {\n    vector<int> g[105];\n    int indeg[105] = {0};\n    for (pair<int, int> e : arrows) {\n        g[e.first].push_back(e.second);\n        indeg[e.second]++;\n    }\n    queue<int> q;\n    int removed = 0;\n    for (int v = 1; v <= n; v++) {\n        if (indeg[v] == 0) {\n            q.push(v);\n        }\n    }\n    while (!q.empty()) {\n        int v = q.front();\n        q.pop();\n        removed++;\n        for (int u : g[v]) {\n            indeg[u]--;\n            if (indeg[u] == 0) {\n                q.push(u);\n            }\n        }\n    }\n    return removed < n;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Store an arrow <code>a -&gt; b</code></td><td><code>g[a].push_back(b);</code> - only this way</td></tr>
@@ -279,7 +302,7 @@ if ((int)order.size() &lt; n) cout &lt;&lt; &quot;there is a cycle\n&quot;;</cod
 <tr><td>An order that respects every arrow</td><td>queue of <code>indeg == 0</code>, remove arrows</td></tr>
 <tr><td>Is there a cycle?</td><td>fewer than <code>n</code> vertices came out of the queue</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Storing an arrow both ways.</b><span class="tech"><code>a -&gt; b</code> is not <code>b -&gt; a</code>. Push only <code>g[a].push_back(b)</code> unless the roads are two-way.</span></td></tr>
 <tr><td><b>Forgetting <code>vis[]</code>.</b><span class="tech">With a cycle, <code>dfs</code> without marks goes round for ever and crashes.</span></td></tr>
@@ -287,7 +310,7 @@ if ((int)order.size() &lt; n) cout &lt;&lt; &quot;there is a cycle\n&quot;;</cod
 <tr><td><b>Recursion too deep.</b><span class="tech">A chain of <code>10^5</code> vertices means <code>10^5</code> calls inside each other, which may crash. Then use a loop with your own <code>stack</code> instead of recursion.</span></td></tr>
 <tr><td><b>A table for a big graph.</b><span class="tech"><code>bool adj[100000][100000]</code> is 10 GB. Use lists when <code>n</code> is large.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Reading <code>m</code> arrows into lists</td><td>O(n + m)</td></tr>
 <tr><td>Table <code>adj[n][n]</code></td><td>O(n * n) memory</td></tr>
@@ -295,7 +318,7 @@ if ((int)order.size() &lt; n) cout &lt;&lt; &quot;there is a cycle\n&quot;;</cod
 <tr><td><code>dfs</code> from one vertex / over all pieces</td><td>O(n + m)</td></tr>
 <tr><td>Topological order</td><td>O(n + m)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Degrees and chains</h3><p class="maps">Theory: sections 1 and 3</p>
@@ -403,4 +426,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

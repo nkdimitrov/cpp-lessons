@@ -168,3 +168,32 @@ COMPLEXITY = [
  ["A formula such as `n * (n + 1) / 2`", "O(1), where a loop would be O(n)"],
  ["`sqrt(x)`", "O(1)"],
 ]
+
+EXERCISE = {
+    "title": "Sum from 1 to n",
+    "call": "sumTo",
+    "text": [
+        "Return `1 + 2 + ... + n`. The tests go up to `n = 1 000 000 000`: a loop that long is too "
+        "slow, and the answer does not fit in an `int` (sections 1 and 3).",
+    ],
+    "code": r"""long long sumTo(int n) {
+    long long total = 0;
+    // your code here
+
+    return total;
+}""",
+    "tests": [
+        (["1"], "1"),
+        (["10"], "55"),
+        (["100"], "5050"),
+        (["0"], "0"),
+        (["65536"], "2147516416"),
+        (["1000000000"], "500000000500000000"),
+    ],
+    "hint": "Use the formula `n * (n + 1) / 2`, and make the multiplication happen in `long long`: "
+            "`1LL * n * (n + 1) / 2`.",
+    "solution": r"""long long sumTo(int n) {
+    long long total = 1LL * n * (n + 1) / 2;
+    return total;
+}""",
+}

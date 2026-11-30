@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#formula">3. A formula instead of a loop</a>
 <a href="#bool">4. true and false: bool</a>
 <a href="#double">5. Decimal numbers and square roots</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Sum from 1 to n</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 10 problems</a>
+<a href="#problems">10. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. long long, / and %</a>
 <a href="#gB" style="padding-left:16px">B. Formulas, bool and square roots</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -253,7 +256,19 @@ while (r * r &gt; n) r--;                 // r was one too big
 while ((r + 1) * (r + 1) &lt;= n) r++;    // r was one too small
 if (r * r == n) cout &lt;&lt; &quot;perfect square\n&quot;;</code></pre>
 <div class="note">Use <code>double</code> only when the problem really has decimals. Whole numbers are always exact; decimals are not - even <code>0.1 + 0.2</code> is not exactly <code>0.3</code>.</div>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Sum from 1 to n</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return <code>1 + 2 + ... + n</code>. The tests go up to <code>n = 1 000 000 000</code>: a loop that long is too slow, and the answer does not fit in an <code>int</code> (sections 1 and 3).</p>
+<div class="ex-eg"><b>Example</b><code>n = 1</code> &rarr; <code>1</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 10</code> &rarr; <code>55</code></div>
+<div class="ex-app"><pre><code>long long sumTo(int n) {
+    long long total = 0;
+    // your code here
+
+    return total;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "02_Primitive_Types", "fn": "sumTo", "params": ["n"], "code": "long long sumTo(int n) {\n    long long total = 0;\n    // your code here\n\n    return total;\n}", "tests": [{"args": ["1"], "want": "1"}, {"args": ["10"], "want": "55"}, {"args": ["100"], "want": "5050"}, {"args": ["0"], "want": "0"}, {"args": ["65536"], "want": "2147516416"}, {"args": ["1000000000"], "want": "500000000500000000"}], "hint": true, "hintHtml": "Use the formula <code>n * (n + 1) / 2<\/code>, and make the multiplication happen in <code>long long<\/code>: <code>1LL * n * (n + 1) / 2<\/code>.", "solution": "long long sumTo(int n) {\n    long long total = 1LL * n * (n + 1) / 2;\n    return total;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Whole numbers above 2 billion</td><td><code>long long</code></td></tr>
@@ -269,7 +284,7 @@ if (r * r == n) cout &lt;&lt; &quot;perfect square\n&quot;;</code></pre>
 <tr><td>Two digits after the point</td><td><code>cout &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; x;</code></td></tr>
 <tr><td>Whole square root</td><td><code>long long r = sqrt(n);</code> then correct it with two <code>while</code> loops</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>An <code>int</code> that overflows gives a wrong number and no warning.</b><span class="tech">If the answer can pass two billion, use <code>long long</code> - for the answer and for the numbers that make it.</span></td></tr>
 <tr><td><b><code>long long x = a * b;</code> with <code>int a, b</code> still overflows.</b><span class="tech">The multiplication happens in <code>int</code> first. Write <code>1LL * a * b</code> or make <code>a</code> and <code>b</code> <code>long long</code>.</span></td></tr>
@@ -277,14 +292,14 @@ if (r * r == n) cout &lt;&lt; &quot;perfect square\n&quot;;</code></pre>
 <tr><td><b><code>=</code> instead of <code>==</code> inside an <code>if</code>.</b><span class="tech"><code>if (x = 0)</code> changes x and is never true. Compare with <code>==</code>.</span></td></tr>
 <tr><td><b>Trusting <code>sqrt</code> to be exact.</b><span class="tech"><code>(int)sqrt(49)</code> can be 6. Correct the root with whole numbers before you use it.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>+ - * / %</code> on two numbers</td><td>O(1) - a single step</td></tr>
 <tr><td>Taking a number apart digit by digit</td><td>O(number of digits) - about 19 steps for a <code>long long</code></td></tr>
 <tr><td>A formula such as <code>n * (n + 1) / 2</code></td><td>O(1), where a loop would be O(n)</td></tr>
 <tr><td><code>sqrt(x)</code></td><td>O(1)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. long long, / and %</h3><p class="maps">Theory: sections 1 and 2</p>
@@ -398,4 +413,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

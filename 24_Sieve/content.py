@@ -175,3 +175,49 @@ COMPLEXITY = [
  ["Primes in `a..b` with a prefix count", "O(1) per question, after O(N) to build"],
  ["Divisor counts or sums for every number", "O(N log N)"],
 ]
+
+EXERCISE = {
+    "title": "Count the primes",
+    "call": "countPrimes",
+    "text": [
+        "Return how many prime numbers there are from 1 to `n`, with the sieve of Eratosthenes "
+        "(sections 1 to 3). The tests go up to `n = 100 000`.",
+    ],
+    "code": r"""bool composite[100001];
+
+int countPrimes(int n) {
+    int count = 0;
+    // your code here
+
+    return count;
+}""",
+    "tests": [
+        (["10"], "4"),
+        (["1"], "0"),
+        (["2"], "1"),
+        (["100"], "25"),
+        (["100000"], "9592"),
+    ],
+    "hint": "Cross out 0 and 1. For `p` from 2 while `p * p <= n`: if `p` is not crossed out, cross "
+            "out `p * p`, `p * p + p`, ... up to `n`. Then count the numbers from 2 to `n` that are "
+            "left.",
+    "solution": r"""bool composite[100001];
+
+int countPrimes(int n) {
+    int count = 0;
+    composite[0] = composite[1] = true;
+    for (int p = 2; p * p <= n; p++) {
+        if (!composite[p]) {
+            for (int m = p * p; m <= n; m += p) {
+                composite[m] = true;
+            }
+        }
+    }
+    for (int x = 2; x <= n; x++) {
+        if (!composite[x]) {
+            count++;
+        }
+    }
+    return count;
+}""",
+}

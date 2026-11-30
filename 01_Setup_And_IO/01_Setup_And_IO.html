@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#chars">4. Reading characters one at a time</a>
 <a href="#symbols">5. Numbers with signs in between</a>
 <a href="#submit">6. Fast input, and checking before you send</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: A tiny calculator</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 10 problems</a>
+<a href="#problems">11. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Numbers in, answer out</a>
 <a href="#gB" style="padding-left:16px">B. Characters and signs</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -308,7 +311,20 @@ cin.tie(nullptr);</code></pre>
 <tr><td>Runtime error</td><td>The program crashed, for example by dividing by zero.</td></tr>
 <tr><td>Compilation error</td><td>The code did not compile. Compile it yourself before sending.</td></tr>
 </tbody></table></div>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: A tiny calculator</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>In section 5 the input <code>12+7</code> was read as three parts: the number <code>a</code>, the sign <code>op</code> and the number <code>b</code>. Here they are already read for you. Return the result of the sum.</p>
+<p><code>op</code> is always <code>&#x27;+&#x27;</code>, <code>&#x27;-&#x27;</code> or <code>&#x27;*&#x27;</code>. A char is written in single quotes.</p>
+<div class="ex-eg"><b>Example</b><code>a = 12, op = &#x27;+&#x27;, b = 7</code> &rarr; <code>19</code></div>
+<div class="ex-eg"><b>Example</b><code>a = 20, op = &#x27;-&#x27;, b = 23</code> &rarr; <code>-3</code></div>
+<div class="ex-app"><pre><code>int calc(int a, char op, int b) {
+    int result = 0;
+    // your code here
+
+    return result;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "01_Setup_And_IO", "fn": "calc", "params": ["a", "op", "b"], "code": "int calc(int a, char op, int b) {\n    int result = 0;\n    // your code here\n\n    return result;\n}", "tests": [{"args": ["12", "'+'", "7"], "want": "19"}, {"args": ["20", "'-'", "23"], "want": "-3"}, {"args": ["6", "'*'", "7"], "want": "42"}, {"args": ["0", "'*'", "5"], "want": "0"}, {"args": ["100", "'-'", "1"], "want": "99"}], "hint": true, "hintHtml": "Compare <code>op<\/code> with each sign: <code>if (op == &#x27;+&#x27;) { result = a + b; }<\/code>, and the same for <code>&#x27;-&#x27;<\/code> and <code>&#x27;*&#x27;<\/code>.", "solution": "int calc(int a, char op, int b) {\n    int result = 0;\n    if (op == '+') {\n        result = a + b;\n    }\n    if (op == '-') {\n        result = a - b;\n    }\n    if (op == '*') {\n        result = a * b;\n    }\n    return result;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Start every program</td><td><code>#include &lt;iostream&gt;</code>, <code>using namespace std;</code>, <code>int main() { ... }</code></td></tr>
@@ -323,7 +339,7 @@ cin.tie(nullptr);</code></pre>
 <tr><td>Fast input</td><td><code>ios_base::sync_with_stdio(false); cin.tie(nullptr);</code></td></tr>
 <tr><td>Compile</td><td><code>g++ -std=c++17 -O2 -o sol sol.cpp</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Printing words the judge did not ask for.</b><span class="tech"><code>cout &lt;&lt; &quot;Answer: &quot; &lt;&lt; x;</code> is a wrong answer. Print only what the statement shows.</span></td></tr>
 <tr><td><b>Forgetting the space or the new line.</b><span class="tech"><code>cout &lt;&lt; a &lt;&lt; b;</code> prints <code>37</code> for 3 and 7. Write <code>cout &lt;&lt; a &lt;&lt; &#x27; &#x27; &lt;&lt; b &lt;&lt; &#x27;\n&#x27;;</code>.</span></td></tr>
@@ -331,13 +347,13 @@ cin.tie(nullptr);</code></pre>
 <tr><td><b>Starting the best value at 0.</b><span class="tech">If every number is negative, the largest is below 0 and <code>best = 0</code> gives a wrong answer. Start from the first number instead.</span></td></tr>
 <tr><td><b>Using <code>endl</code> in a long loop.</b><span class="tech">Every <code>endl</code> makes the program wait for the screen. Use <code>&#x27;\n&#x27;</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Reading or printing one number</td><td>O(1) - a single step</td></tr>
 <tr><td>Reading <code>n</code> numbers in a loop</td><td>O(n) - one step per number</td></tr>
 <tr><td>Keeping a sum, a count or a best value while reading</td><td>O(n) time and almost no memory</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Numbers in, answer out</h3><p class="maps">Theory: sections 2 and 3</p>
@@ -451,4 +467,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -139,3 +139,45 @@ COMPLEXITY = [
  ["`push(x)`, `pop()` with `n` values inside", "O(log n)"],
  ["Putting in `n` values and taking them all out", "O(n log n) - the same as sorting"],
 ]
+
+EXERCISE = {
+    "title": "Join the ropes",
+    "call": "joinCost",
+    "text": [
+        "You have ropes of the lengths in `a`. Joining two ropes of lengths `x` and `y` costs `x + y` "
+        "and gives one rope of length `x + y`. Join them all into one rope as cheaply as possible by "
+        "always joining the two shortest (section 2). Return the total cost.",
+    ],
+    "code": r"""long long joinCost(vector<int> a) {
+    priority_queue<long long, vector<long long>, greater<long long>> pq;
+    long long cost = 0;
+    // your code here
+
+    return cost;
+}""",
+    "tests": [
+        (["{1, 2, 3}"], "9"),
+        (["{5}"], "0"),
+        (["{4, 4, 4, 4}"], "32"),
+        (["{1, 1, 1}"], "5"),
+        (["{8, 4, 6, 12}"], "58"),
+    ],
+    "hint": "Push every length. While `pq.size() > 1`: take the top twice (with a `pop()` after "
+            "each), add their sum to `cost`, and push the sum back.",
+    "solution": r"""long long joinCost(vector<int> a) {
+    priority_queue<long long, vector<long long>, greater<long long>> pq;
+    long long cost = 0;
+    for (int x : a) {
+        pq.push(x);
+    }
+    while (pq.size() > 1) {
+        long long x = pq.top();
+        pq.pop();
+        long long y = pq.top();
+        pq.pop();
+        cost += x + y;
+        pq.push(x + y);
+    }
+    return cost;
+}""",
+}

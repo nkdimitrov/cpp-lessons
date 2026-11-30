@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#dfs">3. Walking a tree from the root</a>
 <a href="#up">4. From the leaves up</a>
 <a href="#lca">5. The deepest vertex and the common ancestor</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: How deep is the tree?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 3 problems</a>
+<a href="#problems">10. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. The visiting order</a>
 <a href="#gB" style="padding-left:16px">B. From the leaves up</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: the deepest chain</a>
@@ -240,7 +243,35 @@ for (int v = L - 1; v &gt;= 1; v--)
 }</code></pre>
 <p>The distance between <code>a</code> and <code>b</code> is then <code>depth[a] + depth[b] - 2 * depth[common]</code>. Each question takes as many steps as the tree is deep - fine for trees that are not extremely long chains.</p>
 <figure class="fig"><svg class="fsvg" viewBox="0 0 298 205" width="298" height="205" role="img" aria-label="4 and 9 first meet at 2 (depth 1), their common ancestor. Their distance is 2 + 3 - 2 * 1 = 3 edges (orange)."><g transform="translate(80 26)"><path d="M65.2 116.5 L54.8 138.5" class="la" style="stroke-width:2.6"/><path d="M78.8 116.5 L89.2 138.5" class="l" style="stroke-width:1.6"/><path d="M26.8 64.1 L9.2 88.9" class="la" style="stroke-width:2.6"/><path d="M45.2 64.1 L62.8 88.9" class="la" style="stroke-width:2.6"/><path d="M161.2 116.5 L150.8 138.5" class="l" style="stroke-width:1.6"/><path d="M174.8 116.5 L185.2 138.5" class="l" style="stroke-width:1.6"/><path d="M168 67 L168 86" class="l" style="stroke-width:1.6"/><path d="M89.3 9.8 L48.7 41.2" class="l" style="stroke-width:1.6"/><path d="M114.7 9.8 L155.3 41.2" class="l" style="stroke-width:1.6"/><circle cx="0" cy="102" r="16" class="ca"/><text x="0" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="48" cy="153" r="16" class="ca"/><text x="48" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">9</text><circle cx="96" cy="153" r="16" class="c"/><text x="96" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">10</text><circle cx="72" cy="102" r="16" class="c"/><text x="72" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="36" cy="51" r="16" class="cg"/><text x="36" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="144" cy="153" r="16" class="c"/><text x="144" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><circle cx="192" cy="153" r="16" class="c"/><text x="192" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">8</text><circle cx="168" cy="102" r="16" class="c"/><text x="168" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="168" cy="51" r="16" class="c"/><text x="168" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="102" cy="0" r="16" class="c"/><text x="102" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><text x="-25" y="102" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">depth 2</text><text x="23" y="153" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">depth 3</text><text x="11" y="51" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">common</text></g></svg><figcaption>4 and 9 first meet at 2 (depth 1), their common ancestor. Their distance is <code>2 + 3 - 2 * 1 = 3</code> edges (orange).</figcaption></figure>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: How deep is the tree?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>A family tree has people numbered 0 to <code>n - 1</code>. <code>parent[v]</code> is the parent of <code>v</code>, and the root has <code>parent = -1</code>. The root has depth 0, and a child is one deeper than its parent. Return the largest depth (section 3).</p>
+<p>The children are already listed in <code>ch</code>. Only <code>walk</code> is missing.</p>
+<div class="ex-eg"><b>Example</b><code>parent = {-1, 0, 0, 1, 3}</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>parent = {-1}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>vector&lt;int&gt; ch[105];
+int best;
+
+void walk(int v, int d) {
+    // your code here
+}
+
+int depth(vector&lt;int&gt; parent) {
+    int n = parent.size();
+    int root = 0;
+    for (int v = 0; v &lt; n; v++) {
+        if (parent[v] == -1) {
+            root = v;
+        } else {
+            ch[parent[v]].push_back(v);
+        }
+    }
+    best = 0;
+    walk(root, 0);
+    return best;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "37_Trees", "fn": "depth", "params": ["parent"], "code": "vector<int> ch[105];\nint best;\n\nvoid walk(int v, int d) {\n    // your code here\n}\n\nint depth(vector<int> parent) {\n    int n = parent.size();\n    int root = 0;\n    for (int v = 0; v < n; v++) {\n        if (parent[v] == -1) {\n            root = v;\n        } else {\n            ch[parent[v]].push_back(v);\n        }\n    }\n    best = 0;\n    walk(root, 0);\n    return best;\n}", "tests": [{"args": ["{-1, 0, 0, 1, 3}"], "want": "3"}, {"args": ["{-1}"], "want": "0"}, {"args": ["{1, -1, 1, 1}"], "want": "1"}, {"args": ["{-1, 0, 1, 2, 3, 4}"], "want": "5"}, {"args": ["{2, 2, -1, 0, 0}"], "want": "2"}], "hint": true, "hintHtml": "<code>walk(v, d)<\/code>: keep <code>best = max(best, d);<\/code>, then call <code>walk(c, d + 1)<\/code> for every child <code>c<\/code> in <code>ch[v]<\/code>.", "solution": "vector<int> ch[105];\nint best;\n\nvoid walk(int v, int d) {\n    best = max(best, d);\n    for (int c : ch[v]) {\n        walk(c, d + 1);\n    }\n}\n\nint depth(vector<int> parent) {\n    int n = parent.size();\n    int root = 0;\n    for (int v = 0; v < n; v++) {\n        if (parent[v] == -1) {\n            root = v;\n        } else {\n            ch[parent[v]].push_back(v);\n        }\n    }\n    best = 0;\n    walk(root, 0);\n    return best;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Tree</td><td>connected, no cycles, <code>n - 1</code> edges, one path between any two</td></tr>
@@ -255,7 +286,7 @@ for (int v = L - 1; v &gt;= 1; v--)
 <tr><td>Common ancestor</td><td>climb to the same depth, then climb together</td></tr>
 <tr><td>Distance in a tree</td><td><code>depth[a] + depth[b] - 2 * depth[common]</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Going back to the parent.</b><span class="tech">With undirected edges, <code>dfs</code> from a child sees its parent as a neighbour. Pass the parent and skip it.</span></td></tr>
 <tr><td><b>Using a value before the children are done.</b><span class="tech"><code>sz[v]</code> is only complete after all <code>subtree(c)</code> calls have returned.</span></td></tr>
@@ -263,7 +294,7 @@ for (int v = L - 1; v &gt;= 1; v--)
 <tr><td><b>Very deep trees.</b><span class="tech">A chain of <code>10^5</code> vertices means <code>10^5</code> nested calls. For such inputs, process vertices in an order without recursion, for example from the deepest up.</span></td></tr>
 <tr><td><b>A &quot;tree&quot; that is not one.</b><span class="tech">Two parents or a cycle in the input may be exactly what the problem asks you to detect.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Reading the tree</td><td>O(n)</td></tr>
 <tr><td>DFS: depths, visiting order</td><td>O(n)</td></tr>
@@ -271,7 +302,7 @@ for (int v = L - 1; v &gt;= 1; v--)
 <tr><td>Complete binary tree, leaves up</td><td>O(number of vertices)</td></tr>
 <tr><td>Common ancestor by climbing</td><td>O(depth) per question</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 3 problems, Group C</h2>
+<h2 id="problems">10. Practice &mdash; 3 problems, Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. The visiting order</h3><p class="maps">Theory: section 3</p>
@@ -375,4 +406,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -181,3 +181,38 @@ COMPLEXITY = [
  ["Sliding a window of `k` along the array", "O(n), not O(n * k)"],
  ["Comparing every pair", "O(n * n) - fine for n up to a few thousand"],
 ]
+
+EXERCISE = {
+    "title": "Count the peaks",
+    "call": "countPeaks",
+    "text": [
+        "The array `a` holds `n` heights, from `a[0]` to `a[n - 1]`. A **peak** is a place with a "
+        "neighbour on both sides that is higher than both of them (section 4). Return how many peaks "
+        "there are.",
+    ],
+    "code": r"""int countPeaks(int a[], int n) {
+    int peaks = 0;
+    // your code here
+
+    return peaks;
+}""",
+    "tests": [
+        (["{1, 3, 2, 4, 1}", "5"], "2"),
+        (["{1, 2, 3}", "3"], "0"),
+        (["{5}", "1"], "0"),
+        (["{2, 7, 2, 7, 2, 7, 2}", "7"], "3"),
+        (["{4, 4, 4}", "3"], "0"),
+        (["{1, 5, 5, 1}", "4"], "0"),
+    ],
+    "hint": "Only the places from `1` to `n - 2` have a neighbour on both sides. Place `i` is a peak "
+            "when `a[i - 1] < a[i] && a[i] > a[i + 1]`.",
+    "solution": r"""int countPeaks(int a[], int n) {
+    int peaks = 0;
+    for (int i = 1; i <= n - 2; i++) {
+        if (a[i - 1] < a[i] && a[i] > a[i + 1]) {
+            peaks++;
+        }
+    }
+    return peaks;
+}""",
+}

@@ -145,3 +145,41 @@ COMPLEXITY = [
  ["A thousand rounds", "well under a second"],
  ["Shrinking a failing test by hand", "a few minutes - and the bug is usually obvious"],
 ]
+
+EXERCISE = {
+    "title": "The second largest",
+    "call": "secondLargest",
+    "text": [
+        "All the values in `a` are between 0 and 1000. Return the second largest **different** value, "
+        "or `-1` if there is none. The tests are the edge cases of section 4: one number, all equal, "
+        "the largest value twice.",
+    ],
+    "code": r"""int secondLargest(vector<int> a) {
+    int first = -1, second = -1;
+    // your code here
+
+    return second;
+}""",
+    "tests": [
+        (["{4, 9, 2}"], "4"),
+        (["{5}"], "-1"),
+        (["{7, 7, 7}"], "-1"),
+        (["{9, 9, 3}"], "3"),
+        (["{0, 1}"], "0"),
+        (["{2, 8, 8, 5, 1}"], "5"),
+    ],
+    "hint": "For each `x`: if `x > first`, the old largest moves down: `second = first; first = x;`. "
+            "Otherwise, if `x != first && x > second`, then `second = x;`.",
+    "solution": r"""int secondLargest(vector<int> a) {
+    int first = -1, second = -1;
+    for (int x : a) {
+        if (x > first) {
+            second = first;
+            first = x;
+        } else if (x != first && x > second) {
+            second = x;
+        }
+    }
+    return second;
+}""",
+}

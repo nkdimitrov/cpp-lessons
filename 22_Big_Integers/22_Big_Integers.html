@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -162,12 +163,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#sub">5. Subtracting and comparing</a>
 <a href="#mulbig">6. Multiplying two long numbers</a>
 <a href="#div">7. Dividing by a small number</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">8. Code it: Add two long numbers</a>
 <div class="grp">Reference</div>
-<a href="#cheat">8. Cheat sheet</a>
-<a href="#pitfalls">9. Pitfalls</a>
-<a href="#complexity">10. Complexity</a>
+<a href="#cheat">9. Cheat sheet</a>
+<a href="#pitfalls">10. Pitfalls</a>
+<a href="#complexity">11. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">11. 10 problems</a>
+<a href="#problems">12. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. A long number as digits, and adding</a>
 <a href="#gB" style="padding-left:16px">B. Multiplying and subtracting</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -301,7 +304,20 @@ long long mod_small(vector&lt;int&gt; a, long long k) {   // only the remainder
     return r;
 }</code></pre>
 <p><code>mod_small</code> answers &quot;is this 300-digit number divisible by 7?&quot; without building any new number at all.</p>
-<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">8. Your turn: Add two long numbers</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>a</code> and <code>b</code> are whole numbers with up to 30 digits, too long for <code>long long</code>. Return their sum as a string. Add digit by digit from the end, with a carry (section 3).</p>
+<div class="ex-eg"><b>Example</b><code>a = &quot;99&quot;, b = &quot;1&quot;</code> &rarr; <code>&quot;100&quot;</code></div>
+<div class="ex-eg"><b>Example</b><code>a = &quot;5&quot;, b = &quot;7&quot;</code> &rarr; <code>&quot;12&quot;</code></div>
+<div class="ex-app"><pre><code>string add(string a, string b) {
+    string result = &quot;&quot;;
+    int carry = 0;
+    // your code here
+
+    return result;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "22_Big_Integers", "fn": "add", "params": ["a", "b"], "code": "string add(string a, string b) {\n    string result = \"\";\n    int carry = 0;\n    // your code here\n\n    return result;\n}", "tests": [{"args": ["\"99\"", "\"1\""], "want": "\"100\""}, {"args": ["\"5\"", "\"7\""], "want": "\"12\""}, {"args": ["\"0\"", "\"0\""], "want": "\"0\""}, {"args": ["\"123456789123456789123\"", "\"1\""], "want": "\"123456789123456789124\""}, {"args": ["\"999999999999999999999999999999\"", "\"1\""], "want": "\"1000000000000000000000000000000\""}, {"args": ["\"250\"", "\"750\""], "want": "\"1000\""}], "hint": true, "hintHtml": "Walk <code>i<\/code> from the end of <code>a<\/code> and <code>j<\/code> from the end of <code>b<\/code>, while one of them has digits left or <code>carry &gt; 0<\/code>. Add the digits (<code>a[i] - &#x27;0&#x27;<\/code>) and the carry, append <code>char(&#x27;0&#x27; + s % 10)<\/code> to <code>result<\/code> and keep <code>s / 10<\/code> as the new carry. The digits come out backwards: <code>reverse<\/code> at the end.", "solution": "string add(string a, string b) {\n    string result = \"\";\n    int carry = 0;\n    int i = a.size() - 1;\n    int j = b.size() - 1;\n    while (i >= 0 || j >= 0 || carry > 0) {\n        int s = carry;\n        if (i >= 0) {\n            s += a[i] - '0';\n            i--;\n        }\n        if (j >= 0) {\n            s += b[j] - '0';\n            j--;\n        }\n        result += char('0' + s % 10);\n        carry = s / 10;\n    }\n    reverse(result.begin(), result.end());\n    return result;\n}"}</script></div>
+<h2 id="cheat">9. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Store a long number</td><td><code>vector&lt;int&gt;</code> of digits, ones digit first</td></tr>
@@ -315,7 +331,7 @@ long long mod_small(vector&lt;int&gt; a, long long k) {   // only the remainder
 <tr><td>Divide by a small <code>k</code></td><td>from the first digit: <code>r = r * 10 + a[i]</code>, <code>q[i] = r / k</code>, <code>r %= k</code></td></tr>
 <tr><td>Remainder only</td><td><code>r = (r * 10 + a[i]) % k</code> from the first digit</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">10. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Printing the digits in the stored order.</b><span class="tech">They are stored backwards. Print from the last element to element 0.</span></td></tr>
 <tr><td><b>Losing the last carry.</b><span class="tech"><code>999 + 1</code> needs a fourth digit. Keep looping while <code>carry &gt; 0</code>.</span></td></tr>
@@ -323,14 +339,14 @@ long long mod_small(vector&lt;int&gt; a, long long k) {   // only the remainder
 <tr><td><b>Comparing numbers as strings.</b><span class="tech"><code>&quot;9&quot; &gt; &quot;10&quot;</code> is true for strings. Compare the lengths first.</span></td></tr>
 <tr><td><b>Forgetting <code>- &#x27;0&#x27;</code>.</b><span class="tech"><code>s[i]</code> is the character <code>&#x27;7&#x27;</code>, which is 55. The digit is <code>s[i] - &#x27;0&#x27;</code>.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">10. Complexity reference</h2>
+<h2 id="complexity">11. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Adding or subtracting two numbers of <code>n</code> digits</td><td>O(n)</td></tr>
 <tr><td>Multiplying or dividing by a small number</td><td>O(n)</td></tr>
 <tr><td>Comparing</td><td>O(n)</td></tr>
 <tr><td>Multiplying two numbers of <code>n</code> and <code>m</code> digits</td><td>O(n * m)</td></tr>
 </tbody></table></div>
-<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">12. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. A long number as digits, and adding</h3><p class="maps">Theory: sections 1, 2 and 3</p>
@@ -444,4 +460,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

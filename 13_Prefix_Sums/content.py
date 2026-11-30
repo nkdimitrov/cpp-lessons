@@ -165,3 +165,44 @@ COMPLEXITY = [
  ["`q` range additions with a difference array", "O(q + n)"],
  ["Building `P` for an `n x m` table / one rectangle sum", "O(n * m) / O(1)"],
 ]
+
+EXERCISE = {
+    "title": "The balance point",
+    "call": "balancePoint",
+    "text": [
+        "Return the first place `i` where the sum of the numbers to the left of `a[i]` equals the sum "
+        "of the numbers to its right. `a[i]` itself is on neither side, and an empty side has sum 0. "
+        "Return `-1` if there is no such place (section 2).",
+    ],
+    "code": r"""int balancePoint(vector<int> a) {
+    int n = a.size();
+    // your code here
+
+    return -1;
+}""",
+    "tests": [
+        (["{1, 7, 3, 6, 5, 6}"], "3"),
+        (["{1, 2, 3}"], "-1"),
+        (["{2, 1, -1}"], "0"),
+        (["{5}"], "0"),
+        (["{1, 2, 1}"], "1"),
+        (["{0, 0, 0}"], "0"),
+    ],
+    "hint": "Add up `total` first. Then walk `i` from 0, with `left` = the sum before `i`. The right "
+            "side is `total - left - a[i]`. Add `a[i]` to `left` after the check.",
+    "solution": r"""int balancePoint(vector<int> a) {
+    int n = a.size();
+    long long total = 0;
+    for (int i = 0; i < n; i++) {
+        total += a[i];
+    }
+    long long left = 0;
+    for (int i = 0; i < n; i++) {
+        if (left == total - left - a[i]) {
+            return i;
+        }
+        left += a[i];
+    }
+    return -1;
+}""",
+}

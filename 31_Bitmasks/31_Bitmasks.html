@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pictures">4. Pictures as masks: seven segments</a>
 <a href="#xor">5. XOR: pairs cancel</a>
 <a href="#bitset">6. bitset: a long row of yes/no</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The best buy under a budget</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Seven segments</a>
 <a href="#gB" style="padding-left:16px">B. Masks against the evidence</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: a bitset</a>
@@ -266,7 +269,20 @@ seen[x] = 1;                       // mark x
 if (seen[x]) cout &lt;&lt; &quot;yes\n&quot;;      // test x
 cout &lt;&lt; seen.count() &lt;&lt; &#x27;\n&#x27;;      // how many are marked</code></pre>
 <p>Use it like a <code>bool</code> array (lesson 05) whenever the values are large and the memory limit is tight - for example to find the smallest value that never appears.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: The best buy under a budget</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>You may buy any group of the items, each at most once. Return the largest total price that is not above <code>budget</code>. There are at most 15 items, so try every group as a bitmask (section 3).</p>
+<div class="ex-eg"><b>Example</b><code>prices = {3, 5, 9}, budget = 8</code> &rarr; <code>8</code></div>
+<div class="ex-eg"><b>Example</b><code>prices = {4}, budget = 3</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int bestUnder(vector&lt;int&gt; prices, int budget) {
+    int n = prices.size();
+    int best = 0;
+    // your code here
+
+    return best;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "31_Bitmasks", "fn": "bestUnder", "params": ["prices", "budget"], "code": "int bestUnder(vector<int> prices, int budget) {\n    int n = prices.size();\n    int best = 0;\n    // your code here\n\n    return best;\n}", "tests": [{"args": ["{3, 5, 9}", "8"], "want": "8"}, {"args": ["{4}", "3"], "want": "0"}, {"args": ["{1, 2, 4, 8}", "11"], "want": "11"}, {"args": ["{6, 6, 6}", "13"], "want": "12"}, {"args": ["{7, 3, 2, 9}", "100"], "want": "21"}, {"args": ["{3, 5, 9}", "10"], "want": "9"}], "hint": true, "hintHtml": "<code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++)<\/code>: add up <code>prices[i]<\/code> for every <code>i<\/code> with <code>(mask &gt;&gt; i) &amp; 1<\/code>. If that sum fits the budget, keep the biggest.", "solution": "int bestUnder(vector<int> prices, int budget) {\n    int n = prices.size();\n    int best = 0;\n    for (int mask = 0; mask < (1 << n); mask++) {\n        int sum = 0;\n        for (int i = 0; i < n; i++) {\n            if ((mask >> i) & 1) {\n                sum += prices[i];\n            }\n        }\n        if (sum <= budget) {\n            best = max(best, sum);\n        }\n    }\n    return best;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td><code>2^i</code></td><td><code>1 &lt;&lt; i</code>, or <code>1LL &lt;&lt; i</code> for <code>i &gt;= 31</code></td></tr>
@@ -280,7 +296,7 @@ cout &lt;&lt; seen.count() &lt;&lt; &#x27;\n&#x27;;      // how many are marked<
 <tr><td>The odd one out</td><td>XOR of everything</td></tr>
 <tr><td>Many flags, little memory</td><td><code>bitset&lt;N&gt; b;</code> - <code>b[x] = 1</code>, <code>b[x]</code>, <code>b.count()</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Missing brackets.</b><span class="tech"><code>x &amp; 1 == 0</code> is <code>x &amp; (1 == 0)</code>. Write <code>(x &amp; 1) == 0</code>.</span></td></tr>
 <tr><td><b><code>1 &lt;&lt; 40</code>.</b><span class="tech"><code>1</code> is an <code>int</code>, so the shift overflows. Write <code>1LL &lt;&lt; 40</code>.</span></td></tr>
@@ -288,7 +304,7 @@ cout &lt;&lt; seen.count() &lt;&lt; &#x27;\n&#x27;;      // how many are marked<
 <tr><td><b><code>__builtin_popcount</code> on a <code>long long</code>.</b><span class="tech">It only looks at 32 bits. Use <code>__builtin_popcountll</code>.</span></td></tr>
 <tr><td><b>Mixing up bit 0.</b><span class="tech">Bit 0 is the <strong>rightmost</strong> bit, worth 1. Decide which thing is bit 0 and stick to it.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, popcount</td><td>O(1)</td></tr>
 <tr><td>Every subset of <code>n</code> things</td><td>O(2^n), or O(2^n * n) when each subset is read bit by bit</td></tr>
@@ -296,7 +312,7 @@ cout &lt;&lt; seen.count() &lt;&lt; &#x27;\n&#x27;;      // how many are marked<
 <tr><td><code>bitset</code> of <code>N</code> flags</td><td><code>N / 8</code> bytes</td></tr>
 <tr><td><code>seen.count()</code></td><td>O(N / 64) - very fast</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Seven segments</h3><p class="maps">Theory: section 4</p>
@@ -406,4 +422,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

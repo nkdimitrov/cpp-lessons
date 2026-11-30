@@ -211,3 +211,80 @@ COMPLEXITY = [
  ["There and back for every town", "two Dijkstras, then O(n)"],
  ["Arrows that only go forward", "O(n + m) - no priority queue"],
 ]
+
+EXERCISE = {
+    "title": "There and back",
+    "call": "roundTrip",
+    "text": [
+        "`n` towns, numbered 1 to `n`, and one-way roads: `{a, b, w}` goes only from `a` to `b` and "
+        "costs `w`. Return the cheapest cost to go from town 1 to town `n` **and back** to town 1, or "
+        "`-1` if that is impossible. Run Dijkstra twice (section 5).",
+    ],
+    "code": r"""const long long INF = 1e18;
+vector<pair<int, int>> g[105];
+
+long long dijkstra(int n, int s, int t) {
+    vector<long long> dist(n + 1, INF);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
+    // your code here
+
+    return dist[t];
+}
+
+long long roundTrip(int n, vector<vector<int>> arrows) {
+    for (vector<int> a : arrows) {
+        g[a[0]].push_back({a[1], a[2]});
+    }
+    long long there = dijkstra(n, 1, n);
+    long long back = dijkstra(n, n, 1);
+    // your code here
+
+    return -1;
+}""",
+    "tests": [
+        (["2", "{{1, 2, 3}, {2, 1, 4}}"], "7"),
+        (["2", "{{1, 2, 3}}"], "-1"),
+        (["3", "{{1, 2, 1}, {2, 3, 1}, {3, 1, 5}, {1, 3, 9}}"], "7"),
+        (["3", "{{1, 3, 2}, {3, 2, 1}, {2, 1, 1}, {3, 1, 10}}"], "4"),
+        (["1", "{}"], "0"),
+    ],
+    "hint": "`dijkstra` is the code of lesson 40, with each road going one way only. In `roundTrip`: "
+            "if `there` or `back` is `INF`, return -1; otherwise return their sum.",
+    "solution": r"""const long long INF = 1e18;
+vector<pair<int, int>> g[105];
+
+long long dijkstra(int n, int s, int t) {
+    vector<long long> dist(n + 1, INF);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<pair<long long, int>>> pq;
+    dist[s] = 0;
+    pq.push({0, s});
+    while (!pq.empty()) {
+        long long d = pq.top().first;
+        int v = pq.top().second;
+        pq.pop();
+        if (d > dist[v]) {
+            continue;
+        }
+        for (pair<int, int> e : g[v]) {
+            int u = e.first, w = e.second;
+            if (dist[v] + w < dist[u]) {
+                dist[u] = dist[v] + w;
+                pq.push({dist[u], u});
+            }
+        }
+    }
+    return dist[t];
+}
+
+long long roundTrip(int n, vector<vector<int>> arrows) {
+    for (vector<int> a : arrows) {
+        g[a[0]].push_back({a[1], a[2]});
+    }
+    long long there = dijkstra(n, 1, n);
+    long long back = dijkstra(n, n, 1);
+    if (there == INF || back == INF) {
+        return -1;
+    }
+    return there + back;
+}""",
+}

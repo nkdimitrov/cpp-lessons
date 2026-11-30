@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -162,12 +163,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#line">5. Reading a whole line</a>
 <a href="#count">6. Counting letters</a>
 <a href="#pal">7. Palindromes</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">8. Code it: Is it a palindrome?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">8. Cheat sheet</a>
-<a href="#pitfalls">9. Pitfalls</a>
-<a href="#complexity">10. Complexity</a>
+<a href="#cheat">9. Cheat sheet</a>
+<a href="#pitfalls">10. Pitfalls</a>
+<a href="#complexity">11. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">11. 10 problems</a>
+<a href="#problems">12. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Characters are numbers</a>
 <a href="#gB" style="padding-left:16px">B. Runs, counts and palindromes</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -305,7 +308,21 @@ cout &lt;&lt; char(&#x27;a&#x27; + best) &lt;&lt; &#x27;\n&#x27;;</code></pre>
 reverse(r.begin(), r.end());
 bool pal = (s == r);</code></pre>
 <p>One more rule worth knowing: the letters of a word can be <strong>rearranged</strong> into a palindrome exactly when at most one letter appears an odd number of times. All the others pair up around the middle.</p>
-<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">8. Your turn: Is it a palindrome?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>A word is a <strong>palindrome</strong> when it reads the same from both ends, like <code>level</code> or <code>abba</code>. Return <code>true</code> if the word <code>s</code> is a palindrome and <code>false</code> if it is not.</p>
+<p>Use two places, as in section 7: <code>i</code> starts at the first character and <code>j</code> at the last. Compare them, then move both inwards.</p>
+<div class="ex-eg"><b>Example</b><code>s = &quot;level&quot;</code> &rarr; <code>true</code></div>
+<div class="ex-eg"><b>Example</b><code>s = &quot;abca&quot;</code> &rarr; <code>false</code></div>
+<div class="ex-app"><pre><code>bool isPalindrome(string s) {
+    int i = 0;
+    int j = s.size() - 1;
+    // your code here
+
+    return true;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "04_Strings", "fn": "isPalindrome", "params": ["s"], "code": "bool isPalindrome(string s) {\n    int i = 0;\n    int j = s.size() - 1;\n    // your code here\n\n    return true;\n}", "tests": [{"args": ["\"level\""], "want": "true"}, {"args": ["\"abca\""], "want": "false"}, {"args": ["\"a\""], "want": "true"}, {"args": ["\"abba\""], "want": "true"}, {"args": ["\"ab\""], "want": "false"}, {"args": ["\"racecar\""], "want": "true"}], "hint": true, "hintHtml": "While <code>i &lt; j<\/code>: if <code>s[i] != s[j]<\/code>, return <code>false<\/code> at once. Otherwise move both: <code>i++<\/code> and <code>j--<\/code>. If the loop ends, every pair matched.", "solution": "bool isPalindrome(string s) {\n    int i = 0;\n    int j = s.size() - 1;\n    while (i < j) {\n        if (s[i] != s[j]) {\n            return false;\n        }\n        i++;\n        j--;\n    }\n    return true;\n}"}</script></div>
+<h2 id="cheat">9. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Length / one character</td><td><code>s.size()</code> / <code>s[i]</code>, counting from 0</td></tr>
@@ -321,7 +338,7 @@ bool pal = (s == r);</code></pre>
 <tr><td>Count the letters</td><td><code>int cnt[26] = {0}; for (char c : s) cnt[c - &#x27;a&#x27;]++;</code></td></tr>
 <tr><td>Palindrome</td><td><code>i</code> from the left, <code>j</code> from the right, compare and move inwards</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">10. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Places start at 0.</b><span class="tech">In <code>&quot;hello&quot;</code> the last character is <code>s[4]</code>, not <code>s[5]</code>. <code>s[s.size()]</code> is outside the string.</span></td></tr>
 <tr><td><b>The second number of <code>substr</code> is a length, not an end place.</b><span class="tech"><code>s.substr(2, 3)</code> is three characters starting at place 2.</span></td></tr>
@@ -329,7 +346,7 @@ bool pal = (s == r);</code></pre>
 <tr><td><b><code>cnt[c - &#x27;a&#x27;]</code> with a capital letter or a digit.</b><span class="tech"><code>&#x27;A&#x27; - &#x27;a&#x27;</code> is negative and lands outside the array. Use <code>tolower(c)</code> first, or check <code>islower(c)</code>.</span></td></tr>
 <tr><td><b>Capitals come before all small letters.</b><span class="tech"><code>&quot;Zoo&quot; &lt; &quot;apple&quot;</code> is true. Make the case the same before comparing or sorting words.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">10. Complexity reference</h2>
+<h2 id="complexity">11. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>s[i]</code>, <code>s.size()</code>, <code>s += c</code></td><td>O(1)</td></tr>
 <tr><td>Looping over all characters</td><td>O(n)</td></tr>
@@ -337,7 +354,7 @@ bool pal = (s == r);</code></pre>
 <tr><td>Counting letters into <code>cnt[26]</code></td><td>O(n)</td></tr>
 <tr><td>Palindrome check</td><td>O(n)</td></tr>
 </tbody></table></div>
-<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">12. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Characters are numbers</h3><p class="maps">Theory: sections 2, 3 and 4</p>
@@ -451,4 +468,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

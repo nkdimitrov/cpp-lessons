@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#digits">4. Digits and numbers in a vector</a>
 <a href="#build">5. Building a new vector</a>
 <a href="#many">6. One list for each group</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The digits of a number</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 10 problems</a>
+<a href="#problems">11. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. Lists and digits in a vector</a>
 <a href="#gB" style="padding-left:16px">B. Lists you build as you go</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -255,7 +258,19 @@ for (int i = 0; i &lt; n; i++) {
 cout &lt;&lt; pos[7].size() &lt;&lt; &#x27;\n&#x27;;   // how many times 7 appeared</code></pre>
 <figure class="fig"><svg class="fsvg" viewBox="0 0 227 166" width="227" height="166" role="img" aria-label="Every value keeps its own list of places: 3 was seen at places 1 and 4, 7 at places 0, 2 and 3."><g transform="translate(56.4 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="ca"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">7</text><rect x="32" y="16" width="32" height="34" rx="0" class="cb"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="16" width="32" height="34" rx="0" class="ca"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">7</text><rect x="96" y="16" width="32" height="34" rx="0" class="ca"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">7</text><rect x="128" y="16" width="32" height="34" rx="0" class="cb"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">3</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">input</text><rect x="0" y="64" width="32" height="34" rx="0" class="cb"/><text x="16" y="81" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="64" width="32" height="34" rx="0" class="cb"/><text x="48" y="81" dy=".35em" text-anchor="middle" class="v">4</text><text x="-10" y="81" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">pos[3]</text><rect x="0" y="112" width="32" height="34" rx="0" class="ca"/><text x="16" y="129" dy=".35em" text-anchor="middle" class="v">0</text><rect x="32" y="112" width="32" height="34" rx="0" class="ca"/><text x="48" y="129" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="112" width="32" height="34" rx="0" class="ca"/><text x="80" y="129" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="129" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">pos[7]</text></g></svg><figcaption>Every value keeps its own list of places: 3 was seen at places 1 and 4, 7 at places 0, 2 and 3.</figcaption></figure>
 <p>The same idea stores a map of roads: <code>nb[c]</code> is the list of towns next to town <code>c</code>. A road between <code>a</code> and <code>b</code> adds <code>b</code> to <code>nb[a]</code> and <code>a</code> to <code>nb[b]</code>.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: The digits of a number</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return the digits of <code>n</code> in a vector, from the first digit to the last: for <code>2026</code> that is <code>{2, 0, 2, 6}</code> (section 4). Careful: <code>0</code> has one digit too.</p>
+<div class="ex-eg"><b>Example</b><code>n = 2026</code> &rarr; <code>{2, 0, 2, 6}</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 7</code> &rarr; <code>{7}</code></div>
+<div class="ex-app"><pre><code>vector&lt;int&gt; digits(int n) {
+    vector&lt;int&gt; d;
+    // your code here
+
+    return d;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "06_Vectors", "fn": "digits", "params": ["n"], "code": "vector<int> digits(int n) {\n    vector<int> d;\n    // your code here\n\n    return d;\n}", "tests": [{"args": ["2026"], "want": "{2, 0, 2, 6}"}, {"args": ["7"], "want": "{7}"}, {"args": ["1000"], "want": "{1, 0, 0, 0}"}, {"args": ["0"], "want": "{0}"}, {"args": ["987654321"], "want": "{9, 8, 7, 6, 5, 4, 3, 2, 1}"}], "hint": true, "hintHtml": "<code>n % 10<\/code> is the last digit and <code>n / 10<\/code> drops it. <code>push_back<\/code> the digits while <code>n &gt; 0<\/code>: they come out backwards, so <code>reverse(d.begin(), d.end())<\/code> at the end. Deal with <code>n == 0<\/code> on its own.", "solution": "vector<int> digits(int n) {\n    vector<int> d;\n    if (n == 0) {\n        d.push_back(0);\n    }\n    while (n > 0) {\n        d.push_back(n % 10);\n        n /= 10;\n    }\n    reverse(d.begin(), d.end());\n    return d;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Empty vector, then add</td><td><code>vector&lt;int&gt; v; v.push_back(x);</code></td></tr>
@@ -269,7 +284,7 @@ cout &lt;&lt; pos[7].size() &lt;&lt; &#x27;\n&#x27;;   // how many times 7 appea
 <tr><td>Put <code>x</code> at place <code>p</code></td><td><code>v.insert(v.begin() + p, x);</code></td></tr>
 <tr><td>One list per group</td><td><code>vector&lt;int&gt; g[1001]; g[k].push_back(x);</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b><code>v[i]</code> before anything is there.</b><span class="tech"><code>vector&lt;int&gt; v; v[0] = 5;</code> writes outside the vector. Use <code>push_back</code>, or make the vector big enough first with <code>vector&lt;int&gt; v(n);</code>.</span></td></tr>
 <tr><td><b><code>v.size() - 1</code> on an empty vector.</b><span class="tech"><code>size()</code> cannot be negative, so <code>0 - 1</code> becomes a gigantic number. Copy it into an <code>int</code> first: <code>int m = v.size();</code>.</span></td></tr>
@@ -277,7 +292,7 @@ cout &lt;&lt; pos[7].size() &lt;&lt; &#x27;\n&#x27;;   // how many times 7 appea
 <tr><td><b>Forgetting to clear between test cases.</b><span class="tech">A vector keeps its old elements. If one input holds several tests, <code>v.clear()</code> before each.</span></td></tr>
 <tr><td><b>The digits come out backwards.</b><span class="tech"><code>n % 10</code> gives the last digit first. Reverse the vector if you need them in the usual order.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>v[i]</code>, <code>v.size()</code>, <code>v.back()</code></td><td>O(1)</td></tr>
 <tr><td><code>push_back</code>, <code>pop_back</code></td><td>O(1)</td></tr>
@@ -285,7 +300,7 @@ cout &lt;&lt; pos[7].size() &lt;&lt; &#x27;\n&#x27;;   // how many times 7 appea
 <tr><td>Building a new vector in one pass</td><td>O(n)</td></tr>
 <tr><td><code>sort(v.begin(), v.end())</code></td><td>O(n log n)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Lists and digits in a vector</h3><p class="maps">Theory: sections 1 to 4</p>
@@ -399,4 +414,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

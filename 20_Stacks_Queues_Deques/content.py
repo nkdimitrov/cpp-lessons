@@ -178,3 +178,53 @@ COMPLEXITY = [
  ["Checking a bracket string of length `n`", "O(n)"],
  ["The keep-only-what-matters loop", "O(n) - each value is pushed once and popped once"],
 ]
+
+EXERCISE = {
+    "title": "Matching brackets",
+    "call": "balanced",
+    "text": [
+        "`s` holds only the brackets `(`, `)`, `[`, `]`, `{` and `}`. Return `true` if every bracket "
+        "is closed by its own partner in the right order, like `([]{})`, and `false` otherwise "
+        "(section 4).",
+    ],
+    "code": r"""bool balanced(string s) {
+    stack<char> st;
+    // your code here
+
+    return st.empty();
+}""",
+    "tests": [
+        (['"([]{})"'], "true"),
+        (['"(]"'], "false"),
+        (['"(("'], "false"),
+        (['""'], "true"),
+        (['"())("'], "false"),
+        (['"{[()()]}"'], "true"),
+    ],
+    "hint": "Push every opening bracket. For a closing one, the stack must not be empty and "
+            "`st.top()` must be its partner; then `pop()`. At the end the stack must be empty.",
+    "solution": r"""bool balanced(string s) {
+    stack<char> st;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } else {
+            if (st.empty()) {
+                return false;
+            }
+            char t = st.top();
+            st.pop();
+            if (c == ')' && t != '(') {
+                return false;
+            }
+            if (c == ']' && t != '[') {
+                return false;
+            }
+            if (c == '}' && t != '{') {
+                return false;
+            }
+        }
+    }
+    return st.empty();
+}""",
+}

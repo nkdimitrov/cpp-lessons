@@ -138,3 +138,40 @@ COMPLEXITY = [
  ["O(n^3)", "fine up to about 500"],
  ["O(2^n), O(n!)", "only for about 20 and about 10"],
 ]
+
+EXERCISE = {
+    "title": "The sum of the divisors, fast",
+    "call": "sumDivisors",
+    "text": [
+        "Return the sum of all divisors of `n`, 1 and `n` included. `n` can be as big as `10^12`: a "
+        "loop up to `n` would take hours, so go only while `i * i <= n` (section 3). That is at most "
+        "a million steps.",
+    ],
+    "code": r"""long long sumDivisors(long long n) {
+    long long total = 0;
+    // your code here
+
+    return total;
+}""",
+    "tests": [
+        (["12"], "28"),
+        (["1"], "1"),
+        (["28"], "56"),
+        (["999999937"], "999999938"),
+        (["1000000000000"], "2499694822171"),
+    ],
+    "hint": "`for (long long i = 1; i * i <= n; i++)`: if `n % i == 0`, add `i` and `n / i`, but add "
+            "`i` only once when `i * i == n`.",
+    "solution": r"""long long sumDivisors(long long n) {
+    long long total = 0;
+    for (long long i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            total += i;
+            if (i * i != n) {
+                total += n / i;
+            }
+        }
+    }
+    return total;
+}""",
+}

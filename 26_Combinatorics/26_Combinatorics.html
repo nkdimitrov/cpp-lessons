@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#cases">4. Count by cases, or count the opposite</a>
 <a href="#share">5. Sharing out</a>
 <a href="#kth">6. The k-th one in the list</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Choose k of n</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Count by cases</a>
 <a href="#gB" style="padding-left:16px">B. Sharing out</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: the k-th code</a>
@@ -239,7 +242,20 @@ for (int j = m - 1; j &gt;= 0; j--) {
     I /= size[j];
 }</code></pre>
 <p>With sizes <code>3, 4</code> and <code>I = 7</code>: the last position gets <code>7 % 4 = 3</code>, then <code>I = 1</code>, and the first gets <code>1 % 3 = 1</code>. So it is option 1 at the first <code>?</code> and option 3 at the last.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Choose k of n</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return <code>C(n, k)</code>: the number of ways to choose <code>k</code> things out of <code>n</code>. Build Pascal&#x27;s triangle with <code>C[i][j] = C[i - 1][j - 1] + C[i - 1][j]</code> (section 3). <code>n</code> is at most 60, so the numbers need <code>long long</code>.</p>
+<div class="ex-eg"><b>Example</b><code>n = 5, k = 2</code> &rarr; <code>10</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 10, k = 0</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>long long C[61][61];
+
+long long choose(int n, int k) {
+    // your code here
+
+    return C[n][k];
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "26_Combinatorics", "fn": "choose", "params": ["n", "k"], "code": "long long C[61][61];\n\nlong long choose(int n, int k) {\n    // your code here\n\n    return C[n][k];\n}", "tests": [{"args": ["5", "2"], "want": "10"}, {"args": ["10", "0"], "want": "1"}, {"args": ["4", "4"], "want": "1"}, {"args": ["6", "3"], "want": "20"}, {"args": ["30", "15"], "want": "155117520"}, {"args": ["60", "30"], "want": "118264581564861424"}], "hint": true, "hintHtml": "For every row <code>i<\/code> from 0 to <code>n<\/code>: <code>C[i][0] = 1<\/code>, and for <code>j<\/code> from 1 to <code>i<\/code>: <code>C[i][j] = C[i - 1][j - 1] + C[i - 1][j];<\/code>.", "solution": "long long C[61][61];\n\nlong long choose(int n, int k) {\n    for (int i = 0; i <= n; i++) {\n        C[i][0] = 1;\n        for (int j = 1; j <= i; j++) {\n            C[i][j] = C[i - 1][j - 1] + C[i - 1][j];\n        }\n    }\n    return C[n][k];\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Independent choices</td><td>multiply the numbers of options</td></tr>
@@ -253,7 +269,7 @@ for (int j = m - 1; j &gt;= 0; j--) {
 <tr><td>At least one</td><td>all minus none</td></tr>
 <tr><td>The <code>I</code>-th code</td><td>from the last position: <code>I % size</code>, then <code>I /= size</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Counting each pair twice.</b><span class="tech">Ordered pairs are <code>n * (n - 1)</code>; unordered pairs are half of that.</span></td></tr>
 <tr><td><b>Leading zeros.</b><span class="tech">A 5-digit number cannot start with 0: 9 options for the first digit, not 10.</span></td></tr>
@@ -261,7 +277,7 @@ for (int j = m - 1; j &gt;= 0; j--) {
 <tr><td><b>Multiplying choices that depend on each other.</b><span class="tech">&quot;Two different digits&quot; is <code>10 * 9</code>, not <code>10 * 10</code>. The second choice lost one option.</span></td></tr>
 <tr><td><b>Forgetting to check by brute force.</b><span class="tech">Count small cases by listing them (lesson 11) and compare with your formula.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>A product or a formula</td><td>O(1) or O(number of factors)</td></tr>
 <tr><td>Pascal&#x27;s triangle up to <code>n</code></td><td>O(n^2) time and memory</td></tr>
@@ -269,7 +285,7 @@ for (int j = m - 1; j &gt;= 0; j--) {
 <tr><td>The <code>I</code>-th code with <code>m</code> positions</td><td>O(m)</td></tr>
 <tr><td>Listing everything instead</td><td>as many steps as there are things to count</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Count by cases</h3><p class="maps">Theory: sections 1 and 4</p>
@@ -379,4 +395,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

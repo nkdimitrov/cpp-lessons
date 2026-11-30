@@ -222,3 +222,41 @@ COMPLEXITY = [
  ["Reading `n` numbers in a loop", "O(n) - one step per number"],
  ["Keeping a sum, a count or a best value while reading", "O(n) time and almost no memory"],
 ]
+
+EXERCISE = {
+    "title": "A tiny calculator",
+    "call": "calc",
+    "text": [
+        "In section 5 the input `12+7` was read as three parts: the number `a`, the sign `op` and the "
+        "number `b`. Here they are already read for you. Return the result of the sum.",
+        "`op` is always `'+'`, `'-'` or `'*'`. A char is written in single quotes.",
+    ],
+    "code": r"""int calc(int a, char op, int b) {
+    int result = 0;
+    // your code here
+
+    return result;
+}""",
+    "tests": [
+        (["12", "'+'", "7"], "19"),
+        (["20", "'-'", "23"], "-3"),
+        (["6", "'*'", "7"], "42"),
+        (["0", "'*'", "5"], "0"),
+        (["100", "'-'", "1"], "99"),
+    ],
+    "hint": "Compare `op` with each sign: `if (op == '+') { result = a + b; }`, and the same for "
+            "`'-'` and `'*'`.",
+    "solution": r"""int calc(int a, char op, int b) {
+    int result = 0;
+    if (op == '+') {
+        result = a + b;
+    }
+    if (op == '-') {
+        result = a - b;
+    }
+    if (op == '*') {
+        result = a * b;
+    }
+    return result;
+}""",
+}

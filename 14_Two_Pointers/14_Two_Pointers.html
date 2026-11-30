@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#totals">3. Rows of totals</a>
 <a href="#frontback">4. Matching from the front and from the back</a>
 <a href="#why">5. When two pointers work</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: A pair with sum s</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 4 problems</a>
+<a href="#problems">10. 4 problems</a>
 <a href="#gA" style="padding-left:16px">A. Two rows, one finger on each</a>
 <a href="#gB" style="padding-left:16px">B. Rows of totals</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: a piece from each end</a>
@@ -250,7 +253,20 @@ while (b &lt; n &amp;&amp; b &lt; m &amp;&amp; s[n - 1 - b] == t[m - 1 - b]) b++
 <tr><td>totals of positive numbers</td><td>totals with negative numbers - they can go down again</td></tr>
 </tbody></table></div>
 <p>Two pointers turn two nested loops into one walk. Each finger moves at most <code>n</code> times, so the walk is O(n).</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: A pair with sum s</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>a</code> is sorted from small to large. Return <code>true</code> if the numbers in two different places add up to <code>s</code>. Put one finger at each end and move them towards each other (section 1).</p>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 4, 7, 11}, s = 9</code> &rarr; <code>true</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 4, 7, 11}, s = 10</code> &rarr; <code>false</code></div>
+<div class="ex-app"><pre><code>bool hasPairSum(vector&lt;int&gt; a, int s) {
+    int i = 0;
+    int j = a.size() - 1;
+    // your code here
+
+    return false;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "14_Two_Pointers", "fn": "hasPairSum", "params": ["a", "s"], "code": "bool hasPairSum(vector<int> a, int s) {\n    int i = 0;\n    int j = a.size() - 1;\n    // your code here\n\n    return false;\n}", "tests": [{"args": ["{1, 2, 4, 7, 11}", "9"], "want": "true"}, {"args": ["{1, 2, 4, 7, 11}", "10"], "want": "false"}, {"args": ["{5}", "10"], "want": "false"}, {"args": ["{3, 3}", "6"], "want": "true"}, {"args": ["{-3, 0, 2, 5}", "-1"], "want": "true"}, {"args": ["{1, 2, 3}", "100"], "want": "false"}], "hint": true, "hintHtml": "<code>while (i &lt; j)<\/code>: if <code>a[i] + a[j] == s<\/code> you are done. If the sum is too small, <code>i++<\/code>; if it is too big, <code>j--<\/code>.", "solution": "bool hasPairSum(vector<int> a, int s) {\n    int i = 0;\n    int j = a.size() - 1;\n    while (i < j) {\n        int sum = a[i] + a[j];\n        if (sum == s) {\n            return true;\n        }\n        if (sum < s) {\n            i++;\n        } else {\n            j--;\n        }\n    }\n    return false;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Pair with sum <code>s</code> in a sorted row</td><td><code>i = 0</code>, <code>j = n - 1</code>; too small <code>i++</code>, too big <code>j--</code></td></tr>
@@ -264,7 +280,7 @@ while (b &lt; n &amp;&amp; b &lt; m &amp;&amp; s[n - 1 - b] == t[m - 1 - b]) b++
 <tr><td>A piece from the start and one from the end</td><td><code>x</code> goes up, <code>y</code> only comes down; keep <code>x + y &lt;= n</code></td></tr>
 <tr><td>Agree from the front / back</td><td><code>s[f] == t[f]</code> / <code>s[n - 1 - b] == t[m - 1 - b]</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Two pointers on unsorted data.</b><span class="tech">From both ends only works on a sorted row. Sort first - but only if the original places do not matter.</span></td></tr>
 <tr><td><b>Pairing a number with itself.</b><span class="tech"><code>while (i &lt;= j)</code> lets <code>i == j</code>, and <code>a[i] + a[i]</code> is counted as a pair. Use <code>while (i &lt; j)</code>.</span></td></tr>
@@ -272,7 +288,7 @@ while (b &lt; n &amp;&amp; b &lt; m &amp;&amp; s[n - 1 - b] == t[m - 1 - b]) b++
 <tr><td><b>Totals in <code>int</code>.</b><span class="tech"><code>10^5</code> numbers up to <code>10^9</code> add up to <code>10^14</code>. Keep totals in <code>long long</code>.</span></td></tr>
 <tr><td><b>Off by one from the back.</b><span class="tech">The last letter is <code>s[n - 1]</code>, not <code>s[n]</code>. From the back, compare <code>s[n - 1 - b]</code>, and stop before <code>b</code> reaches the length.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Pair with sum <code>s</code>, sorted row</td><td>O(n), plus O(n log n) to sort</td></tr>
 <tr><td>Two sorted rows: common values or merge</td><td>O(n + m)</td></tr>
@@ -280,7 +296,7 @@ while (b &lt; n &amp;&amp; b &lt; m &amp;&amp; s[n - 1 - b] == t[m - 1 - b]) b++
 <tr><td>Agree from the front and the back</td><td>O(n)</td></tr>
 <tr><td>Every pair instead</td><td>O(n^2)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Two rows, one finger on each</h3><p class="maps">Theory: section 2</p>
@@ -388,4 +404,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

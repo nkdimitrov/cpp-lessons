@@ -152,3 +152,42 @@ COMPLEXITY = [
  ["gcd(a, b)", "O(log) - very few steps"],
  ["Factorising `n` by trial division", "O(sqrt n)"],
 ]
+
+EXERCISE = {
+    "title": "Count the divisors",
+    "call": "countDivisors",
+    "text": [
+        "Return how many divisors `n` has, 1 and `n` included. Go only while `d * d <= n` and count "
+        "`d` and `n / d` together (section 1). The tests go up to `n = 1 000 000 000`, where a loop "
+        "up to `n` is too slow.",
+    ],
+    "code": r"""int countDivisors(int n) {
+    int count = 0;
+    // your code here
+
+    return count;
+}""",
+    "tests": [
+        (["12"], "6"),
+        (["1"], "1"),
+        (["36"], "9"),
+        (["13"], "2"),
+        (["1000000000"], "100"),
+        (["735134400"], "1344"),
+    ],
+    "hint": "`for (int d = 1; d * d <= n; d++)`: when `n % d == 0`, count 2 for the pair `d` and `n / "
+            "d`, but only 1 if `d * d == n`.",
+    "solution": r"""int countDivisors(int n) {
+    int count = 0;
+    for (int d = 1; d * d <= n; d++) {
+        if (n % d == 0) {
+            if (d * d == n) {
+                count += 1;
+            } else {
+                count += 2;
+            }
+        }
+    }
+    return count;
+}""",
+}

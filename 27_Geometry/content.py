@@ -159,3 +159,42 @@ COMPLEXITY = [
  ["Counting pairs by midpoint", "O(n^2 log n) with a `map`"],
  ["Arc overlap", "O(1)"],
 ]
+
+EXERCISE = {
+    "title": "Left or right?",
+    "call": "turn",
+    "text": [
+        "You walk from point A to point B and then on to point C. Return `1` if you turn left at B, "
+        "`-1` if you turn right, and `0` if C is on the same straight line. Use the sign of the cross "
+        "product (section 4).",
+        "The coordinates go up to `10^9` in size, so even `bx - ax` may not fit in an `int`.",
+    ],
+    "code": r"""int turn(int ax, int ay, int bx, int by, int cx, int cy) {
+    long long cross = 0;
+    // your code here
+
+    return 0;
+}""",
+    "tests": [
+        (["0", "0", "1", "0", "1", "1"], "1"),
+        (["0", "0", "1", "0", "1", "-1"], "-1"),
+        (["0", "0", "1", "1", "3", "3"], "0"),
+        (["0", "0", "0", "5", "3", "10"], "-1"),
+        (["-1000000000", "-1000000000", "1000000000", "-1000000000", "1000000000", "1000000000"], "1"),
+    ],
+    "hint": "Turn every difference into `long long` first, like `long long dx1 = (long long)bx - "
+            "ax;`. Then `cross = dx1 * dy2 - dx2 * dy1`, where `dx2` and `dy2` come from C minus A. "
+            "Positive means left.",
+    "solution": r"""int turn(int ax, int ay, int bx, int by, int cx, int cy) {
+    long long dx1 = (long long)bx - ax, dy1 = (long long)by - ay;
+    long long dx2 = (long long)cx - ax, dy2 = (long long)cy - ay;
+    long long cross = dx1 * dy2 - dx2 * dy1;
+    if (cross > 0) {
+        return 1;
+    }
+    if (cross < 0) {
+        return -1;
+    }
+    return 0;
+}""",
+}

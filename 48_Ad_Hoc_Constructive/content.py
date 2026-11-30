@@ -177,3 +177,42 @@ COMPLEXITY = [
  ["Majority vote", "O(n) time, O(1) memory"],
  ["Bubble-sort construction", "O(n^2) swaps at most"],
 ]
+
+EXERCISE = {
+    "title": "The majority",
+    "call": "majority",
+    "text": [
+        "More than half of the numbers in `a` are equal. Return that number, using only a candidate "
+        "and a counter in one pass (section 5): two different numbers cancel each other out, and the "
+        "majority always survives.",
+    ],
+    "code": r"""int majority(vector<int> a) {
+    int candidate = 0, count = 0;
+    // your code here
+
+    return candidate;
+}""",
+    "tests": [
+        (["{3, 3, 4}"], "3"),
+        (["{7}"], "7"),
+        (["{1, 2, 1, 2, 1}"], "1"),
+        (["{5, 5, 5, 2, 2}"], "5"),
+        (["{9, 8, 9, 8, 9, 8, 9}"], "9"),
+    ],
+    "hint": "For each `x`: if `count == 0`, make `x` the new candidate. Then `count++` if `x == "
+            "candidate`, and `count--` otherwise.",
+    "solution": r"""int majority(vector<int> a) {
+    int candidate = 0, count = 0;
+    for (int x : a) {
+        if (count == 0) {
+            candidate = x;
+        }
+        if (x == candidate) {
+            count++;
+        } else {
+            count--;
+        }
+    }
+    return candidate;
+}""",
+}

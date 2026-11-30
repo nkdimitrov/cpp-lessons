@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#memo">3. Remembering answers</a>
 <a href="#all">4. Trying every choice</a>
 <a href="#back">5. Going back: backtracking</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Groups with a given sum</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 10 problems</a>
+<a href="#problems">10. 10 problems</a>
 <a href="#gA" style="padding-left:16px">A. A function that calls itself</a>
 <a href="#gB" style="padding-left:16px">B. Trying every choice</a>
 <a href="#gC" style="padding-left:16px">C. Challenge</a>
@@ -279,7 +282,20 @@ void perm(int k) {                    // fill place k
     }
 }</code></pre>
 <p>This &quot;choose, try, undo&quot; pattern is called <strong>backtracking</strong>. It becomes really strong when you stop early: if a choice already breaks the rules, do not call any further - go back at once and try the next choice.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Groups with a given sum</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return in how many ways you can choose some of the numbers <code>a[i]</code>, <code>a[i + 1]</code>, ... up to the end so that they add up to <code>s</code>. The tests start with <code>i = 0</code>, and all the numbers are positive.</p>
+<p>Each number is either taken or left (section 4), so the function calls itself twice: once for each choice. When no numbers are left, there is one way if <code>s</code> is 0, and none otherwise.</p>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 3}, i = 0, s = 3</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {5}, i = 0, s = 5</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>int ways(vector&lt;int&gt; a, int i, int s) {
+    int n = a.size();
+    // your code here
+
+    return 0;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "18_Recursion", "fn": "ways", "params": ["a", "i", "s"], "code": "int ways(vector<int> a, int i, int s) {\n    int n = a.size();\n    // your code here\n\n    return 0;\n}", "tests": [{"args": ["{1, 2, 3}", "0", "3"], "want": "2"}, {"args": ["{5}", "0", "5"], "want": "1"}, {"args": ["{1, 1, 1}", "0", "2"], "want": "3"}, {"args": ["{2, 4}", "0", "1"], "want": "0"}, {"args": ["{1, 2, 3, 4, 5}", "0", "5"], "want": "3"}, {"args": ["{3, 3}", "0", "0"], "want": "1"}], "hint": true, "hintHtml": "If <code>i == n<\/code>, return 1 when <code>s == 0<\/code> and 0 otherwise. If not, return <code>ways(a, i + 1, s - a[i]) + ways(a, i + 1, s)<\/code>: the first call takes <code>a[i]<\/code>, the second leaves it.", "solution": "int ways(vector<int> a, int i, int s) {\n    int n = a.size();\n    if (i == n) {\n        if (s == 0) {\n            return 1;\n        }\n        return 0;\n    }\n    return ways(a, i + 1, s - a[i]) + ways(a, i + 1, s);\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Every recursion</td><td>a base case that answers at once, and a step that calls on a smaller problem</td></tr>
@@ -292,7 +308,7 @@ void perm(int k) {                    // fill place k
 <tr><td>All orders</td><td>for each unused <code>v</code>: mark, place, <code>perm(k + 1)</code>, unmark</td></tr>
 <tr><td>Stop early</td><td>if a choice already breaks the rules, do not call further</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>No base case, or one that is never reached.</b><span class="tech"><code>f(n)</code> calling <code>f(n - 2)</code> with base case <code>n == 0</code> never stops for odd <code>n</code>. Check that every path reaches a base case.</span></td></tr>
 <tr><td><b>The same values worked out again and again.</b><span class="tech">Plain recursive Fibonacci takes seconds for <code>n = 45</code>. Remember the answers in an array.</span></td></tr>
@@ -300,7 +316,7 @@ void perm(int k) {                    // fill place k
 <tr><td><b>Recursion that goes too deep.</b><span class="tech">A million calls inside each other crash the program. For long chains, write a loop instead.</span></td></tr>
 <tr><td><b>Too many possibilities.</b><span class="tech"><code>2^n</code> and <code>n!</code> grow very fast. Count them before you write the recursion.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td><code>fact(n)</code>, <code>sd(n)</code></td><td>O(n) and O(number of digits)</td></tr>
 <tr><td><code>gcd(a, b)</code></td><td>very few calls - about 90 at most for <code>long long</code> numbers</td></tr>
@@ -309,7 +325,7 @@ void perm(int k) {                    // fill place k
 <tr><td>All 0/1 strings or all groups of <code>n</code></td><td>O(2^n)</td></tr>
 <tr><td>All orders of <code>n</code> numbers</td><td>O(n!)</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 10 problems: 7 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. A function that calls itself</h3><p class="maps">Theory: sections 1, 2 and 3</p>
@@ -423,4 +439,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

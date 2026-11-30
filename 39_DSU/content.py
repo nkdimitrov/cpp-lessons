@@ -167,3 +167,65 @@ COMPLEXITY = [
  ["Cheapest network with `m` roads", "O(m log m) - the sorting"],
  ["Memory", "two arrays of size `n`"],
 ]
+
+EXERCISE = {
+    "title": "The first useless road",
+    "call": "firstUseless",
+    "text": [
+        "`n` villages, numbered 1 to `n`, get roads one at a time, in the order of `roads`. A road is "
+        "**useless** if its two villages were already connected by earlier roads. Return the number "
+        "(1, 2, ...) of the first useless road, or 0 if every road is useful. Use union-find (section "
+        "2).",
+    ],
+    "code": r"""int par[105];
+
+int find(int x) {
+    if (par[x] == x) {
+        return x;
+    }
+    return par[x] = find(par[x]);
+}
+
+int firstUseless(int n, vector<pair<int, int>> roads) {
+    for (int i = 1; i <= n; i++) {
+        par[i] = i;
+    }
+    // your code here
+
+    return 0;
+}""",
+    "tests": [
+        (["3", "{{1, 2}, {2, 3}, {1, 3}}"], "3"),
+        (["4", "{{1, 2}, {3, 4}}"], "0"),
+        (["2", "{{1, 2}, {2, 1}}"], "2"),
+        (["5", "{{1, 2}, {3, 4}, {2, 3}, {4, 1}, {5, 5}}"], "4"),
+        (["3", "{{2, 2}}"], "1"),
+    ],
+    "hint": "For road number `i` (counting from 1), find both leaders: `int a = find(roads[i - "
+            "1].first);` and the same for `second`. If they are equal, return `i`. Otherwise join "
+            "them: `par[a] = b;`.",
+    "solution": r"""int par[105];
+
+int find(int x) {
+    if (par[x] == x) {
+        return x;
+    }
+    return par[x] = find(par[x]);
+}
+
+int firstUseless(int n, vector<pair<int, int>> roads) {
+    for (int i = 1; i <= n; i++) {
+        par[i] = i;
+    }
+    int k = roads.size();
+    for (int i = 1; i <= k; i++) {
+        int a = find(roads[i - 1].first);
+        int b = find(roads[i - 1].second);
+        if (a == b) {
+            return i;
+        }
+        par[a] = b;
+    }
+    return 0;
+}""",
+}

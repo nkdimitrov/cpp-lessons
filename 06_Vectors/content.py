@@ -170,3 +170,40 @@ COMPLEXITY = [
  ["Building a new vector in one pass", "O(n)"],
  ["`sort(v.begin(), v.end())`", "O(n log n)"],
 ]
+
+EXERCISE = {
+    "title": "The digits of a number",
+    "call": "digits",
+    "text": [
+        "Return the digits of `n` in a vector, from the first digit to the last: for `2026` that is "
+        "`{2, 0, 2, 6}` (section 4). Careful: `0` has one digit too.",
+    ],
+    "code": r"""vector<int> digits(int n) {
+    vector<int> d;
+    // your code here
+
+    return d;
+}""",
+    "tests": [
+        (["2026"], "{2, 0, 2, 6}"),
+        (["7"], "{7}"),
+        (["1000"], "{1, 0, 0, 0}"),
+        (["0"], "{0}"),
+        (["987654321"], "{9, 8, 7, 6, 5, 4, 3, 2, 1}"),
+    ],
+    "hint": "`n % 10` is the last digit and `n / 10` drops it. `push_back` the digits while `n > 0`: "
+            "they come out backwards, so `reverse(d.begin(), d.end())` at the end. Deal with `n == 0` "
+            "on its own.",
+    "solution": r"""vector<int> digits(int n) {
+    vector<int> d;
+    if (n == 0) {
+        d.push_back(0);
+    }
+    while (n > 0) {
+        d.push_back(n % 10);
+        n /= 10;
+    }
+    reverse(d.begin(), d.end());
+    return d;
+}""",
+}

@@ -1042,7 +1042,7 @@ W.dbg=function(el,o){
     var s=S[k], b=bps[s.l];
     if(s.r||!b||!b.on) return false;
     if(!b.cond) return true;
-    try{b.err='';return !!evalExpr(b.cond,scope(k));}catch(e){b.err=String(e);return true;}
+    try{b.err='';return !!(o.ev?o.ev(b.cond,k).b:evalExpr(b.cond,scope(k)));}catch(e){b.err=String(e);return true;}
   }
   function seek(from,pred){
     for(var q=from+1;q<S.length;q++) if(S[q].x||hit(q)||(pred&&pred(q))) return q;
@@ -1069,7 +1069,7 @@ W.dbg=function(el,o){
   function wrow(e,V){
     var v;
     if(!run) v='<span class="er">not available</span>';
-    else{try{v='<span class="v">'+esc(fmtV(evalExpr(e,V)))+'</span>';}catch(x){v='<span class="er">'+esc(x)+'</span>';}}
+    else{try{v='<span class="v">'+esc(o.ev?o.ev(e,pos).v:fmtV(evalExpr(e,V)))+'</span>';}catch(x){v='<span class="er">'+esc(x)+'</span>';}}
     return v;
   }
   function paint(){
@@ -1114,7 +1114,7 @@ W.dbg=function(el,o){
         ', the line that failed. Look at the variables.','err');
       else if(why==='bp') status('Paused on the breakpoint at line <b>'+cl+'</b>. The yellow line has not run yet.');
       else status('Paused on line <b>'+cl+'</b>. It has not run yet.');
-    }else if(ended===1){out.textContent=o.final;status('The program has finished.'+(prev<0?' No breakpoint was hit, so it ran to the end.':''),'end');}
+    }else if(ended===1){out.textContent=o.final;status((o.endMsg||'The program has finished.')+(prev<0?' No breakpoint was hit, so it ran to the end.':''),'end');}
     else if(ended===2){status('The program was stopped by the error. On the judge this is a <b>Runtime error</b>.','err');}
     else if(ended===3){out.textContent='';status('Stopped. Press <b>Continue</b> (F5) to start again.');}
     else{out.textContent='';status(o.start||'Not running. Click left of a line number to set a breakpoint, then press <b>Continue</b> (F5).');}

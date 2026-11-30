@@ -157,3 +157,29 @@ COMPLEXITY = [
  ["`binary_search`, `lower_bound`, `upper_bound`", "O(log n) - about 20 steps for a million"],
  ["All orders with `next_permutation`", "O(n!) - only for small n"],
 ]
+
+EXERCISE = {
+    "title": "Where is the largest?",
+    "call": "whereLargest",
+    "text": [
+        "Return the place (the index) of the largest value in `v`. If it appears more than once, "
+        "return the first of those places. One line with `max_element` is enough (section 2).",
+    ],
+    "code": r"""int whereLargest(vector<int> v) {
+    // your code here
+
+    return 0;
+}""",
+    "tests": [
+        (["{3, 9, 2, 9}"], "1"),
+        (["{5}"], "0"),
+        (["{-4, -2, -8}"], "1"),
+        (["{1, 2, 3, 4}"], "3"),
+        (["{7, 7, 7}"], "0"),
+    ],
+    "hint": "`max_element(v.begin(), v.end())` points at the largest value. Subtract `v.begin()` to "
+            "turn that into a place.",
+    "solution": r"""int whereLargest(vector<int> v) {
+    return max_element(v.begin(), v.end()) - v.begin();
+}""",
+}

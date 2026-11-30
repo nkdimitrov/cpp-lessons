@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#edges">4. Edge cases that come back</a>
 <a href="#debug">5. Finding the bug</a>
 <a href="#time">6. Using the time</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The second largest</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Rounding and the format</a>
 <a href="#gB" style="padding-left:16px">B. Slow against fast</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: every case</a>
@@ -233,7 +236,19 @@ assert(lo &lt;= hi);                                    // stop if this is ever 
 <h2 id="time">6. Using the time</h2>
 <ul><li>Read every problem first and start with the one you understand best.</li><li>Send a correct slow solution early on each problem you can - partial points add up.</li><li>Stuck for 20 minutes with no new idea? Move on, and come back later with fresh eyes.</li><li>In the last 15 minutes write no new ideas: check the output format, the limits, <code>long long</code>, and make sure the best version of every problem is sent.</li></ul>
 <div class="note">A problem with 100 points for a fast solution and 40 for a slow one is worth starting with the slow one - 40 sure points beat 0 uncertain ones.</div>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: The second largest</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>All the values in <code>a</code> are between 0 and 1000. Return the second largest <strong>different</strong> value, or <code>-1</code> if there is none. The tests are the edge cases of section 4: one number, all equal, the largest value twice.</p>
+<div class="ex-eg"><b>Example</b><code>a = {4, 9, 2}</code> &rarr; <code>4</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {5}</code> &rarr; <code>-1</code></div>
+<div class="ex-app"><pre><code>int secondLargest(vector&lt;int&gt; a) {
+    int first = -1, second = -1;
+    // your code here
+
+    return second;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "49_Contest_Craft", "fn": "secondLargest", "params": ["a"], "code": "int secondLargest(vector<int> a) {\n    int first = -1, second = -1;\n    // your code here\n\n    return second;\n}", "tests": [{"args": ["{4, 9, 2}"], "want": "4"}, {"args": ["{5}"], "want": "-1"}, {"args": ["{7, 7, 7}"], "want": "-1"}, {"args": ["{9, 9, 3}"], "want": "3"}, {"args": ["{0, 1}"], "want": "0"}, {"args": ["{2, 8, 8, 5, 1}"], "want": "5"}], "hint": true, "hintHtml": "For each <code>x<\/code>: if <code>x &gt; first<\/code>, the old largest moves down: <code>second = first; first = x;<\/code>. Otherwise, if <code>x != first &amp;&amp; x &gt; second<\/code>, then <code>second = x;<\/code>.", "solution": "int secondLargest(vector<int> a) {\n    int first = -1, second = -1;\n    for (int x : a) {\n        if (x > first) {\n            second = first;\n            first = x;\n        } else if (x != first && x > second) {\n            second = x;\n        }\n    }\n    return second;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Partial points</td><td>&quot;for 30% of the tests <code>n &lt;= 1000</code>&quot; - plan a slow and a fast solution</td></tr>
@@ -247,7 +262,7 @@ assert(lo &lt;= hi);                                    // stop if this is ever 
 <tr><td>Failing test</td><td>shrink it until it is tiny</td></tr>
 <tr><td>Stuck</td><td>move on after about 20 minutes; come back later</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Only testing the samples.</b><span class="tech">They are chosen to explain the statement, not to catch bugs. Stress test with random small inputs.</span></td></tr>
 <tr><td><b>Never sending the slow solution.</b><span class="tech">Waiting for the perfect idea can leave a problem at 0 points.</span></td></tr>
@@ -255,7 +270,7 @@ assert(lo &lt;= hi);                                    // stop if this is ever 
 <tr><td><b>Random tests that are too big.</b><span class="tech">A failing test with 1000 numbers tells you little. Keep them tiny.</span></td></tr>
 <tr><td><b>Forgetting the format.</b><span class="tech">A missing space, a missing new line or <code>yes</code> instead of <code>YES</code> can cost every point.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Slow solution</td><td>whatever the small tests allow - often O(n^2) or O(2^n)</td></tr>
 <tr><td>Fast solution</td><td>what the full limits need (lesson 47)</td></tr>
@@ -263,7 +278,7 @@ assert(lo &lt;= hi);                                    // stop if this is ever 
 <tr><td>A thousand rounds</td><td>well under a second</td></tr>
 <tr><td>Shrinking a failing test by hand</td><td>a few minutes - and the bug is usually obvious</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Rounding and the format</h3><p class="maps">Theory: section 4</p>
@@ -373,4 +388,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

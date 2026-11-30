@@ -160,3 +160,41 @@ COMPLEXITY = [
  ["Walking all the boxes", "O(number of possible values)"],
  ["Counting sort", "O(n + number of possible values)"],
 ]
+
+EXERCISE = {
+    "title": "The commonest value",
+    "call": "commonest",
+    "text": [
+        "Every value in `a` is between 0 and 100. Return the value that appears most often. If "
+        "several values tie, return the smallest of them (section 4).",
+    ],
+    "code": r"""int commonest(int a[], int n) {
+    int cnt[101] = {0};
+    // your code here
+
+    return 0;
+}""",
+    "tests": [
+        (["{3, 1, 3, 2, 1, 3}", "6"], "3"),
+        (["{5}", "1"], "5"),
+        (["{2, 2, 7, 7}", "4"], "2"),
+        (["{0, 100, 100}", "3"], "100"),
+        (["{9, 8, 7}", "3"], "7"),
+        (["{0, 0, 1}", "3"], "0"),
+    ],
+    "hint": "First count: `cnt[a[i]]++` for every `i`. Then walk `v` from 0 to 100 and keep the best "
+            "one. Change it only when `cnt[v]` is **bigger**, so that the smallest value wins a tie.",
+    "solution": r"""int commonest(int a[], int n) {
+    int cnt[101] = {0};
+    for (int i = 0; i < n; i++) {
+        cnt[a[i]]++;
+    }
+    int best = 0;
+    for (int v = 0; v <= 100; v++) {
+        if (cnt[v] > cnt[best]) {
+            best = v;
+        }
+    }
+    return best;
+}""",
+}

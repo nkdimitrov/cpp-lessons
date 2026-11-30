@@ -247,3 +247,72 @@ COMPLEXITY = [
  ["BFS with many starts at once", "O(n + m) - the same as one BFS"],
  ["Two BFS runs", "twice one BFS"],
 ]
+
+EXERCISE = {
+    "title": "The shortest way out",
+    "call": "shortestPath",
+    "text": [
+        "`g` is a maze with a start `'S'`, an exit `'E'`, walls `'#'` and free cells `'.'`. One step "
+        "moves up, down, left or right to a cell that is not a wall. Return the fewest steps from `S` "
+        "to `E`, or `-1` if `E` cannot be reached (section 4).",
+    ],
+    "code": r"""int shortestPath(vector<string> g) {
+    int n = g.size();
+    int m = g[0].size();
+    vector<vector<int>> dist(n, vector<int>(m, -1));
+    queue<pair<int, int>> q;
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+    // your code here
+
+    return -1;
+}""",
+    "tests": [
+        (['{"S.E"}'], "2"),
+        (['{"S#E"}'], "-1"),
+        (['{"S.#", ".##", "..E"}'], "4"),
+        (['{"S..", "##.", "E.."}'], "6"),
+        (['{"SE"}'], "1"),
+    ],
+    "hint": "Find `S`, give it `dist` 0 and push it. While the queue is not empty, take the front "
+            "cell. For each neighbour that is inside the maze, is not a wall and still has `dist == "
+            "-1`: set its `dist` to one more than the front's and push it. At the end, return the "
+            "`dist` of `E`.",
+    "solution": r"""int shortestPath(vector<string> g) {
+    int n = g.size();
+    int m = g[0].size();
+    vector<vector<int>> dist(n, vector<int>(m, -1));
+    queue<pair<int, int>> q;
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+    int er = 0, ec = 0;
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            if (g[r][c] == 'S') {
+                dist[r][c] = 0;
+                q.push({r, c});
+            }
+            if (g[r][c] == 'E') {
+                er = r;
+                ec = c;
+            }
+        }
+    }
+    while (!q.empty()) {
+        int r = q.front().first, c = q.front().second;
+        q.pop();
+        for (int d = 0; d < 4; d++) {
+            int nr = r + dr[d], nc = c + dc[d];
+            if (nr < 0 || nr >= n || nc < 0 || nc >= m) {
+                continue;
+            }
+            if (g[nr][nc] == '#' || dist[nr][nc] != -1) {
+                continue;
+            }
+            dist[nr][nc] = dist[r][c] + 1;
+            q.push({nr, nc});
+        }
+    }
+    return dist[er][ec];
+}""",
+}

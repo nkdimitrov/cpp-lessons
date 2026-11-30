@@ -161,3 +161,44 @@ COMPLEXITY = [
  ["Comparing two pairs", "O(1)"],
  ["Sorting `n` pairs or structs", "O(n log n)"],
 ]
+
+EXERCISE = {
+    "title": "The finishing order",
+    "call": "finishOrder",
+    "text": [
+        "Runner number `i + 1` finished the race in `times[i]` seconds. Return the runners' numbers "
+        "from the fastest to the slowest; when two runners have the same time, the smaller number "
+        "comes first. Store pairs `{time, number}` and sort them (sections 1 and 2).",
+    ],
+    "code": r"""vector<int> finishOrder(vector<int> times) {
+    int n = times.size();
+    vector<pair<int, int>> p;
+    vector<int> order;
+    // your code here
+
+    return order;
+}""",
+    "tests": [
+        (["{30, 10, 20}"], "{2, 3, 1}"),
+        (["{5, 5, 1}"], "{3, 1, 2}"),
+        (["{7}"], "{1}"),
+        (["{9, 8, 7, 6}"], "{4, 3, 2, 1}"),
+        (["{4, 4, 4}"], "{1, 2, 3}"),
+    ],
+    "hint": "`p.push_back({times[i], i + 1});` for every runner, then `sort(p.begin(), p.end());`. "
+            "Pairs are sorted by `first`, then by `second`. Last, put every `p[i].second` into "
+            "`order`.",
+    "solution": r"""vector<int> finishOrder(vector<int> times) {
+    int n = times.size();
+    vector<pair<int, int>> p;
+    vector<int> order;
+    for (int i = 0; i < n; i++) {
+        p.push_back({times[i], i + 1});
+    }
+    sort(p.begin(), p.end());
+    for (int i = 0; i < n; i++) {
+        order.push_back(p[i].second);
+    }
+    return order;
+}""",
+}

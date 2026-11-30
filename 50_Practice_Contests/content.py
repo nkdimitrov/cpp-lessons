@@ -168,3 +168,38 @@ COMPLEXITY = [
  ["every subset of `n` things (lesson 31)", "O(2^n)"],
  ["BFS (lesson 36)", "O(vertices + edges)"],
 ]
+
+EXERCISE = {
+    "title": "The best day to sell",
+    "call": "maxProfit",
+    "text": [
+        "`price[i]` is the price of a game card on day `i`. Buy it on one day and sell it on a "
+        "**later** day. Return the biggest profit you can make, or 0 if every sale would lose money.",
+        "One pass is enough, as in a real round: remember the cheapest day so far.",
+    ],
+    "code": r"""int maxProfit(vector<int> price) {
+    int best = 0;
+    // your code here
+
+    return best;
+}""",
+    "tests": [
+        (["{7, 1, 5, 3, 6, 4}"], "5"),
+        (["{7, 6, 4, 3, 1}"], "0"),
+        (["{5}"], "0"),
+        (["{2, 4, 1, 9}"], "8"),
+        (["{3, 3, 3}"], "0"),
+    ],
+    "hint": "Keep `cheapest`, the lowest price before today. For each day: `best = max(best, price[i] "
+            "- cheapest);`, then `cheapest = min(cheapest, price[i]);`.",
+    "solution": r"""int maxProfit(vector<int> price) {
+    int best = 0;
+    int n = price.size();
+    int cheapest = price[0];
+    for (int i = 1; i < n; i++) {
+        best = max(best, price[i] - cheapest);
+        cheapest = min(cheapest, price[i]);
+    }
+    return best;
+}""",
+}

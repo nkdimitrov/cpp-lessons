@@ -169,3 +169,46 @@ COMPLEXITY = [
  ["`bitset` of `N` flags", "`N / 8` bytes"],
  ["`seen.count()`", "O(N / 64) - very fast"],
 ]
+
+EXERCISE = {
+    "title": "The best buy under a budget",
+    "call": "bestUnder",
+    "text": [
+        "You may buy any group of the items, each at most once. Return the largest total price that "
+        "is not above `budget`. There are at most 15 items, so try every group as a bitmask (section "
+        "3).",
+    ],
+    "code": r"""int bestUnder(vector<int> prices, int budget) {
+    int n = prices.size();
+    int best = 0;
+    // your code here
+
+    return best;
+}""",
+    "tests": [
+        (["{3, 5, 9}", "8"], "8"),
+        (["{4}", "3"], "0"),
+        (["{1, 2, 4, 8}", "11"], "11"),
+        (["{6, 6, 6}", "13"], "12"),
+        (["{7, 3, 2, 9}", "100"], "21"),
+        (["{3, 5, 9}", "10"], "9"),
+    ],
+    "hint": "`for (int mask = 0; mask < (1 << n); mask++)`: add up `prices[i]` for every `i` with "
+            "`(mask >> i) & 1`. If that sum fits the budget, keep the biggest.",
+    "solution": r"""int bestUnder(vector<int> prices, int budget) {
+    int n = prices.size();
+    int best = 0;
+    for (int mask = 0; mask < (1 << n); mask++) {
+        int sum = 0;
+        for (int i = 0; i < n; i++) {
+            if ((mask >> i) & 1) {
+                sum += prices[i];
+            }
+        }
+        if (sum <= budget) {
+            best = max(best, sum);
+        }
+    }
+    return best;
+}""",
+}

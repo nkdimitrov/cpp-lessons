@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#best">3. The best way along a row</a>
 <a href="#kadane">4. The best piece</a>
 <a href="#coins">5. Coins: the fewest, and how many ways</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: Climbing the stairs</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 6 problems</a>
+<a href="#problems">10. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. The best piece</a>
 <a href="#gB" style="padding-left:16px">B. Coins: the fewest</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: coins, the most</a>
@@ -241,7 +244,20 @@ ways[0] = 1;
 for (int j = 0; j &lt; k; j++)
     for (int x = c[j]; x &lt;= s; x++)
         ways[x] += ways[x - c[j]];</code></pre>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: Climbing the stairs</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>You climb a staircase of <code>n</code> steps, one or two steps at a time. Return in how many different ways you can reach the top. Fill a table from the bottom: <code>dp[i] = dp[i - 1] + dp[i - 2]</code> (sections 1 and 2). Plain recursion is far too slow for <code>n = 80</code>.</p>
+<div class="ex-eg"><b>Example</b><code>n = 3</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>n = 1</code> &rarr; <code>1</code></div>
+<div class="ex-app"><pre><code>long long climb(int n) {
+    vector&lt;long long&gt; dp(n + 1);
+    dp[0] = 1;
+    // your code here
+
+    return dp[n];
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "43_DP_I", "fn": "climb", "params": ["n"], "code": "long long climb(int n) {\n    vector<long long> dp(n + 1);\n    dp[0] = 1;\n    // your code here\n\n    return dp[n];\n}", "tests": [{"args": ["3"], "want": "3"}, {"args": ["1"], "want": "1"}, {"args": ["2"], "want": "2"}, {"args": ["10"], "want": "89"}, {"args": ["80"], "want": "37889062373143906"}], "hint": true, "hintHtml": "Set <code>dp[1] = 1<\/code>. Then for <code>i<\/code> from 2 to <code>n<\/code>: <code>dp[i] = dp[i - 1] + dp[i - 2];<\/code>, because the last move was either one step or two.", "solution": "long long climb(int n) {\n    vector<long long> dp(n + 1);\n    dp[0] = 1;\n    dp[1] = 1;\n    for (int i = 2; i <= n; i++) {\n        dp[i] = dp[i - 1] + dp[i - 2];\n    }\n    return dp[n];\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>DP in one line</td><td>answer small questions first, build bigger answers from them</td></tr>
@@ -255,7 +271,7 @@ for (int j = 0; j &lt; k; j++)
 <tr><td>Ways to pay <code>s</code>, order does not matter</td><td>coins outside, <code>ways[x] += ways[x - c]</code></td></tr>
 <tr><td>Most instead of fewest</td><td>start with <code>-INF</code>, use <code>max</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>No meaning for <code>dp[i]</code>.</b><span class="tech">Without one clear sentence, the rule comes out wrong. Write the sentence first.</span></td></tr>
 <tr><td><b>Using a cell before it is filled.</b><span class="tech"><code>dp[i]</code> from <code>dp[i + 1]</code> while filling left to right reads a 0. Fill in an order that works.</span></td></tr>
@@ -263,7 +279,7 @@ for (int j = 0; j &lt; k; j++)
 <tr><td><b>Impossible amounts.</b><span class="tech">Without <code>INF</code>, an impossible amount looks like &quot;0 coins&quot;. Mark it, and skip it in <code>min</code>.</span></td></tr>
 <tr><td><b>Counting orders by mistake.</b><span class="tech">With the amounts outside and the coins inside, <code>1 + 2</code> and <code>2 + 1</code> are counted as different ways. Put the coins outside.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Stairs, frog, best piece</td><td>O(n)</td></tr>
 <tr><td>Fewest coins / ways, <code>k</code> coin values, amount <code>s</code></td><td>O(s * k)</td></tr>
@@ -271,7 +287,7 @@ for (int j = 0; j &lt; k; j++)
 <tr><td>Walking back to print the path</td><td>O(n)</td></tr>
 <tr><td>Trying every way instead</td><td>exponential</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. The best piece</h3><p class="maps">Theory: section 4</p>
@@ -381,4 +397,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

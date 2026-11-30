@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#all">4. Every occurrence, in any case</a>
 <a href="#rot">5. Rotations</a>
 <a href="#hash">6. Fingerprints: comparing pieces in one step</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Count the occurrences</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 4 problems</a>
+<a href="#problems">11. 4 problems</a>
 <a href="#gA" style="padding-left:16px">A. Questions about every word</a>
 <a href="#gB" style="padding-left:16px">B. Patterns inside sentences</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: fingerprints</a>
@@ -255,7 +258,19 @@ long long piece(int l, int r) {           // fingerprint of s[l .. r - 1]
 }</code></pre>
 <p>Is a piece a palindrome? Build the same arrays for the reversed string, and compare the piece&#x27;s fingerprint with the fingerprint of its mirror image. Each check is one step, so trying every ending piece of a long word costs only O(n).</p>
 <div class="note">Two different pieces can, very rarely, share a fingerprint. With <code>M</code> near <code>10^9</code> this almost never happens in a contest; if you want to be safer, keep two fingerprints with two different <code>M</code>.</div>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Count the occurrences</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Return how many times the word <code>t</code> appears inside <code>s</code>. Occurrences may overlap: <code>aa</code> appears 3 times in <code>aaaa</code> (section 4).</p>
+<div class="ex-eg"><b>Example</b><code>s = &quot;abababa&quot;, t = &quot;aba&quot;</code> &rarr; <code>3</code></div>
+<div class="ex-eg"><b>Example</b><code>s = &quot;aaaa&quot;, t = &quot;aa&quot;</code> &rarr; <code>3</code></div>
+<div class="ex-app"><pre><code>int countOccurrences(string s, string t) {
+    int count = 0;
+    // your code here
+
+    return count;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "29_String_Algorithms", "fn": "countOccurrences", "params": ["s", "t"], "code": "int countOccurrences(string s, string t) {\n    int count = 0;\n    // your code here\n\n    return count;\n}", "tests": [{"args": ["\"abababa\"", "\"aba\""], "want": "3"}, {"args": ["\"aaaa\"", "\"aa\""], "want": "3"}, {"args": ["\"abc\"", "\"d\""], "want": "0"}, {"args": ["\"banana\"", "\"an\""], "want": "2"}, {"args": ["\"hello\"", "\"hello\""], "want": "1"}, {"args": ["\"ab\"", "\"abc\""], "want": "0"}], "hint": true, "hintHtml": "<code>size_t pos = s.find(t);<\/code> gives the first place, or <code>string::npos<\/code>. While <code>pos != string::npos<\/code>: count it, then look again from the next place: <code>pos = s.find(t, pos + 1);<\/code>.", "solution": "int countOccurrences(string s, string t) {\n    int count = 0;\n    size_t pos = s.find(t);\n    while (pos != string::npos) {\n        count++;\n        pos = s.find(t, pos + 1);\n    }\n    return count;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Word inside text, small sizes</td><td>two loops, or <code>s.find(t)</code></td></tr>
@@ -269,7 +284,7 @@ long long piece(int l, int r) {           // fingerprint of s[l .. r - 1]
 <tr><td>Fingerprint of a prefix</td><td><code>h[i + 1] = (h[i] * B + s[i]) % M</code></td></tr>
 <tr><td>Fingerprint of <code>s[l..r-1]</code></td><td><code>h[r] - h[l] * pw[r - l]</code>, kept in <code>0..M-1</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b><code>find</code> returns <code>npos</code>, not <code>-1</code>.</b><span class="tech">Compare with <code>string::npos</code>, and keep the result in <code>size_t</code> (or check before converting).</span></td></tr>
 <tr><td><b>Skipping overlapping matches.</b><span class="tech">Continuing from <code>pos + t.size()</code> misses <code>aa</code> at place 1 of <code>aaa</code>. Use <code>pos + 1</code> when overlaps count.</span></td></tr>
@@ -277,7 +292,7 @@ long long piece(int l, int r) {           // fingerprint of s[l .. r - 1]
 <tr><td><b>A negative fingerprint.</b><span class="tech"><code>h[r] - h[l] * pw[r - l]</code> can be negative. Add <code>M</code> and take <code>% M</code> again.</span></td></tr>
 <tr><td><b><code>w[0]</code> of an empty word.</b><span class="tech">Check the size before looking at the first or last letter.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Two-loop search / <code>find</code></td><td>O(n * m) in the worst case, usually much less</td></tr>
 <tr><td>All occurrences with <code>find</code></td><td>O(n * m) in the worst case</td></tr>
@@ -285,7 +300,7 @@ long long piece(int l, int r) {           // fingerprint of s[l .. r - 1]
 <tr><td>Building fingerprints</td><td>O(n)</td></tr>
 <tr><td>Comparing two pieces by fingerprint</td><td>O(1)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 4 problems: 3 from Group D, 1 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Questions about every word</h3><p class="maps">Theory: section 2</p>
@@ -393,4 +408,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

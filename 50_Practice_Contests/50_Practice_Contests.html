@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#limits">4. Read the limits before you code</a>
 <a href="#test">5. Test before you send</a>
 <a href="#after">6. After the round</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The best day to sell</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 24 problems</a>
+<a href="#problems">11. 24 problems</a>
 <a href="#gA" style="padding-left:16px">A. Round 1 - warm-up</a>
 <a href="#gB" style="padding-left:16px">B. Round 2 - warm-up</a>
 <a href="#gC" style="padding-left:16px">C. Round 3 - core techniques</a>
@@ -242,7 +245,20 @@ int main() {
 <p>The round is not over when the timer rings. This is where most of the learning happens.</p>
 <ul><li>For each problem you did not solve, read the <strong>Technique</strong> line now. Then hide it and write the solution yourself, from the beginning.</li><li>Still stuck? Look the problem up in the problem catalogue: its hint gives the idea in one line.</li><li>Write down every mistake that cost you points - an overflow, a wrong space, a missed case. Read the list before your next round.</li><li>Tick a problem only when the Arena accepts it.</li></ul>
 <p>A round where you solved one problem and then fixed the other two on your own teaches more than a round you solved by reading the hints.</p>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: The best day to sell</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>price[i]</code> is the price of a game card on day <code>i</code>. Buy it on one day and sell it on a <strong>later</strong> day. Return the biggest profit you can make, or 0 if every sale would lose money.</p>
+<p>One pass is enough, as in a real round: remember the cheapest day so far.</p>
+<div class="ex-eg"><b>Example</b><code>price = {7, 1, 5, 3, 6, 4}</code> &rarr; <code>5</code></div>
+<div class="ex-eg"><b>Example</b><code>price = {7, 6, 4, 3, 1}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int maxProfit(vector&lt;int&gt; price) {
+    int best = 0;
+    // your code here
+
+    return best;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "50_Practice_Contests", "fn": "maxProfit", "params": ["price"], "code": "int maxProfit(vector<int> price) {\n    int best = 0;\n    // your code here\n\n    return best;\n}", "tests": [{"args": ["{7, 1, 5, 3, 6, 4}"], "want": "5"}, {"args": ["{7, 6, 4, 3, 1}"], "want": "0"}, {"args": ["{5}"], "want": "0"}, {"args": ["{2, 4, 1, 9}"], "want": "8"}, {"args": ["{3, 3, 3}"], "want": "0"}], "hint": true, "hintHtml": "Keep <code>cheapest<\/code>, the lowest price before today. For each day: <code>best = max(best, price[i] - cheapest);<\/code>, then <code>cheapest = min(cheapest, price[i]);<\/code>.", "solution": "int maxProfit(vector<int> price) {\n    int best = 0;\n    int n = price.size();\n    int cheapest = price[0];\n    for (int i = 1; i < n; i++) {\n        best = max(best, price[i] - cheapest);\n        cheapest = min(cheapest, price[i]);\n    }\n    return best;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Start every problem</td><td>the skeleton, with the two fast-input lines</td></tr>
@@ -256,7 +272,7 @@ int main() {
 <tr><td>Check the output</td><td>exactly what the statement shows - no extra words or spaces</td></tr>
 <tr><td>After the round</td><td>write the missed problems yourself, then tick them</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Spending the whole round on one problem.</b><span class="tech">Three hours on the hardest problem and none on the other two often ends with zero. Two easier problems solved score far more.</span></td></tr>
 <tr><td><b>Choosing an idea before reading the limits.</b><span class="tech">A correct O(n * n) solution for <code>n = 100000</code> gets &quot;Time limit exceeded&quot; on the big tests. Look at <code>n</code> first.</span></td></tr>
@@ -264,7 +280,7 @@ int main() {
 <tr><td><b><code>int</code> where the answer needs <code>long long</code>.</b><span class="tech">Sums of many numbers, products and counts of pairs pass 2 * 10^9 easily, and an overflow gives a wrong answer without any warning.</span></td></tr>
 <tr><td><b>Debugging output left in the program.</b><span class="tech">One forgotten <code>cout &lt;&lt; &quot;here\n&quot;;</code> makes every answer wrong. Remove it before you send.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>counting array: add one value, or look one up (lesson 05)</td><td>O(1)</td></tr>
 <tr><td><code>sort</code> (lesson 07)</td><td>O(n log n)</td></tr>
@@ -276,7 +292,7 @@ int main() {
 <tr><td>every subset of <code>n</code> things (lesson 31)</td><td>O(2^n)</td></tr>
 <tr><td>BFS (lesson 36)</td><td>O(vertices + edges)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 24 problems: 18 from Group D, 6 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 24 problems: 18 from Group D, 6 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Round 1 - warm-up</h3><p class="maps">Theory: sections 1–6 · tools from lessons 02, 04, 05 and 18</p>
@@ -416,4 +432,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -160,12 +161,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#pieces">3. Pieces and their sizes</a>
 <a href="#grid">4. BFS on a grid</a>
 <a href="#many">5. Many starts, and two BFS runs</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The shortest way out</a>
 <div class="grp">Reference</div>
-<a href="#cheat">6. Cheat sheet</a>
-<a href="#pitfalls">7. Pitfalls</a>
-<a href="#complexity">8. Complexity</a>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">9. 3 problems</a>
+<a href="#problems">10. 3 problems</a>
 <a href="#gA" style="padding-left:16px">A. Counting the pieces</a>
 <a href="#gB" style="padding-left:16px">B. The size of each piece</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: a race against the flood</a>
@@ -314,7 +317,24 @@ for (int r = 0; r &lt; n; r++) {
 <pre><code>int t = me[r][c] + 1;                                       // when he would arrive
 if (water[nr][nc] != -1 &amp;&amp; t &gt;= water[nr][nc]) continue;    // flooded by then</code></pre>
 <p><code>water[nr][nc] == -1</code> means the water never comes, so the cell is always safe. Whether arriving at the same moment as the water is allowed (<code>&gt;=</code> or <code>&gt;</code>) is written in the statement - read it.</p>
-<h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">6. Your turn: The shortest way out</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>g</code> is a maze with a start <code>&#x27;S&#x27;</code>, an exit <code>&#x27;E&#x27;</code>, walls <code>&#x27;#&#x27;</code> and free cells <code>&#x27;.&#x27;</code>. One step moves up, down, left or right to a cell that is not a wall. Return the fewest steps from <code>S</code> to <code>E</code>, or <code>-1</code> if <code>E</code> cannot be reached (section 4).</p>
+<div class="ex-eg"><b>Example</b><code>g = {&quot;S.E&quot;}</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>g = {&quot;S#E&quot;}</code> &rarr; <code>-1</code></div>
+<div class="ex-app"><pre><code>int shortestPath(vector&lt;string&gt; g) {
+    int n = g.size();
+    int m = g[0].size();
+    vector&lt;vector&lt;int&gt;&gt; dist(n, vector&lt;int&gt;(m, -1));
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+    // your code here
+
+    return -1;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "36_BFS", "fn": "shortestPath", "params": ["g"], "code": "int shortestPath(vector<string> g) {\n    int n = g.size();\n    int m = g[0].size();\n    vector<vector<int>> dist(n, vector<int>(m, -1));\n    queue<pair<int, int>> q;\n    int dr[4] = {-1, 1, 0, 0};\n    int dc[4] = {0, 0, -1, 1};\n    // your code here\n\n    return -1;\n}", "tests": [{"args": ["{\"S.E\"}"], "want": "2"}, {"args": ["{\"S#E\"}"], "want": "-1"}, {"args": ["{\"S.#\", \".##\", \"..E\"}"], "want": "4"}, {"args": ["{\"S..\", \"##.\", \"E..\"}"], "want": "6"}, {"args": ["{\"SE\"}"], "want": "1"}], "hint": true, "hintHtml": "Find <code>S<\/code>, give it <code>dist<\/code> 0 and push it. While the queue is not empty, take the front cell. For each neighbour that is inside the maze, is not a wall and still has <code>dist == -1<\/code>: set its <code>dist<\/code> to one more than the front&#x27;s and push it. At the end, return the <code>dist<\/code> of <code>E<\/code>.", "solution": "int shortestPath(vector<string> g) {\n    int n = g.size();\n    int m = g[0].size();\n    vector<vector<int>> dist(n, vector<int>(m, -1));\n    queue<pair<int, int>> q;\n    int dr[4] = {-1, 1, 0, 0};\n    int dc[4] = {0, 0, -1, 1};\n    int er = 0, ec = 0;\n    for (int r = 0; r < n; r++) {\n        for (int c = 0; c < m; c++) {\n            if (g[r][c] == 'S') {\n                dist[r][c] = 0;\n                q.push({r, c});\n            }\n            if (g[r][c] == 'E') {\n                er = r;\n                ec = c;\n            }\n        }\n    }\n    while (!q.empty()) {\n        int r = q.front().first, c = q.front().second;\n        q.pop();\n        for (int d = 0; d < 4; d++) {\n            int nr = r + dr[d], nc = c + dc[d];\n            if (nr < 0 || nr >= n || nc < 0 || nc >= m) {\n                continue;\n            }\n            if (g[nr][nc] == '#' || dist[nr][nc] != -1) {\n                continue;\n            }\n            dist[nr][nc] = dist[r][c] + 1;\n            q.push({nr, nc});\n        }\n    }\n    return dist[er][ec];\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Fewest steps, every step costs the same</td><td>BFS</td></tr>
@@ -329,7 +349,7 @@ if (water[nr][nc] != -1 &amp;&amp; t &gt;= water[nr][nc]) continue;    // floode
 <tr><td>Many starts at once</td><td>push every source with distance 0 before the loop</td></tr>
 <tr><td>A race against a flood</td><td>BFS the flood first, then BFS the runner into cells the flood reaches later</td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">7. 6 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">8. 6 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Marking a vertex when it is popped.</b><span class="tech">Then it can be pushed many times before it comes out, and the program gets slow or runs out of memory. Set <code>dist[u]</code> (or <code>vis[u]</code>) at the moment you push <code>u</code>.</span></td></tr>
 <tr><td><b>Not resetting between two runs.</b><span class="tech">The second BFS sees the marks of the first and stops at once. Use a separate array for each run, or set it back to -1.</span></td></tr>
@@ -338,7 +358,7 @@ if (water[nr][nc] != -1 &amp;&amp; t &gt;= water[nr][nc]) continue;    // floode
 <tr><td><b>Using DFS for &quot;the fewest steps&quot;.</b><span class="tech">DFS finds <strong>a</strong> path, not the shortest one. Only BFS goes out ring by ring.</span></td></tr>
 <tr><td><b>Forgetting the cells that are never reached.</b><span class="tech">Their distance is still -1. Do not add -1 to a total or compare it as a time.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">8. Complexity reference</h2>
+<h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>BFS on <code>n</code> vertices and <code>m</code> edges</td><td>O(n + m)</td></tr>
 <tr><td>BFS on an R x C grid</td><td>O(R x C) - every cell enters the queue at most once</td></tr>
@@ -346,7 +366,7 @@ if (water[nr][nc] != -1 &amp;&amp; t &gt;= water[nr][nc]) continue;    // floode
 <tr><td>BFS with many starts at once</td><td>O(n + m) - the same as one BFS</td></tr>
 <tr><td>Two BFS runs</td><td>twice one BFS</td></tr>
 </tbody></table></div>
-<h2 id="problems">9. Practice &mdash; 3 problems, Group D</h2>
+<h2 id="problems">10. Practice &mdash; 3 problems, Group D</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Counting the pieces</h3><p class="maps">Theory: sections 3 and 4</p>
@@ -450,4 +470,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

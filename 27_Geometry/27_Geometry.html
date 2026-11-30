@@ -149,6 +149,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
   #themeBtn{top:8px;right:10px}
 }
 </style>
+<link rel="stylesheet" href="../assets/runner.css">
 </head><body>
 <button id="themeBtn" title="Toggle light / dark">&#9681;</button>
 <div class="wrap">
@@ -161,12 +162,14 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <a href="#turn">4. Left, right, or on one line</a>
 <a href="#mid">5. Midpoints and mirrors</a>
 <a href="#circle">6. Going round a circle</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: Left or right?</a>
 <div class="grp">Reference</div>
-<a href="#cheat">7. Cheat sheet</a>
-<a href="#pitfalls">8. Pitfalls</a>
-<a href="#complexity">9. Complexity</a>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
 <div class="grp">Practice</div>
-<a href="#problems">10. 6 problems</a>
+<a href="#problems">11. 6 problems</a>
 <a href="#gA" style="padding-left:16px">A. Bounding boxes</a>
 <a href="#gB" style="padding-left:16px">B. Points, rectangles and triangles</a>
 <a href="#gC" style="padding-left:16px">C. Challenge: lines on a triangle</a>
@@ -240,7 +243,20 @@ for (int i = 0; i &lt; n; i++) {
     return norm(p - start) &lt;= len;
 }
 // arcs (a, la) and (b, lb) overlap: contains(a, la, b) || contains(b, lb, a)</code></pre>
-<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<h2 id="exercise">7. Your turn: Left or right?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>You walk from point A to point B and then on to point C. Return <code>1</code> if you turn left at B, <code>-1</code> if you turn right, and <code>0</code> if C is on the same straight line. Use the sign of the cross product (section 4).</p>
+<p>The coordinates go up to <code>10^9</code> in size, so even <code>bx - ax</code> may not fit in an <code>int</code>.</p>
+<div class="ex-eg"><b>Example</b><code>ax = 0, ay = 0, bx = 1, by = 0, cx = 1, cy = 1</code> &rarr; <code>1</code></div>
+<div class="ex-eg"><b>Example</b><code>ax = 0, ay = 0, bx = 1, by = 0, cx = 1, cy = -1</code> &rarr; <code>-1</code></div>
+<div class="ex-app"><pre><code>int turn(int ax, int ay, int bx, int by, int cx, int cy) {
+    long long cross = 0;
+    // your code here
+
+    return 0;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "27_Geometry", "fn": "turn", "params": ["ax", "ay", "bx", "by", "cx", "cy"], "code": "int turn(int ax, int ay, int bx, int by, int cx, int cy) {\n    long long cross = 0;\n    // your code here\n\n    return 0;\n}", "tests": [{"args": ["0", "0", "1", "0", "1", "1"], "want": "1"}, {"args": ["0", "0", "1", "0", "1", "-1"], "want": "-1"}, {"args": ["0", "0", "1", "1", "3", "3"], "want": "0"}, {"args": ["0", "0", "0", "5", "3", "10"], "want": "-1"}, {"args": ["-1000000000", "-1000000000", "1000000000", "-1000000000", "1000000000", "1000000000"], "want": "1"}], "hint": true, "hintHtml": "Turn every difference into <code>long long<\/code> first, like <code>long long dx1 = (long long)bx - ax;<\/code>. Then <code>cross = dx1 * dy2 - dx2 * dy1<\/code>, where <code>dx2<\/code> and <code>dy2<\/code> come from C minus A. Positive means left.", "solution": "int turn(int ax, int ay, int bx, int by, int cx, int cy) {\n    long long dx1 = (long long)bx - ax, dy1 = (long long)by - ay;\n    long long dx2 = (long long)cx - ax, dy2 = (long long)cy - ay;\n    long long cross = dx1 * dy2 - dx2 * dy1;\n    if (cross > 0) {\n        return 1;\n    }\n    if (cross < 0) {\n        return -1;\n    }\n    return 0;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
 <tr><td>Whole numbers first</td><td>doubled midpoints, doubled areas, squared distances</td></tr>
@@ -255,7 +271,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Parallelogram</td><td>diagonals share a doubled midpoint</td></tr>
 <tr><td>Angle in <code>0..359</code></td><td><code>((a % 360) + 360) % 360</code></td></tr>
 </tbody></table></div>
-<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b>Using <code>double</code> when whole numbers would do.</b><span class="tech"><code>0.1 + 0.2 == 0.3</code> is false in a computer. Compare squared distances and doubled areas.</span></td></tr>
 <tr><td><b>Overflow in the cross product.</b><span class="tech">Coordinates up to <code>10^9</code> make products up to <code>10^18</code>. Use <code>long long</code> everywhere.</span></td></tr>
@@ -263,7 +279,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td><b>Rectangle corners in the wrong order.</b><span class="tech">If the input may give the corners in any order, swap so that <code>x1 &lt;= x2</code> and <code>y1 &lt;= y2</code>.</span></td></tr>
 <tr><td><b>Negative angles.</b><span class="tech"><code>-30 % 360</code> is <code>-30</code> in C++. Use the safe remainder.</span></td></tr>
 </tbody></table></div>
-<h2 id="complexity">9. Complexity reference</h2>
+<h2 id="complexity">10. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
 <tr><td>Distance, area, cross product</td><td>O(1)</td></tr>
 <tr><td>Bounding box of <code>n</code> points</td><td>O(n)</td></tr>
@@ -271,7 +287,7 @@ for (int i = 0; i &lt; n; i++) {
 <tr><td>Counting pairs by midpoint</td><td>O(n^2 log n) with a <code>map</code></td></tr>
 <tr><td>Arc overlap</td><td>O(1)</td></tr>
 </tbody></table></div>
-<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
 <p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
 <div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
 <div class="pgroup"><h3 id="gA">A. Bounding boxes</h3><p class="maps">Theory: section 2</p>
@@ -381,4 +397,5 @@ document.querySelectorAll('pre code').forEach(function(el){
   el.innerHTML=out;
 });
 </script>
+<script src="../assets/runner.js"></script>
 </body></html>

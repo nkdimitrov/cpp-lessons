@@ -199,3 +199,62 @@ COMPLEXITY = [
  ["Checking the four neighbours of one box", "O(1)"],
  ["Every row sum and every column sum", "O(n * m)"],
 ]
+
+EXERCISE = {
+    "title": "Lonely trees",
+    "call": "lonelyTrees",
+    "text": [
+        "`g` is a map: `'#'` is a tree and `'.'` is grass. A tree is **lonely** when none of its four "
+        "neighbours (up, down, left, right) is a tree. Return how many lonely trees there are "
+        "(section 4).",
+        "Cells outside the map are not neighbours.",
+    ],
+    "code": r"""int lonelyTrees(vector<string> g) {
+    int n = g.size();
+    int m = g[0].size();
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+    int lonely = 0;
+    // your code here
+
+    return lonely;
+}""",
+    "tests": [
+        (['{"#.#", "...", "#.."}'], "3"),
+        (['{"##"}'], "0"),
+        (['{"#"}'], "1"),
+        (['{"...", ".#.", "..."}'], "1"),
+        (['{"#.#.", ".#.#"}'], "4"),
+        (['{"###", "#.#", "###"}'], "0"),
+    ],
+    "hint": "For every tree at `(r, c)`, look at `nr = r + dr[d]`, `nc = c + dc[d]` for `d` from 0 to "
+            "3. Skip the neighbour if it is outside: `nr < 0 || nr >= n || nc < 0 || nc >= m`.",
+    "solution": r"""int lonelyTrees(vector<string> g) {
+    int n = g.size();
+    int m = g[0].size();
+    int dr[4] = {-1, 1, 0, 0};
+    int dc[4] = {0, 0, -1, 1};
+    int lonely = 0;
+    for (int r = 0; r < n; r++) {
+        for (int c = 0; c < m; c++) {
+            if (g[r][c] != '#') {
+                continue;
+            }
+            bool alone = true;
+            for (int d = 0; d < 4; d++) {
+                int nr = r + dr[d], nc = c + dc[d];
+                if (nr < 0 || nr >= n || nc < 0 || nc >= m) {
+                    continue;
+                }
+                if (g[nr][nc] == '#') {
+                    alone = false;
+                }
+            }
+            if (alone) {
+                lonely++;
+            }
+        }
+    }
+    return lonely;
+}""",
+}

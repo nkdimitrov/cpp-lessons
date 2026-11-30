@@ -161,3 +161,40 @@ COMPLEXITY = [
  ["Loop to the square root of `n`", "O(sqrt n)"],
  ["Working out the last number instead of looping", "one loop fewer: divides the time by `n`"],
 ]
+
+EXERCISE = {
+    "title": "Pairs with a given sum",
+    "call": "countPairs",
+    "text": [
+        "Return how many pairs of places `i < j` have `v[i] + v[j] == s`. Try every pair once "
+        "(section 2).",
+    ],
+    "code": r"""int countPairs(vector<int> v, int s) {
+    int n = v.size();
+    int pairs = 0;
+    // your code here
+
+    return pairs;
+}""",
+    "tests": [
+        (["{1, 2, 3, 4, 5}", "6"], "2"),
+        (["{3, 3, 3}", "6"], "3"),
+        (["{1}", "2"], "0"),
+        (["{0, 0, 0, 0}", "0"], "6"),
+        (["{5, -5, 10, -10}", "0"], "2"),
+    ],
+    "hint": "Two loops: `i` from 0, and `j` from `i + 1`. Then every pair is counted once, and no "
+            "number is paired with itself.",
+    "solution": r"""int countPairs(vector<int> v, int s) {
+    int n = v.size();
+    int pairs = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (v[i] + v[j] == s) {
+                pairs++;
+            }
+        }
+    }
+    return pairs;
+}""",
+}

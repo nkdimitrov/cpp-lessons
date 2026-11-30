@@ -147,3 +147,42 @@ COMPLEXITY = [
  ["The same power with a plain loop", "O(k)"],
  ["Finding a period among `m` remainders", "O(m) - or O(m^2) for pairs in the worst case"],
 ]
+
+EXERCISE = {
+    "title": "A fast power",
+    "call": "powMod",
+    "text": [
+        "Return `a` to the power `k`, modulo `m`: the remainder when `a^k` is divided by `m`. `k` can "
+        "be as big as `10^18`, so multiplying `k` times is far too slow. Square and halve instead "
+        "(section 3).",
+    ],
+    "code": r"""long long powMod(long long a, long long k, long long m) {
+    long long result = 1 % m;
+    a %= m;
+    // your code here
+
+    return result;
+}""",
+    "tests": [
+        (["2", "10", "1000"], "24"),
+        (["3", "0", "7"], "1"),
+        (["5", "3", "13"], "8"),
+        (["2", "1000000000", "1000000007"], "140625001"),
+        (["10", "1000000000000000000", "1000000007"], "2401"),
+        (["7", "1", "1"], "0"),
+    ],
+    "hint": "`while (k > 0)`: if `k` is odd, `result = result * a % m;`. Then `a = a * a % m;` and `k "
+            "/= 2;`.",
+    "solution": r"""long long powMod(long long a, long long k, long long m) {
+    long long result = 1 % m;
+    a %= m;
+    while (k > 0) {
+        if (k % 2 == 1) {
+            result = result * a % m;
+        }
+        a = a * a % m;
+        k /= 2;
+    }
+    return result;
+}""",
+}

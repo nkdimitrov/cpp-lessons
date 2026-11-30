@@ -149,3 +149,44 @@ COMPLEXITY = [
  ["Minimax on a complete binary tree", "O(number of vertices)"],
  ["Simulating a game of `n` turns", "O(n)"],
 ]
+
+EXERCISE = {
+    "title": "Who wins the stones?",
+    "call": "firstWins",
+    "text": [
+        "There are `n` stones. Two players take turns, and a move takes 1, 3 or 4 stones. The player "
+        "who takes the last stone wins. Return `true` if the first player wins with perfect play.",
+        "Fill a table of winning and losing positions (section 3): a position is winning when some "
+        "move leads to a losing one.",
+    ],
+    "code": r"""bool firstWins(int n) {
+    vector<bool> win(n + 1, false);
+    int moves[3] = {1, 3, 4};
+    // your code here
+
+    return win[n];
+}""",
+    "tests": [
+        (["1"], "true"),
+        (["2"], "false"),
+        (["3"], "true"),
+        (["7"], "false"),
+        (["50"], "true"),
+        (["100"], "false"),
+    ],
+    "hint": "`win[0]` is false: with no stones left, you have already lost. For `x` from 1 to `n`: "
+            "`win[x]` is true if some move `m` with `m <= x` has `!win[x - m]`.",
+    "solution": r"""bool firstWins(int n) {
+    vector<bool> win(n + 1, false);
+    int moves[3] = {1, 3, 4};
+    for (int x = 1; x <= n; x++) {
+        for (int k = 0; k < 3; k++) {
+            int m = moves[k];
+            if (m <= x && !win[x - m]) {
+                win[x] = true;
+            }
+        }
+    }
+    return win[n];
+}""",
+}
