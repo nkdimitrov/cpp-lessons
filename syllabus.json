@@ -1057,7 +1057,24 @@
   {
    "id": "contest",
    "title": "Part VIII - Contest skills",
-   "blurb": "Time limits, problems with no standard algorithm, testing and partial points, and to finish, practice rounds over the whole course. Lesson 47 has 7 Group D problems and lessons 48 and 49 have 3, each with 3 Group C challenges; lesson 50 has six Group D rounds and two Group C rounds of three.",
+   "blurb": "Time limits, problems with no standard algorithm, testing and partial points, and to finish, practice rounds over the whole course. Lesson 47 has 7 Group D problems and lessons 48 and 49 have 3, each with 3 Group C challenges; lesson 50 has six Group D rounds and two Group C rounds of three. Two interactive lessons, on finding bugs and on the VS Code debugger, set no problems.",
+   "extras_label": "Interactive lessons, no problems",
+   "extras": [
+    {
+     "key": "debugging",
+     "kind": "Interactive lesson · no problems",
+     "title": "Debugging - finding the bug",
+     "href": "Contest_Skills/debugging.html",
+     "summary": "verdicts, compiler messages, classic bugs, tracing, printing the state"
+    },
+    {
+     "key": "vscode_debugger",
+     "kind": "Interactive lesson · no problems",
+     "title": "The VS Code debugger",
+     "href": "Contest_Skills/vscode_debugger.html",
+     "summary": "breakpoints, stepping, watching values, conditions, crashes"
+    }
+   ],
    "lessons": [
     {
      "num": "47",

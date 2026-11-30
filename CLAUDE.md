@@ -83,11 +83,16 @@ Maths_Basics/                  interactive maths pages, no code (6th–7th grade
     number_theory.py           page text, widgets, questions  <- write this
     combinatorics.py
     *.html                     generated
+Contest_Skills/                interactive Part VIII pages with C++, no problems
+    debugging.py               finding bugs                   <- write this
+    vscode_debugger.py         the VS Code debugger
+    *.html                     generated
 tools/
     catalog.py                 query the classification
     render_lesson.py           content.py + problems.json -> HTML + DOCX
     figures.py                 the ("fig", ...) blocks -> inline SVG
-    render_maths.py            Maths_Basics/<key>.py -> Maths_Basics/<key>.html
+    render_maths.py            <dir>/<key>.py -> <dir>/<key>.html (both folders above)
+    dbgtrace.py                records the pauses of a snippet for the "dbg" widget
     build_site.py              syllabus.json -> index.html + SYLLABUS.md
 .work/                         scratch from the first lesson; not part of the build
 ```
@@ -123,6 +128,21 @@ caption, opts)`, `("q", text, answer, hint, solution)` (an int, a list of ints
 in any order, or `"a|b"` text alternatives), `("factor", text, n, hint,
 solution)` and `("mc", text, options, ok_index, solution)`. Progress is stored
 under `cpp_maths_<key>`. Rebuild the hub after adding or removing questions.
+
+The same renderer draws the two Part VIII interactive lessons in
+`Contest_Skills/` (`PAGES` in `render_maths.py` maps each key to its folder;
+maths pages must stay byte-identical when it changes). A page with `CODE = True`
+sets inline backticks as code and may use `("code", text)`, `("bug", text, code,
+ok_lines, hint, solution)` (click the buggy line; `ok_lines` is a list), the
+`diff` widget (`{"a": expected, "b": yours}`) and the `dbg` widget, a mock VS
+Code debugger. Build a `dbg` spec with `dbgtrace.Trace`: mirror the snippet in
+Python, call `stop(line, **vars)` where gdb would pause (before the line runs;
+a `for` line again after each turn), `call`/`ret` around your functions,
+`back(line)` for the pause in the caller after a return, `crash(line, why)`,
+and `write(...)` for output; `lite=True, cols=[...]` turns it into a trace table
+where `stop` records the line just run. Optional page names: `MORE`,
+`LINKS_TITLE`, `LINKS_INTRO`, `FOOTER`; an `extras` entry may carry `kind`, and
+a track `extras_label`. These pages set no problems; their C++ must compile.
 
 Generated files (`index.html`, `SYLLABUS.md`, `NN_Topic/*.html`, `NN_Topic/*.docx`)
 are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.

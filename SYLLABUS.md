@@ -606,7 +606,9 @@ Richer states: one more flag, counting numbers by their digits, the last digit, 
 
 ## Part VIII - Contest skills
 
-Time limits, problems with no standard algorithm, testing and partial points, and to finish, practice rounds over the whole course. Lesson 47 has 7 Group D problems and lessons 48 and 49 have 3, each with 3 Group C challenges; lesson 50 has six Group D rounds and two Group C rounds of three.
+Time limits, problems with no standard algorithm, testing and partial points, and to finish, practice rounds over the whole course. Lesson 47 has 7 Group D problems and lessons 48 and 49 have 3, each with 3 Group C challenges; lesson 50 has six Group D rounds and two Group C rounds of three. Two interactive lessons, on finding bugs and on the VS Code debugger, set no problems.
+
+Interactive lessons, no problems: [Debugging - finding the bug](Contest_Skills/debugging.html) - verdicts, compiler messages, classic bugs, tracing, printing the state · [The VS Code debugger](Contest_Skills/vscode_debugger.html) - breakpoints, stepping, watching values, conditions, crashes
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|

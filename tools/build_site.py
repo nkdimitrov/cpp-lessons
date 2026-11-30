@@ -271,7 +271,7 @@ def write_markdown():
         L.append("")
         xs = [x for x in tr.get("extras", []) if (ROOT / x["href"]).exists()]
         if xs:
-            L.append("Maths basics, no code: " + " · ".join(
+            L.append(tr.get("extras_label", "Maths basics, no code") + ": " + " · ".join(
                 "[%s](%s) - %s" % (x["title"], x["href"], x["summary"]) for x in xs))
             L.append("")
         L.append("| # | Lesson | Status | Candidate problems | Catalogue filter |")
@@ -351,10 +351,11 @@ def main():
             a('<div class="extras">')
             for x in xs:
                 total = RM.count_questions(RM.load(x["key"]))
+                kind = html.escape(x["kind"]) if "kind" in x else "Maths basics &middot; no code"
                 a('<a class="xbtn" href="%s" data-mkey="%s" data-total="%d">'
-                  '<span class="xkind">Maths basics &middot; no code</span><b>%s</b><small>%s</small>'
+                  '<span class="xkind">%s</span><b>%s</b><small>%s</small>'
                   '<span class="xprog">0/%d questions solved</span></a>'
-                  % (html.escape(x["href"]), html.escape(x["key"]), total,
+                  % (html.escape(x["href"]), html.escape(x["key"]), total, kind,
                      html.escape(x["title"]), html.escape(x["summary"]), total))
             a('</div>')
         a('<p>%s</p>' % html.escape(tr["blurb"]))

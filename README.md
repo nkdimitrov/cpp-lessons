@@ -35,6 +35,11 @@ contest-style rounds of three that follow the course, then two Group C rounds of
 
 Lesson pages are also exported to Word (`NN_Topic/NN_Topic.docx`) for printing.
 
+Two parts also carry interactive pages with questions and no problems: maths basics in Part IV
+(`Maths_Basics/`), and in Part VIII a lesson on finding bugs and one on the VS Code debugger,
+with a practice debugger you can step through in the browser (`Contest_Skills/`). Rebuild them with
+`python tools/render_maths.py`.
+
 ## Layout
 
 ```
