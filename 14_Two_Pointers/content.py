@@ -31,6 +31,13 @@ while (i < j) {
 }"""),
  ("p", "Try it on `1 3 4 6 9` with `s = 13`. First `1 + 9 = 10`, too small, so `i` moves. Then "
        "`3 + 9 = 12`, still too small. Then `4 + 9 = 13` - found."),
+ ("fig", "cells", {"rows": [
+     {"label": "step 1", "cells": [1, 3, 4, 6, 9], "idx": 0, "hi": {"a": [0], "b": [4]}, "note": "1 + 9 = 10: too small, i moves"},
+     {"label": "step 2", "cells": [1, 3, 4, 6, 9], "hi": {"d": [0], "a": [1], "b": [4]}, "note": "3 + 9 = 12: too small, i moves"},
+     {"label": "step 3", "cells": [1, 3, 4, 6, 9], "hi": {"d": [0, 1], "a": [2], "b": [4]}, "note": "4 + 9 = 13: found"}],
+   "rgap": 10},
+  "`s = 13` on `1 3 4 6 9`. Finger `i` is orange, finger `j` is blue. A grey number can never be part of "
+  "the answer again, so no finger ever moves back."),
  ("p", "Every step moves one finger one place towards the other, so there are at most `n` steps. "
        "That is the whole idea of **two pointers**: the fingers never move back, so the work is "
        "O(n) instead of O(n^2). The same loop finds the pair whose sum is **closest** to `s`: "
@@ -61,6 +68,12 @@ while (i < n && j < m) {
 }
 while (i < n) { c[k] = a[i]; i++; k++; }
 while (j < m) { c[k] = b[j]; j++; k++; }"""),
+ ("fig", "cells", {"rows": [
+     {"label": "a", "cells": [1, 4, 7], "k": "a"},
+     {"label": "b", "cells": [2, 3, 8], "k": "b"},
+     {"label": "c", "cells": [1, 2, 3, 4, 7, 8], "hi": {"a": [0, 3, 4], "b": [1, 2, 5]}}], "rgap": 10},
+  "Merging: copy the smaller of the two front numbers into `c` and move that finger. "
+  "Orange came from `a`, blue from `b`."),
  ("p", "If both rows go **down** instead of up, the idea is the same - only every `<` becomes `>`."),
 ]),
 
@@ -104,6 +117,13 @@ while (b < n && b < m && s[n - 1 - b] == t[m - 1 - b]) b++;"""),
        "so `f = 2`. From the back, `bc` agrees, so `b = 2`. The extra letter is somewhere between "
        "place `m - 1 - b = 1` and place `f = 2` of `t` - and removing either `b` gives `abc`."),
  ("p", "Each finger walks at most once along the word, so this is O(n)."),
+ ("fig", "cells", {"rows": [
+     {"label": "s", "cells": ["a", "b", "c"],
+      "spans": [[0, 1, "front: f = 2", "g", "above"], [1, 2, "back: b = 2", "b"]]},
+     {"label": "t", "cells": ["a", "b", "b", "c"], "hi": {"y": [1, 2]},
+      "spans": [[0, 1, "front: f = 2", "g", "above"], [2, 3, "back: b = 2", "b"]]}]},
+  "The fingers from the front and from the back stop where the words differ. The extra letter of `t` "
+  "lies between them (yellow)."),
 ]),
 
 # ---------------------------------------------------------------- 5

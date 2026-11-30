@@ -60,6 +60,9 @@ int main() {
     }
     cout << "all equal\\n";
 }"""),
+ ("fig", "flow", {"steps": ["make a tiny\nrandom test", "run slow", "run fast", "same\nanswer?"], "k": {3: "y"},
+                  "notes": {2: "compare"}, "back": [3, 0, "yes: try another test"]},
+  "Stress testing. When the two answers differ, print the test: it is a tiny input that shows the bug."),
  ("p", "Keep the tests **small** - 5 to 8 numbers from 0 to 9. Bugs show up just as well, and a "
        "failing test that small can be checked on paper. This is called **stress testing**, and "
        "it finds most bugs before the judge does."),

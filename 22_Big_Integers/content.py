@@ -40,6 +40,11 @@ void print(vector<int> d) {             // prints from the last element
     for (int i = n - 1; i >= 0; i--) cout << d[i];
     cout << '\\n';
 }"""),
+ ("fig", "cells", {"rows": [
+     {"label": "s", "cells": ["1", "2", "3", "4"], "idx": 0},
+     {"label": "d", "cells": [4, 3, 2, 1], "idx": 0, "hi": {"a": [0]}, "note": "d[0] is the ones digit"}],
+   "rgap": 34, "links": [[0, 3, 1, 0, "a"], [0, 2, 1, 1], [0, 1, 1, 2], [0, 0, 1, 3]]},
+  "`make(\"1234\")` stores the digits backwards, so `d[0]` is the ones digit and `d[3]` the thousands."),
  ("p", "All the functions below use this form. They need `#include <vector>` and `<string>`."),
 ]),
 
@@ -62,6 +67,13 @@ void print(vector<int> d) {             // prints from the last element
 }
 
 print(add(make("999"), make("25")));    // 1024"""),
+ ("fig", "cells", {"rgap": 4, "rows": [
+     {"label": "carry", "cells": ["~1", "~1", "~1", None], "k": "a"},
+     {"cells": [None, 9, 9, 9]},
+     {"label": "+", "cells": [None, None, 2, 5]},
+     {"label": "=", "cells": [1, 0, 2, 4], "k": "g"}]},
+  "`999 + 25`, place by place from the right: 14 writes 4 and carries 1, then 12 writes 2 and carries 1, "
+  "then 10 writes 0 and carries 1, and the last carry becomes the new first digit."),
  ("p", "The loop goes on while there is a carry left, so the extra digit at the front is never "
        "lost."),
 ]),

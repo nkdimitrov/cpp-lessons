@@ -54,6 +54,18 @@ h1{font-family:var(--font-display);font-size:30px;font-weight:700;margin:0 0 6px
 .track > h2{font-family:var(--font-display);font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
 .track > p{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:78ch}
 
+.extras{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+.xbtn{display:flex;flex-direction:column;gap:2px;padding:11px 18px 10px;min-width:250px;
+  border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--ink);
+  text-decoration:none;box-shadow:var(--shadow);transition:transform .15s}
+.xbtn:hover{transform:translateY(-1px)}
+.xbtn:hover b{text-decoration:underline}
+.xbtn .xkind{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted)}
+.xbtn b{font-family:var(--font-display);font-size:17px;color:var(--accent);line-height:1.25}
+.xbtn small{font-size:12.5px;color:var(--muted)}
+.xbtn .xprog{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px}
+@media (prefers-reduced-motion: reduce){.xbtn{transition:none}.xbtn:hover{transform:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .card{padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
 .card .hd{display:flex;align-items:baseline;gap:10px}
@@ -501,6 +513,10 @@ footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
 </div></section>
 <section class="track">
 <h2>Part IV - Maths</h2>
+<div class="extras">
+<a class="xbtn" href="Maths_Basics/number_theory.html" data-mkey="number_theory" data-total="35"><span class="xkind">Maths basics &middot; no code</span><b>Number theory basics</b><small>divisors, primes, gcd and lcm, remainders, bases</small><span class="xprog">0/35 questions solved</span></a>
+<a class="xbtn" href="Maths_Basics/combinatorics.html" data-mkey="combinatorics" data-total="34"><span class="xkind">Maths basics &middot; no code</span><b>Combinatorics basics</b><small>choices, orders, groups, overlaps, routes</small><span class="xprog">0/34 questions solved</span></a>
+</div>
 <p>Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 22 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.</p>
 <div class="grid">
 <article class="panel card linked" data-slug="22_Big_Integers" data-picked="10" data-pids="100255,100373,100285,100298,100494,100479,100360,100207,100850,102274" data-legacy="cpp_done_14_Big_Integers">
@@ -1074,6 +1090,12 @@ var totalDone=0, totalPicked=0;
   var lbl=card.querySelector('.plabel'), bar=card.querySelector('.prog i');
   if(lbl) lbl.textContent=n+'/'+picked+' solved';
   if(bar) bar.style.width=(n/picked*100)+'%';
+});
+[].forEach.call(document.querySelectorAll('[data-mkey]'), function(b){
+  var n=0, t=+b.dataset.total||0;
+  try{n=Object.keys(JSON.parse(localStorage.getItem('cpp_maths_'+b.dataset.mkey)||'{}')||{}).length;}catch(e){}
+  if(n>t) n=t;
+  var p=b.querySelector('.xprog'); if(p) p.textContent=n+'/'+t+' questions solved';
 });
 var s=document.getElementById('solvedStat');
 if(s) s.innerHTML='<b>'+totalDone+'</b><span>problems solved</span>';

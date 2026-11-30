@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -168,6 +197,7 @@ void print(vector&lt;int&gt; d) {             // prints from the last element
     for (int i = n - 1; i &gt;= 0; i--) cout &lt;&lt; d[i];
     cout &lt;&lt; &#x27;\n&#x27;;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 306 154" width="306" height="154" role="img" aria-label="make(&quot;1234&quot;) stores the digits backwards, so d[0] is the ones digit and d[3] the thousands."><g transform="translate(27.1 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="c"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="16" width="32" height="34" rx="0" class="c"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="16" width="32" height="34" rx="0" class="c"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="96" y="16" width="32" height="34" rx="0" class="c"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">4</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s</text><rect x="32" y="100" width="32" height="34" rx="0" class="c"/><text x="48" y="117" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="100" width="32" height="34" rx="0" class="c"/><text x="80" y="117" dy=".35em" text-anchor="middle" class="v">2</text><rect x="96" y="100" width="32" height="34" rx="0" class="c"/><text x="112" y="117" dy=".35em" text-anchor="middle" class="v">1</text><rect x="0" y="100" width="32" height="34" rx="0" class="ca"/><text x="16" y="117" dy=".35em" text-anchor="middle" class="v">4</text><text x="16" y="91" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="91" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="91" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="91" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="-10" y="117" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">d</text><text x="140" y="117" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">d[0] is the ones digit</text><path d="M112 53 L22.7 79" class="la"/><polygon points="16,81 23,74.6 25.3,82.7" class="fa"/><path d="M80 53 L53.3 76.4" class="lb"/><polygon points="48,81 51.6,72.2 57.2,78.6" class="fb"/><path d="M48 53 L74.7 76.4" class="lb"/><polygon points="80,81 70.8,78.6 76.4,72.2" class="fb"/><path d="M16 53 L105.3 79" class="lb"/><polygon points="112,81 102.7,82.7 105,74.6" class="fb"/></g></svg><figcaption><code>make(&quot;1234&quot;)</code> stores the digits backwards, so <code>d[0]</code> is the ones digit and <code>d[3]</code> the thousands.</figcaption></figure>
 <p>All the functions below use this form. They need <code>#include &lt;vector&gt;</code> and <code>&lt;string&gt;</code>.</p>
 <h2 id="add">3. Adding</h2>
 <p>Add place by place, starting from the ones. Write down <code>s % 10</code> and carry <code>s / 10</code> to the next place - exactly like on paper:</p>
@@ -186,6 +216,7 @@ void print(vector&lt;int&gt; d) {             // prints from the last element
 }
 
 print(add(make(&quot;999&quot;), make(&quot;25&quot;)));    // 1024</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 194 168" width="194" height="168" role="img" aria-label="999 + 25, place by place from the right: 14 writes 4 and carries 1, then 12 writes 2 and carries 1, then 10 writes 0 and carries 1, and the last carry becomes the new first digit."><g transform="translate(55.8 10)"><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">1</text><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">1</text><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">carry</text><rect x="32" y="38" width="32" height="34" rx="0" class="c"/><text x="48" y="55" dy=".35em" text-anchor="middle" class="v">9</text><rect x="64" y="38" width="32" height="34" rx="0" class="c"/><text x="80" y="55" dy=".35em" text-anchor="middle" class="v">9</text><rect x="96" y="38" width="32" height="34" rx="0" class="c"/><text x="112" y="55" dy=".35em" text-anchor="middle" class="v">9</text><rect x="64" y="76" width="32" height="34" rx="0" class="c"/><text x="80" y="93" dy=".35em" text-anchor="middle" class="v">2</text><rect x="96" y="76" width="32" height="34" rx="0" class="c"/><text x="112" y="93" dy=".35em" text-anchor="middle" class="v">5</text><text x="-10" y="93" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">+</text><rect x="0" y="114" width="32" height="34" rx="0" class="cg"/><text x="16" y="131" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="114" width="32" height="34" rx="0" class="cg"/><text x="48" y="131" dy=".35em" text-anchor="middle" class="v">0</text><rect x="64" y="114" width="32" height="34" rx="0" class="cg"/><text x="80" y="131" dy=".35em" text-anchor="middle" class="v">2</text><rect x="96" y="114" width="32" height="34" rx="0" class="cg"/><text x="112" y="131" dy=".35em" text-anchor="middle" class="v">4</text><text x="-10" y="131" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">=</text></g></svg><figcaption><code>999 + 25</code>, place by place from the right: 14 writes 4 and carries 1, then 12 writes 2 and carries 1, then 10 writes 0 and carries 1, and the last carry becomes the new first digit.</figcaption></figure>
 <p>The loop goes on while there is a carry left, so the extra digit at the front is never lost.</p>
 <h2 id="mulsmall">4. Multiplying by a small number</h2>
 <p>Multiplying a long number by an ordinary number <code>k</code> is the same loop. The carry can now be bigger than 9, so keep it in a <code>long long</code>:</p>

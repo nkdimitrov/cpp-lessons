@@ -62,6 +62,11 @@ long long r = ((x % m) + m) % m;"""),
     return r;
 }
 // power(3, 13, 100) = 3^13 % 100 = 1594323 % 100 = 23"""),
+ ("fig", "cells", {"cw": 46, "rows": [
+     {"label": "bit of 13", "cells": [1, 0, 1, 1], "hi": {"g": [0, 2, 3], "d": [1]}},
+     {"label": "a", "cells": ["3", "3^2", "3^4", "3^8"], "hi": {"g": [0, 2, 3], "d": [1]}}]},
+  "`13 = 1 + 4 + 8`, so `3^13 = 3 * 3^4 * 3^8`. Each step squares `a`; when the bit of `k` is 1, `a` is "
+  "multiplied into `r`."),
  ("p", "Only about 60 steps for any `k` up to `10^18`. The values stay below `m`, so `r * a` "
        "and `a * a` fit in `long long` as long as `m` is at most about `3 * 10^9`."),
 ]),
@@ -71,6 +76,11 @@ long long r = ((x % m) + m) % m;"""),
  ("p", "Look at the last digit of the powers of 2: 2, 4, 8, 6, 2, 4, 8, 6, ... It repeats every "
        "4 steps. So the last digit of `2^k` is the `(k - 1) % 4`-th entry of `{2, 4, 8, 6}`, "
        "counting from 0, for `k >= 1`."),
+ ("fig", "ring", {"cells": [2, 4, 8, 6], "R": 46, "hi": {"a": [0]},
+                  "arcs": [[0, 1, "b", "* 2"], [1, 2, "b", "* 2"], [2, 3, "b", "* 2"], [3, 0, "b", "* 2"]],
+                  "center": "last\ndigit"},
+  "The last digit of `2, 4, 8, 16, 32, ...`: doubling and keeping the last digit goes round "
+  "2, 4, 8, 6 forever."),
  ("p", "Anything built step by step from remainders must repeat sooner or later, because there "
        "are only `m` remainders (lesson 10, section 4). Some useful cycles:"),
  ("table", ["Sequence", "Repeats every"], [

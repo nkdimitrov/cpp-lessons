@@ -53,6 +53,14 @@ int gcd(int a, int b) {
    ["`fact(2)`", "gets 1 and answers `2 * 1 = 2`"],
    ["`fact(3)`", "gets 2 and answers `3 * 2 = 6`"],
  ]),
+ ("fig", "graph", {"dir": True, "unit": 72, "shape": "b",
+                   "nodes": {"f3": [0, 0, "fact(3)"], "f2": [0, 1, "fact(2)"], "f1": [0, 2, "fact(1)"],
+                             "f0": [0, 3, "fact(0)"]},
+                   "edges": [("f3", "f2", "", "", 24), ("f2", "f1", "", "", 24), ("f1", "f0", "", "", 24),
+                             ("f0", "f1", "1", "a", 24), ("f1", "f2", "1", "a", 24), ("f2", "f3", "2", "a", 24)],
+                   "hi": {"g": ["f0"]}, "lab": {"f3": "answers 3 * 2 = 6"}, "labpos": "e"},
+  "The calls go down on the left and wait. The base case `fact(0)` answers 1, and the answers come "
+  "back up on the right."),
  ("p", "If the base case is missing, or never reached, the pile grows until memory runs out and "
        "the program crashes. Even a correct recursion crashes if it goes too deep: a few thousand "
        "calls inside each other are fine, a million are not."),
@@ -69,6 +77,10 @@ int gcd(int a, int b) {
  ("p", "It is slow because it works out the same small values again and again. Fix it by "
        "**remembering**: the first time you know `fib(n)`, write it down in an array; next time, "
        "just read it:"),
+ ("fig", "tree", {"tree": "5[4[3[2[1,0],1],2[1,0]],3[2[1,0],1]]", "sx": 0.62, "sy": 0.85, "r": 15,
+                  "hi": {"r": ["2#2", "3#2"], "d": ["1#3", "0#2", "2#3", "1#4", "0#3", "1#5"]}},
+  "The calls made by `fib(5)`; each circle `n` is a call `fib(n)`. The red calls were already worked out "
+  "before. With remembering they answer at once, and the grey calls below them never happen."),
  ("code", """long long memo[100];
 bool known[100];
 
@@ -100,6 +112,9 @@ void gen(string s) {
 }
 
 // gen("") with n = 3 prints 000 001 010 011 100 101 110 111"""),
+ ("fig", "tree", {"tree": "\"\"[0[00[000,001],01[010,011]],1[10[100,101],11[110,111]]]", "sx": 0.8, "sy": 0.9,
+                  "hi": {"d": ["\"\""], "g": ["000", "001", "010", "011", "100", "101", "110", "111"]}},
+  "`gen(\"\")` with `n = 3`: every call adds a 0 (left) or a 1 (right). The 8 leaves are the 8 strings."),
  ("p", "The same shape gives every **group** chosen from `n` people: for person `i`, either take "
        "them or leave them, then go on to person `i + 1`:"),
  ("code", """int a[20];

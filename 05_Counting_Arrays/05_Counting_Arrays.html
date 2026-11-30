@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -161,6 +190,7 @@ int main() {
     for (int d = 0; d &lt;= 9; d++)
         if (cnt[d] &gt; 1) cout &lt;&lt; d &lt;&lt; &quot; appears &quot; &lt;&lt; cnt[d] &lt;&lt; &quot; times\n&quot;;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 372 138" width="372" height="138" role="img" aria-label="Each digit of &quot;30313&quot; adds 1 to its own box. Box 3 now says that the digit 3 appeared three times."><g transform="translate(41.5 10)"><rect x="80" y="0" width="32" height="34" rx="0" class="c"/><text x="96" y="17" dy=".35em" text-anchor="middle" class="v">3</text><rect x="112" y="0" width="32" height="34" rx="0" class="c"/><text x="128" y="17" dy=".35em" text-anchor="middle" class="v">0</text><rect x="144" y="0" width="32" height="34" rx="0" class="c"/><text x="160" y="17" dy=".35em" text-anchor="middle" class="v">3</text><rect x="176" y="0" width="32" height="34" rx="0" class="c"/><text x="192" y="17" dy=".35em" text-anchor="middle" class="v">1</text><rect x="208" y="0" width="32" height="34" rx="0" class="c"/><text x="224" y="17" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s</text><rect x="64" y="84" width="32" height="34" rx="0" class="c"/><text x="80" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="128" y="84" width="32" height="34" rx="0" class="c"/><text x="144" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="160" y="84" width="32" height="34" rx="0" class="c"/><text x="176" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="192" y="84" width="32" height="34" rx="0" class="c"/><text x="208" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="224" y="84" width="32" height="34" rx="0" class="c"/><text x="240" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="256" y="84" width="32" height="34" rx="0" class="c"/><text x="272" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="288" y="84" width="32" height="34" rx="0" class="c"/><text x="304" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="84" width="32" height="34" rx="0" class="cb"/><text x="16" y="101" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="84" width="32" height="34" rx="0" class="cb"/><text x="48" y="101" dy=".35em" text-anchor="middle" class="v">1</text><rect x="96" y="84" width="32" height="34" rx="0" class="ca"/><text x="112" y="101" dy=".35em" text-anchor="middle" class="v">3</text><text x="16" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="208" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="240" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><text x="272" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">8</text><text x="304" y="75" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">9</text><text x="-10" y="101" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">cnt</text><path d="M96 37 L108.5 58.9" class="la"/><polygon points="112,65 104.1,59.7 111.4,55.5" class="fa"/><path d="M160 37 L118 61.5" class="la"/><polygon points="112,65 117.2,57.1 121.5,64.3" class="fa"/><path d="M224 37 L118.8 63.3" class="la"/><polygon points="112,65 119.2,58.9 121.3,67" class="fa"/><path d="M128 37 L22.8 63.3" class="lb"/><polygon points="16,65 23.2,58.9 25.3,67" class="fb"/><path d="M192 37 L54.9 63.7" class="lb"/><polygon points="48,65 55.5,59.3 57.1,67.5" class="fb"/></g></svg><figcaption>Each digit of <code>&quot;30313&quot;</code> adds 1 to its own box. Box 3 now says that the digit 3 appeared three times.</figcaption></figure>
 <p>One pass fills the boxes. After that, every question &quot;how many times did x appear?&quot; costs one look: <code>cnt[x]</code>.</p>
 <h2 id="size">2. How many boxes?</h2>
 <p>You need one box for every value that can appear. If the values go from 0 to 1000, make 1001 boxes - the last one is box 1000:</p>
@@ -192,6 +222,7 @@ for (int v = 1; v &lt;= 1000; v++)
 <pre><code>long long pairs = 0;
 for (int v = 0; v &lt;= 1000; v++)
     pairs += 1LL * cnt[v] * (cnt[v] - 1) / 2;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 142 131" width="142" height="131" role="img" aria-label="Four equal values make 4 * 3 / 2 = 6 pairs: one line for each pair."><g transform="translate(26 26)"><path d="M16 0 L73.6 0" class="l" style="stroke-width:1.6"/><path d="M89.6 16 L89.6 62.4" class="l" style="stroke-width:1.6"/><path d="M73.6 78.4 L16 78.4" class="l" style="stroke-width:1.6"/><path d="M0 62.4 L0 16" class="l" style="stroke-width:1.6"/><path d="M12 10.5 L77.6 67.9" class="l" style="stroke-width:1.6"/><path d="M77.6 10.5 L12 67.9" class="l" style="stroke-width:1.6"/><circle cx="0" cy="0" r="16" class="cb"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="89.6" cy="0" r="16" class="cb"/><text x="89.6" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="89.6" cy="78.4" r="16" class="cb"/><text x="89.6" y="78.4" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="0" cy="78.4" r="16" class="cb"/><text x="0" y="78.4" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text></g></svg><figcaption>Four equal values make <code>4 * 3 / 2 = 6</code> pairs: one line for each pair.</figcaption></figure>
 <h2 id="sofar">5. Counting as you go</h2>
 <p>Fill the boxes <strong>while</strong> walking, and each box tells you how many times a value appeared *before* the current place. That counts pairs in a single pass:</p>
 <pre><code>long long pairs = 0;
@@ -205,6 +236,7 @@ for (int i = 0; i &lt; n; i++) {
 <pre><code>for (int v = 0; v &lt;= 1000; v++)
     for (int k = 0; k &lt; cnt[v]; k++)
         cout &lt;&lt; v &lt;&lt; &#x27; &#x27;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 269 134" width="269" height="134" role="img" aria-label="Box v holds how many times v was seen. Printing each v that many times, from left to right, gives the numbers sorted."><g transform="translate(66.8 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="cb"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="16" width="32" height="34" rx="0" class="cb"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="64" y="16" width="32" height="34" rx="0" class="cb"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">2</text><rect x="96" y="16" width="32" height="34" rx="0" class="cb"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="128" y="16" width="32" height="34" rx="0" class="cb"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="160" y="16" width="32" height="34" rx="0" class="cb"/><text x="176" y="33" dy=".35em" text-anchor="middle" class="v">2</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">cnt</text><rect x="0" y="80" width="32" height="34" rx="0" class="ca"/><text x="16" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="32" y="80" width="32" height="34" rx="0" class="ca"/><text x="48" y="97" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="80" width="32" height="34" rx="0" class="ca"/><text x="80" y="97" dy=".35em" text-anchor="middle" class="v">2</text><rect x="96" y="80" width="32" height="34" rx="0" class="ca"/><text x="112" y="97" dy=".35em" text-anchor="middle" class="v">3</text><rect x="128" y="80" width="32" height="34" rx="0" class="ca"/><text x="144" y="97" dy=".35em" text-anchor="middle" class="v">5</text><rect x="160" y="80" width="32" height="34" rx="0" class="ca"/><text x="176" y="97" dy=".35em" text-anchor="middle" class="v">5</text><text x="-10" y="97" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">printed</text><path d="M16 53 L16 70" class="lb"/><polygon points="16,77 11.8,68.5 20.2,68.5" class="fb"/><path d="M80 53 L53.6 72.8" class="lb"/><polygon points="48,77 52.3,68.5 57.3,75.3" class="fb"/><path d="M80 53 L80 70" class="lb"/><polygon points="80,77 75.8,68.5 84.2,68.5" class="fb"/><path d="M112 53 L112 70" class="lb"/><polygon points="112,77 107.8,68.5 116.2,68.5" class="fb"/><path d="M176 53 L149.6 72.8" class="lb"/><polygon points="144,77 148.3,68.5 153.3,75.3" class="fb"/><path d="M176 53 L176 70" class="lb"/><polygon points="176,77 171.8,68.5 180.2,68.5" class="fb"/></g></svg><figcaption>Box <code>v</code> holds how many times <code>v</code> was seen. Printing each <code>v</code> that many times, from left to right, gives the numbers sorted.</figcaption></figure>
 <p>The same walk finds the k-th smallest value without storing the numbers at all: keep subtracting counts until <code>k</code> is used up.</p>
 <pre><code>int k;                           // the k-th smallest, counting from 1
 cin &gt;&gt; k;

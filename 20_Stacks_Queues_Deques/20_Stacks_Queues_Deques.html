@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -159,6 +188,7 @@ cout &lt;&lt; st.top() &lt;&lt; &#x27;\n&#x27;;        // 3
 st.pop();                        // throws 3 away
 cout &lt;&lt; st.top() &lt;&lt; &#x27;\n&#x27;;        // 2
 cout &lt;&lt; st.size() &lt;&lt; &#x27;\n&#x27;;       // 2</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 285 116" width="285" height="116" role="img" aria-label="Only the top plate can be taken. The last one in, 3, is the first one out."><g transform="translate(16 14)"><path d="M-5 0 V90 H49 V0" class="l" style="stroke-width:2.2"/><rect x="0" y="60" width="44" height="26" rx="3" class="c"/><text x="22" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="0" y="32" width="44" height="26" rx="3" class="c"/><text x="22" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">2</text><path d="M56 45 L91.2 45" class="la"/><polygon points="98.2,45 89.7,49.2 89.7,40.8" class="fa"/><text x="77.1" y="32" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">push(3)</text><path d="M105.2 0 V90 H159.2 V0" class="l" style="stroke-width:2.2"/><rect x="110.2" y="60" width="44" height="26" rx="3" class="c"/><text x="132.2" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="110.2" y="32" width="44" height="26" rx="3" class="c"/><text x="132.2" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">2</text><rect x="110.2" y="4" width="44" height="26" rx="3" class="ca"/><text x="132.2" y="17" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><path d="M166.2 45 L189.2 45" class="la"/><polygon points="196.2,45 187.7,49.2 187.7,40.8" class="fa"/><text x="181.2" y="32" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">pop()</text><path d="M203.2 0 V90 H257.2 V0" class="l" style="stroke-width:2.2"/><rect x="208.2" y="60" width="44" height="26" rx="3" class="c"/><text x="230.2" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="208.2" y="32" width="44" height="26" rx="3" class="c"/><text x="230.2" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">2</text></g></svg><figcaption>Only the top plate can be taken. The last one in, 3, is the first one out.</figcaption></figure>
 <div class="tblwrap"><table><thead><tr>
 <th>Call</th>
 <th>Does</th>
@@ -184,6 +214,7 @@ q.push(3);                       // front: 1   back: 3
 cout &lt;&lt; q.front() &lt;&lt; &#x27;\n&#x27;;       // 1
 q.pop();                         // 1 leaves
 cout &lt;&lt; q.front() &lt;&lt; &#x27;\n&#x27;;       // 2</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 282 120" width="282" height="120" role="img" aria-label="A queue: new values join at the back, and the value at the front leaves first."><g transform="translate(67.8 12.8)"><rect x="38" y="30" width="32" height="34" rx="4" class="c"/><text x="54" y="47" dy=".35em" text-anchor="middle" class="v">2</text><rect x="76" y="30" width="32" height="34" rx="4" class="c"/><text x="92" y="47" dy=".35em" text-anchor="middle" class="v">3</text><rect x="0" y="30" width="32" height="34" rx="4" class="cr"/><text x="16" y="47" dy=".35em" text-anchor="middle" class="v">1</text><rect x="114" y="30" width="32" height="34" rx="4" class="cg"/><text x="130" y="47" dy=".35em" text-anchor="middle" class="v">4</text><path d="M16 13 L16 20" class="lr"/><polygon points="16,27 11.8,18.5 20.2,18.5" class="fr"/><text x="16" y="5" dy=".35em" text-anchor="middle" class="tr" style="font-weight:600">pop(): leaves at the front</text><path d="M130 81 L130 74" class="lg"/><polygon points="130,67 134.2,75.5 125.8,75.5" class="fg"/><text x="130" y="89" dy=".35em" text-anchor="middle" class="tg" style="font-weight:600">push(4): joins at the back</text></g></svg><figcaption>A queue: new values join at the back, and the value at the front leaves first.</figcaption></figure>
 <p>A pack of cards where the top card goes to the bottom is a queue. So is a circle of children where every k-th one leaves the game:</p>
 <pre><code>queue&lt;int&gt; q;
 for (int i = 1; i &lt;= n; i++) q.push(i);
@@ -207,6 +238,7 @@ d.pop_front();                   // 2 3
 d.pop_back();                    // 2
 cout &lt;&lt; d[0] &lt;&lt; &#x27;\n&#x27;;            // 2 - you may also use places, like a vector</code></pre>
 <p>When a problem keeps taking from one end and adding to the other end - or turns the whole line round - a deque does each step at once, without moving the other elements.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 229 120" width="229" height="120" role="img" aria-label="A deque has two open ends: values can join or leave at either one."><g transform="translate(63.6 12.8)"><rect x="0" y="30" width="32" height="34" rx="4" class="cb"/><text x="16" y="47" dy=".35em" text-anchor="middle" class="v">1</text><rect x="38" y="30" width="32" height="34" rx="4" class="cb"/><text x="54" y="47" dy=".35em" text-anchor="middle" class="v">2</text><rect x="76" y="30" width="32" height="34" rx="4" class="cb"/><text x="92" y="47" dy=".35em" text-anchor="middle" class="v">3</text><path d="M16 13 L16 20" class="la"/><polygon points="16,27 11.8,18.5 20.2,18.5" class="fa"/><text x="16" y="5" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">push_front / pop_front</text><path d="M92 81 L92 74" class="la"/><polygon points="92,67 96.2,75.5 87.8,75.5" class="fa"/><text x="92" y="89" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">push_back / pop_back</text></g></svg><figcaption>A deque has two open ends: values can join or leave at either one.</figcaption></figure>
 <h2 id="brackets">4. Brackets</h2>
 <p>Is <code>([]{})</code> correctly closed? Read the characters one by one. Push every opening bracket. A closing bracket must match the bracket on top of the stack - then pop it. At the end the stack must be empty:</p>
 <pre><code>bool ok(string s) {
@@ -224,6 +256,7 @@ cout &lt;&lt; d[0] &lt;&lt; &#x27;\n&#x27;;            // 2 - you may also use p
     }
     return st.empty();                             // nothing left open
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 566 110" width="566" height="110" role="img" aria-label="Reading ([]{}). Every opening bracket is pushed. Every closing bracket must match the top, which is then popped. The stack ends empty, so the brackets are correct."><g transform="translate(16 14)"><path d="M-5 0 V62 H49 V0" class="l" style="stroke-width:2.2"/><rect x="0" y="32" width="44" height="26" rx="3" class="c"/><text x="22" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">(</text><text x="22" y="77" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">read (</text><path d="M56 31 L79 31" class="la"/><polygon points="86,31 77.5,35.2 77.5,26.8" class="fa"/><path d="M93 0 V62 H147 V0" class="l" style="stroke-width:2.2"/><rect x="98" y="32" width="44" height="26" rx="3" class="c"/><text x="120" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">(</text><rect x="98" y="4" width="44" height="26" rx="3" class="ca"/><text x="120" y="17" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">[</text><text x="120" y="77" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">read [</text><path d="M154 31 L177 31" class="la"/><polygon points="184,31 175.5,35.2 175.5,26.8" class="fa"/><path d="M191 0 V62 H245 V0" class="l" style="stroke-width:2.2"/><rect x="196" y="32" width="44" height="26" rx="3" class="c"/><text x="218" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">(</text><text x="218" y="77" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">read ]</text><path d="M252 31 L275 31" class="la"/><polygon points="282,31 273.5,35.2 273.5,26.8" class="fa"/><path d="M289 0 V62 H343 V0" class="l" style="stroke-width:2.2"/><rect x="294" y="32" width="44" height="26" rx="3" class="c"/><text x="316" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">(</text><rect x="294" y="4" width="44" height="26" rx="3" class="ca"/><text x="316" y="17" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">{</text><text x="316" y="77" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">read {</text><path d="M350 31 L373 31" class="la"/><polygon points="380,31 371.5,35.2 371.5,26.8" class="fa"/><path d="M387 0 V62 H441 V0" class="l" style="stroke-width:2.2"/><rect x="392" y="32" width="44" height="26" rx="3" class="c"/><text x="414" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">(</text><text x="414" y="77" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">read }</text><path d="M448 31 L471 31" class="la"/><polygon points="478,31 469.5,35.2 469.5,26.8" class="fa"/><path d="M485 0 V62 H539 V0" class="l" style="stroke-width:2.2"/><text x="512" y="77" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">read )</text></g></svg><figcaption>Reading <code>([]{})</code>. Every opening bracket is pushed. Every closing bracket must match the top, which is then popped. The stack ends empty, so the brackets are correct.</figcaption></figure>
 <p>The size of the stack at any moment is how <strong>deep</strong> you are inside the brackets.</p>
 <h2 id="keep">5. A stack that keeps only what matters</h2>
 <p>Sometimes, when a new value arrives, the smaller values before it can never be useful again. Pop them! For example: for every number, find the nearest <strong>bigger</strong> number to its left.</p>
@@ -234,6 +267,7 @@ for (int i = 0; i &lt; n; i++) {
     else cout &lt;&lt; st.top() &lt;&lt; &#x27; &#x27;;
     st.push(a[i]);
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 500 138" width="500" height="138" role="img" aria-label="The stack after each number of 5 3 1 4 6. Before a number is pushed (orange), the smaller ones are popped; the top that is left is the answer written under the stack."><g transform="translate(16 14)"><path d="M-5 0 V90 H49 V0" class="l" style="stroke-width:2.2"/><rect x="0" y="60" width="44" height="26" rx="3" class="ca"/><text x="22" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><text x="22" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">5: -1</text><path d="M56 45 L79 45" class="la"/><polygon points="86,45 77.5,49.2 77.5,40.8" class="fa"/><path d="M93 0 V90 H147 V0" class="l" style="stroke-width:2.2"/><rect x="98" y="60" width="44" height="26" rx="3" class="c"/><text x="120" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="98" y="32" width="44" height="26" rx="3" class="ca"/><text x="120" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><text x="120" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">3: 5</text><path d="M154 45 L177 45" class="la"/><polygon points="184,45 175.5,49.2 175.5,40.8" class="fa"/><path d="M191 0 V90 H245 V0" class="l" style="stroke-width:2.2"/><rect x="196" y="60" width="44" height="26" rx="3" class="c"/><text x="218" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="196" y="32" width="44" height="26" rx="3" class="c"/><text x="218" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><rect x="196" y="4" width="44" height="26" rx="3" class="ca"/><text x="218" y="17" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><text x="218" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">1: 3</text><path d="M252 45 L290.8 45" class="la"/><polygon points="297.8,45 289.3,49.2 289.3,40.8" class="fa"/><text x="274.9" y="32" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">pop 1, 3</text><path d="M304.8 0 V90 H358.8 V0" class="l" style="stroke-width:2.2"/><rect x="309.8" y="60" width="44" height="26" rx="3" class="c"/><text x="331.8" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="309.8" y="32" width="44" height="26" rx="3" class="ca"/><text x="331.8" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">4</text><text x="331.8" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">4: 5</text><path d="M365.8 45 L404.6 45" class="la"/><polygon points="411.6,45 403.1,49.2 403.1,40.8" class="fa"/><text x="388.7" y="32" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">pop 4, 5</text><path d="M418.6 0 V90 H472.6 V0" class="l" style="stroke-width:2.2"/><rect x="423.6" y="60" width="44" height="26" rx="3" class="ca"/><text x="445.6" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">6</text><text x="445.6" y="105" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">6: -1</text></g></svg><figcaption>The stack after each number of <code>5 3 1 4 6</code>. Before a number is pushed (orange), the smaller ones are popped; the top that is left is the answer written under the stack.</figcaption></figure>
 <p>For <code>5 3 1 4 6</code> this prints <code>-1 5 3 5 -1</code>. Every number is pushed once and popped at most once, so the whole loop is fast even though there is a <code>while</code> inside.</p>
 <h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>

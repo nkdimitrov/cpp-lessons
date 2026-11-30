@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -160,6 +189,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 cout &lt;&lt; s[0] &lt;&lt; &#x27;\n&#x27;;        // h
 cout &lt;&lt; s.size() &lt;&lt; &#x27;\n&#x27;;    // 5
 cout &lt;&lt; s[s.size() - 1];     // o - the last character</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 198 103" width="198" height="103" role="img" aria-label="string s = &quot;hello&quot;: five characters in places 0 to 4. s.size() is 5, and the last one is s[4]."><g transform="translate(27.1 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="c"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">h</text><rect x="32" y="16" width="32" height="34" rx="0" class="c"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">e</text><rect x="64" y="16" width="32" height="34" rx="0" class="c"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">l</text><rect x="96" y="16" width="32" height="34" rx="0" class="c"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">l</text><rect x="128" y="16" width="32" height="34" rx="0" class="ca"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">o</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s</text><path d="M144 67 L144 60" class="la"/><polygon points="144,53 148.2,61.5 139.8,61.5" class="fa"/><text x="144" y="75" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">s[4]</text></g></svg><figcaption><code>string s = &quot;hello&quot;</code>: five characters in places 0 to 4. <code>s.size()</code> is 5, and the last one is <code>s[4]</code>.</figcaption></figure>
 <p><code>cin &gt;&gt; s</code> reads one <strong>word</strong>: everything up to the next space or new line.</p>
 <p>To look at every character, loop over the places. Write <code>int n = s.size();</code> first and use <code>n</code> in the loop:</p>
 <pre><code>string s;
@@ -186,6 +216,7 @@ cout &lt;&lt; vowels &lt;&lt; &#x27;\n&#x27;;</code></pre>
 int i = &#x27;c&#x27; - &#x27;a&#x27;;            // 2      letter -&gt; its place in the alphabet, from 0
 char c = &#x27;a&#x27; + 2;             // &#x27;c&#x27;    place -&gt; letter
 char e = &#x27;0&#x27; + 7;             // &#x27;7&#x27;    value -&gt; digit character</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 355 138" width="355" height="138" role="img" aria-label="The letters have codes in order, so c - &#x27;a&#x27; turns a letter into its place in the alphabet."><g transform="translate(57 10)"><rect x="0" y="0" width="41" height="34" rx="0" class="cb"/><text x="20.5" y="17" dy=".35em" text-anchor="middle" class="v">a</text><rect x="41" y="0" width="41" height="34" rx="0" class="cb"/><text x="61.5" y="17" dy=".35em" text-anchor="middle" class="v">b</text><rect x="82" y="0" width="41" height="34" rx="0" class="cb"/><text x="102.5" y="17" dy=".35em" text-anchor="middle" class="v">c</text><rect x="123" y="0" width="41" height="34" rx="0" class="cb"/><text x="143.5" y="17" dy=".35em" text-anchor="middle" class="v">d</text><rect x="164" y="0" width="41" height="34" rx="0" class="cb"/><text x="184.5" y="17" dy=".35em" text-anchor="middle" class="v">e</text><text x="225.5" y="17" dy=".35em" text-anchor="middle" class="v">...</text><rect x="246" y="0" width="41" height="34" rx="0" class="cb"/><text x="266.5" y="17" dy=".35em" text-anchor="middle" class="v">z</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">c</text><rect x="0" y="42" width="41" height="34" rx="0" class="c"/><text x="20.5" y="59" dy=".35em" text-anchor="middle" class="v">97</text><rect x="41" y="42" width="41" height="34" rx="0" class="c"/><text x="61.5" y="59" dy=".35em" text-anchor="middle" class="v">98</text><rect x="82" y="42" width="41" height="34" rx="0" class="c"/><text x="102.5" y="59" dy=".35em" text-anchor="middle" class="v">99</text><rect x="123" y="42" width="41" height="34" rx="0" class="c"/><text x="143.5" y="59" dy=".35em" text-anchor="middle" class="v">100</text><rect x="164" y="42" width="41" height="34" rx="0" class="c"/><text x="184.5" y="59" dy=".35em" text-anchor="middle" class="v">101</text><text x="225.5" y="59" dy=".35em" text-anchor="middle" class="v">...</text><rect x="246" y="42" width="41" height="34" rx="0" class="c"/><text x="266.5" y="59" dy=".35em" text-anchor="middle" class="v">122</text><text x="-10" y="59" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">code</text><rect x="0" y="84" width="41" height="34" rx="0" class="ca"/><text x="20.5" y="101" dy=".35em" text-anchor="middle" class="v">0</text><rect x="41" y="84" width="41" height="34" rx="0" class="ca"/><text x="61.5" y="101" dy=".35em" text-anchor="middle" class="v">1</text><rect x="82" y="84" width="41" height="34" rx="0" class="ca"/><text x="102.5" y="101" dy=".35em" text-anchor="middle" class="v">2</text><rect x="123" y="84" width="41" height="34" rx="0" class="ca"/><text x="143.5" y="101" dy=".35em" text-anchor="middle" class="v">3</text><rect x="164" y="84" width="41" height="34" rx="0" class="ca"/><text x="184.5" y="101" dy=".35em" text-anchor="middle" class="v">4</text><text x="225.5" y="101" dy=".35em" text-anchor="middle" class="v">...</text><rect x="246" y="84" width="41" height="34" rx="0" class="ca"/><text x="266.5" y="101" dy=".35em" text-anchor="middle" class="v">25</text><text x="-10" y="101" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">c - 'a'</text></g></svg><figcaption>The letters have codes in order, so <code>c - &#x27;a&#x27;</code> turns a letter into its place in the alphabet.</figcaption></figure>
 <p><code>#include &lt;cctype&gt;</code> gives ready-made tests and changes:</p>
 <div class="tblwrap"><table><thead><tr>
 <th>Call</th>
@@ -207,6 +238,7 @@ while (i &lt; n) {
     cout &lt;&lt; s[i] &lt;&lt; &#x27; &#x27; &lt;&lt; j - i &lt;&lt; &#x27;\n&#x27;;   // a 3, then b 2, then c 1
     i = j;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 212 126" width="212" height="126" role="img" aria-label="j moves on while the character stays &#x27;b&#x27;. At j = 5 it meets &#x27;c&#x27;: the run has j - i = 2 characters, and i jumps to j."><g transform="translate(10 10.8)"><rect x="160" y="38" width="32" height="34" rx="0" class="c"/><text x="176" y="55" dy=".35em" text-anchor="middle" class="v">c</text><rect x="0" y="38" width="32" height="34" rx="0" class="cd"/><text x="16" y="55" dy=".35em" text-anchor="middle" class="v td">a</text><rect x="32" y="38" width="32" height="34" rx="0" class="cd"/><text x="48" y="55" dy=".35em" text-anchor="middle" class="v td">a</text><rect x="64" y="38" width="32" height="34" rx="0" class="cd"/><text x="80" y="55" dy=".35em" text-anchor="middle" class="v td">a</text><rect x="96" y="38" width="32" height="34" rx="0" class="ca"/><text x="112" y="55" dy=".35em" text-anchor="middle" class="v">b</text><rect x="128" y="38" width="32" height="34" rx="0" class="ca"/><text x="144" y="55" dy=".35em" text-anchor="middle" class="v">b</text><text x="16" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><path d="M112 89 L112 82" class="la"/><polygon points="112,75 116.2,83.5 107.8,83.5" class="fa"/><text x="112" y="97" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">i</text><path d="M176 89 L176 82" class="lb"/><polygon points="176,75 180.2,83.5 171.8,83.5" class="fb"/><text x="176" y="97" dy=".35em" text-anchor="middle" class="tb" style="font-weight:600">j</text><path d="M3 21 V16 H93 V21" class="ld"/><text x="48" y="7" dy=".35em" text-anchor="middle" class="td">a 3</text><path d="M99 21 V16 H157 V21" class="la"/><text x="128" y="7" dy=".35em" text-anchor="middle" class="ta">b 2</text></g></svg><figcaption><code>j</code> moves on while the character stays <code>&#x27;b&#x27;</code>. At <code>j = 5</code> it meets <code>&#x27;c&#x27;</code>: the run has <code>j - i = 2</code> characters, and <code>i</code> jumps to <code>j</code>.</figcaption></figure>
 <p><code>s.find(t)</code> gives the place where <code>t</code> first appears inside <code>s</code>. When <code>t</code> is not there, it gives the special value <code>string::npos</code>:</p>
 <pre><code>string s = &quot;banana&quot;;
 if (s.find(&quot;nan&quot;) != string::npos) cout &lt;&lt; &quot;found\n&quot;;
@@ -253,6 +285,7 @@ int best = 0;                     // the most common letter
 for (int i = 1; i &lt; 26; i++)
     if (cnt[i] &gt; cnt[best]) best = i;
 cout &lt;&lt; char(&#x27;a&#x27; + best) &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 308 118" width="308" height="118" role="img" aria-label="&quot;banana&quot; counted: box &#x27;a&#x27; - &#x27;a&#x27; = 0 holds 3, box &#x27;n&#x27; - &#x27;a&#x27; = 13 holds 2."><g transform="translate(41.5 10)"><rect x="32" y="0" width="32" height="34" rx="0" class="c"/><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">b</text><rect x="64" y="0" width="32" height="34" rx="0" class="ca"/><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">a</text><rect x="96" y="0" width="32" height="34" rx="0" class="cb"/><text x="112" y="17" dy=".35em" text-anchor="middle" class="v">n</text><rect x="128" y="0" width="32" height="34" rx="0" class="ca"/><text x="144" y="17" dy=".35em" text-anchor="middle" class="v">a</text><rect x="160" y="0" width="32" height="34" rx="0" class="cb"/><text x="176" y="17" dy=".35em" text-anchor="middle" class="v">n</text><rect x="192" y="0" width="32" height="34" rx="0" class="ca"/><text x="208" y="17" dy=".35em" text-anchor="middle" class="v">a</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s</text><rect x="32" y="64" width="32" height="34" rx="0" class="c"/><text x="48" y="81" dy=".35em" text-anchor="middle" class="v">1</text><rect x="64" y="64" width="32" height="34" rx="0" class="c"/><text x="80" y="81" dy=".35em" text-anchor="middle" class="v">0</text><rect x="96" y="64" width="32" height="34" rx="0" class="c"/><text x="112" y="81" dy=".35em" text-anchor="middle" class="v">0</text><text x="144" y="81" dy=".35em" text-anchor="middle" class="v">...</text><rect x="192" y="64" width="32" height="34" rx="0" class="c"/><text x="208" y="81" dy=".35em" text-anchor="middle" class="v">0</text><text x="240" y="81" dy=".35em" text-anchor="middle" class="v">...</text><rect x="0" y="64" width="32" height="34" rx="0" class="ca"/><text x="16" y="81" dy=".35em" text-anchor="middle" class="v">3</text><rect x="160" y="64" width="32" height="34" rx="0" class="cb"/><text x="176" y="81" dy=".35em" text-anchor="middle" class="v">2</text><text x="16" y="55" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">a</text><text x="48" y="55" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">b</text><text x="80" y="55" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">c</text><text x="112" y="55" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">d</text><text x="176" y="55" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">n</text><text x="208" y="55" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">o</text><text x="-10" y="81" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">cnt</text></g></svg><figcaption><code>&quot;banana&quot;</code> counted: box <code>&#x27;a&#x27; - &#x27;a&#x27; = 0</code> holds 3, box <code>&#x27;n&#x27; - &#x27;a&#x27; = 13</code> holds 2.</figcaption></figure>
 <p>Two words are <strong>anagrams</strong> (the same letters in another order) exactly when all 26 counts are equal.</p>
 <h2 id="pal">7. Palindromes</h2>
 <p>A palindrome reads the same backwards: <code>level</code>, <code>abba</code>. Check it with two places, one coming from the left and one from the right:</p>
@@ -266,6 +299,7 @@ cout &lt;&lt; char(&#x27;a&#x27; + best) &lt;&lt; &#x27;\n&#x27;;</code></pre>
     }
     return true;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 180 143" width="180" height="143" role="img" aria-label="i and j compare pairs from the outside in, until they meet. In &quot;level&quot; every pair matches."><g transform="translate(10 10)"><rect x="64" y="56" width="32" height="34" rx="0" class="c"/><text x="80" y="73" dy=".35em" text-anchor="middle" class="v">v</text><rect x="0" y="56" width="32" height="34" rx="0" class="cg"/><text x="16" y="73" dy=".35em" text-anchor="middle" class="v">l</text><rect x="32" y="56" width="32" height="34" rx="0" class="cg"/><text x="48" y="73" dy=".35em" text-anchor="middle" class="v">e</text><rect x="96" y="56" width="32" height="34" rx="0" class="cg"/><text x="112" y="73" dy=".35em" text-anchor="middle" class="v">e</text><rect x="128" y="56" width="32" height="34" rx="0" class="cg"/><text x="144" y="73" dy=".35em" text-anchor="middle" class="v">l</text><text x="16" y="47" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="47" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="47" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="47" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="47" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><path d="M16 107 L16 100" class="la"/><polygon points="16,93 20.2,101.5 11.8,101.5" class="fa"/><text x="16" y="115" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">i</text><path d="M144 107 L144 100" class="la"/><polygon points="144,93 148.2,101.5 139.8,101.5" class="fa"/><text x="144" y="115" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">j</text><path d="M20 38 Q80 -30 140 38" class="lg"/><path d="M52 38 Q80 -6 108 38" class="lg"/></g></svg><figcaption><code>i</code> and <code>j</code> compare pairs from the outside in, until they meet. In <code>&quot;level&quot;</code> every pair matches.</figcaption></figure>
 <p>The short way makes a reversed copy and compares:</p>
 <pre><code>string r = s;
 reverse(r.begin(), r.end());

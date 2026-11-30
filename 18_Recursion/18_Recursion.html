@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -183,6 +212,7 @@ int gcd(int a, int b) {
 <tr><td><code>fact(2)</code></td><td>gets 1 and answers <code>2 * 1 = 2</code></td></tr>
 <tr><td><code>fact(3)</code></td><td>gets 2 and answers <code>3 * 2 = 6</code></td></tr>
 </tbody></table></div>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 200 266" width="200" height="266" role="img" aria-label="The calls go down on the left and wait. The base case fact(0) answers 1, and the answers come back up on the right."><g transform="translate(42.8 25)"><path d="M-11.1 16.7 Q-24 36 -16.1 47.8" class="l" style="stroke-width:1.6"/><polygon points="-12.2,53.7 -20.4,48.9 -13.4,44.3" class="f"/><path d="M-11.1 88.7 Q-24 108 -16.1 119.8" class="l" style="stroke-width:1.6"/><polygon points="-12.2,125.7 -20.4,120.9 -13.4,116.3" class="f"/><path d="M-11.1 160.7 Q-24 180 -16.1 191.8" class="l" style="stroke-width:1.6"/><polygon points="-12.2,197.7 -20.4,192.9 -13.4,188.3" class="f"/><path d="M11.1 199.3 Q24 180 16.1 168.2" class="la" style="stroke-width:2.6"/><polygon points="12.2,162.3 20.4,167.1 13.4,171.7" class="fa"/><path d="M11.1 127.3 Q24 108 16.1 96.2" class="la" style="stroke-width:2.6"/><polygon points="12.2,90.3 20.4,95.1 13.4,99.7" class="fa"/><path d="M11.1 55.3 Q24 36 16.1 24.2" class="la" style="stroke-width:2.6"/><polygon points="12.2,18.3 20.4,23.1 13.4,27.7" class="fa"/><rect x="-32.8" y="-15" width="65.5" height="30" rx="6" class="c"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">fact(3)</text><rect x="-32.8" y="57" width="65.5" height="30" rx="6" class="c"/><text x="0" y="72" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">fact(2)</text><rect x="-32.8" y="129" width="65.5" height="30" rx="6" class="c"/><text x="0" y="144" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">fact(1)</text><rect x="-32.8" y="201" width="65.5" height="30" rx="6" class="cg"/><text x="0" y="216" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">fact(0)</text><text x="17.8" y="180.4" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1</text><text x="17.8" y="108.4" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1</text><text x="17.8" y="36.4" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2</text><text x="41.8" y="0" dy=".35em" text-anchor="start" class="halo ta" style="font-size:12.5px;font-weight:600">answers 3 * 2 = 6</text></g></svg><figcaption>The calls go down on the left and wait. The base case <code>fact(0)</code> answers 1, and the answers come back up on the right.</figcaption></figure>
 <p>If the base case is missing, or never reached, the pile grows until memory runs out and the program crashes. Even a correct recursion crashes if it goes too deep: a few thousand calls inside each other are fine, a million are not.</p>
 <h2 id="memo">3. Remembering answers</h2>
 <p>Fibonacci numbers: <code>F(0) = 0</code>, <code>F(1) = 1</code>, and every next one is the sum of the two before. The obvious recursion is correct but terribly slow:</p>
@@ -191,6 +221,7 @@ int gcd(int a, int b) {
     return fib(n - 1) + fib(n - 2);   // fib(40) makes over 300 million calls
 }</code></pre>
 <p>It is slow because it works out the same small values again and again. Fix it by <strong>remembering</strong>: the first time you know <code>fib(n)</code>, write it down in an array; next time, just read it:</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 311 254" width="311" height="254" role="img" aria-label="The calls made by fib(5); each circle n is a call fib(n). The red calls were already worked out before. With remembering they answer at once, and the grey calls below them never happen."><g transform="translate(25 25)"><path d="M13.5 167.1 L5.1 189.9" class="l" style="stroke-width:1.6"/><path d="M23.7 167.1 L32.1 189.9" class="l" style="stroke-width:1.6"/><path d="M39.3 115.2 L25.8 139.8" class="l" style="stroke-width:1.6"/><path d="M53.7 115.2 L67.2 139.8" class="l" style="stroke-width:1.6"/><path d="M125.1 116.1 L116.7 138.9" class="l" style="stroke-width:1.6"/><path d="M135.3 116.1 L143.7 138.9" class="l" style="stroke-width:1.6"/><path d="M78.8 62.6 L56 90.4" class="l" style="stroke-width:1.6"/><path d="M97.9 62.6 L120.7 90.4" class="l" style="stroke-width:1.6"/><path d="M199.5 116.1 L191.1 138.9" class="l" style="stroke-width:1.6"/><path d="M209.7 116.1 L218.1 138.9" class="l" style="stroke-width:1.6"/><path d="M225.3 64.2 L211.8 88.8" class="l" style="stroke-width:1.6"/><path d="M239.7 64.2 L253.2 88.8" class="l" style="stroke-width:1.6"/><path d="M148.2 8.7 L100.6 42.3" class="l" style="stroke-width:1.6"/><path d="M172.7 8.7 L220.3 42.3" class="l" style="stroke-width:1.6"/><circle cx="0" cy="204" r="15" class="c"/><text x="0" y="204" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="37.2" cy="204" r="15" class="c"/><text x="37.2" y="204" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">0</text><circle cx="18.6" cy="153" r="15" class="c"/><text x="18.6" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="74.4" cy="153" r="15" class="c"/><text x="74.4" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="46.5" cy="102" r="15" class="c"/><text x="46.5" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="111.6" cy="153" r="15" class="cd"/><text x="111.6" y="153" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">1</text><circle cx="148.8" cy="153" r="15" class="cd"/><text x="148.8" y="153" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">0</text><circle cx="130.2" cy="102" r="15" class="cr"/><text x="130.2" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="88.3" cy="51" r="15" class="c"/><text x="88.3" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="186" cy="153" r="15" class="cd"/><text x="186" y="153" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">1</text><circle cx="223.2" cy="153" r="15" class="cd"/><text x="223.2" y="153" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">0</text><circle cx="204.6" cy="102" r="15" class="cd"/><text x="204.6" y="102" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">2</text><circle cx="260.4" cy="102" r="15" class="cd"/><text x="260.4" y="102" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">1</text><circle cx="232.5" cy="51" r="15" class="cr"/><text x="232.5" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="160.4" cy="0" r="15" class="c"/><text x="160.4" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text></g></svg><figcaption>The calls made by <code>fib(5)</code>; each circle <code>n</code> is a call <code>fib(n)</code>. The red calls were already worked out before. With remembering they answer at once, and the grey calls below them never happen.</figcaption></figure>
 <pre><code>long long memo[100];
 bool known[100];
 
@@ -216,6 +247,7 @@ void gen(string s) {
 }
 
 // gen(&quot;&quot;) with n = 3 prints 000 001 010 011 100 101 110 111</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 390 215" width="390" height="215" role="img" aria-label="gen(&quot;&quot;) with n = 3: every call adds a 0 (left) or a 1 (right). The 8 leaves are the 8 strings."><g transform="translate(26.7 26)"><path d="M17.5 122.6 L6.8 146.7" class="l" style="stroke-width:1.6"/><path d="M30.5 122.6 L41.2 146.7" class="l" style="stroke-width:1.6"/><path d="M113.5 122.6 L102.8 146.7" class="l" style="stroke-width:1.6"/><path d="M126.5 122.6 L137.2 146.7" class="l" style="stroke-width:1.6"/><path d="M61.4 66 L34.6 96" class="l" style="stroke-width:1.6"/><path d="M82.6 66 L109.4 96" class="l" style="stroke-width:1.6"/><path d="M209.5 122.6 L198.8 146.7" class="l" style="stroke-width:1.6"/><path d="M222.5 122.6 L233.2 146.7" class="l" style="stroke-width:1.6"/><path d="M305.5 122.6 L294.8 146.7" class="l" style="stroke-width:1.6"/><path d="M318.5 122.6 L329.2 146.7" class="l" style="stroke-width:1.6"/><path d="M253.4 66 L226.6 96" class="l" style="stroke-width:1.6"/><path d="M274.6 66 L301.4 96" class="l" style="stroke-width:1.6"/><path d="M154.1 7.8 L85.9 46.2" class="l" style="stroke-width:1.6"/><path d="M181.9 7.8 L250.1 46.2" class="l" style="stroke-width:1.6"/><circle cx="0" cy="162" r="16.7" class="cg"/><text x="0" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">000</text><circle cx="48" cy="162" r="16.7" class="cg"/><text x="48" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">001</text><circle cx="24" cy="108" r="16" class="c"/><text x="24" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">00</text><circle cx="96" cy="162" r="16.7" class="cg"/><text x="96" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">010</text><circle cx="144" cy="162" r="16.7" class="cg"/><text x="144" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">011</text><circle cx="120" cy="108" r="16" class="c"/><text x="120" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">01</text><circle cx="72" cy="54" r="16" class="c"/><text x="72" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">0</text><circle cx="192" cy="162" r="16.7" class="cg"/><text x="192" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">100</text><circle cx="240" cy="162" r="16.7" class="cg"/><text x="240" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">101</text><circle cx="216" cy="108" r="16" class="c"/><text x="216" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">10</text><circle cx="288" cy="162" r="16.7" class="cg"/><text x="288" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">110</text><circle cx="336" cy="162" r="16.7" class="cg"/><text x="336" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">111</text><circle cx="312" cy="108" r="16" class="c"/><text x="312" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">11</text><circle cx="264" cy="54" r="16" class="c"/><text x="264" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="168" cy="0" r="16" class="cd"/><text x="168" y="0" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">""</text></g></svg><figcaption><code>gen(&quot;&quot;)</code> with <code>n = 3</code>: every call adds a 0 (left) or a 1 (right). The 8 leaves are the 8 strings.</figcaption></figure>
 <p>The same shape gives every <strong>group</strong> chosen from <code>n</code> people: for person <code>i</code>, either take them or leave them, then go on to person <code>i + 1</code>:</p>
 <pre><code>int a[20];
 

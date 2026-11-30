@@ -26,6 +26,9 @@ cout << st.top() << '\\n';        // 3
 st.pop();                        // throws 3 away
 cout << st.top() << '\\n';        // 2
 cout << st.size() << '\\n';       // 2"""),
+ ("fig", "stack", {"stacks": [{"items": [1, 2]}, {"items": [1, 2, 3], "hi": {"a": [2]}}, {"items": [1, 2]}],
+                   "ops": ["push(3)", "pop()"]},
+  "Only the top plate can be taken. The last one in, 3, is the first one out."),
  ("table", ["Call", "Does"], [
    ["`st.push(x)`", "puts `x` on top"],
    ["`st.top()`", "the value on top (it stays there)"],
@@ -54,6 +57,9 @@ q.push(3);                       // front: 1   back: 3
 cout << q.front() << '\\n';       // 1
 q.pop();                         // 1 leaves
 cout << q.front() << '\\n';       // 2"""),
+ ("fig", "cells", {"cells": [1, 2, 3, 4], "gap": 6, "hi": {"r": [0], "g": [3]},
+                   "ptrs": [[0, "pop(): leaves at the front", "r", "above"], [3, "push(4): joins at the back", "g"]]},
+  "A queue: new values join at the back, and the value at the front leaves first."),
  ("p", "A pack of cards where the top card goes to the bottom is a queue. So is a circle of "
        "children where every k-th one leaves the game:"),
  ("code", """queue<int> q;
@@ -83,6 +89,9 @@ d.pop_back();                    // 2
 cout << d[0] << '\\n';            // 2 - you may also use places, like a vector"""),
  ("p", "When a problem keeps taking from one end and adding to the other end - or turns the whole "
        "line round - a deque does each step at once, without moving the other elements."),
+ ("fig", "cells", {"cells": [1, 2, 3], "gap": 6, "k": "b",
+                   "ptrs": [[0, "push_front / pop_front", "a", "above"], [2, "push_back / pop_back", "a"]]},
+  "A deque has two open ends: values can join or leave at either one."),
 ]),
 
 # ---------------------------------------------------------------- 4
@@ -105,6 +114,12 @@ cout << d[0] << '\\n';            // 2 - you may also use places, like a vector"
     }
     return st.empty();                             // nothing left open
 }"""),
+ ("fig", "stack", {"cap": 2, "stacks": [
+     {"items": ["("], "title": "read ("}, {"items": ["(", "["], "title": "read [", "hi": {"a": [1]}},
+     {"items": ["("], "title": "read ]"}, {"items": ["(", "{"], "title": "read {", "hi": {"a": [1]}},
+     {"items": ["("], "title": "read }"}, {"items": [], "title": "read )"}], "ops": ["", "", "", "", ""]},
+  "Reading `([]{})`. Every opening bracket is pushed. Every closing bracket must match the top, which is "
+  "then popped. The stack ends empty, so the brackets are correct."),
  ("p", "The size of the stack at any moment is how **deep** you are inside the brackets."),
 ]),
 
@@ -120,6 +135,12 @@ for (int i = 0; i < n; i++) {
     else cout << st.top() << ' ';
     st.push(a[i]);
 }"""),
+ ("fig", "stack", {"cap": 3, "stacks": [
+     {"items": [5], "title": "5: -1", "hi": {"a": [0]}}, {"items": [5, 3], "title": "3: 5", "hi": {"a": [1]}},
+     {"items": [5, 3, 1], "title": "1: 3", "hi": {"a": [2]}}, {"items": [5, 4], "title": "4: 5", "hi": {"a": [1]}},
+     {"items": [6], "title": "6: -1", "hi": {"a": [0]}}], "ops": ["", "", "pop 1, 3", "pop 4, 5"]},
+  "The stack after each number of `5 3 1 4 6`. Before a number is pushed (orange), the smaller ones are "
+  "popped; the top that is left is the answer written under the stack."),
  ("p", "For `5 3 1 4 6` this prints `-1 5 3 5 -1`. Every number is pushed once and popped at most "
        "once, so the whole loop is fast even though there is a `while` inside."),
 ]),

@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -181,6 +210,7 @@ int main() {
     }
     cout &lt;&lt; &quot;all equal\n&quot;;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 510 109" width="510" height="109" role="img" aria-label="Stress testing. When the two answers differ, print the test: it is a tiny input that shows the bug."><g transform="translate(10 35)"><path d="M108.4 0 L135.4 0" class="l"/><polygon points="142.4,0 133.9,4.2 133.9,-4.2" class="f"/><path d="M229.2 0 L256.2 0" class="l"/><polygon points="263.2,0 254.7,4.2 254.7,-4.2" class="f"/><path d="M349.1 0 L399.9 0" class="l"/><polygon points="406.9,0 398.4,4.2 398.4,-4.2" class="f"/><text x="378" y="-11" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">compare</text><path d="M449.9 28 V45 H52.7" class="l"/><path d="M52.7 45 L52.7 35" class="l"/><polygon points="52.7,28 56.9,36.5 48.5,36.5" class="f"/><text x="251.3" y="56" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">yes: try another test</text><rect x="0" y="-25" width="105.4" height="50" rx="7" class="c"/><text x="52.7" y="-8.5" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">make a tiny</text><text x="52.7" y="8.5" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">random test</text><rect x="145.4" y="-16.5" width="80.7" height="33" rx="7" class="c"/><text x="185.8" y="0" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">run slow</text><rect x="266.2" y="-16.5" width="79.9" height="33" rx="7" class="c"/><text x="306.1" y="0" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">run fast</text><rect x="409.9" y="-25" width="80.1" height="50" rx="7" class="cy"/><text x="449.9" y="-8.5" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">same</text><text x="449.9" y="8.5" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">answer?</text></g></svg><figcaption>Stress testing. When the two answers differ, print the test: it is a tiny input that shows the bug.</figcaption></figure>
 <p>Keep the tests <strong>small</strong> - 5 to 8 numbers from 0 to 9. Bugs show up just as well, and a failing test that small can be checked on paper. This is called <strong>stress testing</strong>, and it finds most bugs before the judge does.</p>
 <h2 id="edges">4. Edge cases that come back</h2>
 <p>The same few tests break solutions year after year. Check every one before sending:</p>

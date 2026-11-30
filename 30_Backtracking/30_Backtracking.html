@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -183,6 +212,7 @@ void go(int i, int sum) {
     cur.pop_back();                  // undo
     go(i + 1, sum);                  // leave a[i]
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 367 214" width="367" height="214" role="img" aria-label="a = {1, 2, 3} and s = 3. Each level decides one number: left takes it, right leaves it. A circle shows the sum so far; two leaves reach 3 (green): {1, 2} and {3}."><g transform="translate(26 26)"><path d="M16.3 122.8 L6.2 147.2" class="l" style="stroke-width:1.6"/><path d="M28.7 122.8 L38.8 147.2" class="l" style="stroke-width:1.6"/><path d="M106.3 122.8 L96.2 147.2" class="l" style="stroke-width:1.6"/><path d="M118.7 122.8 L128.8 147.2" class="l" style="stroke-width:1.6"/><path d="M57.3 66.3 L32.7 95.7" class="l" style="stroke-width:1.6"/><path d="M77.7 66.3 L102.3 95.7" class="l" style="stroke-width:1.6"/><path d="M196.3 122.8 L186.2 147.2" class="l" style="stroke-width:1.6"/><path d="M208.7 122.8 L218.8 147.2" class="l" style="stroke-width:1.6"/><path d="M286.3 122.8 L276.2 147.2" class="l" style="stroke-width:1.6"/><path d="M298.7 122.8 L308.8 147.2" class="l" style="stroke-width:1.6"/><path d="M237.3 66.3 L212.7 95.7" class="l" style="stroke-width:1.6"/><path d="M257.7 66.3 L282.3 95.7" class="l" style="stroke-width:1.6"/><path d="M143.8 8.2 L81.2 45.8" class="l" style="stroke-width:1.6"/><path d="M171.2 8.2 L233.8 45.8" class="l" style="stroke-width:1.6"/><circle cx="0" cy="162" r="16" class="c"/><text x="0" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="45" cy="162" r="16" class="cg"/><text x="45" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="22.5" cy="108" r="16" class="c"/><text x="22.5" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="90" cy="162" r="16" class="c"/><text x="90" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="135" cy="162" r="16" class="c"/><text x="135" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="112.5" cy="108" r="16" class="c"/><text x="112.5" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="67.5" cy="54" r="16" class="c"/><text x="67.5" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="180" cy="162" r="16" class="c"/><text x="180" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="225" cy="162" r="16" class="c"/><text x="225" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="202.5" cy="108" r="16" class="c"/><text x="202.5" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="270" cy="162" r="16" class="cg"/><text x="270" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="315" cy="162" r="16" class="c"/><text x="315" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">0</text><circle cx="292.5" cy="108" r="16" class="c"/><text x="292.5" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">0</text><circle cx="247.5" cy="54" r="16" class="c"/><text x="247.5" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">0</text><circle cx="157.5" cy="0" r="16" class="cd"/><text x="157.5" y="0" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">0</text><text x="112.5" y="27" dy=".35em" text-anchor="middle" class="halo tk" style="font-size:12.5px;font-weight:600">take 1</text><text x="202.5" y="27" dy=".35em" text-anchor="middle" class="halo tk" style="font-size:12.5px;font-weight:600">leave 1</text></g></svg><figcaption><code>a = {1, 2, 3}</code> and <code>s = 3</code>. Each level decides one number: left takes it, right leaves it. A circle shows the sum so far; two leaves reach 3 (green): {1, 2} and {3}.</figcaption></figure>
 <p>Different subsets can give the <strong>same</strong> result - the same string after removing different characters, say. Put the results in a <code>set&lt;string&gt;</code> (lesson 08) and its <code>size()</code> counts the different ones.</p>
 <h2 id="grow">3. Grow an answer piece by piece</h2>
 <p>Often an answer is built from the left, and a <strong>beginning</strong> that is already wrong can never become right. Then check every beginning and stop at once when it fails.</p>
@@ -211,6 +241,7 @@ void place(int r) {
         col[c] = d1[r + c] = d2[r - c + n] = false;     // undo
     }
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 178 181" width="178" height="181" role="img" aria-label="4 queens: one in each row, and no two share a column or a diagonal."><g transform="translate(23.1 27)"><rect x="0" y="0" width="36" height="36" rx="0" class="c"/><rect x="72" y="0" width="36" height="36" rx="0" class="c"/><rect x="36" y="36" width="36" height="36" rx="0" class="c"/><rect x="72" y="72" width="36" height="36" rx="0" class="c"/><rect x="36" y="108" width="36" height="36" rx="0" class="c"/><rect x="108" y="108" width="36" height="36" rx="0" class="c"/><rect x="36" y="0" width="36" height="36" rx="0" class="ca"/><rect x="108" y="0" width="36" height="36" rx="0" class="cd"/><rect x="0" y="36" width="36" height="36" rx="0" class="cd"/><rect x="72" y="36" width="36" height="36" rx="0" class="cd"/><rect x="108" y="36" width="36" height="36" rx="0" class="ca"/><rect x="0" y="72" width="36" height="36" rx="0" class="ca"/><rect x="36" y="72" width="36" height="36" rx="0" class="cd"/><rect x="108" y="72" width="36" height="36" rx="0" class="cd"/><rect x="0" y="108" width="36" height="36" rx="0" class="cd"/><rect x="72" y="108" width="36" height="36" rx="0" class="ca"/><text x="54" y="18" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">Q</text><text x="126" y="54" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">Q</text><text x="18" y="90" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">Q</text><text x="90" y="126" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">Q</text><text x="18" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="54" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="90" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="126" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="-7" y="18" dy=".35em" text-anchor="end" class="td" style="font-size:11px">0</text><text x="-7" y="54" dy=".35em" text-anchor="end" class="td" style="font-size:11px">1</text><text x="-7" y="90" dy=".35em" text-anchor="end" class="td" style="font-size:11px">2</text><text x="-7" y="126" dy=".35em" text-anchor="end" class="td" style="font-size:11px">3</text></g></svg><figcaption>4 queens: one in each row, and no two share a column or a diagonal.</figcaption></figure>
 <p>On every square of a diagonal going down to the right, <code>r - c</code> is the same; on every square of the other diagonal, <code>r + c</code> is the same. Adding <code>n</code> keeps the index positive.</p>
 <p>The same mark, recurse, unmark pattern walks a knight or a word across a board: mark the square as used before going on, and free it when you come back.</p>
 <h2 id="prune">5. Stop early when you cannot win</h2>

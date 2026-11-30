@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -161,6 +190,7 @@ sort(v.begin(), v.end());        // v is now 2 5 9
 string s = &quot;banana&quot;;
 sort(s.begin(), s.end());        // s is now &quot;aaabnn&quot;</code></pre>
 <p><code>a, a + n</code> means &quot;from box 0 up to, but not including, box n&quot; - exactly the <code>n</code> boxes you filled.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 263 151" width="263" height="151" role="img" aria-label="sort(a, a + n): a points at box 0 and a + n just past the last box, so all n boxes get sorted."><g transform="translate(62.9 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="c"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">5</text><rect x="32" y="16" width="32" height="34" rx="0" class="c"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="16" width="32" height="34" rx="0" class="c"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">9</text><rect x="96" y="16" width="32" height="34" rx="0" class="c"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="128" y="16" width="32" height="34" rx="0" class="c"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">7</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">before</text><rect x="0" y="64" width="32" height="34" rx="0" class="cg"/><text x="16" y="81" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="64" width="32" height="34" rx="0" class="cg"/><text x="48" y="81" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="64" width="32" height="34" rx="0" class="cg"/><text x="80" y="81" dy=".35em" text-anchor="middle" class="v">5</text><rect x="96" y="64" width="32" height="34" rx="0" class="cg"/><text x="112" y="81" dy=".35em" text-anchor="middle" class="v">7</text><rect x="128" y="64" width="32" height="34" rx="0" class="cg"/><text x="144" y="81" dy=".35em" text-anchor="middle" class="v">9</text><text x="-10" y="81" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">after</text><path d="M16 115 L16 108" class="la"/><polygon points="16,101 20.2,109.5 11.8,109.5" class="fa"/><text x="16" y="123" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">a</text><path d="M176 115 L176 108" class="lr"/><polygon points="176,101 180.2,109.5 171.8,109.5" class="fr"/><text x="176" y="123" dy=".35em" text-anchor="middle" class="tr" style="font-weight:600">a + n</text></g></svg><figcaption><code>sort(a, a + n)</code>: <code>a</code> points at box 0 and <code>a + n</code> just past the last box, so all <code>n</code> boxes get sorted.</figcaption></figure>
 <h2 id="desc">2. Largest first</h2>
 <p>Add <code>greater&lt;int&gt;()</code> to sort from the largest down:</p>
 <pre><code>sort(a, a + n, greater&lt;int&gt;());          // 9 7 5 2 1
@@ -187,6 +217,7 @@ for (int i = 1; i &lt; n; i++)
 int gap = 0;                             // the biggest gap between neighbours
 for (int i = 1; i &lt; n; i++)
     if (a[i] - a[i - 1] &gt; gap) gap = a[i] - a[i - 1];</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 212 106" width="212" height="106" role="img" aria-label="After sorting, equal numbers stand side by side (blue), and the biggest gap is between two neighbours (4 and 8)."><g transform="translate(10 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="c"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="160" y="16" width="32" height="34" rx="0" class="c"/><text x="176" y="33" dy=".35em" text-anchor="middle" class="v">9</text><rect x="32" y="16" width="32" height="34" rx="0" class="cb"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="16" width="32" height="34" rx="0" class="cb"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="96" y="16" width="32" height="34" rx="0" class="ca"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">4</text><rect x="128" y="16" width="32" height="34" rx="0" class="ca"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">8</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><path d="M20 52 Q32 84 44 52" class="ld"/><text x="32" y="78" dy=".35em" text-anchor="middle" class="td">2</text><path d="M52 52 Q64 84 76 52" class="lb"/><text x="64" y="78" dy=".35em" text-anchor="middle" class="tb">0</text><path d="M84 52 Q96 84 108 52" class="ld"/><text x="96" y="78" dy=".35em" text-anchor="middle" class="td">1</text><path d="M116 52 Q128 84 140 52" class="la"/><text x="128" y="78" dy=".35em" text-anchor="middle" class="ta">4</text><path d="M148 52 Q160 84 172 52" class="ld"/><text x="160" y="78" dy=".35em" text-anchor="middle" class="td">1</text></g></svg><figcaption>After sorting, equal numbers stand side by side (blue), and the biggest gap is between two neighbours (4 and 8).</figcaption></figure>
 <h2 id="rule">4. Your own order</h2>
 <p>To sort by a rule of your own, write a function that answers one question: <strong>should `x` come before `y`?</strong> Then give its name to <code>sort</code>:</p>
 <pre><code>// by the last digit; when the last digits are equal, the smaller number first
@@ -208,6 +239,7 @@ while (i &lt; n &amp;&amp; j &lt; m) {
     if (lid[j] &gt;= pan[i]) { matched++; i++; j++; }   // this lid fits this pan
     else j++;                                          // lid too small: try the next lid
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 180 122" width="180" height="122" role="img" aria-label="Both lists sorted. Lid 1 is too small for pan 2 and is skipped; then 3 fits 2, 5 fits 4 and 8 fits 7. Neither finger ever goes back."><g transform="translate(41.5 10)"><rect x="16" y="0" width="32" height="34" rx="0" class="cb"/><text x="32" y="17" dy=".35em" text-anchor="middle" class="v">2</text><rect x="48" y="0" width="32" height="34" rx="0" class="cb"/><text x="64" y="17" dy=".35em" text-anchor="middle" class="v">4</text><rect x="80" y="0" width="32" height="34" rx="0" class="cb"/><text x="96" y="17" dy=".35em" text-anchor="middle" class="v">7</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">pan</text><rect x="0" y="68" width="32" height="34" rx="0" class="cr"/><text x="16" y="85" dy=".35em" text-anchor="middle" class="v">1</text><line x1="6" y1="96" x2="26" y2="74" class="lr" style="stroke-width:2"/><rect x="32" y="68" width="32" height="34" rx="0" class="cg"/><text x="48" y="85" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="68" width="32" height="34" rx="0" class="cg"/><text x="80" y="85" dy=".35em" text-anchor="middle" class="v">5</text><rect x="96" y="68" width="32" height="34" rx="0" class="cg"/><text x="112" y="85" dy=".35em" text-anchor="middle" class="v">8</text><text x="-10" y="85" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">lid</text><path d="M32 37 L44.5 58.9" class="lg"/><polygon points="48,65 40.1,59.7 47.4,55.5" class="fg"/><path d="M64 37 L76.5 58.9" class="lg"/><polygon points="80,65 72.1,59.7 79.4,55.5" class="fg"/><path d="M96 37 L108.5 58.9" class="lg"/><polygon points="112,65 104.1,59.7 111.4,55.5" class="fg"/></g></svg><figcaption>Both lists sorted. Lid 1 is too small for pan 2 and is skipped; then 3 fits 2, 5 fits 4 and 8 fits 7. Neither finger ever goes back.</figcaption></figure>
 <p>The two ends of <strong>one</strong> sorted list work the same way: <code>i</code> starts at the smallest, <code>j</code> at the largest, and they move towards each other. Pair the largest with the smallest when the two fit together; otherwise the largest has to go alone.</p>
 <h2 id="decide">6. Sort first, then decide</h2>
 <p>Many problems are easy once the order is right. You have <code>B</code> leva - how many toys can you buy? Buy the cheapest first:</p>

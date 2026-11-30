@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -161,6 +190,7 @@ while (i &lt; j) {
     else j--;
 }</code></pre>
 <p>Try it on <code>1 3 4 6 9</code> with <code>s = 13</code>. First <code>1 + 9 = 10</code>, too small, so <code>i</code> moves. Then <code>3 + 9 = 12</code>, still too small. Then <code>4 + 9 = 13</code> - found.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 422 158" width="422" height="158" role="img" aria-label="s = 13 on 1 3 4 6 9. Finger i is orange, finger j is blue. A grey number can never be part of the answer again, so no finger ever moves back."><g transform="translate(59.6 10)"><rect x="32" y="16" width="32" height="34" rx="0" class="c"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="16" width="32" height="34" rx="0" class="c"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">4</text><rect x="96" y="16" width="32" height="34" rx="0" class="c"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">6</text><rect x="0" y="16" width="32" height="34" rx="0" class="ca"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="128" y="16" width="32" height="34" rx="0" class="cb"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">9</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">step 1</text><text x="172" y="33" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">1 + 9 = 10: too small, i moves</text><rect x="64" y="60" width="32" height="34" rx="0" class="c"/><text x="80" y="77" dy=".35em" text-anchor="middle" class="v">4</text><rect x="96" y="60" width="32" height="34" rx="0" class="c"/><text x="112" y="77" dy=".35em" text-anchor="middle" class="v">6</text><rect x="0" y="60" width="32" height="34" rx="0" class="cd"/><text x="16" y="77" dy=".35em" text-anchor="middle" class="v td">1</text><rect x="32" y="60" width="32" height="34" rx="0" class="ca"/><text x="48" y="77" dy=".35em" text-anchor="middle" class="v">3</text><rect x="128" y="60" width="32" height="34" rx="0" class="cb"/><text x="144" y="77" dy=".35em" text-anchor="middle" class="v">9</text><text x="-10" y="77" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">step 2</text><text x="172" y="77" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">3 + 9 = 12: too small, i moves</text><rect x="96" y="104" width="32" height="34" rx="0" class="c"/><text x="112" y="121" dy=".35em" text-anchor="middle" class="v">6</text><rect x="0" y="104" width="32" height="34" rx="0" class="cd"/><text x="16" y="121" dy=".35em" text-anchor="middle" class="v td">1</text><rect x="32" y="104" width="32" height="34" rx="0" class="cd"/><text x="48" y="121" dy=".35em" text-anchor="middle" class="v td">3</text><rect x="64" y="104" width="32" height="34" rx="0" class="ca"/><text x="80" y="121" dy=".35em" text-anchor="middle" class="v">4</text><rect x="128" y="104" width="32" height="34" rx="0" class="cb"/><text x="144" y="121" dy=".35em" text-anchor="middle" class="v">9</text><text x="-10" y="121" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">step 3</text><text x="172" y="121" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">4 + 9 = 13: found</text></g></svg><figcaption><code>s = 13</code> on <code>1 3 4 6 9</code>. Finger <code>i</code> is orange, finger <code>j</code> is blue. A grey number can never be part of the answer again, so no finger ever moves back.</figcaption></figure>
 <p>Every step moves one finger one place towards the other, so there are at most <code>n</code> steps. That is the whole idea of <strong>two pointers</strong>: the fingers never move back, so the work is O(n) instead of O(n^2). The same loop finds the pair whose sum is <strong>closest</strong> to <code>s</code>: instead of stopping, keep the smallest <code>abs(a[i] + a[j] - s)</code> you have seen.</p>
 <h2 id="rows">2. Two rows, one finger on each</h2>
 <p>Lesson 07 walked a sorted row of pans and a sorted row of lids side by side. That was already two pointers: one finger <code>i</code> in the first row, one finger <code>j</code> in the second.</p>
@@ -180,6 +210,7 @@ while (i &lt; n &amp;&amp; j &lt; m) {
 }
 while (i &lt; n) { c[k] = a[i]; i++; k++; }
 while (j &lt; m) { c[k] = b[j]; j++; k++; }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 230 142" width="230" height="142" role="img" aria-label="Merging: copy the smaller of the two front numbers into c and move that finger. Orange came from a, blue from b."><g transform="translate(27.1 10)"><rect x="0" y="0" width="32" height="34" rx="0" class="ca"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="0" width="32" height="34" rx="0" class="ca"/><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">4</text><rect x="64" y="0" width="32" height="34" rx="0" class="ca"/><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">7</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">a</text><rect x="0" y="44" width="32" height="34" rx="0" class="cb"/><text x="16" y="61" dy=".35em" text-anchor="middle" class="v">2</text><rect x="32" y="44" width="32" height="34" rx="0" class="cb"/><text x="48" y="61" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="44" width="32" height="34" rx="0" class="cb"/><text x="80" y="61" dy=".35em" text-anchor="middle" class="v">8</text><text x="-10" y="61" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">b</text><rect x="0" y="88" width="32" height="34" rx="0" class="ca"/><text x="16" y="105" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="88" width="32" height="34" rx="0" class="cb"/><text x="48" y="105" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="88" width="32" height="34" rx="0" class="cb"/><text x="80" y="105" dy=".35em" text-anchor="middle" class="v">3</text><rect x="96" y="88" width="32" height="34" rx="0" class="ca"/><text x="112" y="105" dy=".35em" text-anchor="middle" class="v">4</text><rect x="128" y="88" width="32" height="34" rx="0" class="ca"/><text x="144" y="105" dy=".35em" text-anchor="middle" class="v">7</text><rect x="160" y="88" width="32" height="34" rx="0" class="cb"/><text x="176" y="105" dy=".35em" text-anchor="middle" class="v">8</text><text x="-10" y="105" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">c</text></g></svg><figcaption>Merging: copy the smaller of the two front numbers into <code>c</code> and move that finger. Orange came from <code>a</code>, blue from <code>b</code>.</figcaption></figure>
 <p>If both rows go <strong>down</strong> instead of up, the idea is the same - only every <code>&lt;</code> becomes <code>&gt;</code>.</p>
 <h2 id="totals">3. Rows of totals</h2>
 <p>If all the numbers are positive, the running total (lesson 13) only grows. So the row of totals is a <strong>sorted</strong> row, and the loops from sections 1 and 2 work on it.</p>
@@ -207,6 +238,7 @@ int b = 0;                     // letters that agree at the back
 while (b &lt; n &amp;&amp; b &lt; m &amp;&amp; s[n - 1 - b] == t[m - 1 - b]) b++;</code></pre>
 <p>Example: <code>s = &quot;abc&quot;</code> and <code>t = &quot;abbc&quot;</code> (one extra letter). From the front, <code>ab</code> agrees, so <code>f = 2</code>. From the back, <code>bc</code> agrees, so <code>b = 2</code>. The extra letter is somewhere between place <code>m - 1 - b = 1</code> and place <code>f = 2</code> of <code>t</code> - and removing either <code>b</code> gives <code>abc</code>.</p>
 <p>Each finger walks at most once along the word, so this is O(n).</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 166 193" width="166" height="193" role="img" aria-label="The fingers from the front and from the back stop where the words differ. The extra letter of t lies between them (yellow)."><g transform="translate(27.1 10.8)"><rect x="0" y="22" width="32" height="34" rx="0" class="c"/><text x="16" y="39" dy=".35em" text-anchor="middle" class="v">a</text><rect x="32" y="22" width="32" height="34" rx="0" class="c"/><text x="48" y="39" dy=".35em" text-anchor="middle" class="v">b</text><rect x="64" y="22" width="32" height="34" rx="0" class="c"/><text x="80" y="39" dy=".35em" text-anchor="middle" class="v">c</text><text x="-10" y="39" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s</text><rect x="0" y="114" width="32" height="34" rx="0" class="c"/><text x="16" y="131" dy=".35em" text-anchor="middle" class="v">a</text><rect x="96" y="114" width="32" height="34" rx="0" class="c"/><text x="112" y="131" dy=".35em" text-anchor="middle" class="v">c</text><rect x="32" y="114" width="32" height="34" rx="0" class="cy"/><text x="48" y="131" dy=".35em" text-anchor="middle" class="v">b</text><rect x="64" y="114" width="32" height="34" rx="0" class="cy"/><text x="80" y="131" dy=".35em" text-anchor="middle" class="v">b</text><text x="-10" y="131" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">t</text><path d="M3 21 V16 H61 V21" class="lg"/><text x="32" y="7" dy=".35em" text-anchor="middle" class="tg">front: f = 2</text><path d="M35 57 V62 H93 V57" class="lb"/><text x="64" y="72" dy=".35em" text-anchor="middle" class="tb">back: b = 2</text><path d="M3 113 V108 H61 V113" class="lg"/><text x="32" y="99" dy=".35em" text-anchor="middle" class="tg">front: f = 2</text><path d="M67 149 V154 H125 V149" class="lb"/><text x="96" y="164" dy=".35em" text-anchor="middle" class="tb">back: b = 2</text></g></svg><figcaption>The fingers from the front and from the back stop where the words differ. The extra letter of <code>t</code> lies between them (yellow).</figcaption></figure>
 <h2 id="why">5. When two pointers work</h2>
 <p>Ask one question: once a finger has moved past a place, can that place still be part of an answer? If the answer is never, two pointers work.</p>
 <div class="tblwrap"><table><thead><tr>

@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -158,6 +187,7 @@ for (long long d = 1; d * d &lt;= n; d++) {
     }
 }</code></pre>
 <p>For <code>n = 36</code> the pairs are 1-36, 2-18, 3-12, 4-9 and 6-6. The square 6 is its own partner, which is why <code>d != n / d</code> is checked.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 356 141" width="356" height="141" role="img" aria-label="The divisors of 36 pair up as d and 36 / d. The smaller one of each pair (blue) is at most 6, so the loop can stop at the square root."><g transform="translate(10 10.8)"><rect x="190" y="22" width="32" height="34" rx="4" class="c"/><text x="206" y="39" dy=".35em" text-anchor="middle" class="v">9</text><rect x="228" y="22" width="32" height="34" rx="4" class="c"/><text x="244" y="39" dy=".35em" text-anchor="middle" class="v">12</text><rect x="266" y="22" width="32" height="34" rx="4" class="c"/><text x="282" y="39" dy=".35em" text-anchor="middle" class="v">18</text><rect x="304" y="22" width="32" height="34" rx="4" class="c"/><text x="320" y="39" dy=".35em" text-anchor="middle" class="v">36</text><rect x="0" y="22" width="32" height="34" rx="4" class="cb"/><text x="16" y="39" dy=".35em" text-anchor="middle" class="v">1</text><rect x="38" y="22" width="32" height="34" rx="4" class="cb"/><text x="54" y="39" dy=".35em" text-anchor="middle" class="v">2</text><rect x="76" y="22" width="32" height="34" rx="4" class="cb"/><text x="92" y="39" dy=".35em" text-anchor="middle" class="v">3</text><rect x="114" y="22" width="32" height="34" rx="4" class="cb"/><text x="130" y="39" dy=".35em" text-anchor="middle" class="v">4</text><rect x="152" y="22" width="32" height="34" rx="4" class="ca"/><text x="168" y="39" dy=".35em" text-anchor="middle" class="v">6</text><path d="M3 21 V16 H181 V21" class="lb"/><text x="92" y="7" dy=".35em" text-anchor="middle" class="tb">up to the square root, 6</text><path d="M20 58 Q168 174 316 58" class="lb"/><path d="M58 58 Q168 150 278 58" class="lb"/><path d="M96 58 Q168 126 240 58" class="lb"/><path d="M134 58 Q168 102 202 58" class="lb"/></g></svg><figcaption>The divisors of 36 pair up as <code>d</code> and <code>36 / d</code>. The smaller one of each pair (blue) is at most 6, so the loop can stop at the square root.</figcaption></figure>
 <p>The same loop solves &quot;write <code>x</code> as a product <code>p * q</code>&quot;: every divisor <code>d</code> up to the square root gives the pair <code>d</code> and <code>x / d</code>.</p>
 <h2 id="prime">2. Primes</h2>
 <p>A <strong>prime</strong> has exactly two divisors: 1 and itself. 2, 3, 5, 7, 11, ... To test one number, look for a divisor up to its square root:</p>
@@ -194,6 +224,7 @@ for (long long d = 1; d * d &lt;= n; d++) {
     }
     return a;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 469 55" width="469" height="55" role="img" aria-label="Euclid&#x27;s rule on a = 48, b = 18: (a, b) becomes (b, a % b) until b is 0. Then a = 6 is the gcd."><g transform="translate(10 28.1)"><path d="M65.4 0 L132 0" class="l"/><polygon points="139,0 130.5,4.2 130.5,-4.2" class="f"/><text x="102.2" y="-11" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">48 % 18 = 12</text><path d="M207.4 0 L267.9 0" class="l"/><polygon points="274.9,0 266.4,4.2 266.4,-4.2" class="f"/><text x="241.2" y="-11" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">18 % 12 = 6</text><path d="M336.2 0 L390.7 0" class="l"/><polygon points="397.7,0 389.2,4.2 389.2,-4.2" class="f"/><text x="366.9" y="-11" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">12 % 6 = 0</text><rect x="0" y="-16.5" width="62.4" height="33" rx="7" class="c"/><text x="31.2" y="0" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">48, 18</text><rect x="142" y="-16.5" width="62.4" height="33" rx="7" class="c"/><text x="173.2" y="0" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">18, 12</text><rect x="277.9" y="-16.5" width="55.2" height="33" rx="7" class="c"/><text x="305.6" y="0" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">12, 6</text><rect x="400.7" y="-16.5" width="48.1" height="33" rx="7" class="cg"/><text x="424.8" y="0" dy=".35em" text-anchor="middle" class="tk" style="font-size:13px">6, 0</text></g></svg><figcaption>Euclid&#x27;s rule on <code>a = 48, b = 18</code>: <code>(a, b)</code> becomes <code>(b, a % b)</code> until <code>b</code> is 0. Then <code>a = 6</code> is the gcd.</figcaption></figure>
 <p>The <strong>least common multiple</strong> - the first moment two cycles meet again - is <code>lcm(a, b) = a / gcd(a, b) * b</code>. Divide <strong>first</strong>: <code>a * b</code> may overflow even when the answer fits.</p>
 <p>For many numbers, combine them one by one: <code>L = lcm(L, a[i])</code>. Buses every 4, 6 and 10 minutes leave together every <code>lcm(4, 6, 10) = 60</code> minutes.</p>
 <h2 id="factor">5. Breaking a number into primes</h2>
@@ -204,6 +235,7 @@ for (long long d = 1; d * d &lt;= n; d++) {
     if (e &gt; 0) cout &lt;&lt; p &lt;&lt; &#x27;^&#x27; &lt;&lt; e &lt;&lt; &#x27; &#x27;;
 }
 if (n &gt; 1) cout &lt;&lt; n &lt;&lt; &quot;^1&quot;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 324 294" width="324" height="294" role="img" aria-label="Dividing out the primes of 360 one at a time: 360 = 2 * 2 * 2 * 3 * 3 * 5 = 2^3 * 3^2 * 5."><g transform="translate(27 27)"><path d="M234.7 206.8 L224.3 225.2" class="l" style="stroke-width:1.6"/><path d="M251.3 206.8 L261.7 225.2" class="l" style="stroke-width:1.6"/><path d="M191.5 157 L173 179" class="l" style="stroke-width:1.6"/><path d="M213.5 157 L232 179" class="l" style="stroke-width:1.6"/><path d="M143.3 108.1 L119.9 131.9" class="l" style="stroke-width:1.6"/><path d="M167.2 108.1 L190.6 131.9" class="l" style="stroke-width:1.6"/><path d="M92.3 59.7 L66.3 84.3" class="l" style="stroke-width:1.6"/><path d="M117 59.7 L142.9 84.3" class="l" style="stroke-width:1.6"/><path d="M39.8 11.5 L12.5 36.5" class="l" style="stroke-width:1.6"/><path d="M64.8 11.5 L92.1 36.5" class="l" style="stroke-width:1.6"/><circle cx="0" cy="48" r="17" class="cg"/><text x="0" y="48" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="54" cy="96" r="17" class="cg"/><text x="54" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="108" cy="144" r="17" class="cg"/><text x="108" y="144" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="162" cy="192" r="17" class="cg"/><text x="162" y="192" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="216" cy="240" r="17" class="cg"/><text x="216" y="240" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="270" cy="240" r="17" class="cg"/><text x="270" y="240" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="243" cy="192" r="17" class="c"/><text x="243" y="192" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">15</text><circle cx="202.5" cy="144" r="17" class="c"/><text x="202.5" y="144" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">45</text><circle cx="155.2" cy="96" r="17" class="c"/><text x="155.2" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">90</text><circle cx="104.6" cy="48" r="17" class="c"/><text x="104.6" y="48" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">180</text><circle cx="52.3" cy="0" r="17" class="c"/><text x="52.3" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">360</text></g></svg><figcaption>Dividing out the primes of 360 one at a time: <code>360 = 2 * 2 * 2 * 3 * 3 * 5 = 2^3 * 3^2 * 5</code>.</figcaption></figure>
 <p>The factorisation tells you a lot. A divisor of <code>360</code> takes 2 zero to three times, 3 zero to two times and 5 zero or one time - so <code>360</code> has <code>(3 + 1) * (2 + 1) * (1 + 1) = 24</code> divisors.</p>
 <p>For a product of many numbers, factorise each one and <strong>add</strong> the exponents in an array <code>e[p]</code>. You never need to compute the huge product itself.</p>
 <h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>

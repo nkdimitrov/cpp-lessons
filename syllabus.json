@@ -485,6 +485,20 @@
    "id": "maths",
    "title": "Part IV - Maths",
    "blurb": "Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 22 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.",
+   "extras": [
+    {
+     "key": "number_theory",
+     "title": "Number theory basics",
+     "href": "Maths_Basics/number_theory.html",
+     "summary": "divisors, primes, gcd and lcm, remainders, bases"
+    },
+    {
+     "key": "combinatorics",
+     "title": "Combinatorics basics",
+     "href": "Maths_Basics/combinatorics.html",
+     "summary": "choices, orders, groups, overlaps, routes"
+    }
+   ],
    "lessons": [
     {
      "num": "22",

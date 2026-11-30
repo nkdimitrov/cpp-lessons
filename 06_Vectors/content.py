@@ -24,6 +24,12 @@ v.push_back(1);          // {5, 8, 1}
 
 cout << v.size() << '\\n';    // 3
 cout << v[0] << '\\n';        // 5 - places start at 0, as in an array"""),
+ ("fig", "cells", {"rows": [
+     {"label": "`vector<int> v;`", "cells": ["~(empty)"]},
+     {"label": "`v.push_back(5);`", "cells": [5], "hi": {"a": [0]}},
+     {"label": "`v.push_back(8);`", "cells": [5, 8], "hi": {"a": [1]}},
+     {"label": "`v.push_back(1);`", "cells": [5, 8, 1], "hi": {"a": [2]}, "note": "v.size() is 3"}], "rgap": 8},
+  "Each `push_back` adds one box at the end (orange). The vector grows by itself."),
  ("p", "This is exactly what you need when you do not know in advance how many values are coming. "
        "Read until a stop sign and keep everything:"),
  ("code", """vector<int> v;
@@ -94,6 +100,11 @@ v = keep;"""),
        "right:"),
  ("code", """vector<int> v = {10, 20, 30};
 v.insert(v.begin() + 1, 15);     // {10, 15, 20, 30} - 15 goes to place 1"""),
+ ("fig", "cells", {"rows": [
+     {"label": "before", "cells": [10, 20, 30], "idx": 0},
+     {"label": "after", "cells": [10, 15, 20, 30], "idx": 0, "hi": {"a": [1], "b": [2, 3]}}],
+   "links": [[0, 1, 1, 2], [0, 2, 1, 3]]},
+  "`v.insert(v.begin() + 1, 15)`: 15 goes to place 1, and everything after it moves one place right."),
  ("note", "`insert` and `erase` in the middle move all the elements after that place. Doing that "
           "many times on a long vector is slow. Building a new vector is one pass."),
 ]),
@@ -112,6 +123,11 @@ for (int i = 0; i < n; i++) {
     pos[x].push_back(i);         // x was seen at place i
 }
 cout << pos[7].size() << '\\n';   // how many times 7 appeared"""),
+ ("fig", "cells", {"rows": [
+     {"label": "input", "cells": [7, 3, 7, 7, 3], "idx": 0, "hi": {"a": [0, 2, 3], "b": [1, 4]}},
+     {"label": "pos[3]", "cells": [1, 4], "k": "b"},
+     {"label": "pos[7]", "cells": [0, 2, 3], "k": "a"}]},
+  "Every value keeps its own list of places: 3 was seen at places 1 and 4, 7 at places 0, 2 and 3."),
  ("p", "The same idea stores a map of roads: `nb[c]` is the list of towns next to town `c`. "
        "A road between `a` and `b` adds `b` to `nb[a]` and `a` to `nb[b]`."),
 ]),

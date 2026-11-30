@@ -46,6 +46,10 @@ for (int r = 0; r < n; r++) {
     }
     if (sum == s) cnt++;
 }"""),
+ ("fig", "cells", {"cells": [2, 1, 3, 2, 1, 4], "idx": 0, "hi": {"d": [0], "a": [1, 2, 3]},
+                   "ptrs": [[1, "l"], [3, "r", "b"]], "spans": [[1, 3, "sum = 6", "a", "above"]]},
+  "`s = 6`. When `r` reached place 3, the sum was `2 + 1 + 3 + 2 = 8`, too big, so `l` moved on and "
+  "dropped the 2 (grey). Both fingers only go forward."),
  ("p", "This only works because the numbers are positive: adding makes the sum bigger, "
        "dropping makes it smaller. With negative numbers that is no longer true, and you need "
        "prefix sums (lesson 13) instead."),
@@ -101,6 +105,10 @@ for (int i = 1; i + k - 1 <= c; i++) {
     long long right = z[i + k] - z[i + k - 1];  // places where the piece may end
     total += left * right;
 }"""),
+ ("fig", "cells", {"cells": ["1", "0", "1", "1", "0", "1"], "idx": 0, "hi": {"a": [1], "d": [4]},
+                   "spans": [[0, 1, "may start: 2 places", "g", "above"], [1, 3, "may end: 3 places", "b"]]},
+  "Pieces of `101101` holding only the zero at place 1: they start at place 0 or 1 and end at place 1, 2 "
+  "or 3, so there are `2 * 3 = 6` of them."),
  ("p", "Example: `101101` and `k = 1`. The zeros are at places 1 and 4, so `z = -1, 1, 4, 6`. "
        "The first zero gives `2 * 3 = 6` pieces, the second `3 * 2 = 6`: 12 in all. If `k` can "
        "be 0, count the runs of ones instead: a run of `L` ones holds `L * (L + 1) / 2` pieces."),

@@ -287,6 +287,8 @@ A box that always hands you the largest - or the smallest - value.
 
 Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 22 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.
 
+Maths basics, no code: [Number theory basics](Maths_Basics/number_theory.html) - divisors, primes, gcd and lcm, remainders, bases · [Combinatorics basics](Maths_Basics/combinatorics.html) - choices, orders, groups, overlaps, routes
+
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
 | 22 | Big integers - arithmetic beyond long long | **written** | 10 assigned | `Big numbers · Group D · level 2-5` |

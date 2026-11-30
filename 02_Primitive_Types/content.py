@@ -26,6 +26,12 @@ cout << b << '\\n';           // prints 1410065408 - wrong!"""),
        "digits. Use it when the numbers can be big:"),
  ("code", """long long a = 100000;
 long long b = a * a;         // 10000000000 - correct"""),
+ ("fig", "cells", {"cw": 22, "ch": 28, "rows": [
+     {"label": "biggest int", "cells": list("2147483647"), "k": "b"},
+     {"label": "100000 * 100000", "cells": list("10000000000"), "hi": {"r": [10]}},
+     {"label": "biggest long long", "cells": list("9223372036854775807"), "k": "g"}]},
+  "The biggest `int` has 10 digits. `100000 * 100000` has 11, so it does not fit. "
+  "A `long long` holds 19 digits."),
  ("note", "The computer decides the type of `a * a` from `a`, not from where you put the answer. "
           "With `int a`, the line `long long b = a * a;` still overflows, because the multiplying "
           "happens in `int` first. Make the numbers themselves `long long`, or write "
@@ -40,6 +46,8 @@ long long b = a * a;         // 10000000000 - correct"""),
        "over:"),
  ("code", """cout << 17 / 5 << '\\n';      // 3
 cout << 17 % 5 << '\\n';      // 2       because 17 = 3 * 5 + 2"""),
+ ("fig", "dots", {"n": 17, "g": 5},
+  "17 dots in groups of 5: `17 / 5 = 3` full groups and `17 % 5 = 2` dots left over."),
  ("table", ["You want", "Write", "Example with 4728"], [
    ["the last digit", "`n % 10`", "8"],
    ["the number without its last digit", "`n / 10`", "472"],
@@ -53,6 +61,12 @@ while (n > 0) {
     n /= 10;                 // and drop it
 }
 cout << sum << '\\n';         // 4 + 7 + 2 + 8 = 21"""),
+ ("fig", "cells", {"rows": [
+     {"cells": [4, 7, 2, 8], "hi": {"a": [3]}, "note": "sum = 8"},
+     {"cells": [4, 7, 2], "hi": {"a": [2]}, "note": "sum = 8 + 2"},
+     {"cells": [4, 7], "hi": {"a": [1]}, "note": "sum = 8 + 2 + 7"},
+     {"cells": [4], "hi": {"a": [0]}, "note": "sum = 8 + 2 + 7 + 4 = 21"}], "rgap": 8},
+  "Each turn adds the last digit `n % 10` (orange) and then drops it with `n /= 10`."),
  ("p", "The same two signs change units. 135 minutes is `135 / 60 = 2` hours and "
        "`135 % 60 = 15` minutes."),
  ("p", "Rounding **up**: how many boxes of 6 do you need for 20 eggs? `20 / 6` is only 3. The "
@@ -65,6 +79,10 @@ cout << sum << '\\n';         // 4 + 7 + 2 + 8 = 21"""),
        "numbers are big. A formula gives the answer in one step."),
  ("p", "**Adding 1 to n.** `1 + 2 + ... + n = n * (n + 1) / 2`. For n = 100 that is "
        "`100 * 101 / 2 = 5050`."),
+ ("fig", "grid", {"cells": ["ABBBB", "AABBB", "AAABB", "AAAAB"], "fill": {"A": "a", "B": "b"}, "text": False,
+                  "cw": 30},
+  "Two staircases 1 + 2 + 3 + 4 (orange and blue) fill a 4 by 5 rectangle, "
+  "so one staircase is `4 * 5 / 2 = 10`."),
  ("p", "**Counting multiples.** From 1 to b there are `b / c` multiples of c. From a to b, take "
        "away the ones below a:"),
  ("code", """long long a, b, c;

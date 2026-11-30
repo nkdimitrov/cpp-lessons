@@ -74,6 +74,10 @@ for (int k = 1; k <= n; k++)              // k MUST be the outer loop
         for (int j = 1; j <= n; j++)
             if (d[i][k] < INF && d[k][j] < INF)
                 d[i][j] = min(d[i][j], d[i][k] + d[k][j]);"""),
+ ("fig", "graph", {"nodes": {"i": [0, 1], "k": [1.6, 0], "j": [3.2, 1]},
+                   "edges": [("i", "j", "10", "r"), ("i", "k", "3", "g"), ("k", "j", "4", "g")], "hi": {"a": ["k"]}},
+  "For every pair, Floyd asks: is it shorter to stop at `k` on the way? Here `d[i][k] + d[k][j] = 3 + 4 = 7` "
+  "beats the direct 10."),
  ("p", "After round `k`, `d[i][j]` is the shortest way that may stop only at vertices `1..k`. "
        "Three short loops - but `n^3` steps, so only for a few hundred vertices."),
 ]),
@@ -108,6 +112,14 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 } else if (dist[u] == dist[v] + 1) {   // another shortest way in
     ways[u] += ways[v];
 }"""),
+ ("fig", "graph", {"nodes": {"s": [0, 0.8], "a": [1.3, 0], "b": [1.3, 1.6], "c": [2.6, 0], "d": [2.6, 1.6],
+                             "t": [3.9, 0.8]},
+                   "edges": [("s", "a"), ("s", "b"), ("a", "c"), ("b", "c"), ("b", "d"), ("c", "t"), ("d", "t")],
+                   "hi": {"a": ["s"], "g": ["t"]},
+                   "lab": {"s": "1", "a": "1", "b": "1", "c": "1 + 1 = 2", "d": "1", "t": "2 + 1 = 3"},
+                   "labpos": {"s": "n", "a": "n", "b": "s", "c": "n", "d": "s", "t": "n"}},
+  "The small numbers are `ways`: each vertex adds up the counts of its neighbours one ring closer to s. "
+  "There are 3 shortest routes from s to t."),
  ("note", "The counts grow very fast. Use `long long`, or the remainder the statement asks for."),
 ]),
 
@@ -120,6 +132,13 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 // from (r, c, b) to a neighbour (nr, nc):
 //   a free cell      -> (nr, nc, b)  at cost 1
 //   a wall and b = 0 -> (nr, nc, 1)  at cost 1 (or the cost of blasting)"""),
+ ("fig", "panels", {"ops": ["blow up the wall"], "panels": [
+     ["grid", {"cells": ["..#..", "..#..", "..#.."], "fill": {"#": "w"}, "text": False, "cw": 30,
+               "hi": {"a": [(1, 1)]}, "path": [(1, 0), (1, 1)]}, "bomb unused"],
+     ["grid", {"cells": ["..#..", "..#..", "..#.."], "fill": {"#": "w"}, "text": False, "cw": 30,
+               "hi": {"y": [(1, 2)], "g": [(1, 4)]}, "path": [(1, 2), (1, 3), (1, 4)]}, "bomb used"]]},
+  "The state is the cell and whether the bomb is used. Blowing up a wall (yellow) moves you from the "
+  "left copy of the grid to the right one, where no second wall can be blown up."),
  ("p", "Other states: how many litres are in each of three jugs, `(a, b, c)`; a word and the "
        "letters already swapped; the square of a knight. The question is always the same: what "
        "must I know about the past to choose the next move? Lesson 46 asks it again for dynamic "

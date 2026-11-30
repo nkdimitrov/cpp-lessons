@@ -27,6 +27,8 @@ for (int i = 0; i < 6; i++) {
     s = s % coins[i];            // what is left to pay
 }
 cout << used << '\\n';"""),
+ ("fig", "cells", {"cells": [50, 20, 5, 2, 1], "k": "y", "gap": 8, "note": "= 78 with 5 coins"},
+  "Paying 78: each time, take the largest coin that still fits."),
  ("p", "Greedy solutions are short and fast. Their danger is that they can be **wrong** while "
        "looking right - section 5 shows how to catch that."),
 ]),
@@ -88,6 +90,12 @@ while (pos < n - 1) {
     jumps++;
 }
 cout << jumps << '\\n';"""),
+ ("fig", "cells", {"cw": 24, "ch": 24, "gap": 4,
+                   "cells": ["" if p in (0, 2, 3, 6, 7, 9, 12) else None for p in range(13)], "idx": 0, "k": "b",
+                   "hi": {"g": [0, 12]},
+                   "arcs": [[0, 3, "", "a"], [3, 7, "", "a"], [7, 9, "", "a"], [9, 12, "", "a"]]},
+  "Stones at 0, 2, 3, 6, 7, 9 and 12, jumps of at most 4. Jumping to the farthest stone each time "
+  "needs 4 jumps."),
  ("p", "Why: landing farther never hurts - every stone reachable from a nearer landing place "
        "is also reachable from the farther one, or already behind you."),
 ]),
@@ -100,6 +108,10 @@ cout << jumps << '\\n';"""),
    ["greedy: the largest that fits", "4 + 1 + 1", "3"],
    ["best", "3 + 3", "2"],
  ]),
+ ("fig", "cells", {"gap": 8, "rgap": 10, "rows": [
+     {"label": "greedy", "cells": [4, 1, 1], "k": "r", "note": "3 coins"},
+     {"label": "best", "cells": [3, 3], "k": "g", "note": "2 coins"}]},
+  "Coins 1, 3 and 4, paying 6. Taking the 4 first looks best but leads to 3 coins; 3 + 3 needs only 2."),
  ("p", "The largest-coin rule works for 1, 2, 5, 10, 20, 50, but not for 1, 3, 4. One small "
        "counterexample is enough to throw an idea away - then try a different greedy rule, or "
        "dynamic programming (lesson 43)."),

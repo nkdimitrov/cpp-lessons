@@ -25,6 +25,10 @@ ways[1] = 1;
 for (int i = 2; i <= n; i++)
     ways[i] = ways[i - 1] + ways[i - 2];
 cout << ways[n] << '\\n';         // n = 4: 5 ways"""),
+ ("fig", "cells", {"label": "ways", "cells": [1, 1, 2, 3, 5, 8, 13], "idx": 0, "hi": {"a": [5], "b": [3, 4]},
+                   "arcs": [[4, 5, "", "b"], [3, 5, "", "b"]], "note": "8 = 5 + 3"},
+  "`ways[5] = ways[4] + ways[3] = 5 + 3 = 8`. Each value is built from the two before it, which are "
+  "already in the table."),
  ("p", "In lesson 18 the same rule was a recursion that remembered its answers. Here we fill the "
        "array **from the small end**, so every value we need is already there. That is "
        "**dynamic programming**, or **DP**: answer small questions first and build the big "
@@ -57,6 +61,12 @@ dp[2] = abs(h[2] - h[1]);
 for (int i = 3; i <= n; i++)
     dp[i] = min(dp[i - 1] + abs(h[i] - h[i - 1]),
                 dp[i - 2] + abs(h[i] - h[i - 2]));"""),
+ ("fig", "cells", {"rows": [
+     {"label": "h", "cells": [10, 30, 40, 20], "idx": 1, "hi": {"g": [0, 1, 3]},
+      "arcs": [[0, 1, "20", "g"], [1, 3, "10", "g"]]},
+     {"label": "dp", "cells": [0, 20, 30, 30], "hi": {"a": [3]}}]},
+  "Stones of heights 10, 30, 40, 20. `dp` is the cheapest cost to reach each stone. The best way is "
+  "1 -> 2 -> 4, costing `20 + 10 = 30`."),
  ("p", "To print the **path**, not only its cost, remember where the best came from: "
        "`from[i] = i - 1` or `i - 2`. At the end, walk back from `n` with `i = from[i]` and print "
        "the stones backwards."),
@@ -76,6 +86,12 @@ for (int i = 1; i < n; i++) {
     else cur += a[i];
     if (cur > best) { best = cur; bs = start; be = i; }
 }"""),
+ ("fig", "cells", {"rows": [
+     {"label": "a", "cells": [-2, 3, -1, 4, -6, 2], "idx": 0, "hi": {"g": [1, 2, 3]},
+      "spans": [[1, 3, "the best piece: 3 - 1 + 4 = 6", "g", "above"]]},
+     {"label": "cur", "cells": [-2, 3, 2, 6, 0, 2], "hi": {"a": [3]}}]},
+  "`cur` is the best sum of a piece that ends exactly at `i`: either `a[i]` alone or `cur + a[i]`. "
+  "Its largest value, 6, is the answer."),
  ("p", "One pass, O(n). With `>` in the last line, the first best piece is kept when there are "
        "several - check which one the statement wants."),
 ]),
@@ -94,6 +110,9 @@ for (int x = 1; x <= s; x++) {
         if (c[j] <= x && dp[x - c[j]] != INF)
             dp[x] = min(dp[x], dp[x - c[j]] + 1);
 }"""),
+ ("fig", "cells", {"label": "dp", "cells": [0, 1, 2, 1, 1, 2, 2], "idx": 0, "hi": {"a": [6], "b": [3]},
+                   "arcs": [[3, 6, "+ coin 3", "b"]]},
+  "Coins 1, 3, 4. `dp[x]` is the fewest coins that make `x`. `dp[6] = dp[3] + 1 = 2`: the last coin is a 3."),
  ("p", "This is right where greedy was wrong: with coins 1, 3, 4 it gives 2 coins for 6. For "
        "the **most** coins, start with `-INF` and take `max`."),
  ("p", "The number of ways to make `s`, when the order of the coins does not matter: loop over "

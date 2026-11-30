@@ -22,6 +22,9 @@ SECTIONS = [
    ["`a + l, a + r`", "boxes `l`, `l + 1`, ..., `r - 1` - the stop box is **not** included"],
    ["`v.begin(), v.end()`", "the whole vector `v` (or string `v`)"],
  ]),
+ ("fig", "cells", {"label": "a", "cells": [5, 3, 8, 1, 9, 4, 7], "idx": 0, "hi": {"a": [2, 3, 4]},
+                   "ptrs": [[2, "a + 2"], [5, "a + 5", "r"]], "spans": [[2, 4, "the range", "a", "above"]]},
+  "`a + 2, a + 5` covers boxes 2, 3 and 4. The stop box, 5, is not included."),
  ("p", "Some tools give back a **place** instead of a number. Subtract the start to turn it into "
        "an index: `max_element(a, a + n) - a` is the index of the largest box."),
 ]),
@@ -52,6 +55,10 @@ reverse(a, a + 5);               // 5 4 3 2 1
 reverse(a, a + 5);               // back to 1 2 3 4 5
 
 rotate(a, a + 2, a + 5);         // 3 4 5 1 2 - box 2 becomes the first"""),
+ ("fig", "panels", {"panels": [["cells", {"cells": [1, 2, 3, 4, 5], "idx": 0, "hi": {"b": [2, 3, 4]}}],
+                               ["cells", {"cells": [3, 4, 5, 1, 2], "idx": 0, "hi": {"b": [0, 1, 2]}}]],
+                    "ops": ["rotate(a, a + 2, a + 5)"]},
+  "`rotate` makes box 2 the first one. The boxes before it move to the end, in the same order."),
  ("p", "`unique` removes repeats that stand **next to each other**. So sort first. It gives back "
        "the new end, which tells you how many different values there are:"),
  ("code", """int b[] = {4, 1, 4, 2, 1};
@@ -62,6 +69,12 @@ int m = unique(b, b + n) - b;    // 3 - the first 3 boxes are 1 2 4
 vector<int> v = {4, 1, 4, 2, 1};             // the same for a vector:
 sort(v.begin(), v.end());
 v.erase(unique(v.begin(), v.end()), v.end()); // v is {1, 2, 4}"""),
+ ("fig", "cells", {"rows": [
+     {"label": "sorted", "cells": [1, 1, 2, 4, 4], "idx": 0, "hi": {"d": [1, 4]}},
+     {"label": "after unique", "cells": [1, 2, 4, "?", "?"], "idx": 0, "hi": {"g": [0, 1, 2], "d": [3, 4]},
+      "ptrs": [[3, "new end: m = 3"]]}]},
+  "`unique` keeps the first of each block of equal neighbours and moves them to the front. "
+  "What is left after the new end does not matter."),
  ("p", "`reverse` also turns round the digits of a number once it is a string: "
        "`string s = to_string(n); reverse(s.begin(), s.end());`."),
 ]),
@@ -76,6 +89,10 @@ do {
     cout << a[0] << a[1] << a[2] << ' ';
 } while (next_permutation(a, a + 3));
 // 123 132 213 231 312 321"""),
+ ("fig", "tree", {"tree": "start[1[2[3],3[2]],2[1[3],3[1]],3[1[2],2[1]]]", "sx": 0.72, "sy": 0.9,
+                  "hi": {"d": ["start"]}, "r": 15},
+  "Read each path from the top down: 123, 132, 213, 231, 312, 321. From left to right they come in "
+  "dictionary order, which is the order `next_permutation` visits."),
  ("p", "It works on strings too: `sort(s.begin(), s.end())`, then "
        "`do { ... } while (next_permutation(s.begin(), s.end()));`."),
  ("note", "There are `n!` orders: 6 for 3 things, 40320 for 8, 3628800 for 10. Up to about 10 "
@@ -95,6 +112,10 @@ int lo = lower_bound(a, a + n, 4) - a;        // 1 - first place with a value >=
 int hi = upper_bound(a, a + n, 4) - a;        // 4 - first place with a value >  4
 cout << hi - lo << '\\n';                      // 3 - how many 4s
 cout << lo << '\\n';                           // 1 - how many values are smaller than 4"""),
+ ("fig", "cells", {"label": "a", "cells": [2, 4, 4, 4, 7, 9], "idx": 0, "hi": {"a": [1, 2, 3]},
+                   "ptrs": [[1, "lower_bound"], [4, "upper_bound", "b"]], "spans": [[1, 3, "three 4s", "a", "above"]]},
+  "`lower_bound` finds the first 4 (place 1); `upper_bound` finds the first value after the 4s (place 4). "
+  "`4 - 1 = 3` counts the 4s."),
  ("p", "If every number is smaller than the one you search for, `lower_bound` gives `n`. Check "
        "for that before you read `a[lo]`."),
 ]),

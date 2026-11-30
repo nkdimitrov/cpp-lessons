@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -163,6 +192,7 @@ for (int v = 1; v &lt;= n; v++) {
     if (par[v] == 0) root = v;
     else ch[par[v]].push_back(v);
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 301 214" width="301" height="214" role="img" aria-label="A tree hung from its root, 1. The parent of 6 is 3; the children of 6 are 7 and 8; the leaves (green) have no children. 8 vertices and 7 edges."><g transform="translate(26 26)"><path d="M19.8 68.3 L7.2 93.7" class="l" style="stroke-width:1.6"/><path d="M34.2 68.3 L46.8 93.7" class="l" style="stroke-width:1.6"/><path d="M127.8 122.3 L115.2 147.7" class="l" style="stroke-width:1.6"/><path d="M142.2 122.3 L154.8 147.7" class="l" style="stroke-width:1.6"/><path d="M135 70 L135 92" class="l" style="stroke-width:1.6"/><path d="M69.7 11.3 L38.3 42.7" class="l" style="stroke-width:1.6"/><path d="M92.3 11.3 L123.7 42.7" class="l" style="stroke-width:1.6"/><circle cx="0" cy="108" r="16" class="cg"/><text x="0" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="54" cy="108" r="16" class="cg"/><text x="54" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="27" cy="54" r="16" class="c"/><text x="27" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="108" cy="162" r="16" class="cg"/><text x="108" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><circle cx="162" cy="162" r="16" class="cg"/><text x="162" y="162" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">8</text><circle cx="135" cy="108" r="16" class="c"/><text x="135" y="108" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="135" cy="54" r="16" class="c"/><text x="135" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="81" cy="0" r="16" class="ca"/><text x="81" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><text x="160" y="108" dy=".35em" text-anchor="start" class="halo ta" style="font-size:12.5px;font-weight:600">parent of 7 and 8</text><text x="106" y="0" dy=".35em" text-anchor="start" class="halo ta" style="font-size:12.5px;font-weight:600">root</text></g></svg><figcaption>A tree hung from its root, 1. The parent of 6 is 3; the children of 6 are 7 and 8; the leaves (green) have no children. 8 vertices and 7 edges.</figcaption></figure>
 <p>When the input gives names - &quot;Ivan is the father of Petar&quot; - number the names first with a <code>map&lt;string, int&gt;</code> (lesson 08). A child with two different fathers, or a father who is his own ancestor, means the data is wrong.</p>
 <h2 id="dfs">3. Walking a tree from the root</h2>
 <p>DFS on a tree needs no <code>vis[]</code> array: from the root, go into each child, and you can never come back to a vertex you have seen, because there are no cycles. On the way down you can fill in the <strong>depth</strong>:</p>
@@ -178,6 +208,7 @@ void dfs(int v) {
 }
 // dfs(root);</code></pre>
 <p>Look at <code>order</code>: every vertex is followed by all of its descendants, and then the next branch starts. So every <strong>subtree</strong> - a boss and all the people under them - forms one unbroken block in <code>order</code>. That makes &quot;seat every team together&quot; easy.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 322 297" width="322" height="297" role="img" aria-label="The small grey numbers are the depths. In the DFS order the subtree of 3 (blue) is one unbroken block."><g transform="translate(38 0)"><g transform="translate(41.9 26)"><path d="M19.5 65.1 L7.5 87.9" class="l" style="stroke-width:1.6"/><path d="M34.5 65.1 L46.5 87.9" class="l" style="stroke-width:1.6"/><path d="M127.5 116.1 L115.5 138.9" class="l" style="stroke-width:1.6"/><path d="M142.5 116.1 L154.5 138.9" class="l" style="stroke-width:1.6"/><path d="M135 67 L135 86" class="l" style="stroke-width:1.6"/><path d="M69.4 11 L38.6 40" class="l" style="stroke-width:1.6"/><path d="M92.6 11 L123.4 40" class="l" style="stroke-width:1.6"/><circle cx="0" cy="102" r="16" class="c"/><text x="0" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="54" cy="102" r="16" class="c"/><text x="54" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="27" cy="51" r="16" class="c"/><text x="27" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="108" cy="153" r="16" class="cb"/><text x="108" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><circle cx="162" cy="153" r="16" class="cb"/><text x="162" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">8</text><circle cx="135" cy="102" r="16" class="cb"/><text x="135" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="135" cy="51" r="16" class="cb"/><text x="135" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="81" cy="0" r="16" class="c"/><text x="81" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><text x="-25" y="102" dy=".35em" text-anchor="end" class="halo td" style="font-size:12.5px;font-weight:600">2</text><text x="79" y="102" dy=".35em" text-anchor="start" class="halo td" style="font-size:12.5px;font-weight:600">2</text><text x="2" y="51" dy=".35em" text-anchor="end" class="halo td" style="font-size:12.5px;font-weight:600">1</text><text x="83" y="153" dy=".35em" text-anchor="end" class="halo td" style="font-size:12.5px;font-weight:600">3</text><text x="187" y="153" dy=".35em" text-anchor="start" class="halo td" style="font-size:12.5px;font-weight:600">3</text><text x="160" y="102" dy=".35em" text-anchor="start" class="halo td" style="font-size:12.5px;font-weight:600">2</text><text x="160" y="51" dy=".35em" text-anchor="start" class="halo td" style="font-size:12.5px;font-weight:600">1</text><text x="56" y="0" dy=".35em" text-anchor="end" class="halo td" style="font-size:12.5px;font-weight:600">0</text></g></g><g transform="translate(0 219)"><g transform="translate(55.8 10)"><rect x="0" y="0" width="32" height="34" rx="0" class="c"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="0" width="32" height="34" rx="0" class="c"/><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="0" width="32" height="34" rx="0" class="c"/><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">4</text><rect x="96" y="0" width="32" height="34" rx="0" class="c"/><text x="112" y="17" dy=".35em" text-anchor="middle" class="v">5</text><rect x="128" y="0" width="32" height="34" rx="0" class="cb"/><text x="144" y="17" dy=".35em" text-anchor="middle" class="v">3</text><rect x="160" y="0" width="32" height="34" rx="0" class="cb"/><text x="176" y="17" dy=".35em" text-anchor="middle" class="v">6</text><rect x="192" y="0" width="32" height="34" rx="0" class="cb"/><text x="208" y="17" dy=".35em" text-anchor="middle" class="v">7</text><rect x="224" y="0" width="32" height="34" rx="0" class="cb"/><text x="240" y="17" dy=".35em" text-anchor="middle" class="v">8</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">order</text><path d="M131 35 V40 H253 V35" class="lb"/><text x="192" y="50" dy=".35em" text-anchor="middle" class="tb">the subtree of 3</text></g></g></svg><figcaption>The small grey numbers are the depths. In the DFS order the subtree of 3 (blue) is one unbroken block.</figcaption></figure>
 <div class="note">If the tree is given as edges without directions, pass the parent along: <code>dfs(int v, int p)</code> and skip the neighbour <code>p</code>.</div>
 <h2 id="up">4. From the leaves up</h2>
 <p>Some values can only be worked out <strong>after</strong> the children are done: the size of a subtree, its height, its total. Compute them at the end of the call:</p>
@@ -191,6 +222,7 @@ void subtree(int v) {
     }
 }</code></pre>
 <p>A <strong>complete binary tree</strong> needs no lists at all: number the root 1, and the children of <code>v</code> are <code>2 * v</code> and <code>2 * v + 1</code>. The leaves are the last numbers. Filling from the leaves up is then a plain loop from the end:</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 223 172" width="223" height="172" role="img" aria-label="In a complete binary tree the children of v are 2 * v and 2 * v + 1: the children of 3 are 6 and 7."><g transform="translate(26 26)"><path d="M19.5 65.1 L7.5 87.9" class="l" style="stroke-width:1.6"/><path d="M34.5 65.1 L46.5 87.9" class="l" style="stroke-width:1.6"/><path d="M127.5 65.1 L115.5 87.9" class="l" style="stroke-width:1.6"/><path d="M142.5 65.1 L154.5 87.9" class="l" style="stroke-width:1.6"/><path d="M69.4 11 L38.6 40" class="l" style="stroke-width:1.6"/><path d="M92.6 11 L123.4 40" class="l" style="stroke-width:1.6"/><circle cx="0" cy="102" r="16" class="c"/><text x="0" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="54" cy="102" r="16" class="c"/><text x="54" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="27" cy="51" r="16" class="c"/><text x="27" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="108" cy="102" r="16" class="cb"/><text x="108" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="162" cy="102" r="16" class="cb"/><text x="162" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><circle cx="135" cy="51" r="16" class="ca"/><text x="135" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="81" cy="0" r="16" class="c"/><text x="81" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><text x="108" y="127" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2 * 3</text><text x="162" y="127" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2 * 3 + 1</text></g></svg><figcaption>In a complete binary tree the children of <code>v</code> are <code>2 * v</code> and <code>2 * v + 1</code>: the children of 3 are 6 and 7.</figcaption></figure>
 <pre><code>// leaves are v = L .. 2L - 1 with their values in val[v]
 for (int v = L - 1; v &gt;= 1; v--)
     val[v] = max(val[2 * v], val[2 * v + 1]);   // or min, or +, as the problem says</code></pre>
@@ -207,6 +239,7 @@ for (int v = L - 1; v &gt;= 1; v--)
     return a;
 }</code></pre>
 <p>The distance between <code>a</code> and <code>b</code> is then <code>depth[a] + depth[b] - 2 * depth[common]</code>. Each question takes as many steps as the tree is deep - fine for trees that are not extremely long chains.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 298 205" width="298" height="205" role="img" aria-label="4 and 9 first meet at 2 (depth 1), their common ancestor. Their distance is 2 + 3 - 2 * 1 = 3 edges (orange)."><g transform="translate(80 26)"><path d="M65.2 116.5 L54.8 138.5" class="la" style="stroke-width:2.6"/><path d="M78.8 116.5 L89.2 138.5" class="l" style="stroke-width:1.6"/><path d="M26.8 64.1 L9.2 88.9" class="la" style="stroke-width:2.6"/><path d="M45.2 64.1 L62.8 88.9" class="la" style="stroke-width:2.6"/><path d="M161.2 116.5 L150.8 138.5" class="l" style="stroke-width:1.6"/><path d="M174.8 116.5 L185.2 138.5" class="l" style="stroke-width:1.6"/><path d="M168 67 L168 86" class="l" style="stroke-width:1.6"/><path d="M89.3 9.8 L48.7 41.2" class="l" style="stroke-width:1.6"/><path d="M114.7 9.8 L155.3 41.2" class="l" style="stroke-width:1.6"/><circle cx="0" cy="102" r="16" class="ca"/><text x="0" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="48" cy="153" r="16" class="ca"/><text x="48" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">9</text><circle cx="96" cy="153" r="16" class="c"/><text x="96" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">10</text><circle cx="72" cy="102" r="16" class="c"/><text x="72" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="36" cy="51" r="16" class="cg"/><text x="36" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="144" cy="153" r="16" class="c"/><text x="144" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><circle cx="192" cy="153" r="16" class="c"/><text x="192" y="153" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">8</text><circle cx="168" cy="102" r="16" class="c"/><text x="168" y="102" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="168" cy="51" r="16" class="c"/><text x="168" y="51" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="102" cy="0" r="16" class="c"/><text x="102" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><text x="-25" y="102" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">depth 2</text><text x="23" y="153" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">depth 3</text><text x="11" y="51" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">common</text></g></svg><figcaption>4 and 9 first meet at 2 (depth 1), their common ancestor. Their distance is <code>2 + 3 - 2 * 1 = 3</code> edges (orange).</figcaption></figure>
 <h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>
 <div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>

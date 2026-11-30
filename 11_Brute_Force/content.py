@@ -40,6 +40,11 @@ int cnt = 0;
 for (int i = 0; i < n; i++)
     for (int j = i + 1; j < n; j++)
         if (a[i] + a[j] == s) cnt++;"""),
+ ("fig", "grid", {"cells": [["", "", "", "", ""]] * 5, "rh": 0, "chh": 0, "cw": 30,
+                  "hi": {"a": [(i, j) for i in range(5) for j in range(5) if j > i],
+                         "d": [(i, j) for i in range(5) for j in range(5) if j <= i]}},
+  "Rows are `i`, columns are `j`. With `j` starting at `i + 1`, the loops visit only the orange boxes: "
+  "every pair once, `5 * 4 / 2 = 10` pairs."),
  ("p", "Triples work the same way, with a third loop starting after the second:"),
  ("code", """for (int i = 0; i < n; i++)
     for (int j = i + 1; j < n; j++)

@@ -27,6 +27,12 @@ for (long long d = 1; d * d <= n; d++) {
 }"""),
  ("p", "For `n = 36` the pairs are 1-36, 2-18, 3-12, 4-9 and 6-6. The square 6 is its own "
        "partner, which is why `d != n / d` is checked."),
+ ("fig", "cells", {"cells": [1, 2, 3, 4, 6, 9, 12, 18, 36], "gap": 6, "hi": {"b": [0, 1, 2, 3], "a": [4]},
+                   "arcs": [[0, 8, "", "b-", "below"], [1, 7, "", "b-", "below"], [2, 6, "", "b-", "below"],
+                            [3, 5, "", "b-", "below"]],
+                   "spans": [[0, 4, "up to the square root, 6", "b", "above"]]},
+  "The divisors of 36 pair up as `d` and `36 / d`. The smaller one of each pair (blue) is at most 6, "
+  "so the loop can stop at the square root."),
  ("p", "The same loop solves \"write `x` as a product `p * q`\": every divisor `d` up to the "
        "square root gives the pair `d` and `x / d`."),
 ]),
@@ -80,6 +86,9 @@ for (long long d = 1; d * d <= n; d++) {
     }
     return a;
 }"""),
+ ("fig", "flow", {"steps": ["48, 18", "18, 12", "12, 6", "6, 0"], "k": {3: "g"},
+                  "notes": {0: "48 % 18 = 12", 1: "18 % 12 = 6", 2: "12 % 6 = 0"}},
+  "Euclid's rule on `a = 48, b = 18`: `(a, b)` becomes `(b, a % b)` until `b` is 0. Then `a = 6` is the gcd."),
  ("p", "The **least common multiple** - the first moment two cycles meet again - is "
        "`lcm(a, b) = a / gcd(a, b) * b`. Divide **first**: `a * b` may overflow even when the "
        "answer fits."),
@@ -98,6 +107,9 @@ for (long long d = 1; d * d <= n; d++) {
     if (e > 0) cout << p << '^' << e << ' ';
 }
 if (n > 1) cout << n << "^1";"""),
+ ("fig", "tree", {"tree": "360[2,180[2,90[2,45[3,15[3,5]]]]]", "sx": 0.9, "sy": 0.8, "r": 17,
+                  "hi": {"g": ["2", "2#2", "2#3", "3", "3#2", "5"]}},
+  "Dividing out the primes of 360 one at a time: `360 = 2 * 2 * 2 * 3 * 3 * 5 = 2^3 * 3^2 * 5`."),
  ("p", "The factorisation tells you a lot. A divisor of `360` takes 2 zero to three times, 3 "
        "zero to two times and 5 zero or one time - so `360` has `(3 + 1) * (2 + 1) * (1 + 1) = 24` "
        "divisors."),

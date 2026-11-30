@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -170,6 +199,7 @@ for (int i = 1; i &lt;= n; i++) p[i] = p[i - 1] + a[i];
 // the sum of a[l..r]
 long long s = p[r] - p[l - 1];</code></pre>
 <p>Why it works: <code>p[r]</code> holds everything up to <code>r</code>, <code>p[l - 1]</code> everything before <code>l</code>. Take one from the other and exactly the piece <code>l..r</code> is left. In the table, the sum of places 2 to 4 is <code>p[4] - p[1] = 9 - 3 = 6</code>, and indeed <code>1 + 4 + 1 = 6</code>.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 367 156" width="367" height="156" role="img" aria-label="The piece from place 2 to place 4 is everything up to place 4 (p[4] = 9) minus everything before place 2 (p[1] = 3)."><g transform="translate(27.1 10)"><rect x="32" y="16" width="32" height="34" rx="0" class="c"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="160" y="16" width="32" height="34" rx="0" class="c"/><text x="176" y="33" dy=".35em" text-anchor="middle" class="v">5</text><rect x="64" y="16" width="32" height="34" rx="0" class="ca"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="96" y="16" width="32" height="34" rx="0" class="ca"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">4</text><rect x="128" y="16" width="32" height="34" rx="0" class="ca"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">1</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">a</text><rect x="0" y="102" width="32" height="34" rx="0" class="c"/><text x="16" y="119" dy=".35em" text-anchor="middle" class="v">0</text><rect x="64" y="102" width="32" height="34" rx="0" class="c"/><text x="80" y="119" dy=".35em" text-anchor="middle" class="v">4</text><rect x="96" y="102" width="32" height="34" rx="0" class="c"/><text x="112" y="119" dy=".35em" text-anchor="middle" class="v">8</text><rect x="160" y="102" width="32" height="34" rx="0" class="c"/><text x="176" y="119" dy=".35em" text-anchor="middle" class="v">14</text><rect x="32" y="102" width="32" height="34" rx="0" class="cb"/><text x="48" y="119" dy=".35em" text-anchor="middle" class="v">3</text><rect x="128" y="102" width="32" height="34" rx="0" class="ca"/><text x="144" y="119" dy=".35em" text-anchor="middle" class="v">9</text><text x="16" y="93" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="93" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="93" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="93" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="93" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="93" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="-10" y="119" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">p</text><text x="204" y="119" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">p[4] - p[1] = 9 - 3 = 6</text><path d="M67 51 V56 H157 V51" class="la"/><text x="112" y="66" dy=".35em" text-anchor="middle" class="ta">1 + 4 + 1 = 6</text></g></svg><figcaption>The piece from place 2 to place 4 is everything up to place 4 (<code>p[4] = 9</code>) minus everything before place 2 (<code>p[1] = 3</code>).</figcaption></figure>
 <div class="note">Starting at 1 and keeping <code>p[0] = 0</code> means <code>l = 1</code> needs no special case.</div>
 <h2 id="balance">2. Where the left equals the right</h2>
 <p>With the total <code>p[n]</code> known, the sum to the left of place <code>i</code> is <code>p[i - 1]</code> and the sum to the right is <code>p[n] - p[i]</code>. One pass finds the balance point:</p>
@@ -210,6 +240,7 @@ for (int i = 1; i &lt;= n; i++) {
     a[i] += cur;
 }</code></pre>
 <p><code>+v</code> at <code>l</code> switches the addition on, <code>-v</code> after <code>r</code> switches it off, and the running sum carries it across the boxes in between.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 244 134" width="244" height="134" role="img" aria-label="Adding 2 to places 2 to 4: +2 at place 2 switches it on, -2 at place 5 switches it off. The running sum cur carries the 2 across the boxes in between."><g transform="translate(41.5 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="c"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="64" y="16" width="32" height="34" rx="0" class="c"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="96" y="16" width="32" height="34" rx="0" class="c"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="160" y="16" width="32" height="34" rx="0" class="c"/><text x="176" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="32" y="16" width="32" height="34" rx="0" class="cg"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">+2</text><rect x="128" y="16" width="32" height="34" rx="0" class="cr"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">-2</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">d</text><rect x="0" y="80" width="32" height="34" rx="0" class="c"/><text x="16" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="128" y="80" width="32" height="34" rx="0" class="c"/><text x="144" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="160" y="80" width="32" height="34" rx="0" class="c"/><text x="176" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="32" y="80" width="32" height="34" rx="0" class="ca"/><text x="48" y="97" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="80" width="32" height="34" rx="0" class="ca"/><text x="80" y="97" dy=".35em" text-anchor="middle" class="v">2</text><rect x="96" y="80" width="32" height="34" rx="0" class="ca"/><text x="112" y="97" dy=".35em" text-anchor="middle" class="v">2</text><text x="16" y="71" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="48" y="71" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="80" y="71" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="112" y="71" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="144" y="71" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="176" y="71" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="-10" y="97" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">cur</text></g></svg><figcaption>Adding 2 to places 2 to 4: <code>+2</code> at place 2 switches it on, <code>-2</code> at place 5 switches it off. The running sum <code>cur</code> carries the 2 across the boxes in between.</figcaption></figure>
 <p>With <code>v = 1</code> this counts <strong>coverage</strong>: after marking every segment, <code>cur</code> at place <code>i</code> says how many segments cover it.</p>
 <div class="note"><code>d[r + 1]</code> may be <code>d[n + 1]</code>: make the array one box longer than you think.</div>
 <h2 id="rect">5. Rectangles: prefix sums in two dimensions</h2>
@@ -221,6 +252,7 @@ for (int i = 1; i &lt;= n; i++)
         P[i][j] = a[i][j] + P[i - 1][j] + P[i][j - 1] - P[i - 1][j - 1];</code></pre>
 <p>The sum of any rectangle with corners <code>(r1, c1)</code> and <code>(r2, c2)</code> then takes four lookups:</p>
 <pre><code>long long s = P[r2][c2] - P[r1 - 1][c2] - P[r2][c1 - 1] + P[r1 - 1][c1 - 1];</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 214 187" width="214" height="187" role="img" aria-label="P[r2][c2] is the whole orange frame. Take away the strip above and the strip on the left (blue and yellow); the yellow corner went twice, so add it back once. The green rectangle is left."><g transform="translate(23.1 27)"><rect x="0" y="0" width="30" height="30" rx="0" class="cy"/><rect x="30" y="0" width="30" height="30" rx="0" class="cy"/><rect x="60" y="0" width="30" height="30" rx="0" class="cb"/><rect x="90" y="0" width="30" height="30" rx="0" class="cb"/><rect x="120" y="0" width="30" height="30" rx="0" class="cb"/><rect x="150" y="0" width="30" height="30" rx="0" class="cb"/><rect x="0" y="30" width="30" height="30" rx="0" class="cy"/><rect x="30" y="30" width="30" height="30" rx="0" class="cy"/><rect x="60" y="30" width="30" height="30" rx="0" class="cb"/><rect x="90" y="30" width="30" height="30" rx="0" class="cb"/><rect x="120" y="30" width="30" height="30" rx="0" class="cb"/><rect x="150" y="30" width="30" height="30" rx="0" class="cb"/><rect x="0" y="60" width="30" height="30" rx="0" class="cb"/><rect x="30" y="60" width="30" height="30" rx="0" class="cb"/><rect x="60" y="60" width="30" height="30" rx="0" class="cg"/><rect x="90" y="60" width="30" height="30" rx="0" class="cg"/><rect x="120" y="60" width="30" height="30" rx="0" class="cg"/><rect x="150" y="60" width="30" height="30" rx="0" class="cg"/><rect x="0" y="90" width="30" height="30" rx="0" class="cb"/><rect x="30" y="90" width="30" height="30" rx="0" class="cb"/><rect x="60" y="90" width="30" height="30" rx="0" class="cg"/><rect x="90" y="90" width="30" height="30" rx="0" class="cg"/><rect x="120" y="90" width="30" height="30" rx="0" class="cg"/><rect x="150" y="90" width="30" height="30" rx="0" class="cg"/><rect x="0" y="120" width="30" height="30" rx="0" class="cb"/><rect x="30" y="120" width="30" height="30" rx="0" class="cb"/><rect x="60" y="120" width="30" height="30" rx="0" class="cg"/><rect x="90" y="120" width="30" height="30" rx="0" class="cg"/><rect x="120" y="120" width="30" height="30" rx="0" class="cg"/><rect x="150" y="120" width="30" height="30" rx="0" class="cg"/><text x="15" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="45" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="75" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="105" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="135" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="165" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="-7" y="15" dy=".35em" text-anchor="end" class="td" style="font-size:11px">1</text><text x="-7" y="45" dy=".35em" text-anchor="end" class="td" style="font-size:11px">2</text><text x="-7" y="75" dy=".35em" text-anchor="end" class="td" style="font-size:11px">3</text><text x="-7" y="105" dy=".35em" text-anchor="end" class="td" style="font-size:11px">4</text><text x="-7" y="135" dy=".35em" text-anchor="end" class="td" style="font-size:11px">5</text><rect x="0" y="0" width="180" height="150" rx="3" class="la" style="stroke-width:3"/></g></svg><figcaption><code>P[r2][c2]</code> is the whole orange frame. Take away the strip above and the strip on the left (blue and yellow); the yellow corner went twice, so add it back once. The green rectangle is left.</figcaption></figure>
 <p>Two strips were taken away, and the small corner where they overlap was taken away twice - so it is added back once.</p>
 <p>Mark taken cells with 1 and free cells with 0, and &quot;is this <code>u x w</code> rectangle completely free?&quot; becomes &quot;is its sum 0?&quot; - one step for each place.</p>
 <h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>

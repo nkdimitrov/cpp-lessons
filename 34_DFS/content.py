@@ -42,6 +42,13 @@ void dfs(int v) {
        "call goes on top, and only the top one works. When it finishes, the call below carries on "
        "exactly where it stopped. That is the \"coming back\" of DFS: it goes as deep as it can, "
        "then returns along the edges it came down."),
+ ("fig", "graph", {"nodes": {"1": [1, 0], "2": [0.2, 1], "3": [1.8, 1], "4": [-0.4, 2], "5": [1, 2]},
+                   "edges": [("1", "2", "", "a"), ("1", "3", "", "d"), ("2", "4", "", "a"), ("2", "5", "", "a"),
+                             ("3", "5", "", "a")],
+                   "hi": {"a": ["1"]}, "lab": {"1": "1st", "2": "2nd", "4": "3rd", "5": "4th", "3": "5th"},
+                   "labpos": {"1": "n", "2": "nw", "4": "s", "5": "s", "3": "ne"}},
+  "`dfs(1)` visits 1, 2, 4, 5, 3. The orange edges are the ones the walk went down. The edge 1-3 is never "
+  "used: when `dfs(1)` gets to it, 3 is already marked."),
  ("p", "The order depends on the order of the lists, so on the order of the input. Every order is a "
        "correct DFS. If the statement wants the smallest neighbour first, sort every list before the "
        "walk: `sort(g[v].begin(), g[v].end());`."),
@@ -81,6 +88,9 @@ for (int r = 0; r < n; r++) {
 }"""),
  ("p", "The map with the rows `..#.`, `..#.` and `##..` has 2 pieces: the square of four cells on "
        "the left, and the four cells on the right. Lesson 35 does much more with grids."),
+ ("fig", "grid", {"cells": ["..#.", "..#.", "##.."], "fill": {"#": "w"}, "text": False, "cw": 34,
+                  "hi": {"g": [(0, 0), (0, 1), (1, 0), (1, 1)], "b": [(0, 3), (1, 3), (2, 2), (2, 3)]}},
+  "The map `..#.`, `..#.`, `##..`. Free cells that touch by a side form 2 pieces (green and blue)."),
 ]),
 
 ("inside", "3. What is inside a piece", [
@@ -144,6 +154,13 @@ if (!vis[t]) {
 }"""),
  ("p", "On the graph of section 1, from 1 to 3: the walk went 1, 2, 5, 3, so `par[3] = 5`, "
        "`par[5] = 2` and `par[2] = 1`. Climbing from 3 gives 3 5 2 1, and turned round, `1 2 5 3`."),
+ ("fig", "graph", {"nodes": {"1": [1, 0], "2": [0.2, 1], "3": [1.8, 1], "4": [-0.4, 2], "5": [1, 2]}, "dir": True,
+                   "edges": [("2", "1", "", "a"), ("1", "3", "", "d-"), ("4", "2", "", "d-"), ("5", "2", "", "a"),
+                             ("3", "5", "", "a")],
+                   "hi": {"g": ["1"], "a": ["3"]}, "lab": {"3": "par[3] = 5", "5": "par[5] = 2", "2": "par[2] = 1"},
+                   "labpos": {"3": "e", "5": "s", "2": "w"}},
+  "Each arrow points from a vertex to its `par`. Climbing the arrows from 3 gives 3, 5, 2, 1; "
+  "turned round, the way is 1 2 5 3."),
  ("note", "This is **a** way, not the shortest one: the edge 1-3 was right there. For the fewest "
           "edges use BFS (lesson 36)."),
 ]),
@@ -175,6 +192,10 @@ void dfs(int v, int from) {
        "one ring. A permutation `p` is like that: join `i` with `p[i]` for every `i`. For "
        "`p = 2 3 1 5 4` the pieces are the rings 1-2-3 and 4-5, and a number already in its place is "
        "a ring of one. So counting the cycles of a permutation is just counting the pieces."),
+ ("fig", "graph", {"dir": True, "nodes": {"1": [0, 0], "2": [1.2, 0], "3": [0.6, 1], "4": [2.4, 0.5], "5": [3.6, 0.5]},
+                   "edges": [("1", "2"), ("2", "3"), ("3", "1"), ("4", "5"), ("5", "4")],
+                   "hi": {"a": ["1", "2", "3"], "b": ["4", "5"]}},
+  "The permutation `2 3 1 5 4` drawn as arrows `i -> p[i]`: two rings, 1-2-3 and 4-5."),
 ]),
 
 ]

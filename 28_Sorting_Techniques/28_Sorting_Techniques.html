@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -186,6 +215,7 @@ for (int i = 0; i &lt; (int)ev.size(); i++) {
     now += ev[i].second;
     most = max(most, now);
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 307 154" width="307" height="154" role="img" aria-label="Four visits on a time line. Walking the events in time order, now goes up by 1 at every arrival and down by 1 at every leaving. It reaches 3 between times 4 and 5."><g transform="translate(56.4 10)"><rect x="0" y="0" width="30" height="22" rx="0" class="cb"/><text x="15" y="11" dy=".35em" text-anchor="middle" class="v"></text><rect x="30" y="0" width="30" height="22" rx="0" class="cb"/><text x="45" y="11" dy=".35em" text-anchor="middle" class="v"></text><rect x="60" y="0" width="30" height="22" rx="0" class="cb"/><text x="75" y="11" dy=".35em" text-anchor="middle" class="v"></text><rect x="90" y="0" width="30" height="22" rx="0" class="cb"/><text x="105" y="11" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="11" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">1 to 5</text><rect x="30" y="28" width="30" height="22" rx="0" class="cb"/><text x="45" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="60" y="28" width="30" height="22" rx="0" class="cb"/><text x="75" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="90" y="28" width="30" height="22" rx="0" class="cb"/><text x="105" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="120" y="28" width="30" height="22" rx="0" class="cb"/><text x="135" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="150" y="28" width="30" height="22" rx="0" class="cb"/><text x="165" y="39" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="39" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">2 to 7</text><rect x="90" y="56" width="30" height="22" rx="0" class="cb"/><text x="105" y="67" dy=".35em" text-anchor="middle" class="v"></text><rect x="120" y="56" width="30" height="22" rx="0" class="cb"/><text x="135" y="67" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="67" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">4 to 6</text><rect x="210" y="84" width="30" height="22" rx="0" class="cb"/><text x="225" y="95" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="95" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">8 to 9</text><rect x="0" y="112" width="30" height="22" rx="0" class="c"/><text x="15" y="123" dy=".35em" text-anchor="middle" class="v">1</text><rect x="30" y="112" width="30" height="22" rx="0" class="c"/><text x="45" y="123" dy=".35em" text-anchor="middle" class="v">2</text><rect x="60" y="112" width="30" height="22" rx="0" class="c"/><text x="75" y="123" dy=".35em" text-anchor="middle" class="v">2</text><rect x="120" y="112" width="30" height="22" rx="0" class="c"/><text x="135" y="123" dy=".35em" text-anchor="middle" class="v">2</text><rect x="150" y="112" width="30" height="22" rx="0" class="c"/><text x="165" y="123" dy=".35em" text-anchor="middle" class="v">1</text><rect x="180" y="112" width="30" height="22" rx="0" class="c"/><text x="195" y="123" dy=".35em" text-anchor="middle" class="v">0</text><rect x="210" y="112" width="30" height="22" rx="0" class="c"/><text x="225" y="123" dy=".35em" text-anchor="middle" class="v">1</text><rect x="90" y="112" width="30" height="22" rx="0" class="ca"/><text x="105" y="123" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="123" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">now</text></g></svg><figcaption>Four visits on a time line. Walking the events in time order, <code>now</code> goes up by 1 at every arrival and down by 1 at every leaving. It reaches 3 between times 4 and 5.</figcaption></figure>
 <p>Sorting pairs puts <code>-1</code> before <code>+1</code> at the same time, so somebody leaving at 5 and somebody arriving at 5 are never counted together. If the statement says they do meet, store the leaving time as <code>out + 1</code>.</p>
 <p>The same walk measures the <strong>length covered</strong> by segments: between two neighbouring events, if <code>now &gt; 0</code>, add the gap <code>ev[i + 1].first - ev[i].first</code>.</p>
 <h2 id="compare2">4. A rule that compares two items</h2>
@@ -199,6 +229,7 @@ string s[105];
 sort(s, s + n, before);               // 9, 34, 3
 string r = &quot;&quot;;
 for (int i = 0; i &lt; n; i++) r += s[i];   // &quot;9343&quot;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 374 96" width="374" height="96" role="img" aria-label="To decide between &quot;3&quot; and &quot;34&quot;, glue them both ways and keep the bigger result."><g transform="translate(85 10)"><rect x="32" y="0" width="32" height="34" rx="0" class="c"/><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="0" width="32" height="34" rx="0" class="c"/><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">4</text><rect x="0" y="0" width="32" height="34" rx="0" class="cb"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">"3" + "34"</text><text x="108" y="17" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">334</text><rect x="0" y="42" width="32" height="34" rx="0" class="cb"/><text x="16" y="59" dy=".35em" text-anchor="middle" class="v">3</text><rect x="32" y="42" width="32" height="34" rx="0" class="cb"/><text x="48" y="59" dy=".35em" text-anchor="middle" class="v">4</text><rect x="64" y="42" width="32" height="34" rx="0" class="cg"/><text x="80" y="59" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="59" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">"34" + "3"</text><text x="108" y="59" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">343 is bigger: 34 goes first</text></g></svg><figcaption>To decide between <code>&quot;3&quot;</code> and <code>&quot;34&quot;</code>, glue them both ways and keep the bigger result.</figcaption></figure>
 <p>Such a compare function must be consistent: if <code>a</code> goes before <code>b</code> and <code>b</code> before <code>c</code>, then <code>a</code> before <code>c</code>. This one is - which is why the trick is safe.</p>
 <h2 id="sum">5. Sort, then add up all pairs at once</h2>
 <p>The sum of <code>|x[i] - x[j]|</code> over all pairs looks like O(n^2). After sorting, each <code>x[i]</code> is bigger than every number before it, so its distance to all of them is <code>x[i] * i - (x[0] + ... + x[i - 1])</code>. Keep that sum as you go:</p>
@@ -208,6 +239,7 @@ for (int i = 0; i &lt; n; i++) {
     total += (long long)x[i] * i - before;
     before += x[i];
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 352 118" width="352" height="118" role="img" aria-label="After sorting, 8 is bigger than all three numbers before it, so its distances add up to 8 * 3 - (1 + 3 + 4) = 7 + 5 + 4 = 16."><g transform="translate(27.1 10)"><rect x="0" y="16" width="32" height="34" rx="4" class="cb"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="46" y="16" width="32" height="34" rx="4" class="cb"/><text x="62" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="92" y="16" width="32" height="34" rx="4" class="cb"/><text x="108" y="33" dy=".35em" text-anchor="middle" class="v">4</text><rect x="138" y="16" width="32" height="34" rx="4" class="ca"/><text x="154" y="33" dy=".35em" text-anchor="middle" class="v">8</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="62" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="108" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="154" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">x</text><text x="182" y="33" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">8 * 3 - (1 + 3 + 4) = 16</text><path d="M150 52 Q85 108 20 52" class="la"/><text x="85" y="90" dy=".35em" text-anchor="middle" class="ta">7</text><path d="M150 52 Q108 96 66 52" class="la"/><text x="108" y="84" dy=".35em" text-anchor="middle" class="ta">5</text><path d="M150 52 Q131 84 112 52" class="la"/><text x="131" y="78" dy=".35em" text-anchor="middle" class="ta">4</text></g></svg><figcaption>After sorting, 8 is bigger than all three numbers before it, so its distances add up to <code>8 * 3 - (1 + 3 + 4) = 7 + 5 + 4 = 16</code>.</figcaption></figure>
 <p>For points on a grid, the Manhattan distance <code>|x1 - x2| + |y1 - y2|</code> splits into an x-part and a y-part: sort the x&#x27;s, sort the y&#x27;s, and add the two totals.</p>
 <h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>
 <p>Cover the right-hand column and try to write each line from memory.</p>

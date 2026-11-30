@@ -27,6 +27,11 @@ SECTIONS = [
  ]),
  ("p", "BFS says town 2 is one road away from town 1, at length 4. But 1 - 3 - 2 uses two roads and "
        "costs only 1 + 2 = 3. With lengths, BFS gives wrong answers."),
+ ("fig", "graph", {"nodes": {"1": [0, 0.7], "2": [1.8, 0], "3": [1.8, 1.4], "4": [3.6, 0.7]},
+                   "edges": [("1", "2", "4", "r"), ("1", "3", "1", "g"), ("3", "2", "2", "g"), ("2", "4", "5"),
+                             ("3", "4", "8")], "hi": {"a": ["1"]}},
+  "BFS counts roads, so it says town 2 is one road from 1 (red, length 4). The way 1 - 3 - 2 (green) has "
+  "two roads but costs only 1 + 2 = 3."),
  ("p", "Each neighbour now comes with the length of its road. Store a pair (neighbour, length) - "
        "lesson 19:"),
  ("code", """const int N = 100005;
@@ -60,6 +65,22 @@ for (int i = 0; i < m; i++) {
    ["2", "0, 3, 1, **8**"],
    ["4", "0, 3, 1, 8"],
  ]),
+ ("fig", "panels", {"panels": [
+     ["graph", {"nodes": {"1": [0, 0.7], "2": [1.8, 0], "3": [1.8, 1.4], "4": [3.6, 0.7]}, "unit": 48,
+                "edges": [("1", "2", "4", "b"), ("1", "3", "1", "b"), ("3", "2", "2"), ("2", "4", "5"), ("3", "4", "8")],
+                "hi": {"a": ["1"]}, "lab": {"1": "0", "2": "4", "3": "1", "4": "-"},
+                "labpos": {"1": "n", "2": "n", "3": "s", "4": "n"}}, "finish 1"],
+     ["graph", {"nodes": {"1": [0, 0.7], "2": [1.8, 0], "3": [1.8, 1.4], "4": [3.6, 0.7]}, "unit": 48,
+                "edges": [("1", "2", "4"), ("1", "3", "1"), ("3", "2", "2", "b"), ("2", "4", "5"), ("3", "4", "8", "b")],
+                "hi": {"g": ["1"], "a": ["3"]}, "lab": {"1": "0", "2": "3", "3": "1", "4": "9"},
+                "labpos": {"1": "n", "2": "n", "3": "s", "4": "n"}}, "finish 3"],
+     ["graph", {"nodes": {"1": [0, 0.7], "2": [1.8, 0], "3": [1.8, 1.4], "4": [3.6, 0.7]}, "unit": 48,
+                "edges": [("1", "2", "4"), ("1", "3", "1"), ("3", "2", "2"), ("2", "4", "5", "b"), ("3", "4", "8")],
+                "hi": {"g": ["1", "3"], "a": ["2"]}, "lab": {"1": "0", "2": "3", "3": "1", "4": "8"},
+                "labpos": {"1": "n", "2": "n", "3": "s", "4": "n"}}, "finish 2"]]},
+  "Dijkstra from town 1. Each time the nearest unfinished town (orange) is finished, and its roads (blue) "
+  "may lower the `dist` of its neighbours. The small numbers are `dist`; `-` means infinity. Green towns "
+  "are already finished."),
  ("p", "Finishing town 3 found the shorter way to 2 (1 + 2 = 3). Finishing town 2 found the shorter "
        "way to 4 (3 + 5 = 8)."),
 ]),
@@ -151,6 +172,11 @@ void dijkstra(int sr, int sc) {
         }
     }
 }"""),
+ ("fig", "grid", {"cells": [[1, 3, 1, 2, 9], [1, 9, 1, 9, 1], [1, 1, 1, 9, 1], [9, 9, 1, 1, 1]], "cw": 34,
+                  "hi": {"r": [(0, 4), (1, 1), (1, 3), (2, 3), (3, 0), (3, 1)]},
+                  "path": [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (3, 2), (3, 3), (3, 4)]},
+  "Every cell has its own crossing time. The cheapest way from the top-left to the bottom-right corner "
+  "takes more steps but goes round all the 9s (red)."),
  ("p", "Whether the start cell's own time counts is up to the statement. When there are **many** "
        "possible ends - say, any cell on the border - run Dijkstra **once** from the start, then "
        "take the smallest `d` over all the end cells."),

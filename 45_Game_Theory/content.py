@@ -37,6 +37,12 @@ SECTIONS = [
  ("table", ["Stones", "0", "1", "2", "3", "4", "5", "6", "7", "8"], [
    ["Position", "L", "W", "W", "W", "L", "W", "W", "W", "L"],
  ]),
+ ("fig", "cells", {"cells": ["L", "W", "W", "W", "L", "W", "W", "W", "L"], "idx": 0, "gap": 6,
+                   "hi": {"r": [0, 4, 8], "g": [1, 2, 3, 5, 6, 7]},
+                   "arcs": [[5, 4, "take 1", "a"], [4, 3, "", "d", "below"], [4, 2, "", "d", "below"],
+                            [4, 1, "", "d", "below"]]},
+  "Take 1, 2 or 3 stones. From 5, taking 1 leaves 4, an L position, so 5 is W. From 4 every move "
+  "(grey) leads to a W position, so 4 is L."),
  ("p", "From 4 every move (to 3, 2 or 1) leads to W, so 4 is L. From 5, taking 1 leads to 4, "
        "which is L, so 5 is W."),
 ]),
@@ -86,6 +92,12 @@ for (int v = L - 1; v >= 1; v--) {
     else val[v] = min(val[2 * v], val[2 * v + 1]);                     // second player chooses
 }
 cout << val[1] << '\\n';"""),
+ ("fig", "tree", {"tree": "3[3#b[3#c,5],2[2#b,9]]", "sx": 1.0, "sy": 0.9,
+                  "ehi": {"a": ["3-3#b", "3#b-3#c"]}, "hi": {"a": ["3"], "b": ["3#b", "2"], "d": ["5", "2#b", "9"]},
+                  "lab": {"3": "max", "3#b": "min", "2": "min"}, "labpos": {"3": "e", "3#b": "w", "2": "e"},
+                  "labk": "d"},
+  "The leaves give the score. The second player (min) takes the smaller child: 3 and 2. The first player "
+  "(max) then takes the larger: the game is worth 3 (orange path)."),
 ]),
 
 # ---------------------------------------------------------------- 6

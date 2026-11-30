@@ -55,6 +55,11 @@ void go(int i, int sum) {
     cur.pop_back();                  // undo
     go(i + 1, sum);                  // leave a[i]
 }"""),
+ ("fig", "tree", {"tree": "0[1[3[6,3],1[4,1]],0[2[5,2],0[3,0]]]", "sx": 0.75, "sy": 0.9,
+                  "hi": {"g": ["3#2", "3#3"], "d": ["0"]},
+                  "elab": {"0-1": "take 1", "0-0#2": "leave 1"}},
+  "`a = {1, 2, 3}` and `s = 3`. Each level decides one number: left takes it, right leaves it. A circle "
+  "shows the sum so far; two leaves reach 3 (green): {1, 2} and {3}."),
  ("p", "Different subsets can give the **same** result - the same string after removing "
        "different characters, say. Put the results in a `set<string>` (lesson 08) and its "
        "`size()` counts the different ones."),
@@ -96,6 +101,12 @@ void place(int r) {
         col[c] = d1[r + c] = d2[r - c + n] = false;     // undo
     }
 }"""),
+ ("fig", "grid", {"cells": [[""] * 4 for _ in range(4)], "rh": 0, "chh": 0, "cw": 36,
+                  "lab": {(0, 1): "Q", (1, 3): "Q", (2, 0): "Q", (3, 2): "Q"},
+                  "hi": {"a": [(0, 1), (1, 3), (2, 0), (3, 2)],
+                         "d": [(r, c) for r in range(4) for c in range(4) if (r + c) % 2 == 1
+                               and (r, c) not in ((0, 1), (1, 3), (2, 0), (3, 2))]}},
+  "4 queens: one in each row, and no two share a column or a diagonal."),
  ("p", "On every square of a diagonal going down to the right, `r - c` is the same; on every "
        "square of the other diagonal, `r + c` is the same. Adding `n` keeps the index positive."),
  ("p", "The same mark, recurse, unmark pattern walks a knight or a word across a board: mark the "

@@ -45,6 +45,10 @@ void flood(int r, int c) {
             flood(nr, nc);
     }
 }"""),
+ ("fig", "grid", {"cells": ["~~~~~~~~", "~LL~~~L~", "~LLL~LL~", "~~L~~~L~", "~~~~~~~~"],
+                  "fill": {"~": "b"}, "text": False, "cw": 30, "lab": {(2, 2): "S"},
+                  "hi": {"g": [(1, 1), (1, 2), (2, 1), (2, 3), (3, 2)], "a": [(2, 2)]}},
+  "Flood fill from S marks the whole island S stands on (green). The island on the right is not touched."),
  ("p", "Every cell is marked once and looks at four neighbours, so a fill costs O(number of "
        "cells), whatever the shape of the region."),
  ("note", "Mark a cell **before** you go to its neighbours. Otherwise two neighbours keep calling "
@@ -84,6 +88,18 @@ for (int r = 0; r < n; r++)
 int dc8[8] = {-1, 0, 1, -1, 1, -1, 0, 1};"""),
  ("p", "Read the statement carefully: \"neighbouring cells have a common side\" means four, "
        "\"touch\" often means eight. The same grid can have 3 regions one way and 1 the other."),
+ ("fig", "panels", {"arrow": False, "gap": 34, "panels": [
+     ["grid", {"cells": [[""] * 3 for _ in range(3)], "cw": 30,
+               "hi": {"a": [(1, 1)], "b": [(0, 1), (1, 0), (1, 2), (2, 1)]}}, "4 neighbours"],
+     ["grid", {"cells": [[""] * 3 for _ in range(3)], "cw": 30,
+               "hi": {"a": [(1, 1)], "b": [(r, c) for r in range(3) for c in range(3) if (r, c) != (1, 1)]}},
+      "8 neighbours"],
+     ["grid", {"cells": [[""] * 3 for _ in range(3)], "cw": 30, "hi": {"a": [(0, 0)], "g": [(1, 1)], "y": [(2, 2)]}},
+      "4: 3 regions"],
+     ["grid", {"cells": [[""] * 3 for _ in range(3)], "cw": 30, "hi": {"g": [(0, 0), (1, 1), (2, 2)]}},
+      "8: 1 region"]]},
+  "With 4 neighbours only cells sharing a side touch; with 8, corners count too. So the same diagonal "
+  "of three cells is 3 regions one way and 1 region the other."),
  ("p", "In a minesweeper board, the eight neighbours also give each cell its number: count the "
        "mines among them."),
 ]),

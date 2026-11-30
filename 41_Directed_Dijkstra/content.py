@@ -31,6 +31,9 @@ for (int i = 0; i < m; i++) {
  ("p", "Three towns and the arrows 1 -> 2 (length 3), 2 -> 3 (length 4) and 3 -> 1 (length 2). "
        "From 1 to 3 the only way is 1 -> 2 -> 3, length 7. From 3 to 1 there is a direct arrow, "
        "length 2. With arrows, \"from a to b\" and \"from b to a\" are two different questions."),
+ ("fig", "graph", {"dir": True, "nodes": {"1": [0, 1], "2": [1.6, 0], "3": [3.2, 1]},
+                   "edges": [("1", "2", "3"), ("2", "3", "4"), ("3", "1", "2", "a")], "hi": {"g": ["1"]}},
+  "From 1 to 3 the only way is 1 -> 2 -> 3, length 7. From 3 to 1 there is a direct arrow of length 2."),
  ("p", "The statement tells you which kind of graph you have. \"A road **between** a and b\" is two-way. "
        "\"A road **from** a **to** b\", \"a flight\", \"a one-way street\" is an arrow."),
 ]),
@@ -61,6 +64,11 @@ for (int i = 0; i < m; i++) {
  ("code", """// a two-way road a - b of length w, and entering town v costs fee[v]
 g[a].push_back({b, w + fee[b]});      // a -> b pays b's fee
 g[b].push_back({a, w + fee[a]});      // b -> a pays a's fee"""),
+ ("fig", "graph", {"dir": True, "nodes": {"a": [0, 0, "a"], "b": [2.6, 0, "b"]},
+                   "edges": [("a", "b", "2 + 5 = 7", "a", 22), ("b", "a", "2 + 1 = 3", "b", 22)],
+                   "lab": {"a": "fee 1", "b": "fee 5"}, "labpos": {"a": "w", "b": "e"}, "labk": "d"},
+  "A two-way road of length 2 between towns with entry fees 1 and 5 becomes two arrows: 7 into `b`, "
+  "3 into `a`."),
  ("p", "Now one two-way road has become two arrows of different lengths, and plain Dijkstra does the "
        "rest."),
 ]),
@@ -73,6 +81,15 @@ g[b].push_back({a, w + fee[a]});      // b -> a pays a's fee"""),
  ("p", "The trick: build a second graph with every arrow **turned round**, and run Dijkstra on it "
        "once, from the hospital. A route v -> ... -> H in the real graph is a route "
        "H -> ... -> v in the turned graph, with the same length."),
+ ("fig", "panels", {"ops": ["turn round"], "panels": [
+     ["graph", {"dir": True, "unit": 52, "nodes": {"H": [0, 0], "A": [1.5, 0], "B": [1.5, 1.3], "C": [3, 1.3]},
+                "edges": [("A", "H", "3"), ("B", "A", "2"), ("B", "H", "6"), ("C", "B", "1")], "hi": {"a": ["H"]}},
+      "real arrows"],
+     ["graph", {"dir": True, "unit": 52, "nodes": {"H": [0, 0], "A": [1.5, 0], "B": [1.5, 1.3], "C": [3, 1.3]},
+                "edges": [("H", "A", "3"), ("A", "B", "2"), ("H", "B", "6"), ("B", "C", "1")], "hi": {"a": ["H"]}},
+      "turned arrows"]]},
+  "Every route from a town to H in the real graph (left) is a route from H to that town in the turned "
+  "graph (right), with the same length. One Dijkstra from H on the right answers every town."),
  ("p", "Keep both graphs in one array, `g[0]` for the real arrows and `g[1]` for the turned ones, "
        "and give Dijkstra the number of the graph to use:"),
  ("code", """const int N = 100005;
@@ -144,6 +161,11 @@ for (int i = 1; i <= n; i++) {
  ("p", "It gives the same answers as Dijkstra, in a single loop. Here `g` and `dist` are the "
        "one-graph arrays from lesson 40. The loop is right **only** when every arrow goes forward. If "
        "one arrow can go back, use Dijkstra."),
+ ("fig", "cells", {"label": "dist", "cells": [0, 3, 4, 9, 8], "idx": 1, "gap": 30, "hi": {"g": [0]},
+                   "arcs": [[0, 1, "3", "b"], [1, 2, "1", "b"], [2, 4, "4", "b"],
+                            [0, 2, "5", "a", "below"], [1, 3, "6", "a", "below"], [3, 4, "1", "a", "below"]]},
+  "Bus stops 1 to 5, and arrows that only go forward. Going through the stops in order, every arrow into a "
+  "stop comes from an earlier stop whose `dist` is already final."),
 ]),
 
 ]

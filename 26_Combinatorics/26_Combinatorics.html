@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -151,6 +180,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <header class="top"><h1>C++17 Combinatorics - counting without listing</h1><div class="sub">Lesson 26 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
 <h2 id="mult">1. Choices multiply</h2>
 <p>3 shirts and 4 pairs of trousers make <code>3 * 4 = 12</code> outfits: for each shirt, any of the trousers. When you make several choices one after another, and they do not affect each other, <strong>multiply</strong> the numbers of options. That is the <strong>product rule</strong>.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 180 140" width="180" height="140" role="img" aria-label="Shirts A, B, C and trousers 1 to 4. Each row is one shirt and each column one pair of trousers, so there are 3 * 4 = 12 outfits; B3 is one of them."><g transform="translate(10 10)"><rect x="0" y="0" width="40" height="40" rx="0" class="c"/><rect x="40" y="0" width="40" height="40" rx="0" class="c"/><rect x="80" y="0" width="40" height="40" rx="0" class="c"/><rect x="120" y="0" width="40" height="40" rx="0" class="c"/><rect x="0" y="40" width="40" height="40" rx="0" class="c"/><rect x="40" y="40" width="40" height="40" rx="0" class="c"/><rect x="120" y="40" width="40" height="40" rx="0" class="c"/><rect x="0" y="80" width="40" height="40" rx="0" class="c"/><rect x="40" y="80" width="40" height="40" rx="0" class="c"/><rect x="80" y="80" width="40" height="40" rx="0" class="c"/><rect x="120" y="80" width="40" height="40" rx="0" class="c"/><rect x="80" y="40" width="40" height="40" rx="0" class="ca"/><text x="20" y="20" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">A1</text><text x="60" y="20" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">A2</text><text x="100" y="20" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">A3</text><text x="140" y="20" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">A4</text><text x="20" y="60" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">B1</text><text x="60" y="60" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">B2</text><text x="100" y="60" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">B3</text><text x="140" y="60" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">B4</text><text x="20" y="100" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">C1</text><text x="60" y="100" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">C2</text><text x="100" y="100" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">C3</text><text x="140" y="100" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">C4</text></g></svg><figcaption>Shirts A, B, C and trousers 1 to 4. Each row is one shirt and each column one pair of trousers, so there are <code>3 * 4 = 12</code> outfits; B3 is one of them.</figcaption></figure>
 <ul><li>a PIN of 4 digits: <code>10 * 10 * 10 * 10 = 10 000</code>;</li><li>a code <code>A?B?</code> where each <code>?</code> is a digit: <code>10 * 10 = 100</code>;</li><li>a palindrome with 5 digits: the first 3 decide it, and the first is not 0: <code>9 * 10 * 10 = 900</code>.</li></ul>
 <p>When the choices are &quot;this <strong>or</strong> that&quot; and cannot both happen, <strong>add</strong> them - the <strong>sum rule</strong>. Palindromes with 4 or 5 digits: <code>90 + 900 = 990</code>.</p>
 <h2 id="order">2. Orders and pairs</h2>
@@ -178,6 +208,7 @@ for (int n = 0; n &lt;= 60; n++) {
 <tr><td>3</td><td>1 3 3 1</td></tr>
 <tr><td>4</td><td>1 4 6 4 1</td></tr>
 </tbody></table></div>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 242 264" width="242" height="264" role="img" aria-label="Pascal&#x27;s triangle: every number is the sum of the two above it. C(5, 2) = 4 + 6 = 10."><g transform="translate(10 10)"><rect x="95" y="0" width="32" height="34" rx="4" class="c"/><text x="111" y="17" dy=".35em" text-anchor="middle" class="v">1</text><rect x="76" y="42" width="32" height="34" rx="4" class="c"/><text x="92" y="59" dy=".35em" text-anchor="middle" class="v">1</text><rect x="114" y="42" width="32" height="34" rx="4" class="c"/><text x="130" y="59" dy=".35em" text-anchor="middle" class="v">1</text><rect x="57" y="84" width="32" height="34" rx="4" class="c"/><text x="73" y="101" dy=".35em" text-anchor="middle" class="v">1</text><rect x="95" y="84" width="32" height="34" rx="4" class="c"/><text x="111" y="101" dy=".35em" text-anchor="middle" class="v">2</text><rect x="133" y="84" width="32" height="34" rx="4" class="c"/><text x="149" y="101" dy=".35em" text-anchor="middle" class="v">1</text><rect x="38" y="126" width="32" height="34" rx="4" class="c"/><text x="54" y="143" dy=".35em" text-anchor="middle" class="v">1</text><rect x="76" y="126" width="32" height="34" rx="4" class="c"/><text x="92" y="143" dy=".35em" text-anchor="middle" class="v">3</text><rect x="114" y="126" width="32" height="34" rx="4" class="c"/><text x="130" y="143" dy=".35em" text-anchor="middle" class="v">3</text><rect x="152" y="126" width="32" height="34" rx="4" class="c"/><text x="168" y="143" dy=".35em" text-anchor="middle" class="v">1</text><rect x="19" y="168" width="32" height="34" rx="4" class="c"/><text x="35" y="185" dy=".35em" text-anchor="middle" class="v">1</text><rect x="133" y="168" width="32" height="34" rx="4" class="c"/><text x="149" y="185" dy=".35em" text-anchor="middle" class="v">4</text><rect x="171" y="168" width="32" height="34" rx="4" class="c"/><text x="187" y="185" dy=".35em" text-anchor="middle" class="v">1</text><rect x="57" y="168" width="32" height="34" rx="4" class="ca"/><text x="73" y="185" dy=".35em" text-anchor="middle" class="v">4</text><rect x="95" y="168" width="32" height="34" rx="4" class="ca"/><text x="111" y="185" dy=".35em" text-anchor="middle" class="v">6</text><rect x="0" y="210" width="32" height="34" rx="4" class="c"/><text x="16" y="227" dy=".35em" text-anchor="middle" class="v">1</text><rect x="38" y="210" width="32" height="34" rx="4" class="c"/><text x="54" y="227" dy=".35em" text-anchor="middle" class="v">5</text><rect x="114" y="210" width="32" height="34" rx="4" class="c"/><text x="130" y="227" dy=".35em" text-anchor="middle" class="v">10</text><rect x="152" y="210" width="32" height="34" rx="4" class="c"/><text x="168" y="227" dy=".35em" text-anchor="middle" class="v">5</text><rect x="190" y="210" width="32" height="34" rx="4" class="c"/><text x="206" y="227" dy=".35em" text-anchor="middle" class="v">1</text><rect x="76" y="210" width="32" height="34" rx="4" class="cg"/><text x="92" y="227" dy=".35em" text-anchor="middle" class="v">10</text></g></svg><figcaption>Pascal&#x27;s triangle: every number is the sum of the two above it. <code>C(5, 2) = 4 + 6 = 10</code>.</figcaption></figure>
 <p>Every number is the sum of the two above it - that is Pascal&#x27;s triangle. Beyond about <code>n = 66</code> the middle values pass <code>long long</code>; then you need the remainder (lesson 25) or big numbers (lesson 22).</p>
 <h2 id="cases">4. Count by cases, or count the opposite</h2>
 <p>When things are of different kinds, count each kind with its own formula and add. A big <code>n x n x n</code> cube is painted outside and cut into unit cubes. How many have paint on three, two, one and no faces?</p>
@@ -198,6 +229,7 @@ for (int n = 0; n &lt;= 60; n++) {
 <pre><code>// o o | o o o | o      N = 6: cuts after the 2nd and the 5th sweet -&gt; 2 + 3 + 1
 
 long long ways = (long long)(N - 1) * (N - 2) / 2;   // C(N - 1, 2)</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 272 72" width="272" height="72" role="img" aria-label="6 sweets for 3 children: choose 2 of the 5 gaps between the sweets and cut there. These cuts give 2 + 3 + 1."><g transform="translate(10 10)"><rect x="0" y="0" width="28" height="28" rx="4" class="cy"/><text x="14" y="14" dy=".35em" text-anchor="middle" class="v"></text><rect x="32" y="0" width="28" height="28" rx="4" class="cy"/><text x="46" y="14" dy=".35em" text-anchor="middle" class="v"></text><text x="78" y="14" dy=".35em" text-anchor="middle" class="v">|</text><rect x="96" y="0" width="28" height="28" rx="4" class="cy"/><text x="110" y="14" dy=".35em" text-anchor="middle" class="v"></text><rect x="128" y="0" width="28" height="28" rx="4" class="cy"/><text x="142" y="14" dy=".35em" text-anchor="middle" class="v"></text><rect x="160" y="0" width="28" height="28" rx="4" class="cy"/><text x="174" y="14" dy=".35em" text-anchor="middle" class="v"></text><text x="206" y="14" dy=".35em" text-anchor="middle" class="v">|</text><rect x="224" y="0" width="28" height="28" rx="4" class="cy"/><text x="238" y="14" dy=".35em" text-anchor="middle" class="v"></text><path d="M3 29 V34 H57 V29" class="la"/><text x="30" y="44" dy=".35em" text-anchor="middle" class="ta">2</text><path d="M99 29 V34 H185 V29" class="la"/><text x="142" y="44" dy=".35em" text-anchor="middle" class="ta">3</text><path d="M227 29 V34 H249 V29" class="la"/><text x="238" y="44" dy=".35em" text-anchor="middle" class="ta">1</text></g></svg><figcaption>6 sweets for 3 children: choose 2 of the 5 gaps between the sweets and cut there. These cuts give 2 + 3 + 1.</figcaption></figure>
 <p>In general, <code>N</code> into <code>k</code> positive parts in order: <code>C(N - 1, k - 1)</code>. If a part may be zero, give everybody one extra sweet first: <code>C(N + k - 1, k - 1)</code>.</p>
 <h2 id="kth">6. The k-th one in the list</h2>
 <p>List all codes <code>?A?</code> where the first <code>?</code> is one of 3 letters and the last is one of 4 digits, in order. Which is number <code>I</code> (counting from 0)? It works like reading an odometer whose wheels have different sizes: the <strong>last</strong> position changes fastest.</p>

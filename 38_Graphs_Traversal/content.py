@@ -34,6 +34,11 @@ for (int i = 0; i < m; i++) {
     outdeg[a]++;
     indeg[b]++;
 }"""),
+ ("fig", "graph", {"dir": True, "nodes": {"a": [0, 0], "b": [1.3, 0], "c": [2.6, 0], "d": [3.9, 0]},
+                   "edges": [("a", "b"), ("b", "c"), ("c", "d")], "hi": {"g": ["a"], "r": ["d"]},
+                   "lab": {"a": "indeg 0", "d": "outdeg 0"}, "labpos": "s"},
+  "A chain of tickets `a -> b -> c -> d`. The start is the only vertex with no arrows in; the end is the "
+  "only one with no arrows out."),
  ("p", "Degrees alone answer many questions. In a chain of tickets `a -> b -> c -> d`, the start "
        "is the only vertex with `indeg == 0` and the end the only one with `outdeg == 0`. For "
        "two-way roads, add both `g[a].push_back(b)` and `g[b].push_back(a)` (lesson 33)."),
@@ -49,6 +54,12 @@ adj[a][b] = true;                  // the arrow a -> b
 int cnt = 0;                       // how many arrows go out of v
 for (int u = 1; u <= n; u++)
     if (adj[v][u]) cnt++;"""),
+ ("fig", "panels", {"arrow": False, "gap": 40, "panels": [
+     ["graph", {"dir": True, "nodes": {"1": [0, 0], "2": [1.3, 0], "3": [1.3, 1.3], "4": [0, 1.3]},
+                "edges": [("1", "2"), ("1", "3"), ("2", "3"), ("3", "4")]}],
+     ["grid", {"cells": [[0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1], [0, 0, 0, 0]], "rh": 1, "chh": 1, "cw": 30,
+               "hi": {"g": [(0, 1), (0, 2), (1, 2), (2, 3)]}}, "adj[a][b]"]]},
+  "Four arrows and their table: row `a`, column `b` holds 1 when there is an arrow `a -> b`."),
  ("table", ["", "List per vertex", "Table"], [
    ["memory", "O(n + m)", "O(n * n) - only for small `n`"],
    ["is there an arrow `a -> b`?", "walk the list of `a`", "O(1)"],
@@ -80,6 +91,12 @@ for (int i = 1; i <= n; i++) {
  ("p", "If arrows may meet (two vertices pointing at the same one), a walk from any vertex still "
        "ends up going round a cycle - but some vertices lead **into** a cycle without being on "
        "one."),
+ ("fig", "graph", {"dir": True, "nodes": {"1": [0, 0], "7": [-1.2, 1.2], "6": [0, 1.2], "2": [1.2, 0.6],
+                                          "3": [2.4, 0.6], "4": [3.5, 0], "5": [3.5, 1.2]},
+                   "edges": [("1", "2"), ("7", "6"), ("6", "2"), ("2", "3"), ("3", "4"), ("4", "5"), ("5", "3")],
+                   "hi": {"a": ["3", "4", "5"]}},
+  "One arrow out of every vertex. The walks from 1 and from 7 lead into the cycle 3 -> 4 -> 5 -> 3 "
+  "(orange) without being on it."),
 ]),
 
 # ---------------------------------------------------------------- 4
@@ -125,6 +142,13 @@ while (!q.empty()) {
     }
 }
 if ((int)order.size() < n) cout << "there is a cycle\\n";"""),
+ ("fig", "graph", {"dir": True, "nodes": {"1": [0, 0], "2": [0, 1.3], "3": [1.4, 0.4], "5": [1.4, 1.6],
+                                          "4": [2.8, 0.9]},
+                   "edges": [("1", "3"), ("2", "3"), ("3", "4"), ("2", "5"), ("5", "4")],
+                   "lab": {"1": "1st", "2": "2nd", "3": "3rd", "5": "4th", "4": "5th"},
+                   "labpos": {"1": "n", "2": "s", "3": "n", "5": "s", "4": "n"}},
+  "Each time, take a task with no arrows coming in. 1 and 2 are ready at the start; 3 and 5 become ready "
+  "once 1 and 2 are done; 4 comes last."),
  ("p", "If the arrows go round in a **cycle**, none of its tasks ever becomes ready - so fewer "
        "than `n` tasks come out. That is also the simplest test for \"is there a cycle?\"."),
  ("p", "The order also gives longest chains: going through `order`, set "

@@ -26,6 +26,9 @@ SECTIONS = [
 cout << s[0] << '\\n';        // h
 cout << s.size() << '\\n';    // 5
 cout << s[s.size() - 1];     // o - the last character"""),
+ ("fig", "cells", {"label": "s", "cells": ["h", "e", "l", "l", "o"], "idx": 0, "hi": {"a": [4]},
+                   "ptrs": [[4, "s[4]"]]},
+  "`string s = \"hello\"`: five characters in places 0 to 4. `s.size()` is 5, and the last one is `s[4]`."),
  ("p", "`cin >> s` reads one **word**: everything up to the next space or new line."),
  ("p", "To look at every character, loop over the places. Write `int n = s.size();` first and use "
        "`n` in the loop:"),
@@ -56,6 +59,11 @@ cout << vowels << '\\n';"""),
 int i = 'c' - 'a';            // 2      letter -> its place in the alphabet, from 0
 char c = 'a' + 2;             // 'c'    place -> letter
 char e = '0' + 7;             // '7'    value -> digit character"""),
+ ("fig", "cells", {"rows": [
+     {"label": "c", "cells": ["a", "b", "c", "d", "e", "~...", "z"], "k": "b"},
+     {"label": "code", "cells": [97, 98, 99, 100, 101, "~...", 122]},
+     {"label": "c - 'a'", "cells": [0, 1, 2, 3, 4, "~...", 25], "k": "a"}], "rgap": 8},
+  "The letters have codes in order, so `c - 'a'` turns a letter into its place in the alphabet."),
  ("p", "`#include <cctype>` gives ready-made tests and changes:"),
  ("table", ["Call", "Gives"], [
    ["`isdigit(c)`", "true for `'0'` ... `'9'`"],
@@ -78,6 +86,11 @@ while (i < n) {
     cout << s[i] << ' ' << j - i << '\\n';   // a 3, then b 2, then c 1
     i = j;
 }"""),
+ ("fig", "cells", {"cells": ["a", "a", "a", "b", "b", "c"], "idx": 0, "hi": {"d": [0, 1, 2], "a": [3, 4]},
+                   "spans": [[0, 2, "a 3", "d", "above"], [3, 4, "b 2", "a", "above"]],
+                   "ptrs": [[3, "i"], [5, "j", "b"]]},
+  "`j` moves on while the character stays `'b'`. At `j = 5` it meets `'c'`: the run has `j - i = 2` "
+  "characters, and `i` jumps to `j`."),
  ("p", "`s.find(t)` gives the place where `t` first appears inside `s`. When `t` is not there, it "
        "gives the special value `string::npos`:"),
  ("code", """string s = "banana";
@@ -134,6 +147,11 @@ int best = 0;                     // the most common letter
 for (int i = 1; i < 26; i++)
     if (cnt[i] > cnt[best]) best = i;
 cout << char('a' + best) << '\\n';"""),
+ ("fig", "cells", {"rows": [
+     {"label": "s", "cells": ["b", "a", "n", "a", "n", "a"], "x": 1, "hi": {"a": [1, 3, 5], "b": [2, 4]}},
+     {"label": "cnt", "cells": [3, 1, 0, 0, "~...", 2, 0, "~..."], "idx": ["a", "b", "c", "d", "", "n", "o", ""],
+      "hi": {"a": [0], "b": [5]}}]},
+  "`\"banana\"` counted: box `'a' - 'a' = 0` holds 3, box `'n' - 'a' = 13` holds 2."),
  ("p", "Two words are **anagrams** (the same letters in another order) exactly when all 26 counts "
        "are equal."),
 ]),
@@ -152,6 +170,9 @@ cout << char('a' + best) << '\\n';"""),
     }
     return true;
 }"""),
+ ("fig", "cells", {"cells": ["l", "e", "v", "e", "l"], "idx": 0, "hi": {"g": [0, 1, 3, 4]},
+                   "arcs": [[0, 4, "", "g-"], [1, 3, "", "g-"]], "ptrs": [[0, "i"], [4, "j"]]},
+  "`i` and `j` compare pairs from the outside in, until they meet. In `\"level\"` every pair matches."),
  ("p", "The short way makes a reversed copy and compares:"),
  ("code", """string r = s;
 reverse(r.begin(), r.end());

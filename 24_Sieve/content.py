@@ -23,6 +23,13 @@ SECTIONS = [
  ("p", "Up to 30: 2 is prime, so cross out 4, 6, 8, ..., 30. 3 is prime, so cross out 6, 9, "
        "12, ..., 30. 4 is crossed out - skip it. 5 is prime, so cross out 10, 15, 20, 25, 30. "
        "What is left is every prime up to 30: 2 3 5 7 11 13 17 19 23 29."),
+ ("fig", "grid", {"cells": [[r * 10 + c + 1 for c in range(10)] for r in range(3)], "cw": 32,
+                  "hi": {"g": [((p - 1) // 10, (p - 1) % 10) for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29)],
+                         "d": [(0, 0)],
+                         "dx": [((x - 1) // 10, (x - 1) % 10) for x in range(4, 31)
+                                if x not in (5, 7, 11, 13, 17, 19, 23, 29)]}},
+  "The sieve up to 30. The multiples of 2, 3 and 5 are crossed out. The numbers still standing (green) "
+  "are the primes."),
  ("code", """const int N = 1000000;
 bool comp[N + 1];                    // comp[x] = true: x is crossed out
 
@@ -49,6 +56,10 @@ for (int p = 2; p * p <= N; p++)
     if (!comp[p])
         for (int m = p * p; m <= N; m += p)
             comp[m] = true;"""),
+ ("fig", "cells", {"cells": [10, 15, 20, 25, 30, 35, 40, 45, 50], "gap": 6, "hi": {"dx": [0, 1, 2], "a": [3]},
+                   "ptrs": [[3, "5 * 5"]], "spans": [[0, 2, "crossed out by 2 or 3", "d", "above"]]},
+  "The multiples of 5. Those below `5 * 5` were already crossed out by a smaller prime, so the crossing "
+  "can start at 25."),
  ("p", "How much work is that? 2 crosses out about `N / 2` numbers, 3 about `N / 3`, 5 about "
        "`N / 5`, and so on over the primes. All together it is only a few times `N` - a sieve up "
        "to `10^7` runs well under a second, and `bool comp[10000001]` takes 10 MB."),

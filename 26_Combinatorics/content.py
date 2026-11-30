@@ -18,6 +18,10 @@ SECTIONS = [
  ("p", "3 shirts and 4 pairs of trousers make `3 * 4 = 12` outfits: for each shirt, any of the "
        "trousers. When you make several choices one after another, and they do not affect each "
        "other, **multiply** the numbers of options. That is the **product rule**."),
+ ("fig", "grid", {"cells": [["A1", "A2", "A3", "A4"], ["B1", "B2", "B3", "B4"], ["C1", "C2", "C3", "C4"]],
+                  "cw": 40, "hi": {"a": [(1, 2)]}},
+  "Shirts A, B, C and trousers 1 to 4. Each row is one shirt and each column one pair of trousers, so "
+  "there are `3 * 4 = 12` outfits; B3 is one of them."),
  ("list", ["a PIN of 4 digits: `10 * 10 * 10 * 10 = 10 000`;",
            "a code `A?B?` where each `?` is a digit: `10 * 10 = 100`;",
            "a palindrome with 5 digits: the first 3 decide it, and the first is not 0: "
@@ -59,6 +63,11 @@ for (int n = 0; n <= 60; n++) {
    ["3", "1 3 3 1"],
    ["4", "1 4 6 4 1"],
  ]),
+ ("fig", "cells", {"rgap": 8, "rows": [
+     {"cells": [1], "x": 2.5}, {"cells": [1, 1], "x": 2}, {"cells": [1, 2, 1], "x": 1.5},
+     {"cells": [1, 3, 3, 1], "x": 1}, {"cells": [1, 4, 6, 4, 1], "x": 0.5, "hi": {"a": [1, 2]}},
+     {"cells": [1, 5, 10, 10, 5, 1], "x": 0, "hi": {"g": [2]}}], "gap": 6},
+  "Pascal's triangle: every number is the sum of the two above it. `C(5, 2) = 4 + 6 = 10`."),
  ("p", "Every number is the sum of the two above it - that is Pascal's triangle. Beyond about "
        "`n = 66` the middle values pass `long long`; then you need the remainder (lesson 25) or "
        "big numbers (lesson 22)."),
@@ -87,6 +96,9 @@ for (int n = 0; n <= 60; n++) {
  ("code", """// o o | o o o | o      N = 6: cuts after the 2nd and the 5th sweet -> 2 + 3 + 1
 
 long long ways = (long long)(N - 1) * (N - 2) / 2;   // C(N - 1, 2)"""),
+ ("fig", "cells", {"cells": ["", "", "~|", "", "", "", "~|", ""], "k": "y", "gap": 4, "cw": 28, "ch": 28,
+                   "spans": [[0, 1, "2"], [3, 5, "3"], [7, 7, "1"]]},
+  "6 sweets for 3 children: choose 2 of the 5 gaps between the sweets and cut there. These cuts give 2 + 3 + 1."),
  ("p", "In general, `N` into `k` positive parts in order: `C(N - 1, k - 1)`. If a part may be "
        "zero, give everybody one extra sweet first: `C(N + k - 1, k - 1)`."),
 ]),

@@ -18,6 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import catalog as CAT  # noqa: E402
+import render_maths as RM  # noqa: E402
 
 SYL = json.loads((ROOT / "syllabus.json").read_text(encoding="utf-8"))
 DL = ["", "Very easy", "Easy", "Medium", "Hard", "Very hard"]
@@ -157,6 +158,18 @@ h1{font-family:var(--font-display);font-size:30px;font-weight:700;margin:0 0 6px
 .track > h2{font-family:var(--font-display);font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
 .track > p{color:var(--muted);margin:0 0 16px;font-size:14px;max-width:78ch}
 
+.extras{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+.xbtn{display:flex;flex-direction:column;gap:2px;padding:11px 18px 10px;min-width:250px;
+  border:1px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--ink);
+  text-decoration:none;box-shadow:var(--shadow);transition:transform .15s}
+.xbtn:hover{transform:translateY(-1px)}
+.xbtn:hover b{text-decoration:underline}
+.xbtn .xkind{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted)}
+.xbtn b{font-family:var(--font-display);font-size:17px;color:var(--accent);line-height:1.25}
+.xbtn small{font-size:12.5px;color:var(--muted)}
+.xbtn .xprog{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:4px}
+@media (prefers-reduced-motion: reduce){.xbtn{transition:none}.xbtn:hover{transform:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .card{padding:16px 18px;display:flex;flex-direction:column;gap:8px;position:relative}
 .card .hd{display:flex;align-items:baseline;gap:10px}
@@ -228,6 +241,12 @@ var totalDone=0, totalPicked=0;
   if(lbl) lbl.textContent=n+'/'+picked+' solved';
   if(bar) bar.style.width=(n/picked*100)+'%';
 });
+[].forEach.call(document.querySelectorAll('[data-mkey]'), function(b){
+  var n=0, t=+b.dataset.total||0;
+  try{n=Object.keys(JSON.parse(localStorage.getItem('cpp_maths_'+b.dataset.mkey)||'{}')||{}).length;}catch(e){}
+  if(n>t) n=t;
+  var p=b.querySelector('.xprog'); if(p) p.textContent=n+'/'+t+' questions solved';
+});
 var s=document.getElementById('solvedStat');
 if(s) s.innerHTML='<b>'+totalDone+'</b><span>problems solved</span>';
 """
@@ -250,6 +269,11 @@ def write_markdown():
         L.append("")
         L.append(tr["blurb"])
         L.append("")
+        xs = [x for x in tr.get("extras", []) if (ROOT / x["href"]).exists()]
+        if xs:
+            L.append("Maths basics, no code: " + " · ".join(
+                "[%s](%s) - %s" % (x["title"], x["href"], x["summary"]) for x in xs))
+            L.append("")
         L.append("| # | Lesson | Status | Candidate problems | Catalogue filter |")
         L.append("|---|--------|--------|--------------------|------------------|")
         for l in tr["lessons"]:
@@ -322,6 +346,17 @@ def main():
     for tr in SYL["tracks"]:
         a('<section class="track">')
         a('<h2>%s</h2>' % html.escape(tr["title"]))
+        xs = [x for x in tr.get("extras", []) if (ROOT / x["href"]).exists()]
+        if xs:
+            a('<div class="extras">')
+            for x in xs:
+                total = RM.count_questions(RM.load(x["key"]))
+                a('<a class="xbtn" href="%s" data-mkey="%s" data-total="%d">'
+                  '<span class="xkind">Maths basics &middot; no code</span><b>%s</b><small>%s</small>'
+                  '<span class="xprog">0/%d questions solved</span></a>'
+                  % (html.escape(x["href"]), html.escape(x["key"]), total,
+                     html.escape(x["title"]), html.escape(x["summary"]), total))
+            a('</div>')
         a('<p>%s</p>' % html.escape(tr["blurb"]))
         a('<div class="grid">')
         for l in tr["lessons"]:

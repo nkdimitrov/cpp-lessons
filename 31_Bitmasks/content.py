@@ -21,6 +21,10 @@ SECTIONS = [
    ["13", "1", "1", "0", "1", "8 + 4 + 1 = 13"],
    ["6", "0", "1", "1", "0", "4 + 2 = 6"],
  ]),
+ ("fig", "cells", {"cw": 44, "rows": [
+     {"label": "worth", "cells": [8, 4, 2, 1], "idx": ["bit 3", "bit 2", "bit 1", "bit 0"], "k": "d"},
+     {"label": "13", "cells": [1, 1, 0, 1], "hi": {"g": [0, 1, 3]}, "note": "8 + 4 + 1 = 13"}], "rgap": 6},
+  "Bit `i` is worth `2^i`. 13 is `1101`: bits 3, 2 and 0 are set."),
  ("p", "`1 << i` is the number with only bit `i` set - that is `2^i`. So `1 << 3` is 8 and "
        "`1 << 10` is 1024. For `i` of 31 or more, write `1LL << i`."),
  ("p", "Turning a number into binary is the base conversion from lesson 23 with `b = 2`: the "
@@ -37,6 +41,13 @@ SECTIONS = [
    ["`a << k`", "shifted `k` places left: times `2^k`", "`12 << 1` = 24"],
    ["`a >> k`", "shifted `k` places right: divided by `2^k`", "`12 >> 2` = 3"],
  ]),
+ ("fig", "cells", {"rgap": 6, "rows": [
+     {"label": "12", "cells": [1, 1, 0, 0], "hi": {"b": [0, 1]}},
+     {"label": "10", "cells": [1, 0, 1, 0], "hi": {"b": [0, 2]}},
+     {"label": "12 & 10", "cells": [1, 0, 0, 0], "hi": {"g": [0]}, "note": "= 8: set in both"},
+     {"label": "12 | 10", "cells": [1, 1, 1, 0], "hi": {"g": [0, 1, 2]}, "note": "= 14: set in either"},
+     {"label": "12 ^ 10", "cells": [0, 1, 1, 0], "hi": {"g": [1, 2]}, "note": "= 6: the bits differ"}]},
+  "The operators look at each column of bits on its own."),
  ("p", "With them you can read and change single bits:"),
  ("code", """bool on = (x >> i) & 1;        // is bit i set?
 x = x | (1 << i);              // set bit i
@@ -51,6 +62,9 @@ int c = __builtin_popcount(x); // how many bits are set (long long: __builtin_po
 ("set", "3. A set in one number", [
  ("p", "Number `n` things from 0 to `n - 1`. A **mask** is a number whose bit `i` says whether "
        "thing `i` is in the set. With `n = 4`, the mask `1010` (10) is the set `{1, 3}`."),
+ ("fig", "cells", {"label": "mask 10", "cells": [1, 0, 1, 0], "idx": ["thing 3", "thing 2", "thing 1", "thing 0"],
+                   "cw": 54, "hi": {"g": [0, 2]}, "note": "= the set {1, 3}"},
+  "The mask 10 is `1010` in binary. Bits 1 and 3 are set, so things 1 and 3 are in the set."),
  ("p", "The masks `0, 1, ..., 2^n - 1` are exactly all the subsets - so one plain loop visits "
        "every subset, without recursion:"),
  ("code", """for (int mask = 0; mask < (1 << n); mask++) {
@@ -74,6 +88,10 @@ int c = __builtin_popcount(x); // how many bits are set (long long: __builtin_po
 //    3
 int seg[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
 // 8 uses all 7 lamps: 0x7F = 1111111; 1 uses lamps 1 and 2: 0x06 = 0000110"""),
+ ("fig", "panels", {"arrow": False, "gap": 40, "panels": [
+     ["seg7", {"digits": "8", "lab": "num", "size": 30}, "lamps 0 to 6"],
+     ["seg7", {"digits": "0123456789", "size": 22}, "the ten digits"]]},
+  "Each digit lights some of the 7 lamps. The digit 1 uses only lamps 1 and 2, so its mask is `0000110`."),
  ("p", "Now questions about digits become one line each:"),
  ("table", ["Question", "Code"], [
    ["How many lamps does digit `d` use?", "`__builtin_popcount(seg[d])`"],
@@ -97,6 +115,9 @@ for (int i = 0; i < n; i++) {
     r ^= x;
 }
 cout << r << '\\n';                 // the number that appears an odd number of times"""),
+ ("fig", "cells", {"cells": [5, 3, 7, 3, 5], "gap": 8, "hi": {"d": [0, 1, 3, 4], "g": [2]},
+                   "arcs": [[0, 4, "5 ^ 5 = 0", "d-"], [1, 3, "3 ^ 3 = 0", "d-", "below"]], "note": "7 is left"},
+  "XOR of `5 3 7 3 5`: the two 5s cancel, the two 3s cancel, and the lonely 7 is what remains."),
  ("p", "This needs no array at all - useful when the memory limit is tiny."),
 ]),
 

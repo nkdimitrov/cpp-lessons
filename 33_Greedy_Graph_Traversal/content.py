@@ -28,6 +28,10 @@ SECTIONS = [
    ["4", "5", "1"],
    ["5", "4", "1"],
  ]),
+ ("fig", "graph", {"nodes": {"1": [0, 0], "2": [1.4, 0], "3": [0.7, 1.1], "4": [2.8, 0.2], "5": [3.8, 0.9]},
+                   "edges": [("1", "2"), ("1", "3"), ("2", "3"), ("4", "5")], "hi": {"a": ["1"]},
+                   "lab": {"1": "degree 2"}, "labpos": "nw"},
+  "Five friends and four friendships. Vertex 1 has two neighbours, 2 and 3, so its degree is 2."),
  ("p", "In this lesson every edge works **both ways**: if 1 is a friend of 2, then 2 is a friend of 1. "
        "Lesson 41 meets one-way edges."),
  ("p", "The input almost always looks the same: first `n` and `m`, the number of vertices and of "
@@ -55,6 +59,10 @@ int main() {
         cout << v << " has degree " << g[v].size() << '\\n';
     }
 }"""),
+ ("fig", "cells", {"gap": 6, "rgap": 6, "rows": [
+     {"label": "g[1]", "cells": [2, 3]}, {"label": "g[2]", "cells": [1, 3]}, {"label": "g[3]", "cells": [1, 2]},
+     {"label": "g[4]", "cells": [5], "k": "b"}, {"label": "g[5]", "cells": [4], "k": "b"}]},
+  "The five friends stored as one list per vertex. The edge 4-5 appears twice (blue): in `g[4]` and in `g[5]`."),
  ("p", "To go through the neighbours of `v`, use the short loop from lesson 04: "
        "`for (int u : g[v]) { ... }`. It hands you each neighbour `u` in turn."),
  ("p", "Careful when the same pair can appear twice in the input, for example two letters between "
@@ -88,6 +96,12 @@ for (int v = 1; v <= n; v++) {
     }
 }"""),
  ("p", "With the five friends this gives 2: the piece {1, 2, 3} and the piece {4, 5}."),
+ ("fig", "graph", {"nodes": {"1": [0, 0], "2": [1.4, 0], "3": [0.7, 1.1], "4": [2.8, 0.2], "5": [3.8, 0.9]},
+                   "edges": [("1", "2", "", "g"), ("1", "3", "", "g"), ("2", "3", "", "g"), ("4", "5", "", "b")],
+                   "hi": {"g": ["1", "2", "3"], "b": ["4", "5"]},
+                   "lab": {"1": "start 1", "4": "start 2"}, "labpos": {"1": "nw", "4": "nw"}},
+  "`dfs(1)` marks the piece {1, 2, 3} (green). Vertex 4 is still unmarked, so a second start marks {4, 5} "
+  "(blue): 2 pieces."),
  ("note", "A chain of 100 000 vertices means 100 000 calls inside each other. That is usually fine on "
           "the judge. If it ever crashes, lesson 36 does the same job with a queue and no recursion."),
 ]),
@@ -129,6 +143,10 @@ for (int step = 1; step < n; step++) {
     else r++;
     at = next;
 }"""),
+ ("fig", "cells", {"label": "x", "cells": [1, 3, 4, 8, 9, 15], "idx": 0, "gap": 8, "hi": {"g": [1, 2, 3]},
+                   "ptrs": [[0, "l"], [4, "r"], [3, "at", "g", "above"]]},
+  "The visited houses (green) always form one block. The next house is the nearer of `x[l]` and `x[r]`, "
+  "the two houses just outside the block."),
  ("p", "Each step looks at two houses instead of all of them, so the walk costs O(n) after sorting, "
        "not O(n^2). The tie rule here is only an example: the statement says what to do on a tie."),
 ]),
@@ -139,6 +157,12 @@ for (int step = 1; step < n; step++) {
        "**different** teams. Give the start vertex colour 0. Every neighbour of a vertex with colour "
        "`c` gets the other colour, `1 - c`. If a neighbour already has the **same** colour, the split "
        "is impossible - a triangle, for example, cannot be split."),
+ ("fig", "graph", {"nodes": {"1": [0, 0], "2": [1.2, 0], "3": [1.2, 1.2], "4": [0, 1.2],
+                             "5": [2.6, 0.2], "6": [3.6, 0.6], "7": [4.6, 1]},
+                   "edges": [("1", "2"), ("2", "3"), ("3", "4"), ("4", "1"), ("5", "6"), ("6", "7")],
+                   "hi": {"a": ["1", "3", "5", "7"], "b": ["2", "4", "6"]}},
+  "Neighbours always get different colours. Inside a piece, the first choice decides everything; "
+  "the two pieces are decided separately."),
  ("p", "Inside one piece the colours are forced as soon as the first one is chosen. The only free "
        "choice is which team is which. Different pieces do not touch each other, so each piece can be "
        "decided on its own: take its better side. That is greedy, and here it is right, because a "
@@ -178,6 +202,10 @@ for (int v = 1; v <= n; v++) {
    ["1 - 3", "3"],
    ["3 - 4", "3"],
  ]),
+ ("fig", "graph", {"nodes": {"1": [0, 0.6], "2": [1.6, 0], "3": [1.6, 1.4], "4": [3.2, 0.6]},
+                   "edges": [("1", "2", "1", "r"), ("2", "4", "10", "r"), ("1", "3", "3", "g"), ("3", "4", "3", "g")],
+                   "hi": {"a": ["1", "4"]}},
+  "Taking the shortest road first leads 1 - 2 - 4 and costs 11 (red). The route 1 - 3 - 4 costs only 6 (green)."),
  ("p", "From town 1 to town 4, \"always take the shortest road\" goes 1 - 2 (length 1), then 2 - 4 "
        "(length 10): 11 in all. The route 1 - 3 - 4 costs only 6. The cheap first road led into a "
        "trap."),

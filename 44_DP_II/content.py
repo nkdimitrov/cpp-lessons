@@ -27,6 +27,11 @@ for (int i = 1; i <= n; i++)
         if (i == 1 && j == 1) continue;
         dp[i][j] = dp[i - 1][j] + dp[i][j - 1];   // row 0 and column 0 are 0
     }"""),
+ ("fig", "grid", {"cells": [[1, 1, 1, 1, 1], [1, "#", 1, 2, 3], [1, 1, 2, 4, 7], [1, 2, 4, 8, 15]], "cw": 34,
+                  "fill": {"#": "w"}, "hi": {"a": [(3, 4)], "b": [(2, 4), (3, 3)]},
+                  "arrows": [[2, 4, 3, 4, "b"], [3, 3, 3, 4, "b"]]},
+  "Each cell holds the number of paths that reach it: the cell above plus the cell to the left. The "
+  "blocked cell has none. `7 + 8 = 15` paths reach the corner."),
  ("p", "The recipe from lesson 43 is the same; only `dp` now has two indices. Row by row, left "
        "to right, the cell above and the cell to the left are always ready."),
 ]),
@@ -83,6 +88,12 @@ for (int i = 1; i <= n; i++)
         else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);              // drop one of them
     }
 // "ABCBDAB" and "BDCABA": dp[n][m] = 4 (for example "BCBA")"""),
+ ("fig", "grid", {"cells": [["", "", "a", "c", "b"], ["", 0, 0, 0, 0], ["a", 0, 1, 1, 1], ["b", 0, 1, 1, 2],
+                            ["c", 0, 1, 2, 2]], "cw": 32,
+                  "hi": {"d": [(0, c) for c in range(5)] + [(r, 0) for r in range(1, 5)],
+                         "g": [(2, 2), (3, 4), (4, 3)], "a": [(4, 4)]}},
+  "`dp[i][j]` for `s = abc` (down) and `t = acb` (across). Where the letters are equal (green), take the "
+  "cell up-left plus 1; elsewhere the larger of the cell above and the cell to the left. The answer is 2."),
  ("p", "Many two-sequence questions use the same table with a different rule: how many ways to "
        "find a word as a subsequence of a text (add instead of `max`), or how close two words "
        "are."),
@@ -99,6 +110,13 @@ can[0] = true;                      // the empty choice
 for (int i = 0; i < n; i++)
     for (int x = S; x >= w[i]; x--)
         if (can[x - w[i]]) can[x] = true;"""),
+ ("fig", "cells", {"cw": 28, "ch": 28, "rgap": 6, "rows": [
+     {"label": "start", "cells": list(range(11)), "hi": {"g": [0], "d": list(range(1, 11))}},
+     {"label": "+ item 2", "cells": list(range(11)), "hi": {"g": [0, 2], "d": [1, 3, 4, 5, 6, 7, 8, 9, 10]}},
+     {"label": "+ item 3", "cells": list(range(11)), "hi": {"g": [0, 2, 3, 5], "d": [1, 4, 6, 7, 8, 9, 10]}},
+     {"label": "+ item 5", "cells": list(range(11)),
+      "hi": {"g": [0, 2, 3, 5, 7, 8, 10], "d": [1, 4, 6, 9]}}]},
+  "Totals that can be made (green) from the weights 2, 3 and 5, each used at most once, after each item."),
  ("p", "Going down, `can[x - w[i]]` is still the value from **before** item `i`, so the item is "
        "used once. Going up would let it be used again and again - which is the coin problem of "
        "lesson 43."),

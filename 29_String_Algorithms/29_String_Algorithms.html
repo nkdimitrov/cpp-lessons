@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -157,6 +186,7 @@ for (int i = 0; i + m &lt;= n; i++) {
     while (j &lt; m &amp;&amp; s[i + j] == t[j]) j++;
     if (j == m) cout &lt;&lt; &quot;found at &quot; &lt;&lt; i &lt;&lt; &#x27;\n&#x27;;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 408 154" width="408" height="154" role="img" aria-label="Sliding t = &quot;cad&quot; along the text. At most places the very first letter already differs; at place 4 all three letters match."><g transform="translate(46 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="c"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="32" y="16" width="32" height="34" rx="0" class="c"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">b</text><rect x="64" y="16" width="32" height="34" rx="0" class="c"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">r</text><rect x="96" y="16" width="32" height="34" rx="0" class="c"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="128" y="16" width="32" height="34" rx="0" class="c"/><text x="144" y="33" dy=".35em" text-anchor="middle" class="v">c</text><rect x="160" y="16" width="32" height="34" rx="0" class="c"/><text x="176" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="192" y="16" width="32" height="34" rx="0" class="c"/><text x="208" y="33" dy=".35em" text-anchor="middle" class="v">d</text><rect x="224" y="16" width="32" height="34" rx="0" class="c"/><text x="240" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="256" y="16" width="32" height="34" rx="0" class="c"/><text x="272" y="33" dy=".35em" text-anchor="middle" class="v">b</text><rect x="288" y="16" width="32" height="34" rx="0" class="c"/><text x="304" y="33" dy=".35em" text-anchor="middle" class="v">r</text><rect x="320" y="16" width="32" height="34" rx="0" class="c"/><text x="336" y="33" dy=".35em" text-anchor="middle" class="v">a</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="208" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="240" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><text x="272" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">8</text><text x="304" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">9</text><text x="336" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">10</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s</text><rect x="32" y="58" width="32" height="34" rx="0" class="cr"/><text x="48" y="75" dy=".35em" text-anchor="middle" class="v">c</text><rect x="64" y="58" width="32" height="34" rx="0" class="cd"/><text x="80" y="75" dy=".35em" text-anchor="middle" class="v td">a</text><rect x="96" y="58" width="32" height="34" rx="0" class="cd"/><text x="112" y="75" dy=".35em" text-anchor="middle" class="v td">d</text><text x="-10" y="75" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">i = 1</text><text x="140" y="75" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">b is not c: stop</text><rect x="128" y="100" width="32" height="34" rx="0" class="cg"/><text x="144" y="117" dy=".35em" text-anchor="middle" class="v">c</text><rect x="160" y="100" width="32" height="34" rx="0" class="cg"/><text x="176" y="117" dy=".35em" text-anchor="middle" class="v">a</text><rect x="192" y="100" width="32" height="34" rx="0" class="cg"/><text x="208" y="117" dy=".35em" text-anchor="middle" class="v">d</text><text x="-10" y="117" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">i = 4</text><text x="236" y="117" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">all 3 match: found</text></g></svg><figcaption>Sliding <code>t = &quot;cad&quot;</code> along the text. At most places the very first letter already differs; at place 4 all three letters match.</figcaption></figure>
 <p>In the worst case this is <code>n * m</code> steps, but usually the comparison stops after a letter or two. <code>s.find(t)</code> from lesson 04 does the same job. For texts of a few thousand letters it is always enough; section 6 shows what to do when it is not.</p>
 <h2 id="words">2. Questions about every word</h2>
 <p>Many problems ask the same small questions about each word of a list:</p>
@@ -193,6 +223,7 @@ while (pos != string::npos) {
     cnt++;
     pos = s.find(t, pos + 1);        // pos + t.size() would skip overlaps
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 148 138" width="148" height="138" role="img" aria-label="&quot;aa&quot; appears in &quot;aaaa&quot; three times, overlapping. Searching again from pos + 1 finds all of them."><g transform="translate(10 10)"><rect x="0" y="16" width="32" height="34" rx="0" class="cb"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="32" y="16" width="32" height="34" rx="0" class="cb"/><text x="48" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="64" y="16" width="32" height="34" rx="0" class="cb"/><text x="80" y="33" dy=".35em" text-anchor="middle" class="v">a</text><rect x="96" y="16" width="32" height="34" rx="0" class="cb"/><text x="112" y="33" dy=".35em" text-anchor="middle" class="v">a</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><path d="M3 51 V56 H61 V51" class="la"/><text x="32" y="66" dy=".35em" text-anchor="middle" class="ta">at 0</text><path d="M35 73 V78 H93 V73" class="la"/><text x="64" y="88" dy=".35em" text-anchor="middle" class="ta">at 1</text><path d="M67 95 V100 H125 V95" class="la"/><text x="96" y="110" dy=".35em" text-anchor="middle" class="ta">at 2</text></g></svg><figcaption><code>&quot;aa&quot;</code> appears in <code>&quot;aaaa&quot;</code> three times, overlapping. Searching again from <code>pos + 1</code> finds all of them.</figcaption></figure>
 <p>To ignore big and small letters, search in a lower-case <strong>copy</strong>, and print from the original - the places are the same:</p>
 <pre><code>string low = s;
 int n = low.size();
@@ -205,6 +236,7 @@ bool rot = s.size() == t.size() &amp;&amp; (s + s).find(t) != string::npos;
 
 // how many steps turn s into t? the place where t starts in s + s
 size_t k = (s + s).find(t);</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 316 93" width="316" height="93" role="img" aria-label="Every rotation of abcd is a piece of abcdabcd. cdab starts at place 2: the first two letters moved to the end."><g transform="translate(49.2 10.8)"><rect x="0" y="38" width="32" height="34" rx="0" class="c"/><text x="16" y="55" dy=".35em" text-anchor="middle" class="v">a</text><rect x="32" y="38" width="32" height="34" rx="0" class="c"/><text x="48" y="55" dy=".35em" text-anchor="middle" class="v">b</text><rect x="192" y="38" width="32" height="34" rx="0" class="c"/><text x="208" y="55" dy=".35em" text-anchor="middle" class="v">c</text><rect x="224" y="38" width="32" height="34" rx="0" class="c"/><text x="240" y="55" dy=".35em" text-anchor="middle" class="v">d</text><rect x="64" y="38" width="32" height="34" rx="0" class="ca"/><text x="80" y="55" dy=".35em" text-anchor="middle" class="v">c</text><rect x="96" y="38" width="32" height="34" rx="0" class="ca"/><text x="112" y="55" dy=".35em" text-anchor="middle" class="v">d</text><rect x="128" y="38" width="32" height="34" rx="0" class="ca"/><text x="144" y="55" dy=".35em" text-anchor="middle" class="v">a</text><rect x="160" y="38" width="32" height="34" rx="0" class="ca"/><text x="176" y="55" dy=".35em" text-anchor="middle" class="v">b</text><text x="16" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="208" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="240" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><text x="-10" y="55" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s + s</text><path d="M67 21 V16 H189 V21" class="la"/><text x="128" y="7" dy=".35em" text-anchor="middle" class="ta">t = cdab, at place 2</text></g></svg><figcaption>Every rotation of <code>abcd</code> is a piece of <code>abcdabcd</code>. <code>cdab</code> starts at place 2: the first two letters moved to the end.</figcaption></figure>
 <p>The same trick works for sequences of numbers arranged in a circle.</p>
 <h2 id="hash">6. Fingerprints: comparing pieces in one step</h2>
 <p>A <strong>hash</strong> turns a piece of text into one number - its fingerprint. Equal pieces always have equal fingerprints, and different pieces almost never do. Then comparing two pieces takes one step instead of a letter-by-letter loop.</p>

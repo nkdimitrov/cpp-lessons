@@ -34,6 +34,9 @@ for (int i = 0; i < n; i++) {
     floor = f;
 }
 cout << total << '\\n';"""),
+ ("fig", "line", {"series": [{"pts": [0, 5, 2, 7], "k": "a", "vals": True}],
+                  "x": ["start", "1st", "2nd", "3rd"], "dx": 70, "h": 100, "lo": 0, "hi": 8},
+  "The state is one number, the floor. Requests 5, 2, 7: the lift travels 5 + 3 + 5 = 13 floors."),
 ]),
 
 # ---------------------------------------------------------------- 2
@@ -50,6 +53,11 @@ while (n != 1) {
     steps++;
 }
 cout << steps << '\\n';"""),
+ ("fig", "cells", {"cells": [6, 3, 10, 5, 16, 8, 4, 2, 1], "hi": {"g": [8]}, "gap": 10,
+                   "arcs": [[0, 1, "/2", "b", "below"], [1, 2, "3n+1", "a"], [2, 3, "/2", "b", "below"],
+                            [3, 4, "3n+1", "a"], [4, 5, "/2", "b", "below"], [5, 6, "/2", "b", "below"],
+                            [6, 7, "/2", "b", "below"], [7, 8, "/2", "b", "below"]]},
+  "Starting from 6: halve when even, `3n + 1` when odd. The loop stops at 1 after 8 steps."),
  ("p", "Before you send, ask two questions: does the loop always stop, and how many steps can "
        "it make? If the statement allows a billion steps, a plain simulation is too slow - look "
        "for a repeat (section 4) or a formula."),
@@ -110,6 +118,16 @@ if (step < k) {                        // x was seen before: a cycle
     for (long long i = 0; i < left; i++) x = (x * x + 1) % m;
 }
 cout << x << '\\n';"""),
+ ("fig", "graph", {"dir": True, "unit": 62,
+                   "nodes": {"3": [0, 1], "0": [1.4, 1], "1": [1.9, 0.15], "2": [2.9, 0.15], "5": [3.4, 1],
+                             "6": [2.9, 1.85], "7": [1.9, 1.85]},
+                   "edges": [("3", "0"), ("0", "1"), ("1", "2"), ("2", "5"), ("5", "6"), ("6", "7"),
+                             ("7", "0", "", "r")],
+                   "hi": {"d": ["3"], "a": ["0"]},
+                   "lab": {"3": "step 0", "0": "step 1 and 7", "1": "2", "2": "3", "5": "4", "6": "5", "7": "6"},
+                   "labpos": {"3": "n", "0": "sw", "1": "n", "2": "n", "5": "e", "6": "s", "7": "s"}},
+  "`x -> (x * x + 1) % 10` starting from 3. The state 0, first seen at step 1, is back at step 7: "
+  "from there on everything repeats in a cycle of length `7 - 1 = 6`."),
  ("p", "The same idea answers \"at which step does it repeat?\" and \"how long is the "
        "period?\" - those are `step` and `len`."),
 ]),

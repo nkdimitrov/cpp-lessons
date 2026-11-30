@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -153,6 +182,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <p>Lesson 23 tested one number by looking for a divisor up to its square root. Doing that for every number up to <code>10^7</code> takes more than a billion steps - far too slow.</p>
 <p>The Greek mathematician Eratosthenes had a better idea. Write down all the numbers from 2 to <code>N</code>. The first number that is not crossed out is a prime. Cross out all its multiples, then move on to the next number that is still standing.</p>
 <p>Up to 30: 2 is prime, so cross out 4, 6, 8, ..., 30. 3 is prime, so cross out 6, 9, 12, ..., 30. 4 is crossed out - skip it. 5 is prime, so cross out 10, 15, 20, 25, 30. What is left is every prime up to 30: 2 3 5 7 11 13 17 19 23 29.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 340 116" width="340" height="116" role="img" aria-label="The sieve up to 30. The multiples of 2, 3 and 5 are crossed out. The numbers still standing (green) are the primes."><g transform="translate(10 10)"><rect x="0" y="0" width="32" height="32" rx="0" class="cd"/><rect x="32" y="0" width="32" height="32" rx="0" class="cg"/><rect x="64" y="0" width="32" height="32" rx="0" class="cg"/><rect x="96" y="0" width="32" height="32" rx="0" class="cd"/><line x1="102" y1="26" x2="122" y2="6" class="lr" style="stroke-width:2"/><rect x="128" y="0" width="32" height="32" rx="0" class="cg"/><rect x="160" y="0" width="32" height="32" rx="0" class="cd"/><line x1="166" y1="26" x2="186" y2="6" class="lr" style="stroke-width:2"/><rect x="192" y="0" width="32" height="32" rx="0" class="cg"/><rect x="224" y="0" width="32" height="32" rx="0" class="cd"/><line x1="230" y1="26" x2="250" y2="6" class="lr" style="stroke-width:2"/><rect x="256" y="0" width="32" height="32" rx="0" class="cd"/><line x1="262" y1="26" x2="282" y2="6" class="lr" style="stroke-width:2"/><rect x="288" y="0" width="32" height="32" rx="0" class="cd"/><line x1="294" y1="26" x2="314" y2="6" class="lr" style="stroke-width:2"/><rect x="0" y="32" width="32" height="32" rx="0" class="cg"/><rect x="32" y="32" width="32" height="32" rx="0" class="cd"/><line x1="38" y1="58" x2="58" y2="38" class="lr" style="stroke-width:2"/><rect x="64" y="32" width="32" height="32" rx="0" class="cg"/><rect x="96" y="32" width="32" height="32" rx="0" class="cd"/><line x1="102" y1="58" x2="122" y2="38" class="lr" style="stroke-width:2"/><rect x="128" y="32" width="32" height="32" rx="0" class="cd"/><line x1="134" y1="58" x2="154" y2="38" class="lr" style="stroke-width:2"/><rect x="160" y="32" width="32" height="32" rx="0" class="cd"/><line x1="166" y1="58" x2="186" y2="38" class="lr" style="stroke-width:2"/><rect x="192" y="32" width="32" height="32" rx="0" class="cg"/><rect x="224" y="32" width="32" height="32" rx="0" class="cd"/><line x1="230" y1="58" x2="250" y2="38" class="lr" style="stroke-width:2"/><rect x="256" y="32" width="32" height="32" rx="0" class="cg"/><rect x="288" y="32" width="32" height="32" rx="0" class="cd"/><line x1="294" y1="58" x2="314" y2="38" class="lr" style="stroke-width:2"/><rect x="0" y="64" width="32" height="32" rx="0" class="cd"/><line x1="6" y1="90" x2="26" y2="70" class="lr" style="stroke-width:2"/><rect x="32" y="64" width="32" height="32" rx="0" class="cd"/><line x1="38" y1="90" x2="58" y2="70" class="lr" style="stroke-width:2"/><rect x="64" y="64" width="32" height="32" rx="0" class="cg"/><rect x="96" y="64" width="32" height="32" rx="0" class="cd"/><line x1="102" y1="90" x2="122" y2="70" class="lr" style="stroke-width:2"/><rect x="128" y="64" width="32" height="32" rx="0" class="cd"/><line x1="134" y1="90" x2="154" y2="70" class="lr" style="stroke-width:2"/><rect x="160" y="64" width="32" height="32" rx="0" class="cd"/><line x1="166" y1="90" x2="186" y2="70" class="lr" style="stroke-width:2"/><rect x="192" y="64" width="32" height="32" rx="0" class="cd"/><line x1="198" y1="90" x2="218" y2="70" class="lr" style="stroke-width:2"/><rect x="224" y="64" width="32" height="32" rx="0" class="cd"/><line x1="230" y1="90" x2="250" y2="70" class="lr" style="stroke-width:2"/><rect x="256" y="64" width="32" height="32" rx="0" class="cg"/><rect x="288" y="64" width="32" height="32" rx="0" class="cd"/><line x1="294" y1="90" x2="314" y2="70" class="lr" style="stroke-width:2"/><text x="16" y="16" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">1</text><text x="48" y="16" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">2</text><text x="80" y="16" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><text x="112" y="16" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">4</text><text x="144" y="16" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><text x="176" y="16" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">6</text><text x="208" y="16" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">7</text><text x="240" y="16" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">8</text><text x="272" y="16" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">9</text><text x="304" y="16" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">10</text><text x="16" y="48" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">11</text><text x="48" y="48" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">12</text><text x="80" y="48" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">13</text><text x="112" y="48" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">14</text><text x="144" y="48" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">15</text><text x="176" y="48" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">16</text><text x="208" y="48" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">17</text><text x="240" y="48" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">18</text><text x="272" y="48" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">19</text><text x="304" y="48" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">20</text><text x="16" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">21</text><text x="48" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">22</text><text x="80" y="80" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">23</text><text x="112" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">24</text><text x="144" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">25</text><text x="176" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">26</text><text x="208" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">27</text><text x="240" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">28</text><text x="272" y="80" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">29</text><text x="304" y="80" dy=".35em" text-anchor="middle" class="v td" style="font-size:14px">30</text></g></svg><figcaption>The sieve up to 30. The multiples of 2, 3 and 5 are crossed out. The numbers still standing (green) are the primes.</figcaption></figure>
 <pre><code>const int N = 1000000;
 bool comp[N + 1];                    // comp[x] = true: x is crossed out
 
@@ -172,6 +202,7 @@ for (int p = 2; p * p &lt;= N; p++)
     if (!comp[p])
         for (int m = p * p; m &lt;= N; m += p)
             comp[m] = true;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 364 110" width="364" height="110" role="img" aria-label="The multiples of 5. Those below 5 * 5 were already crossed out by a smaller prime, so the crossing can start at 25."><g transform="translate(17.8 10.8)"><rect x="152" y="22" width="32" height="34" rx="4" class="c"/><text x="168" y="39" dy=".35em" text-anchor="middle" class="v">30</text><rect x="190" y="22" width="32" height="34" rx="4" class="c"/><text x="206" y="39" dy=".35em" text-anchor="middle" class="v">35</text><rect x="228" y="22" width="32" height="34" rx="4" class="c"/><text x="244" y="39" dy=".35em" text-anchor="middle" class="v">40</text><rect x="266" y="22" width="32" height="34" rx="4" class="c"/><text x="282" y="39" dy=".35em" text-anchor="middle" class="v">45</text><rect x="304" y="22" width="32" height="34" rx="4" class="c"/><text x="320" y="39" dy=".35em" text-anchor="middle" class="v">50</text><rect x="0" y="22" width="32" height="34" rx="4" class="cd"/><text x="16" y="39" dy=".35em" text-anchor="middle" class="v td">10</text><line x1="6" y1="50" x2="26" y2="28" class="lr" style="stroke-width:2"/><rect x="38" y="22" width="32" height="34" rx="4" class="cd"/><text x="54" y="39" dy=".35em" text-anchor="middle" class="v td">15</text><line x1="44" y1="50" x2="64" y2="28" class="lr" style="stroke-width:2"/><rect x="76" y="22" width="32" height="34" rx="4" class="cd"/><text x="92" y="39" dy=".35em" text-anchor="middle" class="v td">20</text><line x1="82" y1="50" x2="102" y2="28" class="lr" style="stroke-width:2"/><rect x="114" y="22" width="32" height="34" rx="4" class="ca"/><text x="130" y="39" dy=".35em" text-anchor="middle" class="v">25</text><path d="M130 73 L130 66" class="la"/><polygon points="130,59 134.2,67.5 125.8,67.5" class="fa"/><text x="130" y="81" dy=".35em" text-anchor="middle" class="ta" style="font-weight:600">5 * 5</text><path d="M3 21 V16 H105 V21" class="ld"/><text x="54" y="7" dy=".35em" text-anchor="middle" class="td">crossed out by 2 or 3</text></g></svg><figcaption>The multiples of 5. Those below <code>5 * 5</code> were already crossed out by a smaller prime, so the crossing can start at 25.</figcaption></figure>
 <p>How much work is that? 2 crosses out about <code>N / 2</code> numbers, 3 about <code>N / 3</code>, 5 about <code>N / 5</code>, and so on over the primes. All together it is only a few times <code>N</code> - a sieve up to <code>10^7</code> runs well under a second, and <code>bool comp[10000001]</code> takes 10 MB.</p>
 <p>After the sieve, &quot;is <code>x</code> prime?&quot; is one step: <code>!comp[x]</code>.</p>
 <h2 id="count">3. Counting primes</h2>

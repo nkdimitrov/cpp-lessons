@@ -28,6 +28,10 @@ string s = "banana";
 sort(s.begin(), s.end());        // s is now "aaabnn\""""),
  ("p", "`a, a + n` means \"from box 0 up to, but not including, box n\" - exactly the `n` boxes "
        "you filled."),
+ ("fig", "cells", {"rows": [
+     {"label": "before", "cells": [5, 2, 9, 1, 7], "idx": 0},
+     {"label": "after", "cells": [1, 2, 5, 7, 9, None], "k": "g", "ptrs": [[0, "a"], [5, "a + n", "r"]]}]},
+  "`sort(a, a + n)`: `a` points at box 0 and `a + n` just past the last box, so all `n` boxes get sorted."),
 ]),
 
 # ---------------------------------------------------------------- 2
@@ -57,6 +61,11 @@ for (int i = 1; i < n; i++)
 int gap = 0;                             // the biggest gap between neighbours
 for (int i = 1; i < n; i++)
     if (a[i] - a[i - 1] > gap) gap = a[i] - a[i - 1];"""),
+ ("fig", "cells", {"cells": [1, 3, 3, 4, 8, 9], "idx": 0, "hi": {"b": [1, 2], "a": [3, 4]},
+                   "arcs": [[0, 1, "2", "d-", "below"], [1, 2, "0", "b-", "below"], [2, 3, "1", "d-", "below"],
+                            [3, 4, "4", "a-", "below"], [4, 5, "1", "d-", "below"]]},
+  "After sorting, equal numbers stand side by side (blue), and the biggest gap is between two "
+  "neighbours (4 and 8)."),
 ]),
 
 # ---------------------------------------------------------------- 4
@@ -90,6 +99,12 @@ while (i < n && j < m) {
     if (lid[j] >= pan[i]) { matched++; i++; j++; }   // this lid fits this pan
     else j++;                                          // lid too small: try the next lid
 }"""),
+ ("fig", "cells", {"rows": [
+     {"label": "pan", "cells": [2, 4, 7], "x": 0.5, "k": "b"},
+     {"label": "lid", "cells": [1, 3, 5, 8], "hi": {"rx": [0], "g": [1, 2, 3]}}], "rgap": 34,
+   "links": [[0, 0, 1, 1, "g"], [0, 1, 1, 2, "g"], [0, 2, 1, 3, "g"]]},
+  "Both lists sorted. Lid 1 is too small for pan 2 and is skipped; then 3 fits 2, 5 fits 4 and 8 fits 7. "
+  "Neither finger ever goes back."),
  ("p", "The two ends of **one** sorted list work the same way: `i` starts at the smallest, `j` at "
        "the largest, and they move towards each other. Pair the largest with the smallest when the "
        "two fit together; otherwise the largest has to go alone."),

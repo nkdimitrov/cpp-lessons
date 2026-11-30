@@ -65,6 +65,14 @@ for (int i = 0; i < (int)ev.size(); i++) {
     now += ev[i].second;
     most = max(most, now);
 }"""),
+ ("fig", "cells", {"cw": 30, "ch": 22, "rgap": 6, "rows": [
+     {"label": "1 to 5", "cells": [""] * 4, "x": 0, "k": "b"},
+     {"label": "2 to 7", "cells": [""] * 5, "x": 1, "k": "b"},
+     {"label": "4 to 6", "cells": [""] * 2, "x": 3, "k": "b"},
+     {"label": "8 to 9", "cells": [""], "x": 7, "k": "b"},
+     {"label": "now", "cells": [1, 2, 2, 3, 2, 1, 0, 1], "hi": {"a": [3]}}]},
+  "Four visits on a time line. Walking the events in time order, `now` goes up by 1 at every arrival and "
+  "down by 1 at every leaving. It reaches 3 between times 4 and 5."),
  ("p", "Sorting pairs puts `-1` before `+1` at the same time, so somebody leaving at 5 and "
        "somebody arriving at 5 are never counted together. If the statement says they do meet, "
        "store the leaving time as `out + 1`."),
@@ -86,6 +94,11 @@ string s[105];
 sort(s, s + n, before);               // 9, 34, 3
 string r = "";
 for (int i = 0; i < n; i++) r += s[i];   // "9343\""""),
+ ("fig", "cells", {"rgap": 8, "rows": [
+     {"label": "\"3\" + \"34\"", "cells": ["3", "3", "4"], "hi": {"b": [0]}, "note": "334"},
+     {"label": "\"34\" + \"3\"", "cells": ["3", "4", "3"], "hi": {"b": [0, 1]}, "k": "g",
+      "note": "343 is bigger: 34 goes first"}]},
+  "To decide between `\"3\"` and `\"34\"`, glue them both ways and keep the bigger result."),
  ("p", "Such a compare function must be consistent: if `a` goes before `b` and `b` before `c`, "
        "then `a` before `c`. This one is - which is why the trick is safe."),
 ]),
@@ -101,6 +114,11 @@ for (int i = 0; i < n; i++) {
     total += (long long)x[i] * i - before;
     before += x[i];
 }"""),
+ ("fig", "cells", {"label": "x", "cells": [1, 3, 4, 8], "idx": 0, "gap": 14, "hi": {"a": [3], "b": [0, 1, 2]},
+                   "arcs": [[3, 0, "7", "a-", "below"], [3, 1, "5", "a-", "below"], [3, 2, "4", "a-", "below"]],
+                   "note": "8 * 3 - (1 + 3 + 4) = 16"},
+  "After sorting, 8 is bigger than all three numbers before it, so its distances add up to "
+  "`8 * 3 - (1 + 3 + 4) = 7 + 5 + 4 = 16`."),
  ("p", "For points on a grid, the Manhattan distance `|x1 - x2| + |y1 - y2|` splits into an "
        "x-part and a y-part: sort the x's, sort the y's, and add the two totals."),
 ]),

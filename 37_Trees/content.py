@@ -39,6 +39,11 @@ for (int v = 1; v <= n; v++) {
     if (par[v] == 0) root = v;
     else ch[par[v]].push_back(v);
 }"""),
+ ("fig", "tree", {"tree": "1[2[4,5],3[6[7,8]]]", "sx": 0.9, "sy": 0.9,
+                  "hi": {"a": ["1"], "g": ["4", "5", "7", "8"]},
+                  "lab": {"1": "root", "6": "parent of 7 and 8"}, "labpos": {"1": "e", "6": "e"}},
+  "A tree hung from its root, 1. The parent of 6 is 3; the children of 6 are 7 and 8; the leaves (green) "
+  "have no children. 8 vertices and 7 edges."),
  ("p", "When the input gives names - \"Ivan is the father of Petar\" - number the names first "
        "with a `map<string, int>` (lesson 08). A child with two different fathers, or a "
        "father who is his own ancestor, means the data is wrong."),
@@ -63,6 +68,15 @@ void dfs(int v) {
  ("p", "Look at `order`: every vertex is followed by all of its descendants, and then the next "
        "branch starts. So every **subtree** - a boss and all the people under them - forms one "
        "unbroken block in `order`. That makes \"seat every team together\" easy."),
+ ("fig", "panels", {"dir": "v", "arrow": False, "gap": 14, "panels": [
+     ["tree", {"tree": "1[2[4,5],3[6[7,8]]]", "sx": 0.9, "sy": 0.85,
+               "hi": {"b": ["3", "6", "7", "8"]},
+               "lab": {"1": "0", "2": "1", "3": "1", "4": "2", "5": "2", "6": "2", "7": "3", "8": "3"},
+               "labpos": {"1": "w", "2": "w", "3": "e", "4": "w", "5": "e", "6": "e", "7": "w", "8": "e"},
+               "labk": "d"}],
+     ["cells", {"label": "order", "cells": [1, 2, 4, 5, 3, 6, 7, 8], "hi": {"b": [4, 5, 6, 7]},
+                "spans": [[4, 7, "the subtree of 3", "b"]]}]]},
+  "The small grey numbers are the depths. In the DFS order the subtree of 3 (blue) is one unbroken block."),
  ("note", "If the tree is given as edges without directions, pass the parent along: "
           "`dfs(int v, int p)` and skip the neighbour `p`."),
 ]),
@@ -83,6 +97,9 @@ void subtree(int v) {
  ("p", "A **complete binary tree** needs no lists at all: number the root 1, and the children of "
        "`v` are `2 * v` and `2 * v + 1`. The leaves are the last numbers. Filling from the "
        "leaves up is then a plain loop from the end:"),
+ ("fig", "tree", {"tree": "1[2[4,5],3[6,7]]", "sx": 0.9, "sy": 0.85, "hi": {"a": ["3"], "b": ["6", "7"]},
+                  "lab": {"6": "2 * 3", "7": "2 * 3 + 1"}, "labpos": "s"},
+  "In a complete binary tree the children of `v` are `2 * v` and `2 * v + 1`: the children of 3 are 6 and 7."),
  ("code", """// leaves are v = L .. 2L - 1 with their values in val[v]
 for (int v = L - 1; v >= 1; v--)
     val[v] = max(val[2 * v], val[2 * v + 1]);   // or min, or +, as the problem says"""),
@@ -107,6 +124,11 @@ for (int v = L - 1; v >= 1; v--)
  ("p", "The distance between `a` and `b` is then `depth[a] + depth[b] - 2 * depth[common]`. "
        "Each question takes as many steps as the tree is deep - fine for trees that are not "
        "extremely long chains."),
+ ("fig", "tree", {"tree": "1[2[4,5[9,10]],3[6[7,8]]]", "sx": 0.8, "sy": 0.85,
+                  "hi": {"a": ["4", "9"], "g": ["2"]}, "ehi": {"a": ["2-4", "2-5", "5-9"]},
+                  "lab": {"2": "common", "4": "depth 2", "9": "depth 3"}, "labpos": {"2": "w", "4": "w", "9": "w"}},
+  "4 and 9 first meet at 2 (depth 1), their common ancestor. Their distance is "
+  "`2 + 3 - 2 * 1 = 3` edges (orange)."),
 ]),
 
 ]

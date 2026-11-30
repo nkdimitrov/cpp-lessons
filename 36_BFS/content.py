@@ -27,6 +27,13 @@ SECTIONS = [
    ["3", "5 - the new neighbour of 4"],
    ["never", "6 - no edge leads there"],
  ]),
+ ("fig", "graph", {"nodes": {"1": [0, 0.6], "2": [1.3, 0], "3": [1.3, 1.2], "4": [2.6, 0.6], "5": [3.9, 0.6],
+                             "6": [3.9, 1.6]},
+                   "edges": [("1", "2"), ("1", "3"), ("2", "4"), ("3", "4"), ("4", "5")],
+                   "hi": {"a": ["1"], "b": ["2", "3"], "g": ["4"], "y": ["5"], "d": ["6"]},
+                   "lab": {"1": "0", "2": "1", "3": "1", "4": "2", "5": "3", "6": "never"}, "labpos": "n"},
+  "BFS from 1 spreads in rings (one colour per ring). The small number is the distance: the fewest edges "
+  "from 1. No edge leads to 6."),
  ("p", "Because the rings grow one step at a time, the **first** time BFS reaches a vertex it has "
        "used the fewest possible edges. So BFS gives the shortest path whenever every edge costs the "
        "same - one step, one move, one minute."),
@@ -73,6 +80,15 @@ int main() {
     for (int v = 1; v <= n; v++) cout << dist[v] << ' ';
     cout << '\\n';
 }"""),
+ ("fig", "cells", {"gap": 6, "rgap": 6, "rows": [
+     {"label": "push 1", "cells": [1], "k": "a"},
+     {"label": "pop 1, push 2 and 3", "cells": [2, 3], "k": "b"},
+     {"label": "pop 2, push 4", "cells": [3, 4], "hi": {"b": [0], "g": [1]}},
+     {"label": "pop 3", "cells": [4], "k": "g"},
+     {"label": "pop 4, push 5", "cells": [5], "k": "y"},
+     {"label": "pop 5", "cells": ["~(empty)"]}]},
+  "The queue during BFS from 1, front on the left. Every ring-1 vertex (blue) leaves before any ring-2 "
+  "vertex (green)."),
  ("p", "On the example above it prints `0 1 1 2 3 -1`."),
  ("p", "A vertex gets its distance at the moment it is **pushed**, not when it is popped. Then it can "
        "enter the queue only once."),
@@ -147,6 +163,10 @@ void bfs(int sr, int sc) {
         }
     }
 }"""),
+ ("fig", "grid", {"cells": [[0, 1, 2, "#", 8, 9], [1, "#", 3, "#", 7, "#"], [2, "#", 4, 5, 6, 7],
+                            [3, 4, 5, "#", "#", 8]], "fill": {"#": "w"}, "cw": 32, "hi": {"a": [(0, 0)]}},
+  "BFS from the top-left cell. Each number is the fewest moves needed to reach that cell; the walls (grey) "
+  "are never entered."),
  ("p", "`d[r][c]` is now the fewest moves from the start to every cell, and -1 for cells you cannot "
        "reach. Counting the pieces of free cells works exactly as in section 3: start a BFS from "
        "every free cell that is not marked yet."),
@@ -170,6 +190,13 @@ for (int r = 0; r < n; r++) {
     }
 }
 // ... then the same while loop as in section 4"""),
+ ("fig", "grid", {"cells": [[min(r + c, 8 - r - c) for c in range(6)] for r in range(4)], "cw": 32,
+                  "hi": {"a": [(0, 0), (3, 5)],
+                         "b": [(r, c) for r in range(4) for c in range(6) if 0 < r + c < 4],
+                         "g": [(r, c) for r in range(4) for c in range(6) if 4 < r + c < 8],
+                         "y": [(r, c) for r in range(4) for c in range(6) if r + c == 4]}},
+  "Water starts in two corners at once (time 0). Each number is the moment the water arrives. Blue cells "
+  "are reached from the top-left corner, green ones from the other, yellow ones from both at the same time."),
  ("p", "Sometimes a person has to run while the water spreads. Do it in two runs. First BFS the "
        "water and keep its times in `water[][]`. Then BFS the person into `me[][]`, but let him step "
        "into a cell only if he arrives **before** the water does. Inside the second loop:"),

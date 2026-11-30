@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -199,6 +228,7 @@ for (int k = 1; k &lt;= n; k++)              // k MUST be the outer loop
         for (int j = 1; j &lt;= n; j++)
             if (d[i][k] &lt; INF &amp;&amp; d[k][j] &lt; INF)
                 d[i][j] = min(d[i][j], d[i][k] + d[k][j]);</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 244 112" width="244" height="112" role="img" aria-label="For every pair, Floyd asks: is it shorter to stop at k on the way? Here d[i][k] + d[k][j] = 3 + 4 = 7 beats the direct 10."><g transform="translate(26 26)"><path d="M16 60 L176 60" class="lr" style="stroke-width:2.6"/><path d="M13.6 51.5 L82.4 8.5" class="lg" style="stroke-width:2.6"/><path d="M109.6 8.5 L178.4 51.5" class="lg" style="stroke-width:2.6"/><circle cx="0" cy="60" r="16" class="c"/><text x="0" y="60" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">i</text><circle cx="96" cy="0" r="16" class="ca"/><text x="96" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">k</text><circle cx="192" cy="60" r="16" class="c"/><text x="192" y="60" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">j</text><text x="96" y="60" dy=".35em" text-anchor="middle" class="halo tr" style="font-size:12.5px;font-weight:600">10</text><text x="48" y="30" dy=".35em" text-anchor="middle" class="halo tg" style="font-size:12.5px;font-weight:600">3</text><text x="144" y="30" dy=".35em" text-anchor="middle" class="halo tg" style="font-size:12.5px;font-weight:600">4</text></g></svg><figcaption>For every pair, Floyd asks: is it shorter to stop at <code>k</code> on the way? Here <code>d[i][k] + d[k][j] = 3 + 4 = 7</code> beats the direct 10.</figcaption></figure>
 <p>After round <code>k</code>, <code>d[i][j]</code> is the shortest way that may stop only at vertices <code>1..k</code>. Three short loops - but <code>n^3</code> steps, so only for a few hundred vertices.</p>
 <h2 id="route">4. The route, not just its length</h2>
 <p>To print the route itself, remember for every vertex <strong>where it was reached from</strong>. In BFS that is set at the same moment as <code>dist</code>:</p>
@@ -223,6 +253,7 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 } else if (dist[u] == dist[v] + 1) {   // another shortest way in
     ways[u] += ways[v];
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 295 183" width="295" height="183" role="img" aria-label="The small numbers are ways: each vertex adds up the counts of its neighbours one ring closer to s. There are 3 shortest routes from s to t."><g transform="translate(26 43.1)"><path d="M13.6 39.6 L64.4 8.4" class="l" style="stroke-width:1.6"/><path d="M13.6 56.4 L64.4 87.6" class="l" style="stroke-width:1.6"/><path d="M94 0 L140 0" class="l" style="stroke-width:1.6"/><path d="M88.1 83.6 L145.9 12.4" class="l" style="stroke-width:1.6"/><path d="M94 96 L140 96" class="l" style="stroke-width:1.6"/><path d="M169.6 8.4 L220.4 39.6" class="l" style="stroke-width:1.6"/><path d="M169.6 87.6 L220.4 56.4" class="l" style="stroke-width:1.6"/><circle cx="0" cy="48" r="16" class="ca"/><text x="0" y="48" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">s</text><circle cx="78" cy="0" r="16" class="c"/><text x="78" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">a</text><circle cx="78" cy="96" r="16" class="c"/><text x="78" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">b</text><circle cx="156" cy="0" r="16" class="c"/><text x="156" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">c</text><circle cx="156" cy="96" r="16" class="c"/><text x="156" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">d</text><circle cx="234" cy="48" r="16" class="cg"/><text x="234" y="48" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">t</text><text x="0" y="23" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1</text><text x="78" y="-25" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1</text><text x="78" y="121" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1</text><text x="156" y="-25" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1 + 1 = 2</text><text x="156" y="121" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1</text><text x="234" y="23" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2 + 1 = 3</text></g></svg><figcaption>The small numbers are <code>ways</code>: each vertex adds up the counts of its neighbours one ring closer to s. There are 3 shortest routes from s to t.</figcaption></figure>
 <div class="note">The counts grow very fast. Use <code>long long</code>, or the remainder the statement asks for.</div>
 <h2 id="states">6. More than a place: states</h2>
 <p>Sometimes the position alone does not say everything. &quot;You may blow up <strong>one</strong> wall&quot;: being at a cell with the bomb still in your pocket is not the same as being there without it. Make the pair <code>(cell, bomb used?)</code> the vertex - a <strong>state</strong> - and run BFS on states:</p>
@@ -230,6 +261,7 @@ if (dist[u] == -1) {                   // first time: a new shortest distance
 // from (r, c, b) to a neighbour (nr, nc):
 //   a free cell      -&gt; (nr, nc, b)  at cost 1
 //   a wall and b = 0 -&gt; (nr, nc, 1)  at cost 1 (or the cost of blasting)</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 458 132" width="458" height="132" role="img" aria-label="The state is the cell and whether the bomb is used. Blowing up a wall (yellow) moves you from the left copy of the grid to the right one, where no second wall can be blown up."><g transform="translate(0 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="c"/><rect x="30" y="0" width="30" height="30" rx="0" class="c"/><rect x="90" y="0" width="30" height="30" rx="0" class="c"/><rect x="120" y="0" width="30" height="30" rx="0" class="c"/><rect x="0" y="30" width="30" height="30" rx="0" class="c"/><rect x="90" y="30" width="30" height="30" rx="0" class="c"/><rect x="120" y="30" width="30" height="30" rx="0" class="c"/><rect x="0" y="60" width="30" height="30" rx="0" class="c"/><rect x="30" y="60" width="30" height="30" rx="0" class="c"/><rect x="90" y="60" width="30" height="30" rx="0" class="c"/><rect x="120" y="60" width="30" height="30" rx="0" class="c"/><rect x="60" y="0" width="30" height="30" rx="0" class="cw"/><rect x="30" y="30" width="30" height="30" rx="0" class="ca"/><rect x="60" y="30" width="30" height="30" rx="0" class="cw"/><rect x="60" y="60" width="30" height="30" rx="0" class="cw"/><g style="opacity:.55"><polyline points="15,45" class="la" style="stroke-width:3;stroke-linejoin:round"/><path d="M15 45 L38 45" class="la" style="stroke-width:3"/><polygon points="45,45 36.5,49.2 36.5,40.8" class="fa"/><circle cx="15" cy="45" r="4.5" class="fa"/></g></g></g><text x="85" y="120" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">bomb unused</text><path d="M172 55 L278 55" class="la" style="stroke-width:1.8"/><polygon points="285,55 276.5,59.2 276.5,50.8" class="fa"/><text x="228.5" y="42" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">blow up the wall</text><g transform="translate(287 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="c"/><rect x="30" y="0" width="30" height="30" rx="0" class="c"/><rect x="90" y="0" width="30" height="30" rx="0" class="c"/><rect x="120" y="0" width="30" height="30" rx="0" class="c"/><rect x="0" y="30" width="30" height="30" rx="0" class="c"/><rect x="30" y="30" width="30" height="30" rx="0" class="c"/><rect x="90" y="30" width="30" height="30" rx="0" class="c"/><rect x="0" y="60" width="30" height="30" rx="0" class="c"/><rect x="30" y="60" width="30" height="30" rx="0" class="c"/><rect x="90" y="60" width="30" height="30" rx="0" class="c"/><rect x="120" y="60" width="30" height="30" rx="0" class="c"/><rect x="60" y="0" width="30" height="30" rx="0" class="cw"/><rect x="60" y="30" width="30" height="30" rx="0" class="cy"/><rect x="120" y="30" width="30" height="30" rx="0" class="cg"/><rect x="60" y="60" width="30" height="30" rx="0" class="cw"/><g style="opacity:.55"><polyline points="75,45 105,45" class="la" style="stroke-width:3;stroke-linejoin:round"/><path d="M105 45 L128 45" class="la" style="stroke-width:3"/><polygon points="135,45 126.5,49.2 126.5,40.8" class="fa"/><circle cx="75" cy="45" r="4.5" class="fa"/></g></g></g><text x="372" y="120" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">bomb used</text></svg><figcaption>The state is the cell and whether the bomb is used. Blowing up a wall (yellow) moves you from the left copy of the grid to the right one, where no second wall can be blown up.</figcaption></figure>
 <p>Other states: how many litres are in each of three jugs, <code>(a, b, c)</code>; a word and the letters already swapped; the square of a knight. The question is always the same: what must I know about the past to choose the next move? Lesson 46 asks it again for dynamic programming.</p>
 <p>The number of states is the product of the parts - <code>1000 * 1000 * 2</code> here. Check that it fits in memory before you write the code.</p>
 <h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>

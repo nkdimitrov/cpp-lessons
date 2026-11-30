@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -153,6 +182,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <pre><code>pair&lt;int, int&gt; p = {3, 7};
 cout &lt;&lt; p.first &lt;&lt; &#x27; &#x27; &lt;&lt; p.second &lt;&lt; &#x27;\n&#x27;;     // 3 7
 p.second = 10;                                    // now {3, 10}</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 158 70" width="158" height="70" role="img" aria-label="pair&lt;int, int&gt; p = {3, 7}: one variable with two parts, p.first and p.second."><g transform="translate(27.1 10)"><rect x="0" y="16" width="60" height="34" rx="0" class="cb"/><text x="30" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="60" y="16" width="60" height="34" rx="0" class="ca"/><text x="90" y="33" dy=".35em" text-anchor="middle" class="v">7</text><text x="30" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">first</text><text x="90" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">second</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">p</text></g></svg><figcaption><code>pair&lt;int, int&gt; p = {3, 7}</code>: one variable with two parts, <code>p.first</code> and <code>p.second</code>.</figcaption></figure>
 <p>An array of pairs keeps one pair per thing. Here <code>pos[k]</code> remembers where number <code>k</code> stands on a board:</p>
 <pre><code>pair&lt;int, int&gt; pos[101];
 
@@ -172,6 +202,7 @@ int dc = pos[2].second - pos[1].second;</code></pre>
 <pre><code>pair&lt;int, int&gt; a[5] = {{5, 2}, {3, 9}, {5, 1}, {3, 4}, {1, 8}};
 sort(a, a + 5);
 // {1, 8} {3, 4} {3, 9} {5, 1} {5, 2}</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 310 102" width="310" height="102" role="img" aria-label="Pairs are sorted by first. Pairs with the same first (the same colour) are then sorted by second."><g transform="translate(62.9 10)"><rect x="196" y="0" width="41" height="34" rx="4" class="c"/><text x="216.5" y="17" dy=".35em" text-anchor="middle" class="v">1,8</text><rect x="0" y="0" width="41" height="34" rx="4" class="ca"/><text x="20.5" y="17" dy=".35em" text-anchor="middle" class="v">5,2</text><rect x="49" y="0" width="41" height="34" rx="4" class="cb"/><text x="69.5" y="17" dy=".35em" text-anchor="middle" class="v">3,9</text><rect x="98" y="0" width="41" height="34" rx="4" class="ca"/><text x="118.5" y="17" dy=".35em" text-anchor="middle" class="v">5,1</text><rect x="147" y="0" width="41" height="34" rx="4" class="cb"/><text x="167.5" y="17" dy=".35em" text-anchor="middle" class="v">3,4</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">before</text><rect x="0" y="48" width="41" height="34" rx="4" class="c"/><text x="20.5" y="65" dy=".35em" text-anchor="middle" class="v">1,8</text><rect x="49" y="48" width="41" height="34" rx="4" class="cb"/><text x="69.5" y="65" dy=".35em" text-anchor="middle" class="v">3,4</text><rect x="98" y="48" width="41" height="34" rx="4" class="cb"/><text x="118.5" y="65" dy=".35em" text-anchor="middle" class="v">3,9</text><rect x="147" y="48" width="41" height="34" rx="4" class="ca"/><text x="167.5" y="65" dy=".35em" text-anchor="middle" class="v">5,1</text><rect x="196" y="48" width="41" height="34" rx="4" class="ca"/><text x="216.5" y="65" dy=".35em" text-anchor="middle" class="v">5,2</text><text x="-10" y="65" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">after</text></g></svg><figcaption>Pairs are sorted by <code>first</code>. Pairs with the same <code>first</code> (the same colour) are then sorted by <code>second</code>.</figcaption></figure>
 <p>So put the most important rule in <code>first</code>. A very common trick: store the <strong>value</strong> in <code>first</code> and the <strong>original number</strong> in <code>second</code>. After sorting you still know who is who, and equal values come out in the order of their numbers:</p>
 <pre><code>pair&lt;int, int&gt; r[100005];         // (time, runner&#x27;s number)
 for (int i = 0; i &lt; n; i++) {
@@ -201,6 +232,7 @@ int main() {
     }
 }</code></pre>
 <p><code>s[i].depth</code> reads as &quot;the depth of site i&quot;. This is much easier to read than three separate arrays, and the parts can never get out of step.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 215 138" width="215" height="138" role="img" aria-label="An array of Sites is like a table: one row per site, one column per part. s[1].depth is 7."><g transform="translate(42.1 10)"><rect x="0" y="16" width="54" height="34" rx="0" class="c"/><text x="27" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="54" y="16" width="54" height="34" rx="0" class="c"/><text x="81" y="33" dy=".35em" text-anchor="middle" class="v">5</text><rect x="108" y="16" width="54" height="34" rx="0" class="c"/><text x="135" y="33" dy=".35em" text-anchor="middle" class="v">3</text><text x="27" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">num</text><text x="81" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">depth</text><text x="135" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">width</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s[0]</text><rect x="0" y="50" width="54" height="34" rx="0" class="c"/><text x="27" y="67" dy=".35em" text-anchor="middle" class="v">2</text><rect x="108" y="50" width="54" height="34" rx="0" class="c"/><text x="135" y="67" dy=".35em" text-anchor="middle" class="v">2</text><rect x="54" y="50" width="54" height="34" rx="0" class="ca"/><text x="81" y="67" dy=".35em" text-anchor="middle" class="v">7</text><text x="-10" y="67" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s[1]</text><rect x="0" y="84" width="54" height="34" rx="0" class="c"/><text x="27" y="101" dy=".35em" text-anchor="middle" class="v">3</text><rect x="54" y="84" width="54" height="34" rx="0" class="c"/><text x="81" y="101" dy=".35em" text-anchor="middle" class="v">5</text><rect x="108" y="84" width="54" height="34" rx="0" class="c"/><text x="135" y="101" dy=".35em" text-anchor="middle" class="v">4</text><text x="-10" y="101" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">s[2]</text></g></svg><figcaption>An array of <code>Site</code>s is like a table: one row per site, one column per part. <code>s[1].depth</code> is 7.</figcaption></figure>
 <h2 id="structsort">4. Sorting structs by several rules</h2>
 <p><code>sort</code> does not know how to compare two <code>Site</code>s, so you tell it with a compare function, exactly as in lesson 07. Check the rules one after another:</p>
 <pre><code>// deeper first; equal depth: wider first; still equal: smaller number first

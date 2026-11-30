@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -160,6 +189,7 @@ cout &lt;&lt; s.size() &lt;&lt; &#x27;\n&#x27;;        // 3
 cout &lt;&lt; s.count(3) &lt;&lt; &#x27;\n&#x27;;      // 1 - it is there
 cout &lt;&lt; s.count(4) &lt;&lt; &#x27;\n&#x27;;      // 0 - it is not
 s.erase(3);                      // s is {1, 5}</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 293 180" width="293" height="180" role="img" aria-label="A set keeps each value once and always in order. The new value (orange) goes straight to its place."><g transform="translate(113.6 10)"><rect x="0" y="0" width="32" height="34" rx="4" class="ca"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">5</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk m" style="font-size:13px">s.insert(5);</text><rect x="38" y="42" width="32" height="34" rx="4" class="c"/><text x="54" y="59" dy=".35em" text-anchor="middle" class="v">5</text><rect x="0" y="42" width="32" height="34" rx="4" class="ca"/><text x="16" y="59" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="59" dy=".35em" text-anchor="end" class="tk m" style="font-size:13px">s.insert(1);</text><rect x="0" y="84" width="32" height="34" rx="4" class="c"/><text x="16" y="101" dy=".35em" text-anchor="middle" class="v">1</text><rect x="38" y="84" width="32" height="34" rx="4" class="c"/><text x="54" y="101" dy=".35em" text-anchor="middle" class="v">5</text><text x="-10" y="101" dy=".35em" text-anchor="end" class="tk m" style="font-size:13px">s.insert(5);</text><text x="82" y="101" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">already there</text><rect x="0" y="126" width="32" height="34" rx="4" class="c"/><text x="16" y="143" dy=".35em" text-anchor="middle" class="v">1</text><rect x="76" y="126" width="32" height="34" rx="4" class="c"/><text x="92" y="143" dy=".35em" text-anchor="middle" class="v">5</text><rect x="38" y="126" width="32" height="34" rx="4" class="ca"/><text x="54" y="143" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="143" dy=".35em" text-anchor="end" class="tk m" style="font-size:13px">s.insert(3);</text></g></svg><figcaption>A set keeps each value once and always in order. The new value (orange) goes straight to its place.</figcaption></figure>
 <p>The easiest use of all: <strong>how many different values</strong> are there? Insert them all and ask for the size. Unlike a counting array (lesson 05), the values may be huge or negative, and they can even be strings.</p>
 <h2 id="map">2. map: a box for any key</h2>
 <p>A <code>map</code> is like a counting array whose box numbers can be anything: big numbers, negative numbers, words. Each box number is called a <strong>key</strong>. Add <code>#include &lt;map&gt;</code>:</p>
@@ -171,6 +201,7 @@ cout &lt;&lt; cnt[&quot;apple&quot;] &lt;&lt; &#x27;\n&#x27;;        // how many
 
 map&lt;long long, int&gt; c;               // keys up to 10^18 - no array could do this
 c[1000000000000LL]++;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 294 118" width="294" height="118" role="img" aria-label="A map&lt;string, int&gt; after counting words: every key has its own box, and the keys stay sorted."><g transform="translate(52.5 10)"><rect x="0" y="0" width="77" height="34" rx="0" class="cb"/><text x="38.5" y="17" dy=".35em" text-anchor="middle" class="v">"apple"</text><rect x="77" y="0" width="77" height="34" rx="0" class="cb"/><text x="115.5" y="17" dy=".35em" text-anchor="middle" class="v">"pear"</text><rect x="154" y="0" width="77" height="34" rx="0" class="cb"/><text x="192.5" y="17" dy=".35em" text-anchor="middle" class="v">"plum"</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">key</text><rect x="0" y="64" width="77" height="34" rx="0" class="ca"/><text x="38.5" y="81" dy=".35em" text-anchor="middle" class="v">3</text><rect x="77" y="64" width="77" height="34" rx="0" class="ca"/><text x="115.5" y="81" dy=".35em" text-anchor="middle" class="v">1</text><rect x="154" y="64" width="77" height="34" rx="0" class="ca"/><text x="192.5" y="81" dy=".35em" text-anchor="middle" class="v">2</text><text x="-10" y="81" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">value</text><path d="M38.5 37 L38.5 54" class="lb"/><polygon points="38.5,61 34.3,52.5 42.7,52.5" class="fb"/><path d="M115.5 37 L115.5 54" class="lb"/><polygon points="115.5,61 111.3,52.5 119.7,52.5" class="fb"/><path d="M192.5 37 L192.5 54" class="lb"/><polygon points="192.5,61 188.3,52.5 196.7,52.5" class="fb"/></g></svg><figcaption>A <code>map&lt;string, int&gt;</code> after counting words: every key has its own box, and the keys stay sorted.</figcaption></figure>
 <p>A key that has never been used starts with the value 0, so <code>cnt[w]++</code> just works.</p>
 <div class="note">Even <strong>looking</strong> at <code>cnt[w]</code> creates the key <code>w</code> with value 0. To ask &quot;is the key there?&quot; without creating it, use <code>cnt.count(w)</code>.</div>
 <h2 id="walk">3. Walking through a set or a map</h2>

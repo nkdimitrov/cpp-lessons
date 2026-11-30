@@ -28,6 +28,11 @@ int main() {
     for (int d = 0; d <= 9; d++)
         if (cnt[d] > 1) cout << d << " appears " << cnt[d] << " times\\n";
 }"""),
+ ("fig", "cells", {"rows": [
+     {"label": "s", "cells": ["3", "0", "3", "1", "3"], "x": 2.5},
+     {"label": "cnt", "cells": [1, 1, 0, 3, 0, 0, 0, 0, 0, 0], "idx": 0, "hi": {"a": [3], "b": [0, 1]}}],
+   "links": [[0, 0, 1, 3, "a"], [0, 2, 1, 3, "a"], [0, 4, 1, 3, "a"], [0, 1, 1, 0, "b"], [0, 3, 1, 1, "b"]]},
+  "Each digit of `\"30313\"` adds 1 to its own box. Box 3 now says that the digit 3 appeared three times."),
  ("p", "One pass fills the boxes. After that, every question \"how many times did x appear?\" "
        "costs one look: `cnt[x]`."),
 ]),
@@ -79,6 +84,10 @@ for (int v = 1; v <= 1000; v++)
  ("code", """long long pairs = 0;
 for (int v = 0; v <= 1000; v++)
     pairs += 1LL * cnt[v] * (cnt[v] - 1) / 2;"""),
+ ("fig", "graph", {"nodes": {"A": [0, 0, "5"], "B": [1.6, 0, "5"], "C": [1.6, 1.4, "5"], "D": [0, 1.4, "5"]},
+                   "edges": [("A", "B"), ("B", "C"), ("C", "D"), ("D", "A"), ("A", "C"), ("B", "D")],
+                   "k": "b", "unit": 56},
+  "Four equal values make `4 * 3 / 2 = 6` pairs: one line for each pair."),
 ]),
 
 # ---------------------------------------------------------------- 5
@@ -101,6 +110,12 @@ for (int i = 0; i < n; i++) {
  ("code", """for (int v = 0; v <= 1000; v++)
     for (int k = 0; k < cnt[v]; k++)
         cout << v << ' ';"""),
+ ("fig", "cells", {"rows": [
+     {"label": "cnt", "cells": [1, 0, 2, 1, 0, 2], "idx": 0, "k": "b"},
+     {"label": "printed", "cells": [0, 2, 2, 3, 5, 5], "k": "a"}], "rgap": 30,
+   "links": [[0, 0, 1, 0], [0, 2, 1, 1], [0, 2, 1, 2], [0, 3, 1, 3], [0, 5, 1, 4], [0, 5, 1, 5]]},
+  "Box `v` holds how many times `v` was seen. Printing each `v` that many times, from left to right, "
+  "gives the numbers sorted."),
  ("p", "The same walk finds the k-th smallest value without storing the numbers at all: keep "
        "subtracting counts until `k` is used up."),
  ("code", """int k;                           // the k-th smallest, counting from 1

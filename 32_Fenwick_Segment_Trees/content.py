@@ -49,6 +49,10 @@ for (int x = 2; x <= n; x++) lg[x] = lg[x / 2] + 1;"""),
     int k = lg[r - l + 1];
     return min(mn[k][l], mn[k][r - (1 << k) + 1]);
 }"""),
+ ("fig", "cells", {"cells": [5, 2, 8, 6, 3, 7, 9, 4], "idx": 0, "hi": {"b": [1, 2], "y": [3, 4], "a": [5, 6]},
+                   "spans": [[1, 4, "mn[2][1]: places 1-4", "b", "above"], [3, 6, "mn[2][3]: places 3-6", "a"]]},
+  "The range 1 to 6 has length 6, so `k = 2` and each piece has length 4. One piece starts at 1, the other "
+  "ends at 6. They overlap (yellow), which does not change a minimum."),
  ("p", "The same table with `max` answers \"the tallest house between `l` and `r`\". Building "
        "costs `n log n`; every question after that is one step."),
 ]),
@@ -64,6 +68,11 @@ for (int x = 2; x <= n; x++) lg[x] = lg[x / 2] + 1;"""),
            "`b[l - 1]`."]),
  ("p", "The first test is prefix sums; the second is a range minimum - section 2. Each question "
        "is then answered in one step."),
+ ("fig", "line", {"series": [{"pts": [0, 1, 2, 1, 2, 3, 2, 1, 0, 1, 0], "k": "b", "hi": {"a": [3, 7]}}],
+                  "x": ["", "(", "(", ")", "(", "(", ")", ")", ")", "(", ")"], "dx": 30, "h": 90,
+                  "marks": [[3, "l - 1"], [7, "r"]]},
+  "The balance of `(()(()))()`. The piece from place 4 to place 7, `(())`, starts and ends at height 1 "
+  "and never goes below it, so it is a correct bracket sequence."),
 ]),
 
 # ---------------------------------------------------------------- 4
@@ -89,6 +98,12 @@ long long sum(int i) {             // a[1] + ... + a[i]
        "`i & -i` values up to `i`: `t[6]` holds `a[5] + a[6]`, `t[8]` holds `a[1..8]`. Adding "
        "walks up through every box that contains `a[i]`; summing walks down through boxes that "
        "together cover `1..i`."),
+ ("fig", "cells", {"label": "a", "cells": [""] * 8, "idx": 1, "k": "d", "ch": 26,
+                   "spans": [[0, 0, "t[1]", "d"], [2, 2, "t[3]", "d"], [4, 4, "t[5]", "d"], [6, 6, "t[7]", "d"],
+                             [0, 1, "t[2]", "d", "below", 1], [4, 5, "t[6]", "a", "below", 1],
+                             [0, 3, "t[4]", "b", "below", 2], [0, 7, "t[8]", "d", "below", 3]]},
+  "Which places each box `t[i]` adds up. `sum(6)` needs only two boxes: `t[6]` (places 5-6, orange) and "
+  "`t[4]` (places 1-4, blue)."),
 ]),
 
 # ---------------------------------------------------------------- 5

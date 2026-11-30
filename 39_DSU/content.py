@@ -26,6 +26,12 @@ SECTIONS = [
  ("code", """int par[100005];
 
 for (int i = 1; i <= n; i++) par[i] = i;   // everybody is their own leader"""),
+ ("fig", "graph", {"dir": True, "nodes": {"1": [0.6, 0], "2": [0, 1], "3": [1.2, 1], "4": [1.2, 2],
+                                          "5": [3, 0], "6": [2.5, 1], "7": [3.5, 1]},
+                   "edges": [("2", "1"), ("3", "1"), ("4", "3"), ("6", "5"), ("7", "5")],
+                   "hi": {"a": ["1", "5"]}, "lab": {"1": "leader", "5": "leader"}, "labpos": "n"},
+  "Two groups, each a little tree. Every person points to a parent; following the arrows ends at the "
+  "leader (orange). 4 and 2 have the same leader, 1, so they are in the same group."),
 ]),
 
 # ---------------------------------------------------------------- 2
@@ -46,6 +52,14 @@ void join(int a, int b) {
 }
 
 // same group?  find(a) == find(b)"""),
+ ("fig", "panels", {"ops": ["find(4)"], "panels": [
+     ["graph", {"dir": True, "nodes": {"1": [0, 0], "2": [0, 1], "3": [0, 2], "4": [0, 3]},
+                "edges": [("2", "1"), ("3", "2"), ("4", "3")], "hi": {"a": ["1"]}, "unit": 50}, "before"],
+     ["graph", {"dir": True, "nodes": {"1": [1, 0], "2": [0, 1.2], "3": [1, 1.2], "4": [2, 1.2]},
+                "edges": [("2", "1"), ("3", "1", "", "g"), ("4", "1", "", "g")], "hi": {"a": ["1"]}, "unit": 50},
+      "after"]]},
+  "Path compression: `find(4)` climbs 4, 3, 2, 1. On the way back it points 4 and 3 straight at the leader "
+  "(green), so the next climb is short."),
  ("p", "These fifteen lines are the whole structure. With path compression the climbs stay so "
        "short that every operation is practically one step."),
 ]),
@@ -68,6 +82,12 @@ void join(int a, int b) {
     sz[b] += sz[a];
     groups--;
 }"""),
+ ("fig", "graph", {"dir": True, "nodes": {"1": [0.6, 0], "2": [0, 1], "3": [1.2, 1], "5": [2.4, 1], "6": [2.4, 2]},
+                   "edges": [("2", "1"), ("3", "1"), ("6", "5"), ("5", "1", "", "a")],
+                   "hi": {"a": ["1"], "b": ["5"]}, "lab": {"1": "size 3 + 2 = 5", "5": "size 2"},
+                   "labpos": {"1": "e", "5": "e"}},
+  "Joining a group of 3 (leader 1) and a group of 2 (leader 5): the smaller one is hung under the bigger "
+  "one, so the trees stay flat."),
  ("p", "The size of `x`'s group is `sz[find(x)]` - read it at the leader only."),
 ]),
 

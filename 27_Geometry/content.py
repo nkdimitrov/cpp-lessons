@@ -21,6 +21,9 @@ SECTIONS = [
    ["straight line", "`sqrt(dx * dx + dy * dy)`", "5"],
    ["along the grid (Manhattan)", "`abs(dx) + abs(dy)`", "7"],
  ]),
+ ("fig", "plane", {"w": 6, "h": 7, "pts": {"A": [1, 2, "(1, 2)", "sw"], "B": [4, 6, "(4, 6)", "ne"]},
+                   "segs": [["A", "B", "a"], ["A", [4, 2], "b", True], [[4, 2], "B", "b", True]]},
+  "From (1, 2) to (4, 6): the straight line is 5 long (orange); along the grid it is `3 + 4 = 7` (blue)."),
  ("p", "To **compare** straight-line distances you do not need the square root: compare "
        "`dx * dx + dy * dy`. It stays a whole number, so there is no rounding at all."),
  ("p", "The golden rule of contest geometry: stay with **whole numbers** as long as you can. "
@@ -44,6 +47,9 @@ for (int i = 0; i < n; i++) {
  ("p", "Two rectangles overlap in the rectangle from `max` of the left sides to `min` of the "
        "right sides (and the same for top and bottom). If that comes out with negative width or "
        "height, they do not overlap."),
+ ("fig", "plane", {"w": 9, "h": 7, "rects": [[1, 1, 5, 4, "b"], [3, 2, 8, 6, "y"], [3, 2, 5, 4, "g", "overlap"]]},
+  "Rectangles (1, 1)-(5, 4) and (3, 2)-(8, 6) overlap from `max(1, 3) = 3` to `min(5, 8) = 5` across, "
+  "and from `max(1, 2) = 2` to `min(4, 6) = 4` up."),
 ]),
 
 # ---------------------------------------------------------------- 3
@@ -57,6 +63,11 @@ for (int i = 0; i < n; i++) {
  ("p", "Its absolute value is **twice the area** of the triangle `ABC`. For `(0, 0)`, `(4, 0)`, "
        "`(0, 3)`: `4 * 3 - 0 * 0 = 12`, and the area is 6. Keep the doubled value to stay with "
        "whole numbers."),
+ ("fig", "plane", {"w": 5, "h": 4, "rects": [[0, 0, 4, 3, "d"]],
+                   "pts": {"A": [0, 0, "A", "ne"], "B": [4, 0, "B", "ne"], "C": [0, 3, "C", "ne"]},
+                   "polys": [[["A", "B", "C"], "a"]]},
+  "The triangle (0, 0), (4, 0), (0, 3) is half of a 4 by 3 rectangle: the cross product is 12 and the "
+  "area is 6."),
  ("p", "A shape with a slanted side often becomes easy as \"a rectangle minus some right "
        "triangles in its corners\" - each of those is half of its own little rectangle."),
 ]),
@@ -71,6 +82,10 @@ for (int i = 0; i < n; i++) {
  ]),
  ("p", "So \"are these three points on a line?\" is one multiplication and one subtraction - "
        "no slopes, no division by zero."),
+ ("fig", "plane", {"w": 8, "h": 6, "pts": {"A": [1, 1, "A", "sw"], "B": [4, 2, "B", "s"],
+                                           "C1": [5, 5, "C1", "n", "g"], "C2": [7, 1, "C2", "s", "r"]},
+                   "arrows": [["A", "B", "a"], ["B", "C1", "g"], ["B", "C2", "r"]]},
+  "Walking from A to B: C1 is a left turn (`cross > 0`) and C2 is a right turn (`cross < 0`)."),
  ("p", "On special grids, lines have special forms. On a square grid, a horizontal line keeps "
        "`y`, a vertical one keeps `x`, and the two diagonals keep `x - y` or `x + y`. Turn the "
        "positions into such coordinates first, then compare."),
@@ -81,6 +96,11 @@ for (int i = 0; i < n; i++) {
  ("p", "Four points form a **parallelogram** exactly when its two diagonals share their "
        "midpoint. With doubled midpoints there are no fractions: the pairs `(A, C)` and "
        "`(B, D)` work when `xA + xC == xB + xD` and `yA + yC == yB + yD`."),
+ ("fig", "plane", {"w": 7, "h": 5, "pts": {"A": [1, 1, "A", "sw"], "B": [5, 1, "B", "se"], "C": [6, 4, "C", "ne"],
+                                           "D": [2, 4, "D", "nw"], "M": [3.5, 2.5, "-", "n", "b"]},
+                   "polys": [[["A", "B", "C", "D"], "y"]], "segs": [["A", "C", "b", True], ["B", "D", "b", True]]},
+  "The diagonals AC and BD cross at their common midpoint: `xA + xC = 1 + 6 = 7 = xB + xD`, and the "
+  "same for `y`."),
  ("p", "To count parallelograms, count pairs of points by their doubled midpoint in a `map` "
        "(lesson 08): `k` pairs sharing a midpoint give `k * (k - 1) / 2` parallelograms."),
  ("p", "A **mirror** in the line `x = 0` sends `(x, y)` to `(-x, y)`; in `y = 0` to `(x, -y)`. "

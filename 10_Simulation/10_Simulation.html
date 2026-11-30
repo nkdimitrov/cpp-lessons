@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -164,6 +193,7 @@ for (int i = 0; i &lt; n; i++) {
     floor = f;
 }
 cout &lt;&lt; total &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 258 149" width="258" height="149" role="img" aria-label="The state is one number, the floor. Requests 5, 2, 7: the lift travels 5 + 3 + 5 = 13 floors."><g transform="translate(28.1 17.1)"><line x1="-6" y1="100" x2="216" y2="100" class="l"/><text x="-12" y="100" dy=".35em" text-anchor="end" class="td" style="font-size:11px">0</text><line x1="-6" y1="0" x2="216" y2="0" class="ld"/><text x="-12" y="0" dy=".35em" text-anchor="end" class="td" style="font-size:11px">8</text><text x="0" y="114" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">start</text><text x="70" y="114" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1st</text><text x="140" y="114" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2nd</text><text x="210" y="114" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3rd</text><polyline points="0,100 70,37.5 140,75 210,12.5" class="la" style="stroke-width:2.2;stroke-linejoin:round"/><circle cx="0" cy="100" r="3" class="fa"/><text x="0" y="89" dy=".35em" text-anchor="middle" class="tk halo" style="font-size:11px">0</text><circle cx="70" cy="37.5" r="3" class="fa"/><text x="70" y="26.5" dy=".35em" text-anchor="middle" class="tk halo" style="font-size:11px">5</text><circle cx="140" cy="75" r="3" class="fa"/><text x="140" y="64" dy=".35em" text-anchor="middle" class="tk halo" style="font-size:11px">2</text><circle cx="210" cy="12.5" r="3" class="fa"/><text x="210" y="1.5" dy=".35em" text-anchor="middle" class="tk halo" style="font-size:11px">7</text></g></svg><figcaption>The state is one number, the floor. Requests 5, 2, 7: the lift travels 5 + 3 + 5 = 13 floors.</figcaption></figure>
 <h2 id="loop">2. Step by step until it stops</h2>
 <p>When you do not know how many steps there will be, use <code>while</code> with the stopping rule from the statement. Here a number is halved when it is even and becomes <code>3n + 1</code> when it is odd, until it reaches 1:</p>
 <pre><code>long long n;
@@ -175,6 +205,7 @@ while (n != 1) {
     steps++;
 }
 cout &lt;&lt; steps &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 388 126" width="388" height="126" role="img" aria-label="Starting from 6: halve when even, 3n + 1 when odd. The loop stops at 1 after 8 steps."><g transform="translate(10 11.8)"><rect x="0" y="34" width="32" height="34" rx="4" class="c"/><text x="16" y="51" dy=".35em" text-anchor="middle" class="v">6</text><rect x="42" y="34" width="32" height="34" rx="4" class="c"/><text x="58" y="51" dy=".35em" text-anchor="middle" class="v">3</text><rect x="84" y="34" width="32" height="34" rx="4" class="c"/><text x="100" y="51" dy=".35em" text-anchor="middle" class="v">10</text><rect x="126" y="34" width="32" height="34" rx="4" class="c"/><text x="142" y="51" dy=".35em" text-anchor="middle" class="v">5</text><rect x="168" y="34" width="32" height="34" rx="4" class="c"/><text x="184" y="51" dy=".35em" text-anchor="middle" class="v">16</text><rect x="210" y="34" width="32" height="34" rx="4" class="c"/><text x="226" y="51" dy=".35em" text-anchor="middle" class="v">8</text><rect x="252" y="34" width="32" height="34" rx="4" class="c"/><text x="268" y="51" dy=".35em" text-anchor="middle" class="v">4</text><rect x="294" y="34" width="32" height="34" rx="4" class="c"/><text x="310" y="51" dy=".35em" text-anchor="middle" class="v">2</text><rect x="336" y="34" width="32" height="34" rx="4" class="cg"/><text x="352" y="51" dy=".35em" text-anchor="middle" class="v">1</text><path d="M62 32 Q79 0 92.7 25.8" class="la"/><polygon points="96,32 88.3,26.5 95.7,22.5" class="fa"/><text x="79" y="6" dy=".35em" text-anchor="middle" class="ta">3n+1</text><path d="M146 32 Q163 0 176.7 25.8" class="la"/><polygon points="180,32 172.3,26.5 179.7,22.5" class="fa"/><text x="163" y="6" dy=".35em" text-anchor="middle" class="ta">3n+1</text><path d="M20 70 Q37 102 50.7 76.2" class="lb"/><polygon points="54,70 53.7,79.5 46.3,75.5" class="fb"/><text x="37" y="96" dy=".35em" text-anchor="middle" class="tb">/2</text><path d="M104 70 Q121 102 134.7 76.2" class="lb"/><polygon points="138,70 137.7,79.5 130.3,75.5" class="fb"/><text x="121" y="96" dy=".35em" text-anchor="middle" class="tb">/2</text><path d="M188 70 Q205 102 218.7 76.2" class="lb"/><polygon points="222,70 221.7,79.5 214.3,75.5" class="fb"/><text x="205" y="96" dy=".35em" text-anchor="middle" class="tb">/2</text><path d="M230 70 Q247 102 260.7 76.2" class="lb"/><polygon points="264,70 263.7,79.5 256.3,75.5" class="fb"/><text x="247" y="96" dy=".35em" text-anchor="middle" class="tb">/2</text><path d="M272 70 Q289 102 302.7 76.2" class="lb"/><polygon points="306,70 305.7,79.5 298.3,75.5" class="fb"/><text x="289" y="96" dy=".35em" text-anchor="middle" class="tb">/2</text><path d="M314 70 Q331 102 344.7 76.2" class="lb"/><polygon points="348,70 347.7,79.5 340.3,75.5" class="fb"/><text x="331" y="96" dy=".35em" text-anchor="middle" class="tb">/2</text></g></svg><figcaption>Starting from 6: halve when even, <code>3n + 1</code> when odd. The loop stops at 1 after 8 steps.</figcaption></figure>
 <p>Before you send, ask two questions: does the loop always stop, and how many steps can it make? If the statement allows a billion steps, a plain simulation is too slow - look for a repeat (section 4) or a formula.</p>
 <div class="note">Change the state only <strong>after</strong> you have read everything you need from the old state. When two things move at the same moment, compute both new positions first, then assign them.</div>
 <h2 id="time">3. Clocks and calendars</h2>
@@ -218,6 +249,7 @@ if (step &lt; k) {                        // x was seen before: a cycle
     for (long long i = 0; i &lt; left; i++) x = (x * x + 1) % m;
 }
 cout &lt;&lt; x &lt;&lt; &#x27;\n&#x27;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 282 192" width="282" height="192" role="img" aria-label="x -&gt; (x * x + 1) % 10 starting from 3. The state 0, first seen at step 1, is back at step 7: from there on everything repeats in a cycle of length 7 - 1 = 6."><g transform="translate(29.1 33.8)"><path d="M16 62 L61.8 62" class="l" style="stroke-width:1.6"/><polygon points="68.8,62 60.3,66.2 60.3,57.8" class="f"/><path d="M94.9 48.2 L105.1 30.8" class="l" style="stroke-width:1.6"/><polygon points="108.7,24.8 108,34.3 100.7,30" class="f"/><path d="M133.8 9.3 L154.8 9.3" class="l" style="stroke-width:1.6"/><polygon points="161.8,9.3 153.3,13.5 153.3,5.1" class="f"/><path d="M187.9 23.1 L198.1 40.5" class="l" style="stroke-width:1.6"/><polygon points="201.7,46.5 193.7,41.3 201,37" class="f"/><path d="M202.7 75.8 L192.5 93.2" class="l" style="stroke-width:1.6"/><polygon points="188.9,99.2 189.6,89.7 196.9,94" class="f"/><path d="M163.8 114.7 L142.8 114.7" class="l" style="stroke-width:1.6"/><polygon points="135.8,114.7 144.3,110.5 144.3,118.9" class="f"/><path d="M109.7 100.9 L99.5 83.5" class="lr" style="stroke-width:2.6"/><polygon points="95.9,77.5 103.9,82.7 96.6,87" class="fr"/><circle cx="0" cy="62" r="16" class="cd"/><text x="0" y="62" dy=".35em" text-anchor="middle" class="n td" style="font-size:13px">3</text><circle cx="86.8" cy="62" r="16" class="ca"/><text x="86.8" y="62" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">0</text><circle cx="117.8" cy="9.3" r="16" class="c"/><text x="117.8" y="9.3" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="179.8" cy="9.3" r="16" class="c"/><text x="179.8" y="9.3" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="210.8" cy="62" r="16" class="c"/><text x="210.8" y="62" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="179.8" cy="114.7" r="16" class="c"/><text x="179.8" y="114.7" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="117.8" cy="114.7" r="16" class="c"/><text x="117.8" y="114.7" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><text x="0" y="37" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">step 0</text><text x="66.8" y="82" dy=".35em" text-anchor="end" class="halo ta" style="font-size:12.5px;font-weight:600">step 1 and 7</text><text x="117.8" y="-15.7" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2</text><text x="179.8" y="-15.7" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">3</text><text x="235.8" y="62" dy=".35em" text-anchor="start" class="halo ta" style="font-size:12.5px;font-weight:600">4</text><text x="179.8" y="139.7" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">5</text><text x="117.8" y="139.7" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">6</text></g></svg><figcaption><code>x -&gt; (x * x + 1) % 10</code> starting from 3. The state 0, first seen at step 1, is back at step 7: from there on everything repeats in a cycle of length <code>7 - 1 = 6</code>.</figcaption></figure>
 <p>The same idea answers &quot;at which step does it repeat?&quot; and &quot;how long is the period?&quot; - those are <code>step</code> and <code>len</code>.</p>
 <h2 id="parts">5. Long statements: one rule, one function</h2>
 <p>Simulation statements are long, and marks are lost on the one rule you skimmed. Work like this:</p>

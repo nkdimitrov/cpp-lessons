@@ -26,6 +26,11 @@ pq.push(3);
 cout << pq.top() << '\\n';        // 8
 pq.pop();                        // 8 is gone
 cout << pq.top() << '\\n';        // 5"""),
+ ("fig", "stack", {"cap": 4, "stacks": [
+     {"items": [5]}, {"items": [1, 5]}, {"items": [1, 5, 8], "hi": {"a": [2]}},
+     {"items": [1, 3, 5, 8], "hi": {"a": [3]}}, {"items": [1, 3, 5], "hi": {"a": [2]}}],
+   "ops": ["push(1)", "push(8)", "push(3)", "pop()"]},
+  "Think of a pile that always keeps the largest number on top, whatever order the numbers come in."),
  ("p", "The calls are the same as for a stack: `push`, `top`, `pop`, `empty`, `size`. Only the "
        "order is different: not the newest, but the largest."),
  ("p", "Pop everything and the numbers come out from the largest to the smallest:"),
@@ -57,6 +62,12 @@ while (pq.size() > 1) {
     cost += a + b;
     pq.push(a + b);              // the new pile joins the others
 }"""),
+ ("fig", "cells", {"gap": 6, "rgap": 8, "rows": [
+     {"cells": [1, 2, 3, 4], "hi": {"a": [0, 1]}, "note": "join 1 + 2 = 3"},
+     {"cells": [3, 3, 4], "hi": {"a": [0, 1]}, "note": "join 3 + 3 = 6"},
+     {"cells": [4, 6], "hi": {"a": [0, 1]}, "note": "join 4 + 6 = 10"},
+     {"cells": [10], "k": "g", "note": "cost 3 + 6 + 10 = 19"}]},
+  "Piles 1, 2, 3 and 4: always join the two smallest (orange), and put the new pile back in."),
 ]),
 
 # ---------------------------------------------------------------- 3

@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -158,6 +187,7 @@ pq.push(3);
 cout &lt;&lt; pq.top() &lt;&lt; &#x27;\n&#x27;;        // 8
 pq.pop();                        // 8 is gone
 cout &lt;&lt; pq.top() &lt;&lt; &#x27;\n&#x27;;        // 5</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 505 144" width="505" height="144" role="img" aria-label="Think of a pile that always keeps the largest number on top, whatever order the numbers come in."><g transform="translate(16 14)"><path d="M-5 0 V118 H49 V0" class="l" style="stroke-width:2.2"/><rect x="0" y="88" width="44" height="26" rx="3" class="c"/><text x="22" y="101" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><path d="M56 59 L91.2 59" class="la"/><polygon points="98.2,59 89.7,63.2 89.7,54.8" class="fa"/><text x="77.1" y="46" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">push(1)</text><path d="M105.2 0 V118 H159.2 V0" class="l" style="stroke-width:2.2"/><rect x="110.2" y="88" width="44" height="26" rx="3" class="c"/><text x="132.2" y="101" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="110.2" y="60" width="44" height="26" rx="3" class="c"/><text x="132.2" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><path d="M166.2 59 L201.4 59" class="la"/><polygon points="208.4,59 199.9,63.2 199.9,54.8" class="fa"/><text x="187.3" y="46" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">push(8)</text><path d="M215.4 0 V118 H269.4 V0" class="l" style="stroke-width:2.2"/><rect x="220.4" y="88" width="44" height="26" rx="3" class="c"/><text x="242.4" y="101" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="220.4" y="60" width="44" height="26" rx="3" class="c"/><text x="242.4" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="220.4" y="32" width="44" height="26" rx="3" class="ca"/><text x="242.4" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">8</text><path d="M276.4 59 L311.6 59" class="la"/><polygon points="318.6,59 310.1,63.2 310.1,54.8" class="fa"/><text x="297.5" y="46" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">push(3)</text><path d="M325.6 0 V118 H379.6 V0" class="l" style="stroke-width:2.2"/><rect x="330.6" y="88" width="44" height="26" rx="3" class="c"/><text x="352.6" y="101" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="330.6" y="60" width="44" height="26" rx="3" class="c"/><text x="352.6" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><rect x="330.6" y="32" width="44" height="26" rx="3" class="c"/><text x="352.6" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text><rect x="330.6" y="4" width="44" height="26" rx="3" class="ca"/><text x="352.6" y="17" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">8</text><path d="M386.6 59 L409.6 59" class="la"/><polygon points="416.6,59 408.1,63.2 408.1,54.8" class="fa"/><text x="401.6" y="46" dy=".35em" text-anchor="middle" class="ta" style="font-size:12px">pop()</text><path d="M423.6 0 V118 H477.6 V0" class="l" style="stroke-width:2.2"/><rect x="428.6" y="88" width="44" height="26" rx="3" class="c"/><text x="450.6" y="101" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><rect x="428.6" y="60" width="44" height="26" rx="3" class="c"/><text x="450.6" y="73" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">3</text><rect x="428.6" y="32" width="44" height="26" rx="3" class="ca"/><text x="450.6" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">5</text></g></svg><figcaption>Think of a pile that always keeps the largest number on top, whatever order the numbers come in.</figcaption></figure>
 <p>The calls are the same as for a stack: <code>push</code>, <code>top</code>, <code>pop</code>, <code>empty</code>, <code>size</code>. Only the order is different: not the newest, but the largest.</p>
 <p>Pop everything and the numbers come out from the largest to the smallest:</p>
 <pre><code>while (!pq.empty()) {
@@ -182,6 +212,7 @@ while (pq.size() &gt; 1) {
     cost += a + b;
     pq.push(a + b);              // the new pile joins the others
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 259 180" width="259" height="180" role="img" aria-label="Piles 1, 2, 3 and 4: always join the two smallest (orange), and put the new pile back in."><g transform="translate(10 10)"><rect x="76" y="0" width="32" height="34" rx="4" class="c"/><text x="92" y="17" dy=".35em" text-anchor="middle" class="v">3</text><rect x="114" y="0" width="32" height="34" rx="4" class="c"/><text x="130" y="17" dy=".35em" text-anchor="middle" class="v">4</text><rect x="0" y="0" width="32" height="34" rx="4" class="ca"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">1</text><rect x="38" y="0" width="32" height="34" rx="4" class="ca"/><text x="54" y="17" dy=".35em" text-anchor="middle" class="v">2</text><text x="158" y="17" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">join 1 + 2 = 3</text><rect x="76" y="42" width="32" height="34" rx="4" class="c"/><text x="92" y="59" dy=".35em" text-anchor="middle" class="v">4</text><rect x="0" y="42" width="32" height="34" rx="4" class="ca"/><text x="16" y="59" dy=".35em" text-anchor="middle" class="v">3</text><rect x="38" y="42" width="32" height="34" rx="4" class="ca"/><text x="54" y="59" dy=".35em" text-anchor="middle" class="v">3</text><text x="120" y="59" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">join 3 + 3 = 6</text><rect x="0" y="84" width="32" height="34" rx="4" class="ca"/><text x="16" y="101" dy=".35em" text-anchor="middle" class="v">4</text><rect x="38" y="84" width="32" height="34" rx="4" class="ca"/><text x="54" y="101" dy=".35em" text-anchor="middle" class="v">6</text><text x="82" y="101" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">join 4 + 6 = 10</text><rect x="0" y="126" width="32" height="34" rx="4" class="cg"/><text x="16" y="143" dy=".35em" text-anchor="middle" class="v">10</text><text x="44" y="143" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">cost 3 + 6 + 10 = 19</text></g></svg><figcaption>Piles 1, 2, 3 and 4: always join the two smallest (orange), and put the new pile back in.</figcaption></figure>
 <h2 id="pairs">3. Pairs in the queue</h2>
 <p>A priority queue of pairs compares them like <code>sort</code> does: by <code>first</code>, then by <code>second</code>. Put the thing that decides the order in <code>first</code>, and a number that says <strong>who</strong> it is in <code>second</code>:</p>
 <pre><code>priority_queue&lt;pair&lt;int, int&gt;&gt; pq;     // (score, player)

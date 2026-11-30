@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -168,12 +197,14 @@ for (int x = 2; x &lt;= n; x++) lg[x] = lg[x / 2] + 1;</code></pre>
     int k = lg[r - l + 1];
     return min(mn[k][l], mn[k][r - (1 &lt;&lt; k) + 1]);
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 276 117" width="276" height="117" role="img" aria-label="The range 1 to 6 has length 6, so k = 2 and each piece has length 4. One piece starts at 1, the other ends at 6. They overlap (yellow), which does not change a minimum."><g transform="translate(10 10.8)"><rect x="0" y="38" width="32" height="34" rx="0" class="c"/><text x="16" y="55" dy=".35em" text-anchor="middle" class="v">5</text><rect x="224" y="38" width="32" height="34" rx="0" class="c"/><text x="240" y="55" dy=".35em" text-anchor="middle" class="v">4</text><rect x="32" y="38" width="32" height="34" rx="0" class="cb"/><text x="48" y="55" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="38" width="32" height="34" rx="0" class="cb"/><text x="80" y="55" dy=".35em" text-anchor="middle" class="v">8</text><rect x="96" y="38" width="32" height="34" rx="0" class="cy"/><text x="112" y="55" dy=".35em" text-anchor="middle" class="v">6</text><rect x="128" y="38" width="32" height="34" rx="0" class="cy"/><text x="144" y="55" dy=".35em" text-anchor="middle" class="v">3</text><rect x="160" y="38" width="32" height="34" rx="0" class="ca"/><text x="176" y="55" dy=".35em" text-anchor="middle" class="v">7</text><rect x="192" y="38" width="32" height="34" rx="0" class="ca"/><text x="208" y="55" dy=".35em" text-anchor="middle" class="v">9</text><text x="16" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="208" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="240" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><path d="M35 21 V16 H157 V21" class="lb"/><text x="96" y="7" dy=".35em" text-anchor="middle" class="tb">mn[2][1]: places 1-4</text><path d="M99 73 V78 H221 V73" class="la"/><text x="160" y="88" dy=".35em" text-anchor="middle" class="ta">mn[2][3]: places 3-6</text></g></svg><figcaption>The range 1 to 6 has length 6, so <code>k = 2</code> and each piece has length 4. One piece starts at 1, the other ends at 6. They overlap (yellow), which does not change a minimum.</figcaption></figure>
 <p>The same table with <code>max</code> answers &quot;the tallest house between <code>l</code> and <code>r</code>&quot;. Building costs <code>n log n</code>; every question after that is one step.</p>
 <h2 id="brackets">3. Brackets: the balance and its lowest point</h2>
 <p>Give <code>(</code> the value <code>+1</code> and <code>)</code> the value <code>-1</code>. The prefix sums <code>b[i]</code> are the <strong>balance</strong> after <code>i</code> characters (lesson 20 checked brackets with a stack; this is the same idea with numbers).</p>
 <p>The piece <code>s[l..r]</code> (counting from 1) is a correct bracket sequence exactly when:</p>
 <ul><li>it ends where it started: <code>b[r] == b[l - 1]</code>;</li><li>it never goes below its start: the smallest <code>b[i]</code> for <code>i</code> in <code>l..r</code> is at least <code>b[l - 1]</code>.</li></ul>
 <p>The first test is prefix sums; the second is a range minimum - section 2. Each question is then answered in one step.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 345 151" width="345" height="151" role="img" aria-label="The balance of (()(()))(). The piece from place 4 to place 7, (()), starts and ends at height 1 and never goes below it, so it is a correct bracket sequence."><g transform="translate(28.1 29.8)"><line x1="-6" y1="90" x2="306" y2="90" class="l"/><text x="-12" y="90" dy=".35em" text-anchor="end" class="td" style="font-size:11px">0</text><line x1="-6" y1="0" x2="306" y2="0" class="ld"/><text x="-12" y="0" dy=".35em" text-anchor="end" class="td" style="font-size:11px">3</text><text x="30" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="60" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="90" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="120" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="150" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="180" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="210" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="240" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="270" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="300" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><line x1="90" y1="-4" x2="90" y2="90" class="la" style="stroke-dasharray:4 3"/><text x="90" y="-12" dy=".35em" text-anchor="middle" class="ta">l - 1</text><line x1="210" y1="-4" x2="210" y2="90" class="la" style="stroke-dasharray:4 3"/><text x="210" y="-12" dy=".35em" text-anchor="middle" class="ta">r</text><polyline points="0,90 30,60 60,30 90,60 120,30 150,0 180,30 210,60 240,90 270,60 300,90" class="lb" style="stroke-width:2.2;stroke-linejoin:round"/><circle cx="0" cy="90" r="3" class="fb"/><circle cx="30" cy="60" r="3" class="fb"/><circle cx="60" cy="30" r="3" class="fb"/><circle cx="90" cy="60" r="4.5" class="fa"/><circle cx="120" cy="30" r="3" class="fb"/><circle cx="150" cy="0" r="3" class="fb"/><circle cx="180" cy="30" r="3" class="fb"/><circle cx="210" cy="60" r="4.5" class="fa"/><circle cx="240" cy="90" r="3" class="fb"/><circle cx="270" cy="60" r="3" class="fb"/><circle cx="300" cy="90" r="3" class="fb"/></g></svg><figcaption>The balance of <code>(()(()))()</code>. The piece from place 4 to place 7, <code>(())</code>, starts and ends at height 1 and never goes below it, so it is a correct bracket sequence.</figcaption></figure>
 <h2 id="fenwick">4. Sums that change: the Fenwick tree</h2>
 <p>A <strong>Fenwick tree</strong> (or binary indexed tree) stores partial sums so that both &quot;add <code>v</code> to <code>a[i]</code>&quot; and &quot;the sum of <code>a[1..i]</code>&quot; take about <code>log n</code> steps. Learn it as a recipe - it is short:</p>
 <pre><code>long long t[100005];               // indices 1..n
@@ -191,6 +222,7 @@ long long sum(int i) {             // a[1] + ... + a[i]
 
 // the sum of a[l..r]: sum(r) - sum(l - 1)</code></pre>
 <p><code>i &amp; -i</code> is the lowest set bit of <code>i</code> (lesson 31). Box <code>t[i]</code> holds the sum of the last <code>i &amp; -i</code> values up to <code>i</code>: <code>t[6]</code> holds <code>a[5] + a[6]</code>, <code>t[8]</code> holds <code>a[1..8]</code>. Adding walks up through every box that contains <code>a[i]</code>; summing walks down through boxes that together cover <code>1..i</code>.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 294 152" width="294" height="152" role="img" aria-label="Which places each box t[i] adds up. sum(6) needs only two boxes: t[6] (places 5-6, orange) and t[4] (places 1-4, blue)."><g transform="translate(27.1 10)"><rect x="0" y="16" width="32" height="26" rx="0" class="cd"/><text x="16" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="32" y="16" width="32" height="26" rx="0" class="cd"/><text x="48" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="64" y="16" width="32" height="26" rx="0" class="cd"/><text x="80" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="96" y="16" width="32" height="26" rx="0" class="cd"/><text x="112" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="128" y="16" width="32" height="26" rx="0" class="cd"/><text x="144" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="160" y="16" width="32" height="26" rx="0" class="cd"/><text x="176" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="192" y="16" width="32" height="26" rx="0" class="cd"/><text x="208" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="224" y="16" width="32" height="26" rx="0" class="cd"/><text x="240" y="29" dy=".35em" text-anchor="middle" class="v td"></text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="208" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><text x="240" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">8</text><text x="-10" y="29" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">a</text><path d="M3 43 V48 H29 V43" class="ld"/><text x="16" y="58" dy=".35em" text-anchor="middle" class="td">t[1]</text><path d="M67 43 V48 H93 V43" class="ld"/><text x="80" y="58" dy=".35em" text-anchor="middle" class="td">t[3]</text><path d="M131 43 V48 H157 V43" class="ld"/><text x="144" y="58" dy=".35em" text-anchor="middle" class="td">t[5]</text><path d="M195 43 V48 H221 V43" class="ld"/><text x="208" y="58" dy=".35em" text-anchor="middle" class="td">t[7]</text><path d="M3 65 V70 H61 V65" class="ld"/><text x="32" y="80" dy=".35em" text-anchor="middle" class="td">t[2]</text><path d="M131 65 V70 H189 V65" class="la"/><text x="160" y="80" dy=".35em" text-anchor="middle" class="ta">t[6]</text><path d="M3 87 V92 H125 V87" class="lb"/><text x="64" y="102" dy=".35em" text-anchor="middle" class="tb">t[4]</text><path d="M3 109 V114 H253 V109" class="ld"/><text x="128" y="124" dy=".35em" text-anchor="middle" class="td">t[8]</text></g></svg><figcaption>Which places each box <code>t[i]</code> adds up. <code>sum(6)</code> needs only two boxes: <code>t[6]</code> (places 5-6, orange) and <code>t[4]</code> (places 1-4, blue).</figcaption></figure>
 <h2 id="inv">5. How many bigger ones came before?</h2>
 <p>An <strong>inversion</strong> is a pair <code>i &lt; j</code> with <code>a[i] &gt; a[j]</code> - two items in the wrong order. Count them with a Fenwick tree over the <strong>values</strong>: walk from left to right; before adding <code>a[j]</code>, ask how many values already seen are bigger than it.</p>
 <pre><code>// values are 1..n (a permutation, or ranks after sorting)

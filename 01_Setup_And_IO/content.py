@@ -37,6 +37,9 @@ int main() {                 // the program starts here
  ("note", "The judge never reads your code. It runs your program, gives it the input, and compares "
           "what you print with the right answer, character by character. One extra word or a "
           "missing space and the answer is wrong."),
+ ("fig", "flow", {"steps": ["the input\n(a test)", "your program", "what you print", "the judge compares\nwith the right answer"],
+                  "k": {1: "a"}, "notes": {0: "cin >>", 1: "cout <<"}},
+  "The judge gives a test to your program through `cin`, then checks what comes out of `cout`."),
 ]),
 
 # ---------------------------------------------------------------- 2
@@ -74,6 +77,10 @@ for (int i = 0; i < n; i++) {
 cout << sum << '\\n';"""),
  ("p", "Nothing was stored. Each number was read, used, and forgotten. Most problems need only a "
        "few things kept from the numbers you have seen: a sum, a counter, the best one so far."),
+ ("fig", "cells", {"cells": [5, 2, 8, 3, 9, 1], "hi": {"d": [0, 1], "a": [2]}, "ptrs": [[2, "x"]],
+                   "spans": [[0, 1, "read, used, gone", "d", "above"], [3, 5, "still to come", "d", "above"]],
+                   "note": "sum = 5 + 2 + 8"},
+  "A loop reads one number into the same `x` each time. Only `sum` remembers the numbers that are gone."),
  ("p", "Keeping the largest so far: start with the first number, then compare every new one with "
        "it."),
  ("code", """int n;
@@ -100,6 +107,11 @@ for (int i = 1; i < n; i++) {
     prev = x;
 }
 cout << longest << '\\n';"""),
+ ("fig", "cells", {"rows": [
+     {"label": "x", "cells": [3, 5, 7, 2, 4, 6, 8, 1], "hi": {"b": [3, 4, 5, 6]}},
+     {"label": "cur", "cells": [1, 2, 3, 1, 2, 3, 4, 1], "hi": {"a": [6]}, "note": "longest = 4"}]},
+  "Each number either goes on with the streak (`cur++`) or starts a new one (`cur = 1`). "
+  "The longest streak, 2 4 6 8, has length 4."),
 ]),
 
 # ---------------------------------------------------------------- 4
@@ -139,6 +151,9 @@ cin >> a >> op >> b;             // input: 12+7
 
 if (op == '+') cout << a + b << '\\n';
 if (op == '-') cout << a - b << '\\n';"""),
+ ("fig", "cells", {"cells": ["1", "2", "+", "7"], "gap": 6,
+                   "spans": [[0, 1, "a = 12"], [2, 2, "op = '+'", "b", "below", 1], [3, 3, "b = 7"]]},
+  "`cin >> a >> op >> b` on the input `12+7`: the number stops at the first sign."),
  ("code", """int d, m, y;
 char dot1, dot2;
 cin >> d >> dot1 >> m >> dot2 >> y;      // input: 21.05.2015

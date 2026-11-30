@@ -79,9 +79,15 @@ NN_Topic/                      one directory per lesson
     problems.json              problem selection    <- build with tools/catalog.py
     NN_Topic.html              generated
     NN_Topic.docx              generated
+Maths_Basics/                  interactive maths pages, no code (6th–7th grade)
+    number_theory.py           page text, widgets, questions  <- write this
+    combinatorics.py
+    *.html                     generated
 tools/
     catalog.py                 query the classification
     render_lesson.py           content.py + problems.json -> HTML + DOCX
+    figures.py                 the ("fig", ...) blocks -> inline SVG
+    render_maths.py            Maths_Basics/<key>.py -> Maths_Basics/<key>.html
     build_site.py              syllabus.json -> index.html + SYLLABUS.md
 .work/                         scratch from the first lesson; not part of the build
 ```
@@ -105,6 +111,18 @@ python tools/build_site.py
 Rebuild the hub after adding a lesson, changing `syllabus.json`, or assigning
 problems — it reads the filesystem to decide which lessons are written and how
 many problems each one has. It warns about lessons whose catalogue pool is thin.
+
+```bash
+python tools/render_maths.py
+```
+
+Renders the maths-basics pages. They are not numbered lessons: a track's
+`extras` list in `syllabus.json` puts them on the hub as buttons under the part
+heading (today Part IV). Blocks are those of a lesson plus `("widget", name,
+caption, opts)`, `("q", text, answer, hint, solution)` (an int, a list of ints
+in any order, or `"a|b"` text alternatives), `("factor", text, n, hint,
+solution)` and `("mc", text, options, ok_index, solution)`. Progress is stored
+under `cpp_maths_<key>`. Rebuild the hub after adding or removing questions.
 
 Generated files (`index.html`, `SYLLABUS.md`, `NN_Topic/*.html`, `NN_Topic/*.docx`)
 are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
@@ -132,6 +150,9 @@ are outputs. Edit `syllabus.json`, `content.py` and `problems.json` instead.
    Block kinds inside a section: `("p", text)`, `("code", text)`,
    `("note", text)`, `("table", [headers], [[row], ...])`, `("h3", text)`,
    `("list", [items])`. Inline markup in any text: `` `code` `` and `**bold**`.
+
+   `("fig", kind, spec, caption)` draws a small picture of the section's idea
+   (see "Figures" below). Put it right after the code or paragraph it explains.
 
    The four trailing chapters (cheat sheet, pitfalls, complexity, practice) are
    numbered automatically from `len(SECTIONS)` — do not hardcode their numbers.
@@ -297,6 +318,39 @@ storage access is wrapped in try/catch — these pages are opened over `file://`
 
 Lesson CSS/JS live in `tools/render_lesson.py`; hub CSS/JS in
 `tools/build_site.py`. Change them there, then rebuild every lesson.
+
+### Figures
+
+Every lesson except 50 has 1–6 figures: simple pictures of the core idea (boxes
+of an array, a grid, a graph, a call tree), each with a one- or two-sentence
+caption. They are inline SVG built by `tools/figures.py` and coloured only
+through the `.fsvg` classes in the lesson CSS, so they follow the theme. The
+DOCX export skips them. A figure uses the lesson's own example values, so the
+picture, the caption and the text agree; recheck all three when an example
+changes. Say colours by name in the caption ("orange", "green") only for the
+keys below, and never "dark"/"light", which swap with the theme.
+
+Colour keys, shared by every kind: `""` plain, `a` accent (orange), `b` blue,
+`g` green, `r` red, `y` yellow, `d` dim grey, `w` wall (solid, grids). A cell
+key may add `x` to cross the cell out (`"dx"`); an arrow key may end in `-` to
+drop the arrowhead (`"b-"`). Text in backticks inside a figure is set in code
+font. Spec keys, all optional unless marked `*`:
+
+| kind | spec |
+|---|---|
+| `cells` | one row inline, or `rows: [row, ...]`; row: `cells*` (`None` skips a box, `"~text"` is text without a box), `label`, `idx` (first index, or a list), `hi {key: [i]}`, `k` (whole row), `x` (offset in boxes), `note` (text on the right), `ptrs [[at, text, key, "above"/"below"]]`, `spans [[from, to, text, key, side, lane]]`, `arcs [[from, to, text, key, side]]`; spec: `cw`, `ch`, `gap`, `rgap`, `links [[row1, i1, row2, i2, key]]` |
+| `grid` | `cells*` (strings or lists), `fill {value: key}`, `hi {key: [(r, c)]}`, `text`, `blank`, `lab {(r, c): text}`, `rh`/`chh` (first row/column number), `cw`, `fs`, `rects [[r1, c1, r2, c2, key, label]]`, `arrows [[r1, c1, r2, c2, key, bend]]`, `path [(r, c), ...]`, `pk` |
+| `graph` | `nodes* {name: [x, y, text, shape]}` (shape `c`, `b` box, `t` text), `edges [(a, b, label, key, bend, dashed)]`, `dir`, `hi {key: [names]}`, `ehi {key: ["a-b"]}`, `lab {name: text}`, `labk`, `labpos` (`n`, `ne`, ... or per node), `unit`, `r`, `shape` |
+| `tree` | `tree*` such as `"1[2[4,5],3]"` (`5#2` is a second node shown as 5), `sx`, `sy`, `elab {"p-c": text}`, plus all `graph` keys |
+| `flow` | `steps*` (`\n` breaks a line), `k {i: key}`, `notes {i: text}`, `dir` `"h"`/`"v"`, `back [from, to, text]` |
+| `bars` | `vals*`, `labels`, `texts`, `hi`, `k`, `h`, `bw`, `max`, `ref [value, text]` |
+| `line` | `series* [{"pts", "k", "name", "vals", "hi"}]`, `x`, `h`, `dx`, `lo`, `hi`, `marks [[i, text]]` |
+| `plane` | `w`, `h`, `x0`, `y0`, `unit`, `pts {name: [x, y, label, pos, key]}`, `segs [[p, q, key, dashed]]`, `arrows`, `polys [[[p, ...], key]]`, `rects [[x1, y1, x2, y2, key, label]]`, `circles` |
+| `ring` | `cells` or `n`, `hi`, `idx`, `R`, `r`, `center`, `arcs [[i, j, key, text, "out"/"chord"]]` |
+| `stack` | `stacks* [{"items": [bottom ... top], "title", "hi"}]`, `ops`, `cap` |
+| `dots` | `n*`, `g*` (groups of `g`, the rest left over), `glabel`, `rlabel` |
+| `seg7` | `digits*`, `lab` (`True` letters, `"num"` lamps 0–6), `size` |
+| `panels` | `panels* [[kind, spec, title], ...]`, `ops`, `arrow`, `gap`, `dir` |
 
 ## 8. Working agreements
 

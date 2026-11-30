@@ -43,6 +43,12 @@ while (n > 1) n /= 2;                             // about log n steps:
  ]),
  ("p", "Example: `n = 100000` and you planned to compare every pair. That is about 10^10 steps - "
        "a hundred seconds. Too slow by far; you need something else."),
+ ("fig", "bars", {"vals": [5, 6.2, 10], "max": 10.5, "h": 130, "bw": 46,
+                  "texts": ["10^5", "1.7 * 10^6", "10^10"],
+                  "labels": ["one loop\nO(n)", "sorting\nO(n log n)", "every pair\nO(n * n)"],
+                  "hi": {"g": [0, 1], "r": [2]}, "ref": [8, "10^8: about one second"]},
+  "Steps for `n = 100000`. Each mark up is ten times more steps. Below the red line it runs in about a "
+  "second; every pair is a hundred times too slow."),
  ("p", "But the opposite matters just as much: if `n` is at most 1000, comparing every pair "
        "(a million steps) is perfectly fine. Do not invent something clever when the simple way "
        "is fast enough."),

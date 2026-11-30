@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -164,6 +193,7 @@ for (int i = 0; i &lt; m; i++) {
     outdeg[a]++;
     indeg[b]++;
 }</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 301 70" width="301" height="70" role="img" aria-label="A chain of tickets a -&gt; b -&gt; c -&gt; d. The start is the only vertex with no arrows in; the end is the only one with no arrows out."><g transform="translate(30.9 26)"><path d="M16 0 L53 0" class="l" style="stroke-width:1.6"/><polygon points="60,0 51.5,4.2 51.5,-4.2" class="f"/><path d="M94 0 L131 0" class="l" style="stroke-width:1.6"/><polygon points="138,0 129.5,4.2 129.5,-4.2" class="f"/><path d="M172 0 L209 0" class="l" style="stroke-width:1.6"/><polygon points="216,0 207.5,4.2 207.5,-4.2" class="f"/><circle cx="0" cy="0" r="16" class="cg"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">a</text><circle cx="78" cy="0" r="16" class="c"/><text x="78" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">b</text><circle cx="156" cy="0" r="16" class="c"/><text x="156" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">c</text><circle cx="234" cy="0" r="16" class="cr"/><text x="234" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">d</text><text x="0" y="25" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">indeg 0</text><text x="234" y="25" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">outdeg 0</text></g></svg><figcaption>A chain of tickets <code>a -&gt; b -&gt; c -&gt; d</code>. The start is the only vertex with no arrows in; the end is the only one with no arrows out.</figcaption></figure>
 <p>Degrees alone answer many questions. In a chain of tickets <code>a -&gt; b -&gt; c -&gt; d</code>, the start is the only vertex with <code>indeg == 0</code> and the end the only one with <code>outdeg == 0</code>. For two-way roads, add both <code>g[a].push_back(b)</code> and <code>g[b].push_back(a)</code> (lesson 33).</p>
 <h2 id="matrix">2. A table for small graphs</h2>
 <p>When there are only a few hundred vertices, a table <code>adj[a][b]</code> - &quot;is there an arrow from <code>a</code> to <code>b</code>?&quot; - is even simpler, and answers that question in one step:</p>
@@ -173,6 +203,7 @@ adj[a][b] = true;                  // the arrow a -&gt; b
 int cnt = 0;                       // how many arrows go out of v
 for (int u = 1; u &lt;= n; u++)
     if (adj[v][u]) cnt++;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 324 179" width="324" height="179" role="img" aria-label="Four arrows and their table: row a, column b holds 1 when there is an arrow a -&gt; b."><g transform="translate(0 13.5)"><g transform="translate(26 26)"><path d="M16 0 L53 0" class="l" style="stroke-width:1.6"/><polygon points="60,0 51.5,4.2 51.5,-4.2" class="f"/><path d="M11.3 11.3 L60.3 60.3" class="l" style="stroke-width:1.6"/><polygon points="65.3,65.3 56.3,62.2 62.2,56.3" class="f"/><path d="M78 16 L78 53" class="l" style="stroke-width:1.6"/><polygon points="78,60 73.8,51.5 82.2,51.5" class="f"/><path d="M62 78 L25 78" class="l" style="stroke-width:1.6"/><polygon points="18,78 26.5,73.8 26.5,82.2" class="f"/><circle cx="0" cy="0" r="16" class="c"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="78" cy="0" r="16" class="c"/><text x="78" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="78" cy="78" r="16" class="c"/><text x="78" y="78" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="0" cy="78" r="16" class="c"/><text x="0" y="78" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text></g></g><g transform="translate(170 0)"><g transform="translate(23.1 27)"><rect x="0" y="0" width="30" height="30" rx="0" class="c"/><rect x="90" y="0" width="30" height="30" rx="0" class="c"/><rect x="0" y="30" width="30" height="30" rx="0" class="c"/><rect x="30" y="30" width="30" height="30" rx="0" class="c"/><rect x="90" y="30" width="30" height="30" rx="0" class="c"/><rect x="0" y="60" width="30" height="30" rx="0" class="c"/><rect x="30" y="60" width="30" height="30" rx="0" class="c"/><rect x="60" y="60" width="30" height="30" rx="0" class="c"/><rect x="0" y="90" width="30" height="30" rx="0" class="c"/><rect x="30" y="90" width="30" height="30" rx="0" class="c"/><rect x="60" y="90" width="30" height="30" rx="0" class="c"/><rect x="90" y="90" width="30" height="30" rx="0" class="c"/><rect x="30" y="0" width="30" height="30" rx="0" class="cg"/><rect x="60" y="0" width="30" height="30" rx="0" class="cg"/><rect x="60" y="30" width="30" height="30" rx="0" class="cg"/><rect x="90" y="60" width="30" height="30" rx="0" class="cg"/><text x="15" y="15" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="45" y="15" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><text x="75" y="15" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><text x="105" y="15" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="15" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="45" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="75" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><text x="105" y="45" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="15" y="75" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="45" y="75" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="75" y="75" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="105" y="75" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">1</text><text x="15" y="105" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="45" y="105" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="75" y="105" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="105" y="105" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">0</text><text x="15" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="45" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="75" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="105" y="-9" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="-7" y="15" dy=".35em" text-anchor="end" class="td" style="font-size:11px">1</text><text x="-7" y="45" dy=".35em" text-anchor="end" class="td" style="font-size:11px">2</text><text x="-7" y="75" dy=".35em" text-anchor="end" class="td" style="font-size:11px">3</text><text x="-7" y="105" dy=".35em" text-anchor="end" class="td" style="font-size:11px">4</text></g></g><text x="246.5" y="167" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">adj[a][b]</text></svg><figcaption>Four arrows and their table: row <code>a</code>, column <code>b</code> holds 1 when there is an arrow <code>a -&gt; b</code>.</figcaption></figure>
 <div class="tblwrap"><table><thead><tr>
 <th></th>
 <th>List per vertex</th>
@@ -198,6 +229,7 @@ for (int i = 1; i &lt;= n; i++) {
 }</code></pre>
 <p>For <code>p = {2, 3, 1, 5, 4}</code> the cycles are <code>1 -&gt; 2 -&gt; 3 -&gt; 1</code> and <code>4 -&gt; 5 -&gt; 4</code>. A useful fact: to sort a permutation by swapping two elements at a time, you need exactly <code>n - cycles</code> swaps.</p>
 <p>If arrows may meet (two vertices pointing at the same one), a walk from any vertex still ends up going round a cycle - but some vertices lead <strong>into</strong> a cycle without being on one.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 334 124" width="334" height="124" role="img" aria-label="One arrow out of every vertex. The walks from 1 and from 7 lead into the cycle 3 -&gt; 4 -&gt; 5 -&gt; 3 (orange) without being on it."><g transform="translate(98 26)"><path d="M14.3 7.2 L49.6 24.8" class="l" style="stroke-width:1.6"/><polygon points="55.9,28 46.4,27.9 50.2,20.4" class="f"/><path d="M-56 72 L-25 72" class="l" style="stroke-width:1.6"/><polygon points="-18,72 -26.5,76.2 -26.5,67.8" class="f"/><path d="M14.3 64.8 L49.6 47.2" class="l" style="stroke-width:1.6"/><polygon points="55.9,44 50.2,51.6 46.4,44.1" class="f"/><path d="M88 36 L119 36" class="l" style="stroke-width:1.6"/><polygon points="126,36 117.5,40.2 117.5,31.8" class="f"/><path d="M158 28.3 L188.1 12" class="l" style="stroke-width:1.6"/><polygon points="194.2,8.6 188.7,16.4 184.7,9" class="f"/><path d="M210 16 L210 47" class="l" style="stroke-width:1.6"/><polygon points="210,54 205.8,45.5 214.2,45.5" class="f"/><path d="M196 64.3 L165.9 48" class="l" style="stroke-width:1.6"/><polygon points="159.8,44.6 169.3,45 165.3,52.4" class="f"/><circle cx="0" cy="0" r="16" class="c"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="-72" cy="72" r="16" class="c"/><text x="-72" y="72" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">7</text><circle cx="0" cy="72" r="16" class="c"/><text x="0" y="72" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">6</text><circle cx="72" cy="36" r="16" class="c"/><text x="72" y="36" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="144" cy="36" r="16" class="ca"/><text x="144" y="36" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="210" cy="0" r="16" class="ca"/><text x="210" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><circle cx="210" cy="72" r="16" class="ca"/><text x="210" y="72" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text></g></svg><figcaption>One arrow out of every vertex. The walks from 1 and from 7 lead into the cycle 3 -&gt; 4 -&gt; 5 -&gt; 3 (orange) without being on it.</figcaption></figure>
 <h2 id="reach">4. Everything you can reach</h2>
 <p>Which vertices can be reached from <code>s</code> by following arrows? Visit <code>s</code>, then every vertex its arrows point to, and so on - marking each vertex the first time, so it is visited only once. Recursion (lesson 18) does it in a few lines. This is <strong>depth-first search</strong>, <strong>DFS</strong>:</p>
 <pre><code>bool vis[N];
@@ -229,6 +261,7 @@ while (!q.empty()) {
     }
 }
 if ((int)order.size() &lt; n) cout &lt;&lt; &quot;there is a cycle\n&quot;;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 220 183" width="220" height="183" role="img" aria-label="Each time, take a task with no arrows coming in. 1 and 2 are ready at the start; 3 and 5 become ready once 1 and 2 are done; 4 comes last."><g transform="translate(26 43.1)"><path d="M15.4 4.4 L60 17.1" class="l" style="stroke-width:1.6"/><polygon points="66.7,19.1 57.4,20.8 59.7,12.7" class="f"/><path d="M13.5 69.3 L63 37.5" class="l" style="stroke-width:1.6"/><polygon points="68.9,33.7 64,41.9 59.4,34.8" class="f"/><path d="M99.1 29.4 L144.5 45.6" class="l" style="stroke-width:1.6"/><polygon points="151,47.9 141.6,49 144.5,41.1" class="f"/><path d="M15.6 81.4 L59.6 90.8" class="l" style="stroke-width:1.6"/><polygon points="66.4,92.2 57.2,94.6 59,86.3" class="f"/><path d="M98.3 88.8 L145.6 65.2" class="l" style="stroke-width:1.6"/><polygon points="151.9,62 146.2,69.6 142.4,62.1" class="f"/><circle cx="0" cy="0" r="16" class="c"/><text x="0" y="0" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">1</text><circle cx="0" cy="78" r="16" class="c"/><text x="0" y="78" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">2</text><circle cx="84" cy="24" r="16" class="c"/><text x="84" y="24" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">3</text><circle cx="84" cy="96" r="16" class="c"/><text x="84" y="96" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">5</text><circle cx="168" cy="54" r="16" class="c"/><text x="168" y="54" dy=".35em" text-anchor="middle" class="n" style="font-size:13px">4</text><text x="0" y="-25" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">1st</text><text x="0" y="103" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">2nd</text><text x="84" y="-1" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">3rd</text><text x="84" y="121" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">4th</text><text x="168" y="29" dy=".35em" text-anchor="middle" class="halo ta" style="font-size:12.5px;font-weight:600">5th</text></g></svg><figcaption>Each time, take a task with no arrows coming in. 1 and 2 are ready at the start; 3 and 5 become ready once 1 and 2 are done; 4 comes last.</figcaption></figure>
 <p>If the arrows go round in a <strong>cycle</strong>, none of its tasks ever becomes ready - so fewer than <code>n</code> tasks come out. That is also the simplest test for &quot;is there a cycle?&quot;.</p>
 <p>The order also gives longest chains: going through <code>order</code>, set <code>len[u] = max(len[u], len[v] + 1)</code> for every arrow <code>v -&gt; u</code>.</p>
 <h2 id="cheat">6. Cheat sheet &mdash; memorise this page</h2>

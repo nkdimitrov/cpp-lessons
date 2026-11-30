@@ -28,6 +28,13 @@ for (int i = 1; i < n; i++) {
     dp[i][1] = dp[i - 1][0] + a[i];               // a[i] taken: a[i - 1] was not
 }
 cout << max(dp[n - 1][0], dp[n - 1][1]) << '\\n';"""),
+ ("fig", "cells", {"rows": [
+     {"label": "a", "cells": [5, 1, 1, 5], "idx": 0, "hi": {"g": [0, 3]}},
+     {"label": "dp[i][0] not taken", "cells": [0, 5, 5, 6], "k": "b"},
+     {"label": "dp[i][1] taken", "cells": [5, 1, 6, 10], "hi": {"a": [3]}}], "rgap": 30,
+   "links": [[1, 2, 2, 3, "a"]]},
+  "`a = 5 1 1 5`. \"Taken\" at `i` can only follow \"not taken\" at `i - 1` (arrow: `5 + 5 = 10`). "
+  "The best is 10: the two 5s."),
  ("p", "The second index is a small **flag** about the last step. Rules like \"two doubles may "
        "not follow each other\" or \"after a multiplied number comes a plain one\" are handled "
        "the same way."),
@@ -85,6 +92,12 @@ for (int len = 2; len <= n; len++)
         else dp[l][r] = max(dp[l + 1][r], dp[l][r - 1]);     // drop one end
     }
 // dp[0][n - 1]: for "character" it is 5 ("carac")"""),
+ ("fig", "grid", {"cells": [[1, 1, 1, 3], [None, 1, 1, 1], [None, None, 1, 1], [None, None, None, 1]],
+                  "rh": 0, "chh": 0, "cw": 34,
+                  "hi": {"g": [(0, 0), (1, 1), (2, 2), (3, 3)], "b": [(0, 1), (1, 2), (2, 3)],
+                         "y": [(0, 2), (1, 3)], "a": [(0, 3)]}},
+  "`dp[l][r]` (row `l`, column `r`) for `s = abca`, filled by length: 1 letter (green), 2 (blue), 3 "
+  "(yellow), then all 4. `s[0] == s[3]`, so `dp[0][3] = dp[1][2] + 2 = 3`."),
  ("p", "Fill by **length**: short pieces first, because every piece reads pieces one or two "
        "letters shorter. The number of letters to cross out to get a palindrome is "
        "`n - dp[0][n - 1]`."),

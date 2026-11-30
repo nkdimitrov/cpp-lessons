@@ -23,6 +23,13 @@ for (int i = 0; i + m <= n; i++) {
     while (j < m && s[i + j] == t[j]) j++;
     if (j == m) cout << "found at " << i << '\\n';
 }"""),
+ ("fig", "cells", {"rows": [
+     {"label": "s", "cells": list("abracadabra"), "idx": 0},
+     {"label": "i = 1", "cells": list("cad"), "x": 1, "hi": {"r": [0], "d": [1, 2]}, "note": "b is not c: stop"},
+     {"label": "i = 4", "cells": list("cad"), "x": 4, "hi": {"g": [0, 1, 2]}, "note": "all 3 match: found"}],
+   "rgap": 8},
+  "Sliding `t = \"cad\"` along the text. At most places the very first letter already differs; at place 4 "
+  "all three letters match."),
  ("p", "In the worst case this is `n * m` steps, but usually the comparison stops after a letter "
        "or two. `s.find(t)` from lesson 04 does the same job. For texts of a few thousand "
        "letters it is always enough; section 6 shows what to do when it is not."),
@@ -72,6 +79,9 @@ while (pos != string::npos) {
     cnt++;
     pos = s.find(t, pos + 1);        // pos + t.size() would skip overlaps
 }"""),
+ ("fig", "cells", {"cells": list("aaaa"), "idx": 0, "k": "b",
+                   "spans": [[0, 1, "at 0"], [1, 2, "at 1", "a", "below", 1], [2, 3, "at 2", "a", "below", 2]]},
+  "`\"aa\"` appears in `\"aaaa\"` three times, overlapping. Searching again from `pos + 1` finds all of them."),
  ("p", "To ignore big and small letters, search in a lower-case **copy**, and print from the "
        "original - the places are the same:"),
  ("code", """string low = s;
@@ -89,6 +99,10 @@ bool rot = s.size() == t.size() && (s + s).find(t) != string::npos;
 
 // how many steps turn s into t? the place where t starts in s + s
 size_t k = (s + s).find(t);"""),
+ ("fig", "cells", {"label": "s + s", "cells": list("abcdabcd"), "idx": 0, "hi": {"a": [2, 3, 4, 5]},
+                   "spans": [[2, 5, "t = cdab, at place 2", "a", "above"]]},
+  "Every rotation of `abcd` is a piece of `abcdabcd`. `cdab` starts at place 2: the first two letters "
+  "moved to the end."),
  ("p", "The same trick works for sequences of numbers arranged in a circle."),
 ]),
 

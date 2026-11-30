@@ -9,6 +9,8 @@
   --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
   --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
   --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
 }
 :root:not([data-theme="light"]){ }
 @media (prefers-color-scheme: dark){
@@ -17,6 +19,8 @@
     --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
     --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
     --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
   }
 }
 :root[data-theme="dark"]{
@@ -24,6 +28,8 @@
   --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
   --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
   --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -84,6 +90,29 @@ li{margin:4px 0}
 .note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
   padding:11px 15px;margin:15px 0;font-size:14.5px}
 .tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
 /* ---- problems ---- */
 .pgroup{margin:26px 0 0}
 .pgroup h3{margin-bottom:2px}
@@ -163,6 +192,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 </tr></thead><tbody>
 <tr><td>ways</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>13</td></tr>
 </tbody></table></div>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 390 80" width="390" height="80" role="img" aria-label="The 3 ways to cover a 2 by 3 strip (one colour per domino). The left end is either one upright domino, leaving 2 columns, or two lying ones, leaving 1 column."><g transform="translate(0 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="ca"/><rect x="30" y="0" width="30" height="30" rx="0" class="cb"/><rect x="60" y="0" width="30" height="30" rx="0" class="cg"/><rect x="0" y="30" width="30" height="30" rx="0" class="ca"/><rect x="30" y="30" width="30" height="30" rx="0" class="cb"/><rect x="60" y="30" width="30" height="30" rx="0" class="cg"/></g></g><g transform="translate(140 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="ca"/><rect x="30" y="0" width="30" height="30" rx="0" class="cb"/><rect x="60" y="0" width="30" height="30" rx="0" class="cb"/><rect x="0" y="30" width="30" height="30" rx="0" class="ca"/><rect x="30" y="30" width="30" height="30" rx="0" class="cg"/><rect x="60" y="30" width="30" height="30" rx="0" class="cg"/></g></g><g transform="translate(280 0)"><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="cb"/><rect x="30" y="0" width="30" height="30" rx="0" class="cb"/><rect x="60" y="0" width="30" height="30" rx="0" class="ca"/><rect x="0" y="30" width="30" height="30" rx="0" class="cg"/><rect x="30" y="30" width="30" height="30" rx="0" class="cg"/><rect x="60" y="30" width="30" height="30" rx="0" class="ca"/></g></g></svg><figcaption>The 3 ways to cover a 2 by 3 strip (one colour per domino). The left end is either one upright domino, leaving 2 columns, or two lying ones, leaving 1 column.</figcaption></figure>
 <p>Each number is the sum of the two before it - Fibonacci again. Now the reason is easy to see: the left end is either one upright domino (and <code>n - 1</code> columns are left) or two lying ones (and <code>n - 2</code> are left).</p>
 <p>Let the computer make the table: a brute force printing the answers for <code>n = 1..30</code> often shows the rule in seconds - &quot;exactly the multiples of 9&quot;, &quot;<code>n / 2</code> rounded up&quot;, &quot;powers of two&quot;.</p>
 <h2 id="inv">2. What never changes</h2>
@@ -172,6 +202,7 @@ footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
 <h2 id="parity">3. Odd and even</h2>
 <p><strong>Parity</strong> - odd or even - is the most common invariant. Colour a chessboard: a knight always jumps to the other colour. So after an odd number of jumps it stands on the other colour, after an even number on the same one.</p>
 <ul><li>If each move changes something by exactly 1, after <code>k</code> moves its parity has changed <code>k</code> times: compare <code>k % 2</code>.</li><li>A sum that each move changes by an even amount keeps its parity for ever.</li><li>Huge <code>k</code> (like <code>10^18</code>) with a pattern of period 2: only <code>k % 2</code> matters.</li></ul>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 170 170" width="170" height="170" role="img" aria-label="The board coloured like a chessboard. All 8 jumps of the knight (blue) land on squares of the other colour: every jump changes the colour."><g transform="translate(10 10)"><rect x="0" y="0" width="30" height="30" rx="0" class="c"/><rect x="60" y="0" width="30" height="30" rx="0" class="c"/><rect x="120" y="0" width="30" height="30" rx="0" class="c"/><rect x="30" y="30" width="30" height="30" rx="0" class="c"/><rect x="90" y="30" width="30" height="30" rx="0" class="c"/><rect x="0" y="60" width="30" height="30" rx="0" class="c"/><rect x="120" y="60" width="30" height="30" rx="0" class="c"/><rect x="30" y="90" width="30" height="30" rx="0" class="c"/><rect x="90" y="90" width="30" height="30" rx="0" class="c"/><rect x="0" y="120" width="30" height="30" rx="0" class="c"/><rect x="60" y="120" width="30" height="30" rx="0" class="c"/><rect x="120" y="120" width="30" height="30" rx="0" class="c"/><rect x="30" y="0" width="30" height="30" rx="0" class="cb"/><rect x="90" y="0" width="30" height="30" rx="0" class="cb"/><rect x="0" y="30" width="30" height="30" rx="0" class="cb"/><rect x="60" y="30" width="30" height="30" rx="0" class="cw"/><rect x="120" y="30" width="30" height="30" rx="0" class="cb"/><rect x="30" y="60" width="30" height="30" rx="0" class="cw"/><rect x="60" y="60" width="30" height="30" rx="0" class="ca"/><rect x="90" y="60" width="30" height="30" rx="0" class="cw"/><rect x="0" y="90" width="30" height="30" rx="0" class="cb"/><rect x="60" y="90" width="30" height="30" rx="0" class="cw"/><rect x="120" y="90" width="30" height="30" rx="0" class="cb"/><rect x="30" y="120" width="30" height="30" rx="0" class="cb"/><rect x="90" y="120" width="30" height="30" rx="0" class="cb"/><text x="75" y="75" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">N</text></g></svg><figcaption>The board coloured like a chessboard. All 8 jumps of the knight (blue) land on squares of the other colour: every jump changes the colour.</figcaption></figure>
 <pre><code>// every move replaces b by S - b: two moves undo each other
 long long k, b, S;
 cin &gt;&gt; k &gt;&gt; b &gt;&gt; S;
@@ -180,9 +211,11 @@ else cout &lt;&lt; S - b &lt;&lt; &#x27;\n&#x27;;                // as after one
 <h2 id="local">4. A small rule instead of a big check</h2>
 <p>Some properties of a whole array or grid are true exactly when a <strong>small local rule</strong> holds everywhere. Then you check the rule instead of every path or every piece:</p>
 <ul><li>an array is sorted exactly when every neighbour pair is in order;</li><li>in a grid where you go right or down, two paths that differ only at one corner go round a <code>2 x 2</code> block in two ways: right-then-down or down-then-right. Any path can be turned into any other by switching one corner at a time. So if the two ways round <strong>every</strong> block give the same value, <strong>all</strong> paths give the same value.</li></ul>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="The two ways round one block: A, B, D (orange) or A, C, D (blue). They differ only in B = a[i][j + 1] and C = a[i + 1][j]."><g transform="translate(10 10)"><rect x="0" y="0" width="60" height="60" rx="0" class="c"/><rect x="60" y="60" width="60" height="60" rx="0" class="c"/><rect x="60" y="0" width="60" height="60" rx="0" class="ca"/><rect x="0" y="60" width="60" height="60" rx="0" class="cb"/><text x="30" y="30" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">A</text><text x="90" y="30" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">B</text><text x="30" y="90" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">C</text><text x="90" y="90" dy=".35em" text-anchor="middle" class="v" style="font-size:14px">D</text><path d="M48 30 Q60 16 67.4 24.7" class="la" style="stroke-width:2"/><polygon points="72,30 63.3,26.3 69.7,20.8" class="fa"/><path d="M90 48 Q104 60 95.3 67.4" class="la" style="stroke-width:2"/><polygon points="90,72 93.7,63.3 99.2,69.7" class="fa"/><path d="M30 48 Q16 60 24.7 67.4" class="lb" style="stroke-width:2"/><polygon points="30,72 20.8,69.7 26.3,63.3" class="fb"/><path d="M48 90 Q60 104 67.4 95.3" class="lb" style="stroke-width:2"/><polygon points="72,90 69.7,99.2 63.3,93.7" class="fb"/></g></svg><figcaption>The two ways round one block: A, B, D (orange) or A, C, D (blue). They differ only in B = <code>a[i][j + 1]</code> and C = <code>a[i + 1][j]</code>.</figcaption></figure>
 <p>So write out, for the rule of your problem, what each way round one block adds. If a path&#x27;s value is simply the sum of its cells, the two ways differ only in <code>a[i][j + 1]</code> and <code>a[i + 1][j]</code> - all paths are equal exactly when those two are equal in every block. Other rules give other block conditions; work them out on paper.</p>
 <h2 id="pigeon">5. The worst case: pigeonholes</h2>
 <p>Put 5 pigeons into 4 holes and some hole gets two. This <strong>pigeonhole principle</strong> answers &quot;how many must you take to be <strong>sure</strong>&quot;-questions: imagine the unluckiest picks, then add one.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 407 70" width="407" height="70" role="img" aria-label="5 pigeons in 4 holes: however they sit, some hole gets at least two."><g transform="translate(111 10)"><rect x="54" y="16" width="54" height="34" rx="0" class="c"/><text x="81" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="108" y="16" width="54" height="34" rx="0" class="c"/><text x="135" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="162" y="16" width="54" height="34" rx="0" class="c"/><text x="189" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="0" y="16" width="54" height="34" rx="0" class="ca"/><text x="27" y="33" dy=".35em" text-anchor="middle" class="v">2</text><text x="27" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">hole 1</text><text x="81" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">hole 2</text><text x="135" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">hole 3</text><text x="189" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">hole 4</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">pigeons in hole</text><text x="228" y="33" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">5 pigeons</text></g></svg><figcaption>5 pigeons in 4 holes: however they sit, some hole gets at least two.</figcaption></figure>
 <p>Socks in 3 colours in a dark drawer: to be sure of a pair, take 4. The unluckiest first 3 are all different; the 4th must match one of them.</p>
 <p>A related trick for votes: if one value appears <strong>more than half</strong> the time, pair each vote with a different one and cancel both. The majority value always survives. One candidate and a counter do this with no array at all:</p>
 <pre><code>int cand = 0, cnt = 0;

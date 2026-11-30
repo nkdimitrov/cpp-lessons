@@ -33,6 +33,9 @@ SECTIONS = [
        "`x` and \"yes\" from some point on - and never \"no\" again:"),
  ("code", """// x:        1   2   3   4   5   6   7
 // answer:   no  no  no  yes yes yes yes      <- find the first yes"""),
+ ("fig", "cells", {"cells": ["no", "no", "no", "yes", "yes", "yes", "yes"], "idx": 1,
+                   "hi": {"r": [0, 1, 2], "g": [3, 4, 5, 6]}, "ptrs": [[3, "the first yes", "g"]]},
+  "The answers switch from no to yes once and never back. Binary search finds where they switch."),
  ("p", "Keep `lo` and `hi` so that the first yes is always somewhere in `lo..hi`. Look at the "
        "middle: on a yes, the answer is `mid` or to its left; on a no, it is to its right:"),
  ("code", """bool yes(long long x) {
@@ -46,6 +49,17 @@ while (lo < hi) {
     else lo = mid + 1;                      // mid is a no: throw it away
 }
 // lo == hi == the smallest x with yes(x)"""),
+ ("fig", "cells", {"cw": 26, "ch": 28, "rgap": 6, "rows": [
+     {"cells": list(range(1, 17)), "idx": None, "hi": {"a": [7]}, "note": "mid = 8: no, so lo = 9"},
+     {"cells": list(range(1, 17)), "hi": {"d": list(range(0, 8)), "a": [11]}, "note": "mid = 12: yes, so hi = 12"},
+     {"cells": list(range(1, 17)), "hi": {"d": list(range(0, 8)) + list(range(12, 16)), "a": [9]},
+      "note": "mid = 10: no, so lo = 11"},
+     {"cells": list(range(1, 17)), "hi": {"d": list(range(0, 10)) + list(range(12, 16)), "a": [10]},
+      "note": "mid = 11: yes, so hi = 11"},
+     {"cells": list(range(1, 17)), "hi": {"d": list(range(0, 10)) + list(range(11, 16)), "g": [10]},
+      "note": "lo = hi = 11: the answer"}]},
+  "Looking for the first yes in 1 to 16 (it is 11). Every look at the middle (orange) throws away half "
+  "of what is left (grey)."),
  ("p", "This is the only template you need. It cannot loop forever: `hi = mid` or "
        "`lo = mid + 1` always makes the range smaller."),
 ]),

@@ -21,6 +21,9 @@ SECTIONS = [
 a[0] = 7;
 a[4] = 2;
 cout << a[0] + a[4] << '\\n';     // 9"""),
+ ("fig", "cells", {"label": "a", "cells": [7, 0, 0, 0, 2, ""], "idx": 0, "hi": {"a": [0, 4], "rx": [5]},
+                   "ptrs": [[5, "no a[5]", "r"]]},
+  "`int a[5]` gives five boxes, numbered 0 to 4. There is no box number 5."),
  ("p", "The size must be a fixed number. Make it a little bigger than the largest `n` in the "
        "statement. If n can be up to 100000, write:"),
  ("code", """int a[100005];     // outside main: every box starts at 0
@@ -79,6 +82,9 @@ for (int i = 1; i < n - 1; i++)
 int ups = 0;
 for (int i = 0; i + 1 < n; i++)
     if (a[i] < a[i + 1]) ups++;"""),
+ ("fig", "cells", {"label": "a", "cells": [2, 5, 9, 4, 7, 3], "idx": 0, "hi": {"a": [2], "b": [1, 3]},
+                   "ptrs": [[1, "i - 1", "b"], [2, "i"], [3, "i + 1", "b"]]},
+  "The neighbours of `a[i]`. With `i = 2`, 9 is a peak: bigger than 5 on its left and 4 on its right."),
  ("note", "Before writing `a[i + 1]`, check that `i + 1` is still a box: the loop must stop at "
           "`i + 1 < n`. Going one box too far does not give an error message - it reads rubbish."),
 ]),
@@ -89,6 +95,9 @@ for (int i = 0; i + 1 < n; i++)
        "the wrapping:"),
  ("code", """int next = (i + 1) % n;          // after n - 1 comes 0
 int prev = (i - 1 + n) % n;      // before 0 comes n - 1"""),
+ ("fig", "ring", {"cells": [4, 1, 7, 3, 5, 2], "idx": 0, "hi": {"a": [5], "b": [0]},
+                  "arcs": [[5, 0, "a", "(5 + 1) % 6 = 0"]]},
+  "Six boxes in a circle. The box after `a[5]` is `a[0]` again."),
  ("p", "The sum of three boxes in a row, going all the way round the circle:"),
  ("code", """int best = 0;
 for (int i = 0; i < n; i++) {
@@ -104,6 +113,10 @@ for (int i = k; i < n; i++) {
     s += a[i] - a[i - k];                     // a[i] comes in, a[i - k] goes out
     if (s > best) best = s;
 }"""),
+ ("fig", "cells", {"cells": [2, 7, 1, 8, 2, 8, 1], "idx": 0, "hi": {"r": [0], "a": [1, 2], "g": [3]},
+                   "spans": [[0, 2, "old window", "d", "above"], [1, 3, "new window"]]},
+  "Moving a window of 3 boxes one step: `a[3]` comes in (green) and `a[0]` goes out (red). "
+  "The two boxes in the middle stay."),
 ]),
 
 # ---------------------------------------------------------------- 6
@@ -116,6 +129,11 @@ L[0] = a[0];
 for (int i = 1; i < n; i++) L[i] = max(L[i - 1], a[i]);
 R[n - 1] = a[n - 1];
 for (int i = n - 2; i >= 0; i--) R[i] = max(R[i + 1], a[i]);"""),
+ ("fig", "cells", {"rows": [
+     {"label": "a", "cells": [3, 1, 4, 1, 5, 9, 2, 6], "idx": 0},
+     {"label": "L", "cells": [3, 3, 4, 4, 5, 9, 9, 9], "k": "b", "note": "fills from the left"},
+     {"label": "R", "cells": [9, 9, 9, 9, 9, 9, 6, 6], "k": "a", "note": "fills from the right"}]},
+  "`L[i]` is the highest value from the start up to `i`; `R[i]` is the highest from `i` to the end."),
  ("p", "Two arrays with the same index can describe the same thing: `start[i]` and `finish[i]` "
        "for the i-th task. A third array can **mark** places: `bad[i] = true` when place `i` "
        "is forbidden, then count the places that are not marked."),

@@ -21,6 +21,8 @@ SECTIONS = [
  ("code", """pair<int, int> p = {3, 7};
 cout << p.first << ' ' << p.second << '\\n';     // 3 7
 p.second = 10;                                    // now {3, 10}"""),
+ ("fig", "cells", {"label": "p", "cells": [3, 7], "idx": ["first", "second"], "hi": {"b": [0], "a": [1]}, "cw": 60},
+  "`pair<int, int> p = {3, 7}`: one variable with two parts, `p.first` and `p.second`."),
  ("p", "An array of pairs keeps one pair per thing. Here `pos[k]` remembers where number `k` "
        "stands on a board:"),
  ("code", """pair<int, int> pos[101];
@@ -45,6 +47,10 @@ int dc = pos[2].second - pos[1].second;"""),
  ("code", """pair<int, int> a[5] = {{5, 2}, {3, 9}, {5, 1}, {3, 4}, {1, 8}};
 sort(a, a + 5);
 // {1, 8} {3, 4} {3, 9} {5, 1} {5, 2}"""),
+ ("fig", "cells", {"gap": 8, "rows": [
+     {"label": "before", "cells": ["5,2", "3,9", "5,1", "3,4", "1,8"], "hi": {"a": [0, 2], "b": [1, 3]}},
+     {"label": "after", "cells": ["1,8", "3,4", "3,9", "5,1", "5,2"], "hi": {"b": [1, 2], "a": [3, 4]}}]},
+  "Pairs are sorted by `first`. Pairs with the same `first` (the same colour) are then sorted by `second`."),
  ("p", "So put the most important rule in `first`. A very common trick: store the **value** in "
        "`first` and the **original number** in `second`. After sorting you still know who is who, "
        "and equal values come out in the order of their numbers:"),
@@ -82,6 +88,11 @@ int main() {
 }"""),
  ("p", "`s[i].depth` reads as \"the depth of site i\". This is much easier to read than three "
        "separate arrays, and the parts can never get out of step."),
+ ("fig", "cells", {"cw": 54, "rows": [
+     {"label": "s[0]", "cells": [1, 5, 3], "idx": ["num", "depth", "width"]},
+     {"label": "s[1]", "cells": [2, 7, 2], "hi": {"a": [1]}},
+     {"label": "s[2]", "cells": [3, 5, 4]}], "rgap": 0},
+  "An array of `Site`s is like a table: one row per site, one column per part. `s[1].depth` is 7."),
 ]),
 
 # ---------------------------------------------------------------- 4

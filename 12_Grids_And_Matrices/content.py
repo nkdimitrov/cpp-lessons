@@ -25,6 +25,9 @@ cin >> n >> m;
 for (int i = 0; i < n; i++)
     for (int j = 0; j < m; j++)
         cin >> a[i][j];"""),
+ ("fig", "grid", {"cells": [[5, 1, 8, 2], [4, 9, 7, 3], [6, 0, 2, 5]], "rh": 0, "chh": 0, "cw": 34,
+                  "hi": {"a": [(1, 2)], "b": [(1, 0), (1, 1), (1, 3)], "y": [(0, 2), (2, 2)]}},
+  "Row 1 (blue) and column 2 (yellow) cross at `a[1][2] = 7`. First the row, then the column."),
  ("p", "Printing it row by row: the inner loop prints one row, then a new line ends it."),
  ("code", """for (int i = 0; i < n; i++) {
     for (int j = 0; j < m; j++) cout << a[i][j] << ' ';
@@ -89,6 +92,10 @@ int count_walls(int r, int c) {
     }
     return k;
 }"""),
+ ("fig", "grid", {"cells": [[""] * 5 for _ in range(5)], "rh": 0, "chh": 0, "fs": 12,
+                  "lab": {(1, 2): "-1,0", (3, 2): "1,0", (2, 1): "0,-1", (2, 3): "0,1", (2, 2): "r,c"},
+                  "hi": {"a": [(2, 2)], "b": [(1, 2), (3, 2), (2, 1), (2, 3)]}},
+  "The four neighbours of `(r, c)`, each marked with its step `dr[d], dc[d]`."),
  ("p", "The check for \"outside the grid\" must come **before** you look at `g[nr][nc]`. For eight "
        "neighbours (with the corners), use eight steps: every pair of `-1`, `0`, `1` except "
        "`0, 0`."),
@@ -118,6 +125,10 @@ for (int k = 1; k <= n * n; k++) {
     r = nr;
     c = nc;
 }"""),
+ ("fig", "grid", {"cells": [[1, 2, 3, 4], [12, 13, 14, 5], [11, 16, 15, 6], [10, 9, 8, 7]], "cw": 38,
+                  "path": [(0, 0), (0, 1), (0, 2), (0, 3), (1, 3), (2, 3), (3, 3), (3, 2), (3, 1), (3, 0),
+                           (2, 0), (1, 0), (1, 1), (1, 2), (2, 2), (2, 1)]},
+  "The spiral: go right until the edge or a filled box, then turn right. Four turns make one round."),
  ("p", "**Turning by 90 degrees** to the right: the box in row `i`, column `j` moves to row `j`, "
        "column `n - 1 - i`. Write the result into a second array `b[j][n - 1 - i] = a[i][j];`."),
 ]),
@@ -131,6 +142,13 @@ for (int k = 1; k <= n * n; k++) {
    ["any diagonal parallel to the main one", "`i - j` is the same"],
    ["any diagonal parallel to the other one", "`i + j` is the same"],
  ]),
+ ("fig", "panels", {"arrow": False, "gap": 40, "panels": [
+     ["grid", {"cells": [[i - j for j in range(5)] for i in range(5)], "cw": 34, "fs": 13,
+               "hi": {"b": [(i, i) for i in range(5)], "y": [(i + 2, i) for i in range(3)]}}, "`i - j`"],
+     ["grid", {"cells": [[i + j for j in range(5)] for i in range(5)], "cw": 34, "fs": 13,
+               "hi": {"a": [(i, 4 - i) for i in range(5)], "g": [(i, 2 - i) for i in range(3)]}}, "`i + j`"]]},
+  "Left: `i - j` stays the same along each diagonal from top left to bottom right (0 on the main one). "
+  "Right: `i + j` stays the same along each diagonal the other way (`n - 1 = 4` on the long one)."),
  ("p", "A **run** along a row is a block of equal or free boxes side by side - the same idea as "
        "runs in a string (lesson 04). Count the current run, and start again when it breaks:"),
  ("code", """int best = 0;

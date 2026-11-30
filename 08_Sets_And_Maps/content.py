@@ -27,6 +27,12 @@ cout << s.size() << '\\n';        // 3
 cout << s.count(3) << '\\n';      // 1 - it is there
 cout << s.count(4) << '\\n';      // 0 - it is not
 s.erase(3);                      // s is {1, 5}"""),
+ ("fig", "cells", {"gap": 6, "rows": [
+     {"label": "`s.insert(5);`", "cells": [5], "hi": {"a": [0]}},
+     {"label": "`s.insert(1);`", "cells": [1, 5], "hi": {"a": [0]}},
+     {"label": "`s.insert(5);`", "cells": [1, 5], "note": "already there"},
+     {"label": "`s.insert(3);`", "cells": [1, 3, 5], "hi": {"a": [1]}}], "rgap": 8},
+  "A set keeps each value once and always in order. The new value (orange) goes straight to its place."),
  ("p", "The easiest use of all: **how many different values** are there? Insert them all and ask "
        "for the size. Unlike a counting array (lesson 05), the values may be huge or negative, "
        "and they can even be strings."),
@@ -44,6 +50,11 @@ cout << cnt["apple"] << '\\n';        // how many times "apple" appeared
 
 map<long long, int> c;               // keys up to 10^18 - no array could do this
 c[1000000000000LL]++;"""),
+ ("fig", "cells", {"rows": [
+     {"label": "key", "cells": ["\"apple\"", "\"pear\"", "\"plum\""], "k": "b"},
+     {"label": "value", "cells": [3, 1, 2], "k": "a"}], "rgap": 30,
+   "links": [[0, 0, 1, 0], [0, 1, 1, 1], [0, 2, 1, 2]]},
+  "A `map<string, int>` after counting words: every key has its own box, and the keys stay sorted."),
  ("p", "A key that has never been used starts with the value 0, so `cnt[w]++` just works."),
  ("note", "Even **looking** at `cnt[w]` creates the key `w` with value 0. To ask \"is the key "
           "there?\" without creating it, use `cnt.count(w)`."),

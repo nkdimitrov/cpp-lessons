@@ -23,6 +23,15 @@ SECTIONS = [
  ("table", ["`n`", "1", "2", "3", "4", "5", "6"], [
    ["ways", "1", "2", "3", "5", "8", "13"],
  ]),
+ ("fig", "panels", {"arrow": False, "gap": 30, "panels": [
+     ["grid", {"cells": [[""] * 3, [""] * 3], "cw": 30, "hi": {"a": [(0, 0), (1, 0)], "b": [(0, 1), (1, 1)],
+                                                              "g": [(0, 2), (1, 2)]}}],
+     ["grid", {"cells": [[""] * 3, [""] * 3], "cw": 30, "hi": {"a": [(0, 0), (1, 0)], "b": [(0, 1), (0, 2)],
+                                                              "g": [(1, 1), (1, 2)]}}],
+     ["grid", {"cells": [[""] * 3, [""] * 3], "cw": 30, "hi": {"b": [(0, 0), (0, 1)], "g": [(1, 0), (1, 1)],
+                                                              "a": [(0, 2), (1, 2)]}}]]},
+  "The 3 ways to cover a 2 by 3 strip (one colour per domino). The left end is either one upright "
+  "domino, leaving 2 columns, or two lying ones, leaving 1 column."),
  ("p", "Each number is the sum of the two before it - Fibonacci again. Now the reason is easy to "
        "see: the left end is either one upright domino (and `n - 1` columns are left) or two "
        "lying ones (and `n - 2` are left)."),
@@ -53,6 +62,12 @@ SECTIONS = [
            "`k` times: compare `k % 2`.",
            "A sum that each move changes by an even amount keeps its parity for ever.",
            "Huge `k` (like `10^18`) with a pattern of period 2: only `k % 2` matters."]),
+ ("fig", "grid", {"cells": [[""] * 5 for _ in range(5)], "cw": 30, "lab": {(2, 2): "N"},
+                  "hi": {"a": [(2, 2)], "b": [(0, 1), (0, 3), (1, 0), (1, 4), (3, 0), (3, 4), (4, 1), (4, 3)],
+                         "w": [(r, c) for r in range(5) for c in range(5) if (r + c) % 2 == 1
+                               and (r, c) not in ((0, 1), (0, 3), (1, 0), (1, 4), (3, 0), (3, 4), (4, 1), (4, 3))]}},
+  "The board coloured like a chessboard. All 8 jumps of the knight (blue) land on squares of the other "
+  "colour: every jump changes the colour."),
  ("code", """// every move replaces b by S - b: two moves undo each other
 long long k, b, S;
 cin >> k >> b >> S;
@@ -69,6 +84,12 @@ else cout << S - b << '\\n';                // as after one move"""),
            "round a `2 x 2` block in two ways: right-then-down or down-then-right. Any path can "
            "be turned into any other by switching one corner at a time. So if the two ways "
            "round **every** block give the same value, **all** paths give the same value."]),
+ ("fig", "grid", {"cells": [["A", "B"], ["C", "D"]], "cw": 60,
+                  "hi": {"a": [(0, 1)], "b": [(1, 0)]},
+                  "arrows": [[0, 0, 0, 1, "a", -14], [0, 1, 1, 1, "a", -14], [0, 0, 1, 0, "b", 14],
+                             [1, 0, 1, 1, "b", 14]]},
+  "The two ways round one block: A, B, D (orange) or A, C, D (blue). They differ only in "
+  "B = `a[i][j + 1]` and C = `a[i + 1][j]`."),
  ("p", "So write out, for the rule of your problem, what each way round one block adds. If a "
        "path's value is simply the sum of its cells, the two ways differ only in "
        "`a[i][j + 1]` and `a[i + 1][j]` - all paths are equal exactly when those two are equal "
@@ -80,6 +101,9 @@ else cout << S - b << '\\n';                // as after one move"""),
  ("p", "Put 5 pigeons into 4 holes and some hole gets two. This **pigeonhole principle** answers "
        "\"how many must you take to be **sure**\"-questions: imagine the unluckiest picks, then "
        "add one."),
+ ("fig", "cells", {"label": "pigeons in hole", "cells": [2, 1, 1, 1], "idx": ["hole 1", "hole 2", "hole 3", "hole 4"],
+                   "cw": 54, "hi": {"a": [0]}, "note": "5 pigeons"},
+  "5 pigeons in 4 holes: however they sit, some hole gets at least two."),
  ("p", "Socks in 3 colours in a dark drawer: to be sure of a pair, take 4. The unluckiest first "
        "3 are all different; the 4th must match one of them."),
  ("p", "A related trick for votes: if one value appears **more than half** the time, pair each "

@@ -32,6 +32,13 @@ long long s = p[r] - p[l - 1];"""),
  ("p", "Why it works: `p[r]` holds everything up to `r`, `p[l - 1]` everything before `l`. Take "
        "one from the other and exactly the piece `l..r` is left. In the table, the sum of places "
        "2 to 4 is `p[4] - p[1] = 9 - 3 = 6`, and indeed `1 + 4 + 1 = 6`."),
+ ("fig", "cells", {"rows": [
+     {"label": "a", "cells": [3, 1, 4, 1, 5], "idx": 1, "x": 1, "hi": {"a": [1, 2, 3]},
+      "spans": [[1, 3, "1 + 4 + 1 = 6"]]},
+     {"label": "p", "cells": [0, 3, 4, 8, 9, 14], "idx": 0, "hi": {"b": [1], "a": [4]},
+      "note": "p[4] - p[1] = 9 - 3 = 6"}]},
+  "The piece from place 2 to place 4 is everything up to place 4 (`p[4] = 9`) minus everything "
+  "before place 2 (`p[1] = 3`)."),
  ("note", "Starting at 1 and keeping `p[0] = 0` means `l = 1` needs no special case."),
 ]),
 
@@ -89,6 +96,11 @@ for (int i = 1; i <= n; i++) {
 }"""),
  ("p", "`+v` at `l` switches the addition on, `-v` after `r` switches it off, and the running "
        "sum carries it across the boxes in between."),
+ ("fig", "cells", {"rows": [
+     {"label": "d", "cells": [0, "+2", 0, 0, "-2", 0], "idx": 1, "hi": {"g": [1], "r": [4]}},
+     {"label": "cur", "cells": [0, 2, 2, 2, 0, 0], "idx": 1, "hi": {"a": [1, 2, 3]}}]},
+  "Adding 2 to places 2 to 4: `+2` at place 2 switches it on, `-2` at place 5 switches it off. "
+  "The running sum `cur` carries the 2 across the boxes in between."),
  ("p", "With `v = 1` this counts **coverage**: after marking every segment, `cur` at place `i` "
        "says how many segments cover it."),
  ("note", "`d[r + 1]` may be `d[n + 1]`: make the array one box longer than you think."),
@@ -106,6 +118,11 @@ for (int i = 1; i <= n; i++)
         P[i][j] = a[i][j] + P[i - 1][j] + P[i][j - 1] - P[i - 1][j - 1];"""),
  ("p", "The sum of any rectangle with corners `(r1, c1)` and `(r2, c2)` then takes four lookups:"),
  ("code", """long long s = P[r2][c2] - P[r1 - 1][c2] - P[r2][c1 - 1] + P[r1 - 1][c1 - 1];"""),
+ ("fig", "grid", {"cells": ["yybbbb", "yybbbb", "bbgggg", "bbgggg", "bbgggg"], "text": False, "cw": 30,
+                  "fill": {"y": "y", "b": "b", "g": "g"}, "rh": 1, "chh": 1,
+                  "rects": [[0, 0, 4, 5, "a"]]},
+  "`P[r2][c2]` is the whole orange frame. Take away the strip above and the strip on the left (blue and "
+  "yellow); the yellow corner went twice, so add it back once. The green rectangle is left."),
  ("p", "Two strips were taken away, and the small corner where they overlap was taken away "
        "twice - so it is added back once."),
  ("p", "Mark taken cells with 1 and free cells with 0, and \"is this `u x w` rectangle "
