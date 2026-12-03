@@ -70,25 +70,25 @@
   },
   {
    "section": "GC",
-   "pid": 100159,
-   "title": "workshop",
-   "en": "Workshop",
-   "tech": "which loads can one machine take? the yes/no table of sums, items outside, sums going down",
-   "family": "Autumn tournament",
-   "year": 2017,
+   "pid": 100401,
+   "title": "sums",
+   "en": "Sums",
+   "tech": "the yes/no table of sums that can be made, items outside and sums going down; then count the `yes` between `a` and `b`",
+   "family": "Regional round",
+   "year": 2012,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/73/problem/100159"
+   "url": "https://arena.olimpiici.com/#/catalog/169/problem/100401"
   },
   {
    "section": "GC",
-   "pid": 102067,
-   "title": "raspberry",
-   "en": "Raspberries",
-   "tech": "a table from the far corner: the best value reachable from each cell, then add them up over every start",
+   "pid": 100157,
+   "title": "snowboard",
+   "en": "Snowboard",
+   "tech": "a grid table of ways over (row, flag, flags passed so far), each cell adding up the cells it can come from, modulo the given number",
    "family": "Autumn tournament",
-   "year": 2023,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/789/problem/102067"
+   "year": 2017,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/73/problem/100157"
   }
  ]
 }

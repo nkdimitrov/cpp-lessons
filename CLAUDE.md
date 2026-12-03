@@ -31,6 +31,7 @@ Each row carries:
 | `techs` | technique tags (34-term vocabulary) |
 | `hint` | one-line description of the intended solution |
 | `url` / `pdf` | Arena problem page and Bulgarian statement PDF |
+| `short` | 1 when the statement is quick to read: at most 80 words before the input section and at most 300 in all, measured on the PDF; the solution may still be hard |
 
 ### Querying it
 
@@ -52,7 +53,7 @@ python tools/catalog.py pick --alg "Greedy" --diff 2-3 --limit 6 --section A --o
 
 Filters: `--alg`, `--any-alg` (OR), `--exclude-alg`, `--tech` (AND, repeatable),
 `--any-tech` (OR), `--group`, `--diff 2-4`, `--year 2015-2026`, `--comp`, `--q`,
-`--not-used`. All matching is case-insensitive substring matching, so `--tech Arrays`
+`--not-used`, `--short`. All matching is case-insensitive substring matching, so `--tech Arrays`
 also matches `2D arrays`; use `--tech "Counting array"` when you need precision.
 
 `--not-used` hides problems already placed in some lesson's `problems.json`, which
@@ -145,7 +146,7 @@ python tools/render_maths.py
 
 Renders the maths-basics pages. They are not numbered lessons: a track's
 `extras` list in `syllabus.json` puts them on the hub as buttons under the part
-heading (today Part IV). Blocks are those of a lesson plus `("widget", name,
+heading (today Part III). Blocks are those of a lesson plus `("widget", name,
 caption, opts)`, `("q", text, answer, hint, solution)` (an int, a list of ints
 in any order, or `"a|b"` text alternatives), `("factor", text, n, hint,
 solution)` and `("mc", text, options, ok_index, solution)`. Progress is stored
@@ -304,7 +305,7 @@ EXERCISE = {
   practice heading as "10 problems: 7 from Group D, 3 from Group C".
 - **The Group C challenges are the easiest Group C problems on the topic.** Take
   1★ and 2★ first, prefer Municipal rounds among equals, and use 3★ only to
-  fill a set the topic cannot fill with 1★–2★ (09 and 18 have three 3★s). Group C
+  fill a set the topic cannot fill with 1★–2★ (09 has three 3★s). Group C
   has just 5 1★ and 33 2★ problems, so most sets end on a 3★. Where a topic
   is thin (heaps), select on shape as below. Each must be solvable with the lesson's
   own tool in one or two direct steps; the `tech` line says how. Run easiest
@@ -317,6 +318,13 @@ EXERCISE = {
   Group C (`"C. Challenge"`) is a single 3★ problem that fits the lesson
   closely — in Arrays, one that needs several arrays and several passes. That
   is the only 3★ in the lesson; 4★ and 5★ are too hard for this audience.
+- **Short statements from lesson 10 on.** Lessons 10–50 prefer problems whose
+  statement is short (`--short`), even at one star more than the rule would give:
+  a short 3★ beats a long 2★ in a triad of Parts II–VIII, and a Group C set or a
+  challenge may end on a short 4★ (`alldig` 11, `triangle` 14, `ksum` 16, `chet`
+  17, `seq` 18, `triangles` and `rect` 24, `puzzle` 26, `agree` 29, `message` 31,
+  `snowboard` 44, `sumi` 46, `palindrome` 48). Keep a long problem only where no
+  short unused one fits the group's theory section. Part I keeps its selection.
 - Inside every group the problems run easiest first and the difficulty never
   drops.
 - 1★ problems are scarce in Group D (35, all in use). Where a topic has none,
@@ -342,38 +350,39 @@ EXERCISE = {
   its old `cpp_done_<old slug>`, so pupils keep their ticks.
   I Language and data structures: 01–09.
   II Core techniques: 10–18.
-  III More data structures: 19–21.
-  IV Maths: 22–27.
-  V Advanced algorithms: 28–32.
+  III Maths: 19–24.
+  IV Advanced algorithms: 25–29.
+  V Advanced data structures: 30–32.
   VI Graphs: 33–42.
   VII Dynamic programming: 43–46.
   VIII Contest skills: 47–50.
-  Lesson 23 tests one number for being prime; the sieve belongs to lesson 24,
-  so no lesson before 24 may need it.
+  Lesson 20 tests one number for being prime; the sieve belongs to lesson 21,
+  so no lesson before 21 may need it.
 - **Exception: `50_Practice_Contests`** is the last lesson of the course. It has
   18 Group D problems in six rounds of three (A–F) that follow the course:
   rounds 1 and 2 are warm-ups that need little more than Part I, then Part II,
-  Part III, Part IV and Parts V–VII. Each round mixes difficulties like a real
+  Part V (data structures), Part III (maths) and Parts IV, VI and VII. Each round mixes difficulties like a real
   contest (2, 3, 3); the last one is (3, 3, 4). Two Group C rounds of three
   follow (`GC`, `GC2`). Its problems appear in no other lesson; keep it that way.
-- **Exception: lessons 19, 20 and 21 (pairs and structs, stacks and queues,
-  priority queues) form Part III.** Each carries 3 Group D problems, one per
+- **Exception: lessons 30, 31 and 32 (pairs and structs, stacks and queues,
+  priority queues) form Part V, Advanced data structures.** Each carries 3 Group D problems, one per
   group A, B and C in theory order, C the 3★ challenge, followed by its 3
   Group C challenges. Their other easy problems went to earlier lessons (and 47)
   where they fit and were easier than what was there (`maxbin` 01, `rabbits` and
   `seg` 03, `leaders`, `skip` and `third` 06, `stones` 07, `board` 12). Part I
   lessons depend on no later lesson; lesson 08 explains the `pair` it uses for
-  map walks on the spot. Part II lessons must not depend on 19, 20 or 21: a
-  queue or a deque in a Part II problem is an array with an index at each end.
-- **Exception: Parts II, IV and V, and lessons 48 and 49,** follow the 19/20/21
-  shape (12, 18 and 22 keep the 7 + 3 shape): 3 Group D problems (A, B, C in theory order) and 3 Group C challenges.
+  map walks on the spot. Parts II–IV must not depend on 30, 31 or 32: a
+  queue or a deque in a Part II problem is an array with an index at each end,
+  and lesson 25 explains the `pair` and `struct` it sorts on the spot.
+- **Exception: Parts II, III and IV, and lessons 48 and 49,** follow the 30/31/32
+  shape (12, 18 and 19 keep the 7 + 3 shape): 3 Group D problems (A, B, C in theory order) and 3 Group C challenges.
   The same shape is kept by 35, 37–39 and 42–46, in Parts VI and VII. No unused Group D
   problem is 1★, so A and B open on 2★ where the topic has one, otherwise 3★.
   Where the catalogue has no Group D problems on the topic, the easiest Group C
-  ones take their place (32, 35, 37, 42 and 46 have `"group": "C"`; 39 and 45 mix
+  ones take their place (29, 35, 37, 42 and 46 have `"group": "C"`; 39 and 45 mix
   the two), and the Group C set is dropped or shortened when nothing else is left
-  (14, 29 and 38 have one, 15 has two). Where nothing at 3★ or below fits, the C challenge is the
-  catalogue's easiest 4★ on the topic (`palin` 29, `alarm` 30, `songs` 32,
+  (14, 26 and 38 have one, 15 has two, 29 has none). Where nothing at 3★ or below fits, the C challenge is the
+  catalogue's easiest 4★ on the topic (`palin` 26, `alarm` 27, `agree` 29,
   `dynasty` 37, `wow` 38, `gcd3` 39, `tangerine` 45; `stena` is 38's Group C
   problem); the syllabus `note` says so. `game` (Spring 2010) is shared by 37
   and 45.

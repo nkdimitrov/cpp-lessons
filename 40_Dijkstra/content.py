@@ -33,7 +33,7 @@ SECTIONS = [
   "BFS counts roads, so it says town 2 is one road from 1 (red, length 4). The way 1 - 3 - 2 (green) has "
   "two roads but costs only 1 + 2 = 3."),
  ("p", "Each neighbour now comes with the length of its road. Store a pair (neighbour, length) - "
-       "lesson 19:"),
+       "lesson 30:"),
  ("code", """const int N = 100005;
 vector<pair<int, int>> g[N];      // g[v]: pairs (neighbour, length)
 
@@ -88,7 +88,7 @@ for (int i = 0; i < m; i++) {
 # ---------------------------------------------------------------- 3
 ("pq", "3. Dijkstra with a priority queue", [
  ("p", "Searching all the towns for the smallest `dist` takes a whole loop each time. A smallest-first "
-       "priority queue (lesson 21) of pairs (distance, town) hands it to you at once. Pairs compare "
+       "priority queue (lesson 32) of pairs (distance, town) hands it to you at once. Pairs compare "
        "by `first`, so the distance goes first:"),
  ("code", """#include <iostream>
 #include <vector>

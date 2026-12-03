@@ -248,7 +248,7 @@ void open(int r, int c) {
     }
 }</code></pre>
 <h2 id="deep">6. When recursion goes too deep</h2>
-<p>A snake-shaped region in a <code>1000 x 1000</code> grid can make a million calls inside each other. That can crash the program (lesson 18). If the region can be that long, replace the recursion with your own <code>stack</code> (lesson 20):</p>
+<p>A snake-shaped region in a <code>1000 x 1000</code> grid can make a million calls inside each other. That can crash the program (lesson 18). If the region can be that long, replace the recursion with your own <code>stack</code> (lesson 31):</p>
 <pre><code>stack&lt;pair&lt;int, int&gt;&gt; st;
 st.push({r0, c0});
 vis[r0][c0] = true;

@@ -19,7 +19,7 @@
   {
    "key": "GC",
    "name": "Group C challenges",
-   "maps": "Theory: sections 1, 3 and 4",
+   "maps": "Theory: sections 3 and 4",
    "group": "C"
   }
  ],
@@ -59,25 +59,14 @@
   },
   {
    "section": "GC",
-   "pid": 101636,
-   "title": "maxnum",
-   "en": "Largest number",
-   "tech": "a 1 costs two segments, so use as many 1s as possible - with a 7 in front when one segment is left over",
-   "family": "Municipal round",
-   "year": 2022,
+   "pid": 100099,
+   "title": "next",
+   "en": "Next",
+   "tech": "from the right, find the first place that can grow without repeating a digit, then fill the rest with the smallest unused digits",
+   "family": "Autumn tournament",
+   "year": 2013,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/651/problem/101636"
-  },
-  {
-   "section": "GC",
-   "pid": 102491,
-   "title": "cowboys",
-   "en": "Cowboys",
-   "tech": "buying costs 2 and selling 1: work out the cheapest way to make the three counts equal",
-   "family": "Municipal round",
-   "year": 2026,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/900/problem/102491"
+   "url": "https://arena.olimpiici.com/#/catalog/49/problem/100099"
   },
   {
    "section": "GC",
@@ -89,6 +78,17 @@
    "year": 2025,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/868/problem/102338"
+  },
+  {
+   "section": "GC",
+   "pid": 101574,
+   "title": "chet",
+   "en": "Even digits",
+   "tech": "at the first odd digit, step down to the even digit below it and fill everything after with 8s; a 1 at the front needs care",
+   "family": "Municipal round",
+   "year": 2021,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/626/problem/101574"
   }
  ]
 }

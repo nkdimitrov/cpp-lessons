@@ -240,65 +240,22 @@ A function that calls itself: the base case, remembering answers, and trying eve
 - all 0/1 strings and all groups
 - all orders with backtracking
 
-## Part III - More data structures
+## Part III - Maths
 
-Three more containers: pairs and structs, stacks and queues, and priority queues. Each lesson ends with 3 Group D problems and 3 Group C challenges.
-
-| # | Lesson | Status | Candidate problems | Catalogue filter |
-|---|--------|--------|--------------------|------------------|
-| 19 | Pairs and structs | **written** | 6 assigned | `Pairs / Structs · Group D · level 2-4` |
-| 20 | Stacks, queues and deques | **written** | 6 assigned | `Stacks / Queues / Deque · Group D · level 2-4` |
-| 21 | Priority queues | **written** | 6 assigned | `Priority queue · Group D · level 3-5` |
-
-### 19. Pairs and structs
-
-Keeping values that belong together, sorting them, and returning two things from a function.
-
-- pair, .first and .second
-- sorting pairs: by first, then by second
-- {value, number} to remember who is who
-- struct with named fields
-- sorting structs with a compare function
-- returning a pair from a function
-
-### 20. Stacks, queues and deques
-
-Piles and lines: three containers with one simple rule each.
-
-- stack: push, top, pop, empty
-- queue: push, front, pop
-- deque: both ends
-- the circle game with a queue
-- checking brackets
-- a stack that keeps only what matters
-
-### 21. Priority queues
-
-A box that always hands you the largest - or the smallest - value.
-
-- priority_queue: push, top, pop
-- smallest first with greater<int>
-- joining the two smallest
-- pairs in a priority queue
-- events in time order
-- priority queue or sort?
-
-## Part IV - Maths
-
-Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 22 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.
+Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 19 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.
 
 Maths basics, no code: [Number theory basics](Maths_Basics/number_theory.html) - divisors, primes, gcd and lcm, remainders, bases · [Combinatorics basics](Maths_Basics/combinatorics.html) - choices, orders, groups, overlaps, routes
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
-| 22 | Big integers - arithmetic beyond long long | **written** | 10 assigned | `Big numbers · Group D · level 2-5` |
-| 23 | Number theory I: divisors, primes and GCD | **written** | 6 assigned | `Number theory · Group D · level 2-3` |
-| 24 | The sieve of Eratosthenes | **written** | 6 assigned | `Number theory · Group D · level 2-3` |
-| 25 | Number theory II: remainders and fast powers | **written** | 6 assigned | `Number theory · Modular arithmetic · Group D · level 2-3` |
-| 26 | Combinatorics - counting without listing | **written** | 6 assigned | `Combinatorics · Group D · level 2-3` |
-| 27 | Geometry in whole numbers | **written** | 6 assigned | `Geometry · level 2-3` |
+| 19 | Big integers - arithmetic beyond long long | **written** | 10 assigned | `Big numbers · Group D · level 2-5` |
+| 20 | Number theory I: divisors, primes and GCD | **written** | 6 assigned | `Number theory · Group D · level 2-3` |
+| 21 | The sieve of Eratosthenes | **written** | 6 assigned | `Number theory · Group D · level 2-3` |
+| 22 | Number theory II: remainders and fast powers | **written** | 6 assigned | `Number theory · Modular arithmetic · Group D · level 2-3` |
+| 23 | Combinatorics - counting without listing | **written** | 6 assigned | `Combinatorics · Group D · level 2-3` |
+| 24 | Geometry in whole numbers | **written** | 6 assigned | `Geometry · level 2-3` |
 
-### 22. Big integers - arithmetic beyond long long
+### 19. Big integers - arithmetic beyond long long
 
 Numbers with hundreds of digits, handled digit by digit like sums on paper.
 
@@ -309,7 +266,7 @@ Numbers with hundreds of digits, handled digit by digit like sums on paper.
 - multiplying two long numbers
 - dividing by a small number, and the remainder
 
-### 23. Number theory I: divisors, primes and GCD
+### 20. Number theory I: divisors, primes and GCD
 
 Divisors up to the square root, the prime test, other bases, gcd and lcm, and breaking a number into primes.
 
@@ -319,7 +276,7 @@ Divisors up to the square root, the prime test, other bases, gcd and lcm, and br
 - gcd, lcm and dividing first
 - factorising, and the number of divisors
 
-### 24. The sieve of Eratosthenes
+### 21. The sieve of Eratosthenes
 
 All the primes up to N at once: cross out the multiples, count primes with a prefix count, keep a list of primes, and sieve divisor counts and sums for every number.
 
@@ -331,7 +288,7 @@ All the primes up to N at once: cross out the multiples, count primes with a pre
 - the largest prime factor of every number
 - when to sieve and when to test one number
 
-### 25. Number theory II: remainders and fast powers
+### 22. Number theory II: remainders and fast powers
 
 Keeping only the remainder, negative remainders, fast powers, and remainders that repeat.
 
@@ -341,7 +298,7 @@ Keeping only the remainder, negative remainders, fast powers, and remainders tha
 - remainders repeat: last digits, digital roots, Fibonacci periods
 - "print the answer modulo 10^9 + 7"
 
-### 26. Combinatorics - counting without listing
+### 23. Combinatorics - counting without listing
 
 Choices multiply, orders and pairs, Pascal's triangle, counting by cases, sharing out, and the k-th code.
 
@@ -352,7 +309,7 @@ Choices multiply, orders and pairs, Pascal's triangle, counting by cases, sharin
 - sharing N into parts: C(N - 1, k - 1)
 - the k-th code: an odometer of mixed sizes
 
-### 27. Geometry in whole numbers
+### 24. Geometry in whole numbers
 
 Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.
 
@@ -363,19 +320,19 @@ Points, rectangles along the axes, triangles and the cross product, left or righ
 - doubled midpoints, parallelograms and mirrors
 - angles round a circle
 
-## Part V - Advanced algorithms
+## Part IV - Advanced algorithms
 
 Sorting by clever keys, searching in text, backtracking, bitmasks and range questions. Each lesson ends with 3 problems and up to 3 Group C challenges; where the catalogue has no Group D problems on a topic, Group C ones take their place.
 
 | # | Lesson | Status | Candidate problems | Catalogue filter |
 |---|--------|--------|--------------------|------------------|
-| 28 | Sorting techniques - keys, events and pairs | **written** | 6 assigned | `Sorting · Group D · level 2-3` |
-| 29 | Searching in text: occurrences, rotations and fingerprints | **written** | 4 assigned | `String processing · Group D · level 2-4` |
-| 30 | Backtracking - choose, try, undo | **written** | 6 assigned | `Brute force · Recursion · Group D · level 3-4` |
-| 31 | Bitmasks - a set in one number | **written** | 6 assigned | `Bitmask · Group D · level 2-3` |
-| 32 | Range questions: sparse tables and the Fenwick tree | **written** | 3 assigned | `Data structures · Prefix sums · Group C · level 3-4` |
+| 25 | Sorting techniques - keys, events and pairs | **written** | 6 assigned | `Sorting · Group D · level 2-3` |
+| 26 | Searching in text: occurrences, rotations and fingerprints | **written** | 4 assigned | `String processing · Group D · level 2-4` |
+| 27 | Backtracking - choose, try, undo | **written** | 6 assigned | `Brute force · Recursion · Group D · level 3-4` |
+| 28 | Bitmasks - a set in one number | **written** | 6 assigned | `Bitmask · Group D · level 2-3` |
+| 29 | Range questions: sparse tables and the Fenwick tree | **written** | 3 assigned | `Data structures · Prefix sums · Group C · level 3-4` |
 
-### 28. Sorting techniques - keys, events and pairs
+### 25. Sorting techniques - keys, events and pairs
 
 What becomes easy in the right order: worked-out keys, several rules, events in time order, and sums over all pairs.
 
@@ -385,7 +342,7 @@ What becomes easy in the right order: worked-out keys, several rules, events in 
 - a rule that compares two items: a + b > b + a
 - sort, then add up all pairwise distances
 
-### 29. Searching in text: occurrences, rotations and fingerprints
+### 26. Searching in text: occurrences, rotations and fingerprints
 
 Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.
 
@@ -396,7 +353,7 @@ Words inside text: the two-loop search, questions about every word, patterns, ev
 - rotations inside s + s
 - fingerprints (hashing) for comparing pieces in one step
 
-### 30. Backtracking - choose, try, undo
+### 27. Backtracking - choose, try, undo
 
 Systematic search with undo: subsets, answers grown piece by piece, boards, early stops and counting.
 
@@ -407,7 +364,7 @@ Systematic search with undo: subsets, answers grown piece by piece, boards, earl
 - stopping early when you cannot win
 - counting instead of listing
 
-### 31. Bitmasks - a set in one number
+### 28. Bitmasks - a set in one number
 
 Bits and their operators, every subset with one loop, seven-segment masks, XOR and bitset.
 
@@ -418,7 +375,7 @@ Bits and their operators, every subset with one loop, seven-segment masks, XOR a
 - XOR: pairs cancel
 - bitset: a long row of yes/no in little memory
 
-### 32. Range questions: sparse tables and the Fenwick tree
+### 29. Range questions: sparse tables and the Fenwick tree
 
 When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.
 
@@ -427,6 +384,49 @@ When prefix sums are not enough: range minimum with a sparse table, brackets in 
 - brackets: the balance and its lowest point
 - the Fenwick tree: add and prefix sum
 - counting inversions; which tool when
+
+## Part V - Advanced data structures
+
+Three more containers: pairs and structs, stacks and queues, and priority queues. Each lesson ends with 3 Group D problems and 3 Group C challenges.
+
+| # | Lesson | Status | Candidate problems | Catalogue filter |
+|---|--------|--------|--------------------|------------------|
+| 30 | Pairs and structs | **written** | 6 assigned | `Pairs / Structs · Group D · level 2-4` |
+| 31 | Stacks, queues and deques | **written** | 6 assigned | `Stacks / Queues / Deque · Group D · level 2-4` |
+| 32 | Priority queues | **written** | 6 assigned | `Priority queue · Group D · level 3-5` |
+
+### 30. Pairs and structs
+
+Keeping values that belong together, sorting them, and returning two things from a function.
+
+- pair, .first and .second
+- sorting pairs: by first, then by second
+- {value, number} to remember who is who
+- struct with named fields
+- sorting structs with a compare function
+- returning a pair from a function
+
+### 31. Stacks, queues and deques
+
+Piles and lines: three containers with one simple rule each.
+
+- stack: push, top, pop, empty
+- queue: push, front, pop
+- deque: both ends
+- the circle game with a queue
+- checking brackets
+- a stack that keeps only what matters
+
+### 32. Priority queues
+
+A box that always hands you the largest - or the smallest - value.
+
+- priority_queue: push, top, pop
+- smallest first with greater<int>
+- joining the two smallest
+- pairs in a priority queue
+- events in time order
+- priority queue or sort?
 
 ## Part VI - Graphs: DFS, BFS, shortest paths, trees and union-find
 

@@ -126,7 +126,7 @@ void dfs(int v) {
 ("topo", "5. Who goes first: topological order", [
  ("p", "Arrows mean \"before\": a task `a -> b` must be done before `b`. In what order can all "
        "tasks be done? Repeat: take a task with **no arrows coming in** (nothing has to happen "
-       "before it), do it, and remove its arrows. A queue (lesson 20) keeps the ready tasks:"),
+       "before it), do it, and remove its arrows. A queue (lesson 31) keeps the ready tasks:"),
  ("code", """queue<int> q;
 for (int v = 1; v <= n; v++)
     if (indeg[v] == 0) q.push(v);

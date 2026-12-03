@@ -278,7 +278,7 @@ for (int len = 2; len &lt;= n; len++)
 <tr><td><b>Too much in the state.</b><span class="tech">Remembering the whole past makes the table explode. Keep only what the next choice needs.</span></td></tr>
 <tr><td><b>Filling <code>dp[l][r]</code> row by row.</b><span class="tech">A piece reads shorter pieces, which may not be filled yet. Loop over the length first.</span></td></tr>
 <tr><td><b>Leading zeros.</b><span class="tech">When counting numbers, the first digit runs from 1, the others from 0.</span></td></tr>
-<tr><td><b>Overflow in counts.</b><span class="tech">Counts of numbers or sequences grow fast. Use <code>long long</code>, or the remainder the statement asks for (lesson 25).</span></td></tr>
+<tr><td><b>Overflow in counts.</b><span class="tech">Counts of numbers or sequences grow fast. Use <code>long long</code>, or the remainder the statement asks for (lesson 22).</span></td></tr>
 </tbody></table></div>
 <h2 id="complexity">9. Complexity reference</h2>
 <div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
@@ -305,9 +305,9 @@ for (int len = 2; len &lt;= n; len++)
 </tbody></table></div></div>
 <div class="pgroup"><h3 id="gGC">More challenges</h3><p class="maps">Theory: sections 1, 2 and 3</p>
 <div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
-<tr><td><input type="checkbox" data-pid="100633"></td><td><a href="https://arena.olimpiici.com/#/catalog/235/problem/100633" target="_blank" rel="noopener">jumps</a><br><span class="tech">Jumps</span></td><td class="tech"><code>dp[i][0/1]</code>: the best sum at stone <code>i</code>, remembering whether the last jump was a double one</td><td class="src">National round 2014</td><td class="dif">★★★☆☆</td></tr>
 <tr><td><input type="checkbox" data-pid="100461"></td><td><a href="https://arena.olimpiici.com/#/catalog/193/problem/100461" target="_blank" rel="noopener">sequences</a><br><span class="tech">Sequences</span></td><td class="tech"><code>dp[position][sum so far]</code>, each new term from 1 to <code>p</code></td><td class="src">Regional round 2016</td><td class="dif">★★★☆☆</td></tr>
 <tr><td><input type="checkbox" data-pid="100704"></td><td><a href="https://arena.olimpiici.com/#/catalog/250/problem/100704" target="_blank" rel="noopener">saw</a><br><span class="tech">Saw</span></td><td class="tech"><code>dp[length][last digit][up or down]</code> counts the zigzag numbers</td><td class="src">National round 2017</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="102002"></td><td><a href="https://arena.olimpiici.com/#/catalog/770/problem/102002" target="_blank" rel="noopener">sumi</a><br><span class="tech">Digit sums</span></td><td class="tech">count by digits: <code>dp</code> over (place, digit sum, remainder by <code>D</code>), then answer <code>f(R) - f(L - 1)</code> for every test</td><td class="src">Summer tournament 2023</td><td class="dif">★★★★☆</td></tr>
 </tbody></table></div></div>
 <footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 46 · C++17 dynamic programming with richer states. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
 </main></div>

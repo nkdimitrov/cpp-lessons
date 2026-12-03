@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Look it up and count",
+   "maps": "Theory: sections 1, 2 and 3"
+  },
+  {
+   "key": "B",
+   "name": "B. Counting primes",
+   "maps": "Theory: section 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: divisor sums for every number",
+   "maps": "Theory: sections 3 and 5"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 4 and 5",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 102352,
+   "title": "primes",
+   "en": "Super primes",
+   "tech": "sieve, then count the primes up to every `x` as you go and test whether that count is itself prime",
+   "family": "National round",
+   "year": 2025,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/870/problem/102352"
+  },
+  {
+   "section": "B",
+   "pid": 100614,
+   "title": "primecnt",
+   "en": "Counting primes",
+   "tech": "sieve up to `10^6` once, prefix-count the primes, then every question is one subtraction",
+   "family": "National round",
+   "year": 2013,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/231/problem/100614"
+  },
+  {
+   "section": "C",
+   "pid": 100146,
+   "title": "numdiv",
+   "en": "Most divisors",
+   "tech": "add 1 to every multiple of every `d` up to `n` - a sieve of divisor counts - then take the first number with the most",
+   "family": "Autumn tournament",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/68/problem/100146"
+  },
+  {
+   "section": "GC",
+   "pid": 102089,
+   "title": "primes",
+   "en": "Primes",
+   "tech": "sieve to 500 000; for each prime `p` the first multiple from `k1` is `(k1 + p - 1) / p * p` - check whether it is at most `k2`",
+   "family": "Municipal round",
+   "year": 2024,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/793/problem/102089"
+  },
+  {
+   "section": "GC",
+   "pid": 100310,
+   "title": "prime",
+   "en": "Prime",
+   "tech": "sieve, take the primes the statement selects, and add them with the big-number addition of lesson 19",
+   "family": "Municipal round",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/133/problem/100310"
+  },
+  {
+   "section": "GC",
+   "pid": 101016,
+   "title": "divisor",
+   "en": "Divisor",
+   "tech": "sieve the largest prime factor of every number once; then every step of the rule is one look-up",
+   "family": "Winter tournament",
+   "year": 2016,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/368/problem/101016"
+  }
+ ]
+}

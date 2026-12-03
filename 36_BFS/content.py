@@ -41,7 +41,7 @@ SECTIONS = [
 
 # ---------------------------------------------------------------- 2
 ("queue", "2. BFS with a queue", [
- ("p", "The queue from lesson 20 keeps the rings in order. Vertices join at the back and are taken "
+ ("p", "The queue from lesson 31 keeps the rings in order. Vertices join at the back and are taken "
        "from the front, so every ring-1 vertex comes out before any ring-2 vertex. `dist[v] = -1` "
        "means \"not reached yet\", so the same array is both the mark and the answer:"),
  ("code", """#include <iostream>
@@ -138,7 +138,7 @@ for (int v = 1; v <= n; v++) {
 ("grid", "4. BFS on a grid", [
  ("p", "A grid is a graph without a list. Every free cell is a vertex, and its neighbours are the four "
        "cells next to it - the `dr` / `dc` steps from lesson 12. The queue holds pairs "
-       "(row, column), as in lesson 19:"),
+       "(row, column), as in lesson 30:"),
  ("code", """int n, m;                         // n rows, m columns
 char a[1005][1005];               // '.' is free, '#' is a wall
 int d[1005][1005];

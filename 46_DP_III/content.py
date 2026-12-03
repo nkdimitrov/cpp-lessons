@@ -146,7 +146,7 @@ PITFALLS = [
   "When counting numbers, the first digit runs from 1, the others from 0."),
  ("Overflow in counts.",
   "Counts of numbers or sequences grow fast. Use `long long`, or the remainder the statement "
-  "asks for (lesson 25)."),
+  "asks for (lesson 22)."),
 ]
 
 COMPLEXITY = [

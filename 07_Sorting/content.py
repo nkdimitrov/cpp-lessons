@@ -147,7 +147,7 @@ PITFALLS = [
   "Equal elements must give `false`. Use `<` and `>`, never `<=` or `>=`."),
  ("Sorting loses the original places.",
   "After `sort`, you no longer know where each number came from. If the answer needs the original "
-  "number, keep it next to the value (lesson 19, in Part III, shows pairs)."),
+  "number, keep it next to the value (lesson 08 meets pairs, and lesson 30 shows them in full)."),
  ("Sorting again and again inside a loop.",
   "`sort` costs about `n log n` steps every time. Sort once, before the loop."),
  ("Strings sort like a dictionary, not like numbers.",

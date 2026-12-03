@@ -222,7 +222,7 @@ void join(int a, int b) {
 <p>The size of <code>x</code>&#x27;s group is <code>sz[find(x)]</code> - read it at the leader only.</p>
 <h2 id="shared">4. Joining through something shared</h2>
 <p>Often the statement does not list pairs - you have to see what makes two things belong together:</p>
-<ul><li><strong>A permutation `p`</strong>: join <code>i</code> with <code>p[i]</code>. Each group is one cycle (lesson 38), so <code>groups</code> counts the cycles.</li><li><strong>Numbers that share a prime factor</strong>: factorise each number (lesson 23). For every prime, remember the first number that had it, <code>first[p]</code>, and join every later number with that one. Two numbers sharing any prime end up together, even through a chain of others.</li><li><strong>Cells of a grid</strong>: give cell <code>(r, c)</code> the number <code>r * m + c</code> and join it with its free neighbours.</li></ul>
+<ul><li><strong>A permutation `p`</strong>: join <code>i</code> with <code>p[i]</code>. Each group is one cycle (lesson 38), so <code>groups</code> counts the cycles.</li><li><strong>Numbers that share a prime factor</strong>: factorise each number (lesson 20). For every prime, remember the first number that had it, <code>first[p]</code>, and join every later number with that one. Two numbers sharing any prime end up together, even through a chain of others.</li><li><strong>Cells of a grid</strong>: give cell <code>(r, c)</code> the number <code>r * m + c</code> and join it with its free neighbours.</li></ul>
 <pre><code>int first[1000001];                  // 0 = no number had this prime yet
 
 for (int i = 1; i &lt;= n; i++) {

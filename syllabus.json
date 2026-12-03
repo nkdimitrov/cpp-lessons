@@ -404,87 +404,9 @@
    ]
   },
   {
-   "id": "structures",
-   "title": "Part III - More data structures",
-   "blurb": "Three more containers: pairs and structs, stacks and queues, and priority queues. Each lesson ends with 3 Group D problems and 3 Group C challenges.",
-   "lessons": [
-    {
-     "num": "19",
-     "slug": "19_Pairs_And_Structs",
-     "status": "done",
-     "title": "Pairs and structs",
-     "summary": "Keeping values that belong together, sorting them, and returning two things from a function.",
-     "covers": [
-      "pair, .first and .second",
-      "sorting pairs: by first, then by second",
-      "{value, number} to remember who is who",
-      "struct with named fields",
-      "sorting structs with a compare function",
-      "returning a pair from a function"
-     ],
-     "filters": {
-      "any_tech": [
-       "Pairs",
-       "Structs"
-      ],
-      "diff": "2-4",
-      "group": "D",
-      "note": "Pairs and Structs are thin in Group D; the lesson selects on shape: positions, (value, number) pairs and records sorted by several rules"
-     }
-    },
-    {
-     "num": "20",
-     "slug": "20_Stacks_Queues_Deques",
-     "status": "done",
-     "title": "Stacks, queues and deques",
-     "summary": "Piles and lines: three containers with one simple rule each.",
-     "covers": [
-      "stack: push, top, pop, empty",
-      "queue: push, front, pop",
-      "deque: both ends",
-      "the circle game with a queue",
-      "checking brackets",
-      "a stack that keeps only what matters"
-     ],
-     "filters": {
-      "any_tech": [
-       "Stacks",
-       "Queues",
-       "Deque"
-      ],
-      "diff": "2-4",
-      "group": "D"
-     }
-    },
-    {
-     "num": "21",
-     "slug": "21_Priority_Queues",
-     "status": "done",
-     "title": "Priority queues",
-     "summary": "A box that always hands you the largest - or the smallest - value.",
-     "covers": [
-      "priority_queue: push, top, pop",
-      "smallest first with greater<int>",
-      "joining the two smallest",
-      "pairs in a priority queue",
-      "events in time order",
-      "priority queue or sort?"
-     ],
-     "filters": {
-      "tech": [
-       "Priority queue"
-      ],
-      "diff": "3-5",
-      "group": "D",
-      "note": "only one Group D problem is tagged Priority queue; the lesson selects on shape: problems where the biggest or smallest value is taken out again and again"
-     }
-    }
-   ]
-  },
-  {
    "id": "maths",
-   "title": "Part IV - Maths",
-   "blurb": "Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 22 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.",
+   "title": "Part III - Maths",
+   "blurb": "Big integers, divisors and primes, the sieve, remainders, counting and geometry. Lesson 19 ends with 7 Group D problems and the others with 3; each adds 3 Group C challenges.",
    "extras": [
     {
      "key": "number_theory",
@@ -501,8 +423,8 @@
    ],
    "lessons": [
     {
-     "num": "22",
-     "slug": "22_Big_Integers",
+     "num": "19",
+     "slug": "19_Big_Integers",
      "status": "done",
      "title": "Big integers - arithmetic beyond long long",
      "summary": "Numbers with hundreds of digits, handled digit by digit like sums on paper.",
@@ -521,8 +443,8 @@
      }
     },
     {
-     "num": "23",
-     "slug": "23_Number_Theory_I",
+     "num": "20",
+     "slug": "20_Number_Theory_I",
      "status": "done",
      "title": "Number theory I: divisors, primes and GCD",
      "summary": "Divisors up to the square root, the prime test, other bases, gcd and lcm, and breaking a number into primes.",
@@ -540,8 +462,8 @@
      }
     },
     {
-     "num": "24",
-     "slug": "24_Sieve",
+     "num": "21",
+     "slug": "21_Sieve",
      "status": "done",
      "title": "The sieve of Eratosthenes",
      "summary": "All the primes up to N at once: cross out the multiples, count primes with a prefix count, keep a list of primes, and sieve divisor counts and sums for every number.",
@@ -562,8 +484,8 @@
      }
     },
     {
-     "num": "25",
-     "slug": "25_Number_Theory_II",
+     "num": "22",
+     "slug": "22_Number_Theory_II",
      "status": "done",
      "title": "Number theory II: remainders and fast powers",
      "summary": "Keeping only the remainder, negative remainders, fast powers, and remainders that repeat.",
@@ -587,8 +509,8 @@
      }
     },
     {
-     "num": "26",
-     "slug": "26_Combinatorics",
+     "num": "23",
+     "slug": "23_Combinatorics",
      "status": "done",
      "title": "Combinatorics - counting without listing",
      "summary": "Choices multiply, orders and pairs, Pascal's triangle, counting by cases, sharing out, and the k-th code.",
@@ -607,8 +529,8 @@
      }
     },
     {
-     "num": "27",
-     "slug": "27_Geometry",
+     "num": "24",
+     "slug": "24_Geometry",
      "status": "done",
      "title": "Geometry in whole numbers",
      "summary": "Points, rectangles along the axes, triangles and the cross product, left or right turns, midpoints and angles.",
@@ -629,12 +551,12 @@
   },
   {
    "id": "algorithms",
-   "title": "Part V - Advanced algorithms",
+   "title": "Part IV - Advanced algorithms",
    "blurb": "Sorting by clever keys, searching in text, backtracking, bitmasks and range questions. Each lesson ends with 3 problems and up to 3 Group C challenges; where the catalogue has no Group D problems on a topic, Group C ones take their place.",
    "lessons": [
     {
-     "num": "28",
-     "slug": "28_Sorting_Techniques",
+     "num": "25",
+     "slug": "25_Sorting_Techniques",
      "status": "done",
      "title": "Sorting techniques - keys, events and pairs",
      "summary": "What becomes easy in the right order: worked-out keys, several rules, events in time order, and sums over all pairs.",
@@ -652,8 +574,8 @@
      }
     },
     {
-     "num": "29",
-     "slug": "29_String_Algorithms",
+     "num": "26",
+     "slug": "26_String_Algorithms",
      "status": "done",
      "title": "Searching in text: occurrences, rotations and fingerprints",
      "summary": "Words inside text: the two-loop search, questions about every word, patterns, every occurrence, rotations and hashing.",
@@ -673,8 +595,8 @@
      }
     },
     {
-     "num": "30",
-     "slug": "30_Backtracking",
+     "num": "27",
+     "slug": "27_Backtracking",
      "status": "done",
      "title": "Backtracking - choose, try, undo",
      "summary": "Systematic search with undo: subsets, answers grown piece by piece, boards, early stops and counting.",
@@ -699,8 +621,8 @@
      }
     },
     {
-     "num": "31",
-     "slug": "31_Bitmasks",
+     "num": "28",
+     "slug": "28_Bitmasks",
      "status": "done",
      "title": "Bitmasks - a set in one number",
      "summary": "Bits and their operators, every subset with one loop, seven-segment masks, XOR and bitset.",
@@ -721,8 +643,8 @@
      }
     },
     {
-     "num": "32",
-     "slug": "32_Fenwick_Segment_Trees",
+     "num": "29",
+     "slug": "29_Fenwick_Segment_Trees",
      "status": "done",
      "title": "Range questions: sparse tables and the Fenwick tree",
      "summary": "When prefix sums are not enough: range minimum with a sparse table, brackets in a range, sums with changes, inversions.",
@@ -741,6 +663,84 @@
       "diff": "3-4",
       "group": "C",
       "note": "range structures exist only in Group C; the challenge is 4 stars"
+     }
+    }
+   ]
+  },
+  {
+   "id": "structures",
+   "title": "Part V - Advanced data structures",
+   "blurb": "Three more containers: pairs and structs, stacks and queues, and priority queues. Each lesson ends with 3 Group D problems and 3 Group C challenges.",
+   "lessons": [
+    {
+     "num": "30",
+     "slug": "30_Pairs_And_Structs",
+     "status": "done",
+     "title": "Pairs and structs",
+     "summary": "Keeping values that belong together, sorting them, and returning two things from a function.",
+     "covers": [
+      "pair, .first and .second",
+      "sorting pairs: by first, then by second",
+      "{value, number} to remember who is who",
+      "struct with named fields",
+      "sorting structs with a compare function",
+      "returning a pair from a function"
+     ],
+     "filters": {
+      "any_tech": [
+       "Pairs",
+       "Structs"
+      ],
+      "diff": "2-4",
+      "group": "D",
+      "note": "Pairs and Structs are thin in Group D; the lesson selects on shape: positions, (value, number) pairs and records sorted by several rules"
+     }
+    },
+    {
+     "num": "31",
+     "slug": "31_Stacks_Queues_Deques",
+     "status": "done",
+     "title": "Stacks, queues and deques",
+     "summary": "Piles and lines: three containers with one simple rule each.",
+     "covers": [
+      "stack: push, top, pop, empty",
+      "queue: push, front, pop",
+      "deque: both ends",
+      "the circle game with a queue",
+      "checking brackets",
+      "a stack that keeps only what matters"
+     ],
+     "filters": {
+      "any_tech": [
+       "Stacks",
+       "Queues",
+       "Deque"
+      ],
+      "diff": "2-4",
+      "group": "D"
+     }
+    },
+    {
+     "num": "32",
+     "slug": "32_Priority_Queues",
+     "status": "done",
+     "title": "Priority queues",
+     "summary": "A box that always hands you the largest - or the smallest - value.",
+     "covers": [
+      "priority_queue: push, top, pop",
+      "smallest first with greater<int>",
+      "joining the two smallest",
+      "pairs in a priority queue",
+      "events in time order",
+      "priority queue or sort?"
+     ],
+     "filters": {
+      "tech": [
+       "Priority queue"
+      ],
+      "diff": "3-5",
+      "group": "D",
+      "note": "only one Group D problem is tagged Priority queue; the lesson selects on shape: problems where the biggest or smallest value is taken out again and again"
      }
     }
    ]

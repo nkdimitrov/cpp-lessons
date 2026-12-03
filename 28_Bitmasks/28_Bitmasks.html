@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Bitmasks - a whole set of yes/no answers in one number</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+<link rel="stylesheet" href="../assets/runner.css">
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 28 · Bitmasks</div>
+<div class="grp">Theory</div>
+<a href="#binary">1. Numbers in binary</a>
+<a href="#ops">2. The bit operators</a>
+<a href="#set">3. A set in one number</a>
+<a href="#pictures">4. Pictures as masks: seven segments</a>
+<a href="#xor">5. XOR: pairs cancel</a>
+<a href="#bitset">6. bitset: a long row of yes/no</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">7. Code it: The best buy under a budget</a>
+<div class="grp">Reference</div>
+<a href="#cheat">8. Cheat sheet</a>
+<a href="#pitfalls">9. Pitfalls</a>
+<a href="#complexity">10. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">11. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. Seven segments</a>
+<a href="#gB" style="padding-left:16px">B. Masks against the evidence</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: a bitset</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../27_Backtracking/27_Backtracking.html" title="Previous: Lesson 27 &middot; Backtracking - choose, try, undo">&larr;<small>Lesson 27</small></a>
+<a href="../29_Fenwick_Segment_Trees/29_Fenwick_Segment_Trees.html" title="Next: Lesson 29 &middot; Range questions: sparse tables and the Fenwick tree">&rarr;<small>Lesson 29</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Bitmasks - a whole set of yes/no answers in one number</h1><div class="sub">Lesson 28 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="binary">1. Numbers in binary</h2>
+<p>Inside the computer every number is written in <strong>binary</strong>, with only the digits 0 and 1 - the <strong>bits</strong>. Bit <code>i</code>, counting from the right and from 0, is worth <code>2^i</code>:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Bit</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr><td>13</td><td>1</td><td>1</td><td>0</td><td>1</td><td>8 + 4 + 1 = 13</td></tr>
+<tr><td>6</td><td>0</td><td>1</td><td>1</td><td>0</td><td>4 + 2 = 6</td></tr>
+</tbody></table></div>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 339 110" width="339" height="110" role="img" aria-label="Bit i is worth 2^i. 13 is 1101: bits 3, 2 and 0 are set."><g transform="translate(59.8 10)"><rect x="0" y="16" width="44" height="34" rx="0" class="cd"/><text x="22" y="33" dy=".35em" text-anchor="middle" class="v td">8</text><rect x="44" y="16" width="44" height="34" rx="0" class="cd"/><text x="66" y="33" dy=".35em" text-anchor="middle" class="v td">4</text><rect x="88" y="16" width="44" height="34" rx="0" class="cd"/><text x="110" y="33" dy=".35em" text-anchor="middle" class="v td">2</text><rect x="132" y="16" width="44" height="34" rx="0" class="cd"/><text x="154" y="33" dy=".35em" text-anchor="middle" class="v td">1</text><text x="22" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">bit 3</text><text x="66" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">bit 2</text><text x="110" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">bit 1</text><text x="154" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">bit 0</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">worth</text><rect x="88" y="56" width="44" height="34" rx="0" class="c"/><text x="110" y="73" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="56" width="44" height="34" rx="0" class="cg"/><text x="22" y="73" dy=".35em" text-anchor="middle" class="v">1</text><rect x="44" y="56" width="44" height="34" rx="0" class="cg"/><text x="66" y="73" dy=".35em" text-anchor="middle" class="v">1</text><rect x="132" y="56" width="44" height="34" rx="0" class="cg"/><text x="154" y="73" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="73" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">13</text><text x="188" y="73" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">8 + 4 + 1 = 13</text></g></svg><figcaption>Bit <code>i</code> is worth <code>2^i</code>. 13 is <code>1101</code>: bits 3, 2 and 0 are set.</figcaption></figure>
+<p><code>1 &lt;&lt; i</code> is the number with only bit <code>i</code> set - that is <code>2^i</code>. So <code>1 &lt;&lt; 3</code> is 8 and <code>1 &lt;&lt; 10</code> is 1024. For <code>i</code> of 31 or more, write <code>1LL &lt;&lt; i</code>.</p>
+<p>Turning a number into binary is the base conversion from lesson 20 with <code>b = 2</code>: the last bit is <code>x % 2</code>, and <code>x / 2</code> removes it.</p>
+<h2 id="ops">2. The bit operators</h2>
+<p>These work on all bits at once, bit by bit:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Operator</th>
+<th>Bit is 1 when</th>
+<th>`12 op 10` (`1100` and `1010`)</th>
+</tr></thead><tbody>
+<tr><td><code>a &amp; b</code> - and</td><td>both bits are 1</td><td><code>1000</code> = 8</td></tr>
+<tr><td><code>a | b</code> - or</td><td>at least one is 1</td><td><code>1110</code> = 14</td></tr>
+<tr><td><code>a ^ b</code> - xor</td><td>the bits differ</td><td><code>0110</code> = 6</td></tr>
+<tr><td><code>a &lt;&lt; k</code></td><td>shifted <code>k</code> places left: times <code>2^k</code></td><td><code>12 &lt;&lt; 1</code> = 24</td></tr>
+<tr><td><code>a &gt;&gt; k</code></td><td>shifted <code>k</code> places right: divided by <code>2^k</code></td><td><code>12 &gt;&gt; 2</code> = 3</td></tr>
+</tbody></table></div>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 334 214" width="334" height="214" role="img" aria-label="The operators look at each column of bits on its own."><g transform="translate(63.5 10)"><rect x="64" y="0" width="32" height="34" rx="0" class="c"/><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">0</text><rect x="96" y="0" width="32" height="34" rx="0" class="c"/><text x="112" y="17" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="0" width="32" height="34" rx="0" class="cb"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="0" width="32" height="34" rx="0" class="cb"/><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">12</text><rect x="32" y="40" width="32" height="34" rx="0" class="c"/><text x="48" y="57" dy=".35em" text-anchor="middle" class="v">0</text><rect x="96" y="40" width="32" height="34" rx="0" class="c"/><text x="112" y="57" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="40" width="32" height="34" rx="0" class="cb"/><text x="16" y="57" dy=".35em" text-anchor="middle" class="v">1</text><rect x="64" y="40" width="32" height="34" rx="0" class="cb"/><text x="80" y="57" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="57" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">10</text><rect x="32" y="80" width="32" height="34" rx="0" class="c"/><text x="48" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="64" y="80" width="32" height="34" rx="0" class="c"/><text x="80" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="96" y="80" width="32" height="34" rx="0" class="c"/><text x="112" y="97" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="80" width="32" height="34" rx="0" class="cg"/><text x="16" y="97" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="97" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">12 &amp; 10</text><text x="140" y="97" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">= 8: set in both</text><rect x="96" y="120" width="32" height="34" rx="0" class="c"/><text x="112" y="137" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="120" width="32" height="34" rx="0" class="cg"/><text x="16" y="137" dy=".35em" text-anchor="middle" class="v">1</text><rect x="32" y="120" width="32" height="34" rx="0" class="cg"/><text x="48" y="137" dy=".35em" text-anchor="middle" class="v">1</text><rect x="64" y="120" width="32" height="34" rx="0" class="cg"/><text x="80" y="137" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="137" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">12 | 10</text><text x="140" y="137" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">= 14: set in either</text><rect x="0" y="160" width="32" height="34" rx="0" class="c"/><text x="16" y="177" dy=".35em" text-anchor="middle" class="v">0</text><rect x="96" y="160" width="32" height="34" rx="0" class="c"/><text x="112" y="177" dy=".35em" text-anchor="middle" class="v">0</text><rect x="32" y="160" width="32" height="34" rx="0" class="cg"/><text x="48" y="177" dy=".35em" text-anchor="middle" class="v">1</text><rect x="64" y="160" width="32" height="34" rx="0" class="cg"/><text x="80" y="177" dy=".35em" text-anchor="middle" class="v">1</text><text x="-10" y="177" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">12 ^ 10</text><text x="140" y="177" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">= 6: the bits differ</text></g></svg><figcaption>The operators look at each column of bits on its own.</figcaption></figure>
+<p>With them you can read and change single bits:</p>
+<pre><code>bool on = (x &gt;&gt; i) &amp; 1;        // is bit i set?
+x = x | (1 &lt;&lt; i);              // set bit i
+x = x &amp; ~(1 &lt;&lt; i);             // clear bit i (~ flips every bit)
+x = x ^ (1 &lt;&lt; i);              // flip bit i
+int c = __builtin_popcount(x); // how many bits are set (long long: __builtin_popcountll)</code></pre>
+<div class="note">Put brackets around bit operations: <code>x &amp; 1 == 0</code> means <code>x &amp; (1 == 0)</code>, because <code>==</code> is done before <code>&amp;</code>.</div>
+<h2 id="set">3. A set in one number</h2>
+<p>Number <code>n</code> things from 0 to <code>n - 1</code>. A <strong>mask</strong> is a number whose bit <code>i</code> says whether thing <code>i</code> is in the set. With <code>n = 4</code>, the mask <code>1010</code> (10) is the set <code>{1, 3}</code>.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 407 70" width="407" height="70" role="img" aria-label="The mask 10 is 1010 in binary. Bits 1 and 3 are set, so things 1 and 3 are in the set."><g transform="translate(70.8 10)"><rect x="54" y="16" width="54" height="34" rx="0" class="c"/><text x="81" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="162" y="16" width="54" height="34" rx="0" class="c"/><text x="189" y="33" dy=".35em" text-anchor="middle" class="v">0</text><rect x="0" y="16" width="54" height="34" rx="0" class="cg"/><text x="27" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="108" y="16" width="54" height="34" rx="0" class="cg"/><text x="135" y="33" dy=".35em" text-anchor="middle" class="v">1</text><text x="27" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">thing 3</text><text x="81" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">thing 2</text><text x="135" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">thing 1</text><text x="189" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">thing 0</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">mask 10</text><text x="228" y="33" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">= the set {1, 3}</text></g></svg><figcaption>The mask 10 is <code>1010</code> in binary. Bits 1 and 3 are set, so things 1 and 3 are in the set.</figcaption></figure>
+<p>The masks <code>0, 1, ..., 2^n - 1</code> are exactly all the subsets - so one plain loop visits every subset, without recursion:</p>
+<pre><code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++) {
+    int sum = 0;
+    for (int i = 0; i &lt; n; i++)
+        if ((mask &gt;&gt; i) &amp; 1) sum += a[i];
+    if (sum == s) cnt++;
+}</code></pre>
+<p>This does the same job as &quot;take it or leave it&quot; in lesson 27. A mask is handy when you also want to store a set, compare two sets (<code>&amp;</code>), or join them (<code>|</code>).</p>
+<h2 id="pictures">4. Pictures as masks: seven segments</h2>
+<p>A digital clock draws each digit with 7 lamps, called segments, numbered 0 to 6. Each digit is a mask of the lamps it uses:</p>
+<pre><code>//    0
+//  5   1
+//    6
+//  4   2
+//    3
+int seg[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
+// 8 uses all 7 lamps: 0x7F = 1111111; 1 uses lamps 1 and 2: 0x06 = 0000110</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 546 130" width="546" height="130" role="img" aria-label="Each digit lights some of the 7 lamps. The digit 1 uses only lamps 1 and 2, so its mask is 0000110."><g transform="translate(0 0)"><g transform="translate(24 24)"><line x1="0" y1="0" x2="30" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="15" y="-10" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><line x1="30" y1="0" x2="30" y2="30" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="41" y="15" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><line x1="30" y1="30" x2="30" y2="60" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="41" y="45" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><line x1="0" y1="60" x2="30" y2="60" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="15" y="70" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><line x1="0" y1="30" x2="0" y2="60" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="-11" y="45" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><line x1="0" y1="0" x2="0" y2="30" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="-11" y="15" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><line x1="0" y1="30" x2="30" y2="30" class="la" style="stroke-width:5;stroke-linecap:round"/><text x="15" y="21" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text></g></g><text x="39" y="118" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">lamps 0 to 6</text><g transform="translate(118 18)"><g transform="translate(14 14)"><line x1="0" y1="0" x2="22" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="22" y1="0" x2="22" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="22" y1="22" x2="22" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="0" y1="44" x2="22" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="0" y1="22" x2="0" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="0" y1="0" x2="0" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="0" y1="22" x2="22" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="42" y1="0" x2="64" y2="0" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="64" y1="0" x2="64" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="64" y1="22" x2="64" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="42" y1="44" x2="64" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="42" y1="22" x2="42" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="42" y1="0" x2="42" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="42" y1="22" x2="64" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="84" y1="0" x2="106" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="106" y1="0" x2="106" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="106" y1="22" x2="106" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="84" y1="44" x2="106" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="84" y1="22" x2="84" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="84" y1="0" x2="84" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="84" y1="22" x2="106" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="126" y1="0" x2="148" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="148" y1="0" x2="148" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="148" y1="22" x2="148" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="126" y1="44" x2="148" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="126" y1="22" x2="126" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="126" y1="0" x2="126" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="126" y1="22" x2="148" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="168" y1="0" x2="190" y2="0" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="190" y1="0" x2="190" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="190" y1="22" x2="190" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="168" y1="44" x2="190" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="168" y1="22" x2="168" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="168" y1="0" x2="168" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="168" y1="22" x2="190" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="210" y1="0" x2="232" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="232" y1="0" x2="232" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="232" y1="22" x2="232" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="210" y1="44" x2="232" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="210" y1="22" x2="210" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="210" y1="0" x2="210" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="210" y1="22" x2="232" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="252" y1="0" x2="274" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="274" y1="0" x2="274" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="274" y1="22" x2="274" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="252" y1="44" x2="274" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="252" y1="22" x2="252" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="252" y1="0" x2="252" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="252" y1="22" x2="274" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="294" y1="0" x2="316" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="316" y1="0" x2="316" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="316" y1="22" x2="316" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="294" y1="44" x2="316" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="294" y1="22" x2="294" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="294" y1="0" x2="294" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="294" y1="22" x2="316" y2="22" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="336" y1="0" x2="358" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="358" y1="0" x2="358" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="358" y1="22" x2="358" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="336" y1="44" x2="358" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="336" y1="22" x2="336" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="336" y1="0" x2="336" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="336" y1="22" x2="358" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="378" y1="0" x2="400" y2="0" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="400" y1="0" x2="400" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="400" y1="22" x2="400" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="378" y1="44" x2="400" y2="44" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="378" y1="22" x2="378" y2="44" class="ld" style="stroke-width:3;stroke-linecap:round"/><line x1="378" y1="0" x2="378" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/><line x1="378" y1="22" x2="400" y2="22" class="la" style="stroke-width:5;stroke-linecap:round"/></g></g><text x="332" y="118" dy=".35em" text-anchor="middle" class="tk" style="font-size:12.5px">the ten digits</text></svg><figcaption>Each digit lights some of the 7 lamps. The digit 1 uses only lamps 1 and 2, so its mask is <code>0000110</code>.</figcaption></figure>
+<p>Now questions about digits become one line each:</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Question</th>
+<th>Code</th>
+</tr></thead><tbody>
+<tr><td>How many lamps does digit <code>d</code> use?</td><td><code>__builtin_popcount(seg[d])</code></td></tr>
+<tr><td>How many lamps differ between <code>a</code> and <code>b</code>?</td><td><code>__builtin_popcount(seg[a] ^ seg[b])</code></td></tr>
+<tr><td>Could the lit lamps <code>L</code> be part of digit <code>d</code>?</td><td><code>(L &amp; seg[d]) == L</code></td></tr>
+<tr><td>Lamps of <code>d</code> that are off in <code>L</code></td><td><code>seg[d] &amp; ~L</code></td></tr>
+</tbody></table></div>
+<p><code>0x3F</code> is a way of writing 63 in base 16: each hex digit is four bits, which makes masks easy to read. Writing the decimal value works just as well.</p>
+<h2 id="xor">5. XOR: pairs cancel</h2>
+<p>XOR has three friendly rules: <code>x ^ x = 0</code>, <code>x ^ 0 = x</code>, and the order does not matter. So if every number appears twice except one, XOR them all - the pairs cancel and the lonely one is left:</p>
+<pre><code>long long r = 0;
+for (int i = 0; i &lt; n; i++) {
+    long long x;
+    cin &gt;&gt; x;
+    r ^= x;
+}
+cout &lt;&lt; r &lt;&lt; &#x27;\n&#x27;;                 // the number that appears an odd number of times</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 276 150" width="276" height="150" role="img" aria-label="XOR of 5 3 7 3 5: the two 5s cancel, the two 3s cancel, and the lonely 7 is what remains."><g transform="translate(10 11.8)"><rect x="0" y="52" width="32" height="34" rx="4" class="cd"/><text x="16" y="69" dy=".35em" text-anchor="middle" class="v td">5</text><rect x="40" y="52" width="32" height="34" rx="4" class="cd"/><text x="56" y="69" dy=".35em" text-anchor="middle" class="v td">3</text><rect x="80" y="52" width="32" height="34" rx="4" class="cg"/><text x="96" y="69" dy=".35em" text-anchor="middle" class="v">7</text><rect x="120" y="52" width="32" height="34" rx="4" class="cd"/><text x="136" y="69" dy=".35em" text-anchor="middle" class="v td">3</text><rect x="160" y="52" width="32" height="34" rx="4" class="cd"/><text x="176" y="69" dy=".35em" text-anchor="middle" class="v td">5</text><text x="204" y="69" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">7 is left</text><path d="M20 50 Q96 -18 172 50" class="ld"/><text x="96" y="6" dy=".35em" text-anchor="middle" class="td">5 ^ 5 = 0</text><path d="M60 88 Q96 132 132 88" class="ld"/><text x="96" y="120" dy=".35em" text-anchor="middle" class="td">3 ^ 3 = 0</text></g></svg><figcaption>XOR of <code>5 3 7 3 5</code>: the two 5s cancel, the two 3s cancel, and the lonely 7 is what remains.</figcaption></figure>
+<p>This needs no array at all - useful when the memory limit is tiny.</p>
+<h2 id="bitset">6. bitset: a long row of yes/no</h2>
+<p>A <code>bool</code> takes a whole byte. A <code>bitset</code> (<code>#include &lt;bitset&gt;</code>) packs <strong>8 answers into each byte</strong>. A hundred million flags take 12.5 MB instead of 100 MB:</p>
+<pre><code>bitset&lt;100000001&gt; seen;            // global: all 0 at the start
+
+seen[x] = 1;                       // mark x
+if (seen[x]) cout &lt;&lt; &quot;yes\n&quot;;      // test x
+cout &lt;&lt; seen.count() &lt;&lt; &#x27;\n&#x27;;      // how many are marked</code></pre>
+<p>Use it like a <code>bool</code> array (lesson 05) whenever the values are large and the memory limit is tight - for example to find the smallest value that never appears.</p>
+<h2 id="exercise">7. Your turn: The best buy under a budget</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>You may buy any group of the items, each at most once. Return the largest total price that is not above <code>budget</code>. There are at most 15 items, so try every group as a bitmask (section 3).</p>
+<div class="ex-eg"><b>Example</b><code>prices = {3, 5, 9}, budget = 8</code> &rarr; <code>8</code></div>
+<div class="ex-eg"><b>Example</b><code>prices = {4}, budget = 3</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int bestUnder(vector&lt;int&gt; prices, int budget) {
+    int n = prices.size();
+    int best = 0;
+    // your code here
+
+    return best;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "28_Bitmasks", "fn": "bestUnder", "params": ["prices", "budget"], "code": "int bestUnder(vector<int> prices, int budget) {\n    int n = prices.size();\n    int best = 0;\n    // your code here\n\n    return best;\n}", "tests": [{"args": ["{3, 5, 9}", "8"], "want": "8"}, {"args": ["{4}", "3"], "want": "0"}, {"args": ["{1, 2, 4, 8}", "11"], "want": "11"}, {"args": ["{6, 6, 6}", "13"], "want": "12"}, {"args": ["{7, 3, 2, 9}", "100"], "want": "21"}, {"args": ["{3, 5, 9}", "10"], "want": "9"}], "hint": true, "hintHtml": "<code>for (int mask = 0; mask &lt; (1 &lt;&lt; n); mask++)<\/code>: add up <code>prices[i]<\/code> for every <code>i<\/code> with <code>(mask &gt;&gt; i) &amp; 1<\/code>. If that sum fits the budget, keep the biggest.", "solution": "int bestUnder(vector<int> prices, int budget) {\n    int n = prices.size();\n    int best = 0;\n    for (int mask = 0; mask < (1 << n); mask++) {\n        int sum = 0;\n        for (int i = 0; i < n; i++) {\n            if ((mask >> i) & 1) {\n                sum += prices[i];\n            }\n        }\n        if (sum <= budget) {\n            best = max(best, sum);\n        }\n    }\n    return best;\n}"}</script></div>
+<h2 id="cheat">8. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td><code>2^i</code></td><td><code>1 &lt;&lt; i</code>, or <code>1LL &lt;&lt; i</code> for <code>i &gt;= 31</code></td></tr>
+<tr><td>Is bit <code>i</code> set?</td><td><code>(x &gt;&gt; i) &amp; 1</code></td></tr>
+<tr><td>Set / clear / flip bit <code>i</code></td><td><code>x | (1 &lt;&lt; i)</code> / <code>x &amp; ~(1 &lt;&lt; i)</code> / <code>x ^ (1 &lt;&lt; i)</code></td></tr>
+<tr><td>Count the set bits</td><td><code>__builtin_popcount(x)</code>, <code>__builtin_popcountll(x)</code></td></tr>
+<tr><td>Every subset of <code>n</code> things</td><td><code>for (mask = 0; mask &lt; (1 &lt;&lt; n); mask++)</code></td></tr>
+<tr><td>Is thing <code>i</code> in the subset?</td><td><code>(mask &gt;&gt; i) &amp; 1</code></td></tr>
+<tr><td>Bits that differ</td><td><code>a ^ b</code></td></tr>
+<tr><td><code>L</code> is part of <code>M</code></td><td><code>(L &amp; M) == L</code></td></tr>
+<tr><td>The odd one out</td><td>XOR of everything</td></tr>
+<tr><td>Many flags, little memory</td><td><code>bitset&lt;N&gt; b;</code> - <code>b[x] = 1</code>, <code>b[x]</code>, <code>b.count()</code></td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">9. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Missing brackets.</b><span class="tech"><code>x &amp; 1 == 0</code> is <code>x &amp; (1 == 0)</code>. Write <code>(x &amp; 1) == 0</code>.</span></td></tr>
+<tr><td><b><code>1 &lt;&lt; 40</code>.</b><span class="tech"><code>1</code> is an <code>int</code>, so the shift overflows. Write <code>1LL &lt;&lt; 40</code>.</span></td></tr>
+<tr><td><b>Too many subsets.</b><span class="tech"><code>2^n</code> is a million for <code>n = 20</code> and a billion for <code>n = 30</code>. Count before looping.</span></td></tr>
+<tr><td><b><code>__builtin_popcount</code> on a <code>long long</code>.</b><span class="tech">It only looks at 32 bits. Use <code>__builtin_popcountll</code>.</span></td></tr>
+<tr><td><b>Mixing up bit 0.</b><span class="tech">Bit 0 is the <strong>rightmost</strong> bit, worth 1. Decide which thing is bit 0 and stick to it.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">10. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, popcount</td><td>O(1)</td></tr>
+<tr><td>Every subset of <code>n</code> things</td><td>O(2^n), or O(2^n * n) when each subset is read bit by bit</td></tr>
+<tr><td>XOR of <code>n</code> numbers</td><td>O(n) time, O(1) memory</td></tr>
+<tr><td><code>bitset</code> of <code>N</code> flags</td><td><code>N / 8</code> bytes</td></tr>
+<tr><td><code>seen.count()</code></td><td>O(N / 64) - very fast</td></tr>
+</tbody></table></div>
+<h2 id="problems">11. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. Seven segments</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100944"></td><td><a href="https://arena.olimpiici.com/#/catalog/339/problem/100944" target="_blank" rel="noopener">dig</a><br><span class="tech">Digits</span></td><td class="tech">store each digit&#x27;s seven segments as a mask; popcounts of <code>&amp;</code> and <code>^</code> count the matchsticks to move</td><td class="src">Winter tournament 2011</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Masks against the evidence</h3><p class="maps">Theory: sections 2 and 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100639"></td><td><a href="https://arena.olimpiici.com/#/catalog/236/problem/100639" target="_blank" rel="noopener">svetofar</a><br><span class="tech">Traffic light</span></td><td class="tech">for every value <code>00..99</code> build the two digit masks and test them against the lit and the burnt lamps</td><td class="src">National round 2014</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: a bitset</h3><p class="maps">Theory: section 6</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="102349"></td><td><a href="https://arena.olimpiici.com/#/catalog/870/problem/102349" target="_blank" rel="noopener">smallest</a><br><span class="tech">Smallest</span></td><td class="tech">mark the values in a <code>bitset</code> - one bit each, to fit the memory - then scan for the first gap above <code>X</code></td><td class="src">National round 2025</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1, 2 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100507"></td><td><a href="https://arena.olimpiici.com/#/catalog/210/problem/100507" target="_blank" rel="noopener">odd</a><br><span class="tech">Odd one out</span></td><td class="tech">XOR all the numbers: the pairs cancel and the odd one is left</td><td class="src">National round 2009</td><td class="dif">★★☆☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100445"></td><td><a href="https://arena.olimpiici.com/#/catalog/187/problem/100445" target="_blank" rel="noopener">divide</a><br><span class="tech">Divide</span></td><td class="tech">each split halves the pieces, so the answer comes from the binary digits of <code>a</code> and <code>b</code></td><td class="src">Regional round 2015</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100460"></td><td><a href="https://arena.olimpiici.com/#/catalog/193/problem/100460" target="_blank" rel="noopener">virus</a><br><span class="tech">Virus</span></td><td class="tech">number the samples in binary; box <code>i</code> gets every sample whose bit <code>i</code> is 1</td><td class="src">Regional round 2016</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 28 · C++17 bitmasks. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="28_Bitmasks";var LEGACY_KEY=["cpp_done_31_Bitmasks", "cpp_done_29_Bitmasks"];</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+<script src="../assets/runner.js"></script>
+</body></html>

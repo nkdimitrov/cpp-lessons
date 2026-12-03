@@ -19,7 +19,7 @@
   {
    "key": "GC",
    "name": "Group C challenge",
-   "maps": "Theory: section 4",
+   "maps": "Theory: section 1",
    "group": "C"
   }
  ],
@@ -59,14 +59,14 @@
   },
   {
    "section": "GC",
-   "pid": 102471,
-   "title": "special",
-   "en": "Special",
-   "tech": "match `s` inside `t` from the front as far as it goes, then from the back; the two fingers meet at the changed place",
+   "pid": 100144,
+   "title": "triangle",
+   "en": "Triangle",
+   "tech": "sort the lengths of each colour; for every pair of the first two colours, move fingers along the third sorted row to count the lengths that close a triangle",
    "family": "Autumn tournament",
-   "year": 2025,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/895/problem/102471"
+   "year": 2016,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/67/problem/100144"
   }
  ]
 }

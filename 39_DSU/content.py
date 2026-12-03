@@ -97,7 +97,7 @@ void join(int a, int b) {
        "together:"),
  ("list", ["**A permutation `p`**: join `i` with `p[i]`. Each group is one cycle (lesson 38), so "
            "`groups` counts the cycles.",
-           "**Numbers that share a prime factor**: factorise each number (lesson 23). For every "
+           "**Numbers that share a prime factor**: factorise each number (lesson 20). For every "
            "prime, remember the first number that had it, `first[p]`, and join every later "
            "number with that one. Two numbers sharing any prime end up together, even through "
            "a chain of others.",

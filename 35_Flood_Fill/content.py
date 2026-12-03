@@ -130,7 +130,7 @@ void open(int r, int c) {
 ("deep", "6. When recursion goes too deep", [
  ("p", "A snake-shaped region in a `1000 x 1000` grid can make a million calls inside each other. "
        "That can crash the program (lesson 18). If the region can be that long, replace the "
-       "recursion with your own `stack` (lesson 20):"),
+       "recursion with your own `stack` (lesson 31):"),
  ("code", """stack<pair<int, int>> st;
 st.push({r0, c0});
 vis[r0][c0] = true;

@@ -20,7 +20,7 @@ SECTIONS = [
        "problems that no earlier lesson used, an easier one and two harder ones."),
  ("p", "The rounds follow the course. Rounds 1 and 2 are warm-ups that need little more than "
        "Part I. Round 3 brings in the techniques of Part II, round 4 the data structures of "
-       "Part III, round 5 the maths of Part IV, and round 6 graphs, bitmasks and dynamic "
+       "Part V, round 5 the maths of Part III, and round 6 graphs and dynamic "
        "programming - it is the hardest, with one 4-star problem. You will not be told which "
        "lesson a problem needs. Finding that out is the skill this lesson trains."),
  ("list", ["Pick the next round. Set a timer - three hours is a good start.",
@@ -67,7 +67,7 @@ int main() {
        "the statement give you a clue:"),
  ("table", ["The statement says...", "Think of...", "Lesson"], [
    ["the answer can reach 10^18", "`long long`", "02"],
-   ["a number with up to 100 digits", "a string, or a big integer", "04, 22"],
+   ["a number with up to 100 digits", "a string, or a big integer", "04, 19"],
    ["how many times each letter or value appears", "a counting array `cnt[]`", "05"],
    ["has this value been seen before?", "`seen[]`, or a `set`", "05, 08"],
    ["smallest first, the k-th largest", "`sort`", "07"],
@@ -76,11 +76,11 @@ int main() {
    ["the sum of many pieces of a row", "prefix sums", "13"],
    ["the longest piece with no repeats", "a sliding window", "15"],
    ["the smallest value that is big enough", "binary search on the answer", "16"],
-   ["try every order, every choice", "`next_permutation`, recursion, backtracking", "09, 18, 30"],
-   ["brackets, undo, the last one in", "a stack", "20"],
+   ["try every order, every choice", "`next_permutation`, recursion, backtracking", "09, 18, 27"],
    ["divides, divisors, primes up to 10^6", "`gcd`, divisors up to the square root, the sieve",
-    "23, 24"],
-   ["every subset of at most 20 things", "a bitmask", "31"],
+    "20, 21"],
+   ["every subset of at most 20 things", "a bitmask", "28"],
+   ["brackets, undo, the last one in", "a stack", "31"],
    ["the fewest moves, the nearest exit", "BFS", "36"],
    ["how many ways, the best total", "dynamic programming", "43, 44"],
  ]),
@@ -163,9 +163,9 @@ COMPLEXITY = [
  ["`set` / `map`: add or find one value (lesson 08)", "O(log n)"],
  ["the sum of a piece, after prefix sums (lesson 13)", "O(1), after O(n)"],
  ["binary search on the answer (lesson 16)", "O(log range) checks"],
- ["divisors of `n` up to the square root (lesson 23)", "O(sqrt n)"],
- ["the sieve up to `N` (lesson 24)", "a few times `N`"],
- ["every subset of `n` things (lesson 31)", "O(2^n)"],
+ ["divisors of `n` up to the square root (lesson 20)", "O(sqrt n)"],
+ ["the sieve up to `N` (lesson 21)", "a few times `N`"],
+ ["every subset of `n` things (lesson 28)", "O(2^n)"],
  ["BFS (lesson 36)", "O(vertices + edges)"],
 ]
 

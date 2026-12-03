@@ -114,17 +114,6 @@
   },
   {
    "section": "GC",
-   "pid": 100221,
-   "title": "quad",
-   "en": "Four quarters",
-   "tech": "the row and column of cell `K` cut the table into four parts; add up each part with a double loop",
-   "family": "Municipal round",
-   "year": 2010,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/97/problem/100221"
-  },
-  {
-   "section": "GC",
    "pid": 100007,
    "title": "maxi",
    "en": "Three cells",
@@ -133,6 +122,17 @@
    "year": 2007,
    "diff": 2,
    "url": "https://arena.olimpiici.com/#/catalog/13/problem/100007"
+  },
+  {
+   "section": "GC",
+   "pid": 100387,
+   "title": "robot",
+   "en": "Robot",
+   "tech": "turn `r` into its row and column, then add every cell whose distance `|dr| + |dc|` is at most `k` and has the same parity as `k`",
+   "family": "Regional round",
+   "year": 2011,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/163/problem/100387"
   }
  ]
 }

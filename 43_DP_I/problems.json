@@ -19,7 +19,7 @@
   {
    "key": "GC",
    "name": "Group C challenges",
-   "maps": "Theory: sections 1, 2 and 5",
+   "maps": "Theory: sections 2, 4 and 5",
    "group": "C"
   }
  ],
@@ -59,14 +59,14 @@
   },
   {
    "section": "GC",
-   "pid": 100143,
-   "title": "code",
-   "en": "Code",
-   "tech": "read one digit or two at each step, like the stairs - only pairs that name one of the first `n` letters count",
-   "family": "Autumn tournament",
-   "year": 2016,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/67/problem/100143"
+   "pid": 101031,
+   "title": "suma",
+   "en": "Sum",
+   "tech": "the best piece ending at each place, remembering where it started",
+   "family": "Winter tournament",
+   "year": 2017,
+   "diff": 2,
+   "url": "https://arena.olimpiici.com/#/catalog/374/problem/101031"
   },
   {
    "section": "GC",

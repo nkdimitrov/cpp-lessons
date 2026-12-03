@@ -26,14 +26,14 @@
  "problems": [
   {
    "section": "A",
-   "pid": 100616,
-   "title": "nine",
-   "en": "Nine",
-   "tech": "print the answers for small numbers to find which ones work, then count those in the window with a formula",
-   "family": "National round",
-   "year": 2013,
+   "pid": 100884,
+   "title": "number",
+   "en": "Number",
+   "tech": "try small boards first: more than three different values never works, and with three the middle must be the average",
+   "family": "Spring tournament",
+   "year": 2017,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/231/problem/100616"
+   "url": "https://arena.olimpiici.com/#/catalog/315/problem/100884"
   },
   {
    "section": "B",
@@ -59,17 +59,6 @@
   },
   {
    "section": "GC",
-   "pid": 100128,
-   "title": "swap",
-   "en": "Swap",
-   "tech": "build the swaps bubble-sort style, skipping elements that are already in place",
-   "family": "Autumn tournament",
-   "year": 2015,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/61/problem/100128"
-  },
-  {
-   "section": "GC",
    "pid": 101228,
    "title": "rating",
    "en": "Rating",
@@ -89,6 +78,17 @@
    "year": 2019,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/406/problem/101130"
+  },
+  {
+   "section": "GC",
+   "pid": 100491,
+   "title": "palindrome",
+   "en": "Palindrome",
+   "tech": "build it instead of searching: mirror the left half; if that is not bigger, add 1 to the middle and mirror again",
+   "family": "Regional round",
+   "year": 2018,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/205/problem/100491"
   }
  ]
 }

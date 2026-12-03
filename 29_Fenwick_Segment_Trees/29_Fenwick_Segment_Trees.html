@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Range questions - sparse tables and the Fenwick tree</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+<link rel="stylesheet" href="../assets/runner.css">
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 29 · Range questions</div>
+<div class="grp">Theory</div>
+<a href="#why">1. When prefix sums are not enough</a>
+<a href="#sparse">2. The smallest in a range: the sparse table</a>
+<a href="#brackets">3. Brackets: the balance and its lowest point</a>
+<a href="#fenwick">4. Sums that change: the Fenwick tree</a>
+<a href="#inv">5. How many bigger ones came before?</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: How many bigger ones came before?</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 3 problems</a>
+<a href="#gA" style="padding-left:16px">A. The tallest in a range</a>
+<a href="#gB" style="padding-left:16px">B. Brackets in a range</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: smaller ones that came before</a>
+<div class="pager">
+<a href="../28_Bitmasks/28_Bitmasks.html" title="Previous: Lesson 28 &middot; Bitmasks - a set in one number">&larr;<small>Lesson 28</small></a>
+<a href="../30_Pairs_And_Structs/30_Pairs_And_Structs.html" title="Next: Lesson 30 &middot; Pairs and structs">&rarr;<small>Lesson 30</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Range questions - sparse tables and the Fenwick tree</h1><div class="sub">Lesson 29 | Theory, cheat sheet and 3 practice problems from arena.olimpiici.com (Group C)</div></header>
+<h2 id="why">1. When prefix sums are not enough</h2>
+<p>Prefix sums (lesson 13) answer &quot;the sum of <code>a[l..r]</code>&quot; in one step. They have two weak spots:</p>
+<ul><li><strong>Minimum and maximum.</strong> A sum can be taken apart by subtraction; a minimum cannot. Knowing the smallest value up to <code>r</code> and up to <code>l - 1</code> does not tell you the smallest in <code>l..r</code>.</li><li><strong>Changes.</strong> If <code>a[i]</code> changes, every <code>p[j]</code> with <code>j &gt;= i</code> changes too - up to <code>n</code> updates for one change.</li></ul>
+<p>This lesson gives one tool for each weak spot: the <strong>sparse table</strong> for the smallest (or largest) value in a range that never changes, and the <strong>Fenwick tree</strong> for sums that keep changing.</p>
+<h2 id="sparse">2. The smallest in a range: the sparse table</h2>
+<p>Store the minimum of every piece whose length is a power of two: <code>mn[k][i]</code> is the smallest of <code>a[i .. i + 2^k - 1]</code>. A piece of length <code>2^k</code> is two pieces of length <code>2^(k-1)</code>, so the table fills itself:</p>
+<pre><code>const int N = 1000005, K = 20;     // 2^20 &gt; 10^6
+int mn[K][N], lg[N];
+
+for (int i = 0; i &lt; n; i++) mn[0][i] = a[i];
+for (int k = 1; (1 &lt;&lt; k) &lt;= n; k++)
+    for (int i = 0; i + (1 &lt;&lt; k) &lt;= n; i++)
+        mn[k][i] = min(mn[k - 1][i], mn[k - 1][i + (1 &lt;&lt; (k - 1))]);
+
+lg[1] = 0;                          // lg[x] = the largest k with 2^k &lt;= x
+for (int x = 2; x &lt;= n; x++) lg[x] = lg[x / 2] + 1;</code></pre>
+<p>Any range <code>l..r</code> is covered by <strong>two</strong> power-of-two pieces that overlap - one starting at <code>l</code>, one ending at <code>r</code>. The overlap does not matter for a minimum:</p>
+<pre><code>int range_min(int l, int r) {
+    int k = lg[r - l + 1];
+    return min(mn[k][l], mn[k][r - (1 &lt;&lt; k) + 1]);
+}</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 276 117" width="276" height="117" role="img" aria-label="The range 1 to 6 has length 6, so k = 2 and each piece has length 4. One piece starts at 1, the other ends at 6. They overlap (yellow), which does not change a minimum."><g transform="translate(10 10.8)"><rect x="0" y="38" width="32" height="34" rx="0" class="c"/><text x="16" y="55" dy=".35em" text-anchor="middle" class="v">5</text><rect x="224" y="38" width="32" height="34" rx="0" class="c"/><text x="240" y="55" dy=".35em" text-anchor="middle" class="v">4</text><rect x="32" y="38" width="32" height="34" rx="0" class="cb"/><text x="48" y="55" dy=".35em" text-anchor="middle" class="v">2</text><rect x="64" y="38" width="32" height="34" rx="0" class="cb"/><text x="80" y="55" dy=".35em" text-anchor="middle" class="v">8</text><rect x="96" y="38" width="32" height="34" rx="0" class="cy"/><text x="112" y="55" dy=".35em" text-anchor="middle" class="v">6</text><rect x="128" y="38" width="32" height="34" rx="0" class="cy"/><text x="144" y="55" dy=".35em" text-anchor="middle" class="v">3</text><rect x="160" y="38" width="32" height="34" rx="0" class="ca"/><text x="176" y="55" dy=".35em" text-anchor="middle" class="v">7</text><rect x="192" y="38" width="32" height="34" rx="0" class="ca"/><text x="208" y="55" dy=".35em" text-anchor="middle" class="v">9</text><text x="16" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="48" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="80" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="112" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="144" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="176" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="208" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="240" y="29" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><path d="M35 21 V16 H157 V21" class="lb"/><text x="96" y="7" dy=".35em" text-anchor="middle" class="tb">mn[2][1]: places 1-4</text><path d="M99 73 V78 H221 V73" class="la"/><text x="160" y="88" dy=".35em" text-anchor="middle" class="ta">mn[2][3]: places 3-6</text></g></svg><figcaption>The range 1 to 6 has length 6, so <code>k = 2</code> and each piece has length 4. One piece starts at 1, the other ends at 6. They overlap (yellow), which does not change a minimum.</figcaption></figure>
+<p>The same table with <code>max</code> answers &quot;the tallest house between <code>l</code> and <code>r</code>&quot;. Building costs <code>n log n</code>; every question after that is one step.</p>
+<h2 id="brackets">3. Brackets: the balance and its lowest point</h2>
+<p>Give <code>(</code> the value <code>+1</code> and <code>)</code> the value <code>-1</code>. The prefix sums <code>b[i]</code> are the <strong>balance</strong> after <code>i</code> characters: how many brackets are open and not yet closed.</p>
+<p>The piece <code>s[l..r]</code> (counting from 1) is a correct bracket sequence exactly when:</p>
+<ul><li>it ends where it started: <code>b[r] == b[l - 1]</code>;</li><li>it never goes below its start: the smallest <code>b[i]</code> for <code>i</code> in <code>l..r</code> is at least <code>b[l - 1]</code>.</li></ul>
+<p>The first test is prefix sums; the second is a range minimum - section 2. Each question is then answered in one step.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 345 151" width="345" height="151" role="img" aria-label="The balance of (()(()))(). The piece from place 4 to place 7, (()), starts and ends at height 1 and never goes below it, so it is a correct bracket sequence."><g transform="translate(28.1 29.8)"><line x1="-6" y1="90" x2="306" y2="90" class="l"/><text x="-12" y="90" dy=".35em" text-anchor="end" class="td" style="font-size:11px">0</text><line x1="-6" y1="0" x2="306" y2="0" class="ld"/><text x="-12" y="0" dy=".35em" text-anchor="end" class="td" style="font-size:11px">3</text><text x="30" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="60" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="90" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="120" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="150" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="180" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="210" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="240" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><text x="270" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">(</text><text x="300" y="104" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">)</text><line x1="90" y1="-4" x2="90" y2="90" class="la" style="stroke-dasharray:4 3"/><text x="90" y="-12" dy=".35em" text-anchor="middle" class="ta">l - 1</text><line x1="210" y1="-4" x2="210" y2="90" class="la" style="stroke-dasharray:4 3"/><text x="210" y="-12" dy=".35em" text-anchor="middle" class="ta">r</text><polyline points="0,90 30,60 60,30 90,60 120,30 150,0 180,30 210,60 240,90 270,60 300,90" class="lb" style="stroke-width:2.2;stroke-linejoin:round"/><circle cx="0" cy="90" r="3" class="fb"/><circle cx="30" cy="60" r="3" class="fb"/><circle cx="60" cy="30" r="3" class="fb"/><circle cx="90" cy="60" r="4.5" class="fa"/><circle cx="120" cy="30" r="3" class="fb"/><circle cx="150" cy="0" r="3" class="fb"/><circle cx="180" cy="30" r="3" class="fb"/><circle cx="210" cy="60" r="4.5" class="fa"/><circle cx="240" cy="90" r="3" class="fb"/><circle cx="270" cy="60" r="3" class="fb"/><circle cx="300" cy="90" r="3" class="fb"/></g></svg><figcaption>The balance of <code>(()(()))()</code>. The piece from place 4 to place 7, <code>(())</code>, starts and ends at height 1 and never goes below it, so it is a correct bracket sequence.</figcaption></figure>
+<h2 id="fenwick">4. Sums that change: the Fenwick tree</h2>
+<p>A <strong>Fenwick tree</strong> (or binary indexed tree) stores partial sums so that both &quot;add <code>v</code> to <code>a[i]</code>&quot; and &quot;the sum of <code>a[1..i]</code>&quot; take about <code>log n</code> steps. Learn it as a recipe - it is short:</p>
+<pre><code>long long t[100005];               // indices 1..n
+int n;
+
+void add(int i, long long v) {     // a[i] += v
+    for (; i &lt;= n; i += i &amp; -i) t[i] += v;
+}
+
+long long sum(int i) {             // a[1] + ... + a[i]
+    long long s = 0;
+    for (; i &gt; 0; i -= i &amp; -i) s += t[i];
+    return s;
+}
+
+// the sum of a[l..r]: sum(r) - sum(l - 1)</code></pre>
+<p><code>i &amp; -i</code> is the lowest set bit of <code>i</code> (lesson 28). Box <code>t[i]</code> holds the sum of the last <code>i &amp; -i</code> values up to <code>i</code>: <code>t[6]</code> holds <code>a[5] + a[6]</code>, <code>t[8]</code> holds <code>a[1..8]</code>. Adding walks up through every box that contains <code>a[i]</code>; summing walks down through boxes that together cover <code>1..i</code>.</p>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 294 152" width="294" height="152" role="img" aria-label="Which places each box t[i] adds up. sum(6) needs only two boxes: t[6] (places 5-6, orange) and t[4] (places 1-4, blue)."><g transform="translate(27.1 10)"><rect x="0" y="16" width="32" height="26" rx="0" class="cd"/><text x="16" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="32" y="16" width="32" height="26" rx="0" class="cd"/><text x="48" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="64" y="16" width="32" height="26" rx="0" class="cd"/><text x="80" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="96" y="16" width="32" height="26" rx="0" class="cd"/><text x="112" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="128" y="16" width="32" height="26" rx="0" class="cd"/><text x="144" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="160" y="16" width="32" height="26" rx="0" class="cd"/><text x="176" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="192" y="16" width="32" height="26" rx="0" class="cd"/><text x="208" y="29" dy=".35em" text-anchor="middle" class="v td"></text><rect x="224" y="16" width="32" height="26" rx="0" class="cd"/><text x="240" y="29" dy=".35em" text-anchor="middle" class="v td"></text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="48" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="80" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="112" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">4</text><text x="144" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">5</text><text x="176" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">6</text><text x="208" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">7</text><text x="240" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">8</text><text x="-10" y="29" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">a</text><path d="M3 43 V48 H29 V43" class="ld"/><text x="16" y="58" dy=".35em" text-anchor="middle" class="td">t[1]</text><path d="M67 43 V48 H93 V43" class="ld"/><text x="80" y="58" dy=".35em" text-anchor="middle" class="td">t[3]</text><path d="M131 43 V48 H157 V43" class="ld"/><text x="144" y="58" dy=".35em" text-anchor="middle" class="td">t[5]</text><path d="M195 43 V48 H221 V43" class="ld"/><text x="208" y="58" dy=".35em" text-anchor="middle" class="td">t[7]</text><path d="M3 65 V70 H61 V65" class="ld"/><text x="32" y="80" dy=".35em" text-anchor="middle" class="td">t[2]</text><path d="M131 65 V70 H189 V65" class="la"/><text x="160" y="80" dy=".35em" text-anchor="middle" class="ta">t[6]</text><path d="M3 87 V92 H125 V87" class="lb"/><text x="64" y="102" dy=".35em" text-anchor="middle" class="tb">t[4]</text><path d="M3 109 V114 H253 V109" class="ld"/><text x="128" y="124" dy=".35em" text-anchor="middle" class="td">t[8]</text></g></svg><figcaption>Which places each box <code>t[i]</code> adds up. <code>sum(6)</code> needs only two boxes: <code>t[6]</code> (places 5-6, orange) and <code>t[4]</code> (places 1-4, blue).</figcaption></figure>
+<h2 id="inv">5. How many bigger ones came before?</h2>
+<p>An <strong>inversion</strong> is a pair <code>i &lt; j</code> with <code>a[i] &gt; a[j]</code> - two items in the wrong order. Count them with a Fenwick tree over the <strong>values</strong>: walk from left to right; before adding <code>a[j]</code>, ask how many values already seen are bigger than it.</p>
+<pre><code>// values are 1..n (a permutation, or ranks after sorting)
+long long inv = 0;
+for (int j = 0; j &lt; n; j++) {
+    inv += j - sum(a[j]);          // seen so far minus those &lt;= a[j]
+    add(a[j], 1);                  // a[j] is now seen
+}</code></pre>
+<p>If the values are large, replace each by its <strong>rank</strong>: sort a copy, and the rank of <code>x</code> is its place in the sorted copy (found with <code>lower_bound</code>, lesson 09), plus 1.</p>
+<div class="tblwrap"><table><thead><tr>
+<th>Question</th>
+<th>Changes?</th>
+<th>Tool</th>
+</tr></thead><tbody>
+<tr><td>range sum</td><td>no</td><td>prefix sums</td></tr>
+<tr><td>range minimum / maximum</td><td>no</td><td>sparse table</td></tr>
+<tr><td>range sum</td><td>yes</td><td>Fenwick tree</td></tr>
+<tr><td>range minimum with changes</td><td>yes</td><td>a segment tree - a later step</td></tr>
+</tbody></table></div>
+<h2 id="exercise">6. Your turn: How many bigger ones came before?</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p><code>a</code> holds the numbers 1 to <code>n</code> in some order. For every place, count the numbers <strong>before</strong> it that are <strong>bigger</strong>, and return the total (section 5).</p>
+<p>The Fenwick tree is ready: <code>add(x, 1)</code> records that you have met <code>x</code>, and <code>sum(x)</code> says how many of the numbers met so far are at most <code>x</code>.</p>
+<div class="ex-eg"><b>Example</b><code>a = {3, 1, 2}</code> &rarr; <code>2</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {1, 2, 3}</code> &rarr; <code>0</code></div>
+<div class="ex-app"><pre><code>int t[100005];
+int n;
+
+void add(int i, int v) {
+    for (; i &lt;= n; i += i &amp; -i) {
+        t[i] += v;
+    }
+}
+
+int sum(int i) {
+    int s = 0;
+    for (; i &gt; 0; i -= i &amp; -i) {
+        s += t[i];
+    }
+    return s;
+}
+
+long long inversions(vector&lt;int&gt; a) {
+    n = a.size();
+    for (int i = 0; i &lt;= n; i++) {
+        t[i] = 0;
+    }
+    long long total = 0;
+    // your code here
+
+    return total;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "29_Fenwick_Segment_Trees", "fn": "inversions", "params": ["a"], "code": "int t[100005];\nint n;\n\nvoid add(int i, int v) {\n    for (; i <= n; i += i & -i) {\n        t[i] += v;\n    }\n}\n\nint sum(int i) {\n    int s = 0;\n    for (; i > 0; i -= i & -i) {\n        s += t[i];\n    }\n    return s;\n}\n\nlong long inversions(vector<int> a) {\n    n = a.size();\n    for (int i = 0; i <= n; i++) {\n        t[i] = 0;\n    }\n    long long total = 0;\n    // your code here\n\n    return total;\n}", "tests": [{"args": ["{3, 1, 2}"], "want": "2"}, {"args": ["{1, 2, 3}"], "want": "0"}, {"args": ["{3, 2, 1}"], "want": "3"}, {"args": ["{2, 4, 1, 3, 5}"], "want": "3"}, {"args": ["{1}"], "want": "0"}, {"args": ["{5, 4, 3, 2, 1}"], "want": "10"}], "hint": true, "hintHtml": "Walk <code>j<\/code> from 0. Before place <code>j<\/code> you have met <code>j<\/code> numbers, and <code>sum(a[j])<\/code> of them are not bigger, so <code>total += j - sum(a[j]);<\/code>. Then <code>add(a[j], 1);<\/code>.", "solution": "int t[100005];\nint n;\n\nvoid add(int i, int v) {\n    for (; i <= n; i += i & -i) {\n        t[i] += v;\n    }\n}\n\nint sum(int i) {\n    int s = 0;\n    for (; i > 0; i -= i & -i) {\n        s += t[i];\n    }\n    return s;\n}\n\nlong long inversions(vector<int> a) {\n    n = a.size();\n    for (int i = 0; i <= n; i++) {\n        t[i] = 0;\n    }\n    long long total = 0;\n    for (int j = 0; j < n; j++) {\n        total += j - sum(a[j]);\n        add(a[j], 1);\n    }\n    return total;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Prefix sums fail when</td><td>you need a minimum, or values change</td></tr>
+<tr><td>Sparse table</td><td><code>mn[k][i] = min(mn[k-1][i], mn[k-1][i + 2^(k-1)])</code></td></tr>
+<tr><td><code>lg[x]</code></td><td><code>lg[1] = 0; lg[x] = lg[x / 2] + 1</code></td></tr>
+<tr><td>Range minimum</td><td><code>k = lg[len]</code>, <code>min(mn[k][l], mn[k][r - 2^k + 1])</code></td></tr>
+<tr><td>Correct bracket piece</td><td><code>b[r] == b[l-1]</code> and <code>min b[l..r] &gt;= b[l-1]</code></td></tr>
+<tr><td>Fenwick add</td><td><code>for (; i &lt;= n; i += i &amp; -i) t[i] += v;</code></td></tr>
+<tr><td>Fenwick prefix sum</td><td><code>for (; i &gt; 0; i -= i &amp; -i) s += t[i];</code></td></tr>
+<tr><td>Range sum with changes</td><td><code>sum(r) - sum(l - 1)</code></td></tr>
+<tr><td>Inversions</td><td>left to right: <code>inv += seen - sum(a[j])</code>, then <code>add(a[j], 1)</code></td></tr>
+<tr><td>Large values</td><td>replace by ranks: sort a copy, <code>lower_bound</code></td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Fenwick from index 0.</b><span class="tech"><code>0 &amp; -0</code> is 0, so <code>add(0, v)</code> never stops. Count from 1.</span></td></tr>
+<tr><td><b>A sparse table too big.</b><span class="tech"><code>20 * 10^6</code> <code>int</code>s is 80 MB. Check the memory limit; use <code>K</code> just big enough.</span></td></tr>
+<tr><td><b><code>1 &lt;&lt; k</code> with the wrong <code>k</code>.</b><span class="tech">The two pieces must each be at most the range length. Use <code>k = lg[r - l + 1]</code>.</span></td></tr>
+<tr><td><b>Overflow in counts.</b><span class="tech">There can be <code>n * (n - 1) / 2</code> inversions. Use <code>long long</code>.</span></td></tr>
+<tr><td><b>Changing a value in a sparse table.</b><span class="tech">It is built once. If values change, it needs a different tool.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Sparse table: build / one question</td><td>O(n log n) / O(1)</td></tr>
+<tr><td>Fenwick: one <code>add</code> / one <code>sum</code></td><td>O(log n)</td></tr>
+<tr><td>Range sum with a Fenwick tree</td><td>O(log n)</td></tr>
+<tr><td>Counting inversions</td><td>O(n log n)</td></tr>
+<tr><td>Prefix sums rebuilt after every change</td><td>O(n) per change - too slow</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 3 problems, Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. The tallest in a range</h3><p class="maps">Theory: section 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="102440"></td><td><a href="https://arena.olimpiici.com/#/catalog/884/problem/102440" target="_blank" rel="noopener">deliverly</a><br><span class="tech">Delivery</span></td><td class="tech">a sparse table of maxima answers every delivery in one step</td><td class="src">Summer tournament 2025</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Brackets in a range</h3><p class="maps">Theory: section 3</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101346"></td><td><a href="https://arena.olimpiici.com/#/catalog/545/problem/101346" target="_blank" rel="noopener">skobi</a><br><span class="tech">Brackets</span></td><td class="tech">prefix balances plus a range minimum: a piece is correct when it ends where it started and never dips below</td><td class="src">Autumn tournament 2020</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: smaller ones that came before</h3><p class="maps">Theory: sections 4 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101173"></td><td><a href="https://arena.olimpiici.com/#/catalog/433/problem/101173" target="_blank" rel="noopener">agree</a><br><span class="tech">Agree</span></td><td class="tech">consonants count <code>+1</code>, vowels <code>-1</code>; a piece is good when the prefix sum grows across it, so count the smaller earlier prefix sums with a Fenwick tree</td><td class="src">Spring tournament 2019</td><td class="dif">★★★★☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 29 · C++17 sparse tables and Fenwick trees. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="29_Fenwick_Segment_Trees";var LEGACY_KEY=["cpp_done_32_Fenwick_Segment_Trees", "cpp_done_38_Fenwick_Segment_Trees"];</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+<script src="../assets/runner.js"></script>
+</body></html>

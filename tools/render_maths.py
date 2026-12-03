@@ -1029,7 +1029,7 @@ def render(key, mods):
         a('</ul></div>')
 
     a('<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; %s</footer>'
-      % getattr(M, "FOOTER", 'Maths basics for Part IV. No code: pencil, paper and the boxes on this page. '
+      % getattr(M, "FOOTER", 'Maths basics for Part III. No code: pencil, paper and the boxes on this page. '
                              'Your answers are saved in this browser only.'))
     a('</main></div>')
     a('<script>var PAGE_KEY=%s;</script>' % json.dumps(M.KEY))

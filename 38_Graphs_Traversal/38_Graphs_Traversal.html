@@ -248,7 +248,7 @@ void dfs(int v) {
 // dfs(s); now vis[v] says whether v is reachable, and cnt how many are</code></pre>
 <p>With two-way roads, one <code>dfs</code> visits exactly one <strong>piece</strong> of the graph. Start a new <code>dfs</code> from every vertex not yet visited and you count the pieces. Inside <code>dfs</code> you can also add up anything about the piece - how many vertices, how many roads (each road is seen twice, once from each end).</p>
 <h2 id="topo">5. Who goes first: topological order</h2>
-<p>Arrows mean &quot;before&quot;: a task <code>a -&gt; b</code> must be done before <code>b</code>. In what order can all tasks be done? Repeat: take a task with <strong>no arrows coming in</strong> (nothing has to happen before it), do it, and remove its arrows. A queue (lesson 20) keeps the ready tasks:</p>
+<p>Arrows mean &quot;before&quot;: a task <code>a -&gt; b</code> must be done before <code>b</code>. In what order can all tasks be done? Repeat: take a task with <strong>no arrows coming in</strong> (nothing has to happen before it), do it, and remove its arrows. A queue (lesson 31) keeps the ready tasks:</p>
 <pre><code>queue&lt;int&gt; q;
 for (int v = 1; v &lt;= n; v++)
     if (indeg[v] == 0) q.push(v);

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++17 Sorting techniques - the right key, events and pairs of items</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#1c1b1a; --muted:#6b6763; --line:#e4e0da;
+  --accent:#8a4b1f; --accent-soft:#f3ece4; --code-bg:#f6f3ee; --code-ink:#2d2a26;
+  --kw:#8a4b1f; --str:#3f6b3f; --com:#9a948c; --num:#2f5c8a; --pre:#7a5ea8;
+  --note-bg:#fdf6e7; --note-line:#d9a441; --ok:#3f6b3f;
+  --fs:#a8a29a; --fa:#f2dfcc; --fb:#dce7f2; --fg:#dcebd8; --fr:#f5dad5; --cr:#b23b2e;
+  --fy:#faecc5; --wall:#5e5a55;
+}
+:root:not([data-theme="light"]){ }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+    --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+    --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+    --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+    --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+    --fy:#3d3216; --wall:#5a5560;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17161a; --panel:#1e1d22; --ink:#e9e6e1; --muted:#9a948c; --line:#33313a;
+  --accent:#e0a06a; --accent-soft:#2a2530; --code-bg:#232128; --code-ink:#ddd8d1;
+  --kw:#e0a06a; --str:#9ac48a; --com:#7b757f; --num:#84b4dd; --pre:#c0a2e8;
+  --note-bg:#2b2618; --note-line:#a8813a; --ok:#9ac48a;
+  --fs:#6d6873; --fa:#4a3423; --fb:#203247; --fg:#233823; --fr:#4a2420; --cr:#e48a7e;
+  --fy:#3d3216; --wall:#5a5560;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.wrap{display:flex;gap:0;align-items:flex-start;max-width:1220px;margin:0 auto}
+/* ---- sidebar ---- */
+#nav{position:sticky;top:0;flex:0 0 250px;height:100vh;overflow-y:auto;
+  padding:26px 14px 40px 20px;border-right:1px solid var(--line);font-size:13.5px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#nav .brand{font-weight:700;letter-spacing:.02em;color:var(--accent);
+  font-size:12px;text-transform:uppercase;margin-bottom:14px}
+#nav a{display:block;padding:4px 8px;margin:1px 0;border-radius:5px;
+  color:var(--muted);text-decoration:none;line-height:1.35}
+#nav a:hover{background:var(--accent-soft);color:var(--ink)}
+#nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#nav .grp{margin-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--muted);opacity:.7;padding:0 8px}
+#nav a.home{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;padding:5px 12px;
+  border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);
+  font-weight:600}
+#nav a.home svg{width:15px;height:15px}
+#nav a.home:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager{display:flex;gap:8px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#nav .pager a,#nav .pager span{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+  margin:0;padding:6px 4px 7px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);font-size:22px;line-height:1.1}
+#nav .pager small{font-size:11px;color:var(--muted);margin-top:2px}
+#nav .pager a:hover{border-color:var(--accent);color:var(--accent);background:var(--panel)}
+#nav .pager a:hover small{color:var(--accent)}
+#nav .pager span{opacity:.35}
+/* ---- main ---- */
+main{flex:1 1 auto;min-width:0;padding:34px 40px 120px;max-width:900px}
+header.top{border-bottom:2px solid var(--accent);padding-bottom:18px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;font-family:system-ui,sans-serif}
+h2{font-size:21px;margin:44px 0 12px;padding-top:10px;border-top:1px solid var(--line);
+  scroll-margin-top:16px}
+h2:first-of-type{border-top:none}
+h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent);scroll-margin-top:16px}
+p{margin:11px 0}
+code{background:var(--code-bg);padding:1.5px 5px;border-radius:4px;font-size:.87em;
+  color:var(--code-ink);border:1px solid var(--line)}
+pre{background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-size:13px;line-height:1.55;
+  margin:14px 0;color:var(--code-ink)}
+pre code{background:none;border:none;padding:0;font-size:inherit;color:inherit}
+.kw{color:var(--kw);font-weight:600}.str{color:var(--str)}.com{color:var(--com);font-style:italic}
+.num{color:var(--num)}.pp{color:var(--pre)}
+table{border-collapse:collapse;width:100%;margin:15px 0;font-size:14px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  border-bottom:1.5px solid var(--line);font-weight:600}
+tbody tr:nth-child(even){background:var(--accent-soft)}
+ul{margin:11px 0;padding-left:22px}
+li{margin:4px 0}
+.note{background:var(--note-bg);border-left:3px solid var(--note-line);border-radius:0 7px 7px 0;
+  padding:11px 15px;margin:15px 0;font-size:14.5px}
+.tblwrap{overflow-x:auto}
+figure.fig{margin:20px 0 18px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{margin:6px auto 0;max-width:640px;color:var(--muted);
+  font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.fsvg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--muted)}
+.fsvg .v,.fsvg .m{font-family:"JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+.fsvg .v{font-size:15px;fill:var(--ink)}
+.fsvg .n{font-weight:600;fill:var(--ink)}
+.fsvg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fsvg rect,.fsvg circle,.fsvg path,.fsvg line,.fsvg polygon,.fsvg polyline{stroke-width:1.4}
+.fsvg .c{fill:var(--panel);stroke:var(--fs)}.fsvg .ca{fill:var(--fa);stroke:var(--accent)}
+.fsvg .cb{fill:var(--fb);stroke:var(--num)}.fsvg .cg{fill:var(--fg);stroke:var(--ok)}
+.fsvg .cr{fill:var(--fr);stroke:var(--cr)}.fsvg .cy{fill:var(--fy);stroke:var(--note-line)}
+.fsvg .cd{fill:var(--code-bg);stroke:var(--line)}.fsvg .cw{fill:var(--wall);stroke:var(--wall)}
+.fsvg .op{fill-opacity:.65}
+.fsvg .l{stroke:var(--fs);fill:none}.fsvg .la{stroke:var(--accent);fill:none}
+.fsvg .lb{stroke:var(--num);fill:none}.fsvg .lg{stroke:var(--ok);fill:none}
+.fsvg .lr{stroke:var(--cr);fill:none}.fsvg .ly{stroke:var(--note-line);fill:none}
+.fsvg .ld{stroke:var(--line);fill:none}.fsvg .lk{stroke:var(--ink);fill:none}
+.fsvg .f{fill:var(--fs)}.fsvg .fa{fill:var(--accent)}.fsvg .fb{fill:var(--num)}.fsvg .fg{fill:var(--ok)}
+.fsvg .fr{fill:var(--cr)}.fsvg .fy{fill:var(--note-line)}.fsvg .fd{fill:var(--line)}.fsvg .fk{fill:var(--ink)}
+.fsvg .tk{fill:var(--ink)}.fsvg .ta{fill:var(--accent)}.fsvg .tb{fill:var(--num)}.fsvg .tg{fill:var(--ok)}
+.fsvg .tr{fill:var(--cr)}.fsvg .ty{fill:var(--note-line)}.fsvg .td{fill:var(--muted)}
+/* ---- problems ---- */
+.pgroup{margin:26px 0 0}
+.pgroup h3{margin-bottom:2px}
+.pgroup .maps{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;margin:0 0 8px}
+.pintro{color:var(--muted)}
+table.prob td{padding:9px 10px}
+table.prob a{color:var(--accent);text-decoration:none;font-weight:600;
+  font-family:Consolas,monospace;font-size:13.5px}
+table.prob a:hover{text-decoration:underline}
+.tech{color:var(--muted);font-size:13px}
+.src{color:var(--muted);font-size:12px;white-space:nowrap}
+.dif{color:var(--accent);letter-spacing:1px;font-size:11.5px;white-space:nowrap}
+.done td{opacity:.45}
+.done td a{text-decoration:line-through}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;
+  border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;
+  font-family:system-ui,sans-serif;font-size:13px;flex-wrap:wrap}
+#bar .track{flex:1 1 130px;height:7px;background:var(--line);border-radius:4px;overflow:hidden;
+  min-width:110px}
+#bar .fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+button{font:inherit;font-size:12.5px;padding:4px 11px;border:1px solid var(--line);
+  border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+#themeBtn{position:fixed;top:14px;right:16px;z-index:10}
+.cheat td:first-child{font-family:system-ui,sans-serif;width:33%}
+.pit b{display:block;margin-bottom:2px}
+footer{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif}
+@media(max-width:900px){
+  #nav{display:none}
+  main{padding:26px 18px 90px}
+  h1{font-size:24px}
+  #themeBtn{top:8px;right:10px}
+}
+</style>
+<link rel="stylesheet" href="../assets/runner.css">
+</head><body>
+<button id="themeBtn" title="Toggle light / dark">&#9681;</button>
+<div class="wrap">
+<nav id="nav"><a class="home" href="../index.html" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Home</a>
+<div class="brand">Lesson 25 · Sorting techniques</div>
+<div class="grp">Theory</div>
+<a href="#key">1. Sort by a worked-out key</a>
+<a href="#rules">2. Several rules at once</a>
+<a href="#events">3. Events in time order</a>
+<a href="#compare2">4. A rule that compares two items</a>
+<a href="#sum">5. Sort, then add up all pairs at once</a>
+<div class="grp">Your turn</div>
+<a href="#exercise">6. Code it: The largest glued number</a>
+<div class="grp">Reference</div>
+<a href="#cheat">7. Cheat sheet</a>
+<a href="#pitfalls">8. Pitfalls</a>
+<a href="#complexity">9. Complexity</a>
+<div class="grp">Practice</div>
+<a href="#problems">10. 6 problems</a>
+<a href="#gA" style="padding-left:16px">A. A worked-out key</a>
+<a href="#gB" style="padding-left:16px">B. Several rules</a>
+<a href="#gC" style="padding-left:16px">C. Challenge: a rule for two</a>
+<a href="#gGC" style="padding-left:16px">Group C challenges</a>
+<div class="pager">
+<a href="../24_Geometry/24_Geometry.html" title="Previous: Lesson 24 &middot; Geometry in whole numbers">&larr;<small>Lesson 24</small></a>
+<a href="../26_String_Algorithms/26_String_Algorithms.html" title="Next: Lesson 26 &middot; Searching in text: occurrences, rotations and fingerprints">&rarr;<small>Lesson 26</small></a>
+</div>
+</nav>
+<main>
+<header class="top"><h1>C++17 Sorting techniques - the right key, events and pairs of items</h1><div class="sub">Lesson 25 | Theory, cheat sheet and 6 practice problems from arena.olimpiici.com (3 from Group D, 3 from Group C)</div></header>
+<h2 id="key">1. Sort by a worked-out key</h2>
+<p>Lesson 07 sorted numbers by their value. Often the order you need is decided by something you <strong>work out</strong> from each item: its digit sum, its distance, its score. Put that key in <code>first</code> and the item in <code>second</code> of a <code>pair</code> (you met <code>pair</code> in lesson 08). Pairs compare by <code>first</code>, and on a tie by <code>second</code>, so sorting the pairs does the job:</p>
+<pre><code>int ds(int x) {                       // digit sum
+    int s = 0;
+    while (x &gt; 0) { s += x % 10; x /= 10; }
+    return s;
+}
+
+pair&lt;int, int&gt; p[100005];             // (key, value)
+for (int i = 0; i &lt; n; i++) p[i] = {ds(a[i]), a[i]};
+sort(p, p + n);                       // by digit sum, then by value
+for (int i = 0; i &lt; n; i++) cout &lt;&lt; p[i].second &lt;&lt; &#x27; &#x27;;</code></pre>
+<p>Working out the key once per item, before sorting, is faster and simpler than working it out again inside every comparison.</p>
+<h2 id="rules">2. Several rules at once</h2>
+<p>When the order has several rules - &quot;by difference, and on a tie by the shorter one&quot; - write them in a compare function (lesson 07), the first rule first. A <code>struct</code> glues a few named values into one item, <code>x.a</code> and <code>x.b</code> (lesson 30 shows more):</p>
+<pre><code>struct P { int a, b; };               // a pair of lengths, a &lt;= b
+
+bool cmp(P x, P y) {
+    if (x.b - x.a != y.b - y.a) return x.b - x.a &lt; y.b - y.a;   // rule 1
+    return x.a &lt; y.a;                                            // rule 2
+}
+
+sort(v, v + m, cmp);</code></pre>
+<p>If the items are made from the input - every pair of <code>n</code> socks, say - build them all in an array first (about <code>n * n / 2</code> of them), then sort that array.</p>
+<h2 id="events">3. Events in time order</h2>
+<p>People come into a room and leave. When were most people inside? Turn every visit into two <strong>events</strong>: <code>(time in, +1)</code> and <code>(time out, -1)</code>. Sort all the events by time and walk through them, keeping a running count:</p>
+<pre><code>vector&lt;pair&lt;int, int&gt;&gt; ev;            // (time, +1 or -1)
+for (int i = 0; i &lt; n; i++) {
+    ev.push_back({in[i], +1});
+    ev.push_back({out[i], -1});
+}
+sort(ev.begin(), ev.end());           // equal times: -1 comes before +1
+
+int now = 0, most = 0;
+for (int i = 0; i &lt; (int)ev.size(); i++) {
+    now += ev[i].second;
+    most = max(most, now);
+}</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 307 154" width="307" height="154" role="img" aria-label="Four visits on a time line. Walking the events in time order, now goes up by 1 at every arrival and down by 1 at every leaving. It reaches 3 between times 4 and 5."><g transform="translate(56.4 10)"><rect x="0" y="0" width="30" height="22" rx="0" class="cb"/><text x="15" y="11" dy=".35em" text-anchor="middle" class="v"></text><rect x="30" y="0" width="30" height="22" rx="0" class="cb"/><text x="45" y="11" dy=".35em" text-anchor="middle" class="v"></text><rect x="60" y="0" width="30" height="22" rx="0" class="cb"/><text x="75" y="11" dy=".35em" text-anchor="middle" class="v"></text><rect x="90" y="0" width="30" height="22" rx="0" class="cb"/><text x="105" y="11" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="11" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">1 to 5</text><rect x="30" y="28" width="30" height="22" rx="0" class="cb"/><text x="45" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="60" y="28" width="30" height="22" rx="0" class="cb"/><text x="75" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="90" y="28" width="30" height="22" rx="0" class="cb"/><text x="105" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="120" y="28" width="30" height="22" rx="0" class="cb"/><text x="135" y="39" dy=".35em" text-anchor="middle" class="v"></text><rect x="150" y="28" width="30" height="22" rx="0" class="cb"/><text x="165" y="39" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="39" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">2 to 7</text><rect x="90" y="56" width="30" height="22" rx="0" class="cb"/><text x="105" y="67" dy=".35em" text-anchor="middle" class="v"></text><rect x="120" y="56" width="30" height="22" rx="0" class="cb"/><text x="135" y="67" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="67" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">4 to 6</text><rect x="210" y="84" width="30" height="22" rx="0" class="cb"/><text x="225" y="95" dy=".35em" text-anchor="middle" class="v"></text><text x="-10" y="95" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">8 to 9</text><rect x="0" y="112" width="30" height="22" rx="0" class="c"/><text x="15" y="123" dy=".35em" text-anchor="middle" class="v">1</text><rect x="30" y="112" width="30" height="22" rx="0" class="c"/><text x="45" y="123" dy=".35em" text-anchor="middle" class="v">2</text><rect x="60" y="112" width="30" height="22" rx="0" class="c"/><text x="75" y="123" dy=".35em" text-anchor="middle" class="v">2</text><rect x="120" y="112" width="30" height="22" rx="0" class="c"/><text x="135" y="123" dy=".35em" text-anchor="middle" class="v">2</text><rect x="150" y="112" width="30" height="22" rx="0" class="c"/><text x="165" y="123" dy=".35em" text-anchor="middle" class="v">1</text><rect x="180" y="112" width="30" height="22" rx="0" class="c"/><text x="195" y="123" dy=".35em" text-anchor="middle" class="v">0</text><rect x="210" y="112" width="30" height="22" rx="0" class="c"/><text x="225" y="123" dy=".35em" text-anchor="middle" class="v">1</text><rect x="90" y="112" width="30" height="22" rx="0" class="ca"/><text x="105" y="123" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="123" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">now</text></g></svg><figcaption>Four visits on a time line. Walking the events in time order, <code>now</code> goes up by 1 at every arrival and down by 1 at every leaving. It reaches 3 between times 4 and 5.</figcaption></figure>
+<p>Sorting pairs puts <code>-1</code> before <code>+1</code> at the same time, so somebody leaving at 5 and somebody arriving at 5 are never counted together. If the statement says they do meet, store the leaving time as <code>out + 1</code>.</p>
+<p>The same walk measures the <strong>length covered</strong> by segments: between two neighbouring events, if <code>now &gt; 0</code>, add the gap <code>ev[i + 1].first - ev[i].first</code>.</p>
+<h2 id="compare2">4. A rule that compares two items</h2>
+<p>Glue the numbers 9, 34 and 3 into the largest possible number. Sorting by value fails, and so does sorting the strings: <code>&quot;34&quot; &gt; &quot;3&quot;</code>, but <code>343</code> is smaller than <code>334</code>.</p>
+<p>The rule that works compares the two ways of gluing a pair: <code>a</code> goes first if <code>a + b</code> is bigger than <code>b + a</code>:</p>
+<pre><code>bool before(string a, string b) {
+    return a + b &gt; b + a;             // &quot;3&quot; + &quot;34&quot; = &quot;334&quot; &lt; &quot;343&quot; = &quot;34&quot; + &quot;3&quot;
+}
+
+string s[105];
+sort(s, s + n, before);               // 9, 34, 3
+string r = &quot;&quot;;
+for (int i = 0; i &lt; n; i++) r += s[i];   // &quot;9343&quot;</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 374 96" width="374" height="96" role="img" aria-label="To decide between &quot;3&quot; and &quot;34&quot;, glue them both ways and keep the bigger result."><g transform="translate(85 10)"><rect x="32" y="0" width="32" height="34" rx="0" class="c"/><text x="48" y="17" dy=".35em" text-anchor="middle" class="v">3</text><rect x="64" y="0" width="32" height="34" rx="0" class="c"/><text x="80" y="17" dy=".35em" text-anchor="middle" class="v">4</text><rect x="0" y="0" width="32" height="34" rx="0" class="cb"/><text x="16" y="17" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="17" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">"3" + "34"</text><text x="108" y="17" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">334</text><rect x="0" y="42" width="32" height="34" rx="0" class="cb"/><text x="16" y="59" dy=".35em" text-anchor="middle" class="v">3</text><rect x="32" y="42" width="32" height="34" rx="0" class="cb"/><text x="48" y="59" dy=".35em" text-anchor="middle" class="v">4</text><rect x="64" y="42" width="32" height="34" rx="0" class="cg"/><text x="80" y="59" dy=".35em" text-anchor="middle" class="v">3</text><text x="-10" y="59" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">"34" + "3"</text><text x="108" y="59" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">343 is bigger: 34 goes first</text></g></svg><figcaption>To decide between <code>&quot;3&quot;</code> and <code>&quot;34&quot;</code>, glue them both ways and keep the bigger result.</figcaption></figure>
+<p>Such a compare function must be consistent: if <code>a</code> goes before <code>b</code> and <code>b</code> before <code>c</code>, then <code>a</code> before <code>c</code>. This one is - which is why the trick is safe.</p>
+<h2 id="sum">5. Sort, then add up all pairs at once</h2>
+<p>The sum of <code>|x[i] - x[j]|</code> over all pairs looks like O(n^2). After sorting, each <code>x[i]</code> is bigger than every number before it, so its distance to all of them is <code>x[i] * i - (x[0] + ... + x[i - 1])</code>. Keep that sum as you go:</p>
+<pre><code>sort(x, x + n);
+long long total = 0, before = 0;       // before = x[0] + ... + x[i - 1]
+for (int i = 0; i &lt; n; i++) {
+    total += (long long)x[i] * i - before;
+    before += x[i];
+}</code></pre>
+<figure class="fig"><svg class="fsvg" viewBox="0 0 352 118" width="352" height="118" role="img" aria-label="After sorting, 8 is bigger than all three numbers before it, so its distances add up to 8 * 3 - (1 + 3 + 4) = 7 + 5 + 4 = 16."><g transform="translate(27.1 10)"><rect x="0" y="16" width="32" height="34" rx="4" class="cb"/><text x="16" y="33" dy=".35em" text-anchor="middle" class="v">1</text><rect x="46" y="16" width="32" height="34" rx="4" class="cb"/><text x="62" y="33" dy=".35em" text-anchor="middle" class="v">3</text><rect x="92" y="16" width="32" height="34" rx="4" class="cb"/><text x="108" y="33" dy=".35em" text-anchor="middle" class="v">4</text><rect x="138" y="16" width="32" height="34" rx="4" class="ca"/><text x="154" y="33" dy=".35em" text-anchor="middle" class="v">8</text><text x="16" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">0</text><text x="62" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">1</text><text x="108" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">2</text><text x="154" y="7" dy=".35em" text-anchor="middle" class="td" style="font-size:11px">3</text><text x="-10" y="33" dy=".35em" text-anchor="end" class="tk" style="font-size:13px">x</text><text x="182" y="33" dy=".35em" text-anchor="start" class="tk" style="font-size:13px">8 * 3 - (1 + 3 + 4) = 16</text><path d="M150 52 Q85 108 20 52" class="la"/><text x="85" y="90" dy=".35em" text-anchor="middle" class="ta">7</text><path d="M150 52 Q108 96 66 52" class="la"/><text x="108" y="84" dy=".35em" text-anchor="middle" class="ta">5</text><path d="M150 52 Q131 84 112 52" class="la"/><text x="131" y="78" dy=".35em" text-anchor="middle" class="ta">4</text></g></svg><figcaption>After sorting, 8 is bigger than all three numbers before it, so its distances add up to <code>8 * 3 - (1 + 3 + 4) = 7 + 5 + 4 = 16</code>.</figcaption></figure>
+<p>For points on a grid, the Manhattan distance <code>|x1 - x2| + |y1 - y2|</code> splits into an x-part and a y-part: sort the x&#x27;s, sort the y&#x27;s, and add the two totals.</p>
+<h2 id="exercise">6. Your turn: The largest glued number</h2>
+<div class="ex"><p class="ex-lead">Write the body of the function in the box and press <strong>Run the tests</strong>. Each test calls your function with the data shown and compares what it gives back with the expected answer. <strong>Debug</strong> goes through your code one line at a time, like the VS Code debugger.</p>
+<p>Glue all the numbers in <code>a</code> together, in any order you like, to make the largest possible number, and return it as a string. Sort them with your own rule: <code>x</code> goes before <code>y</code> when <code>x + y &gt; y + x</code> (section 4).</p>
+<div class="ex-eg"><b>Example</b><code>a = {&quot;3&quot;, &quot;30&quot;, &quot;34&quot;, &quot;5&quot;, &quot;9&quot;}</code> &rarr; <code>&quot;9534330&quot;</code></div>
+<div class="ex-eg"><b>Example</b><code>a = {&quot;10&quot;, &quot;2&quot;}</code> &rarr; <code>&quot;210&quot;</code></div>
+<div class="ex-app"><pre><code>bool before(string x, string y) {
+    // your code here
+    return false;
+}
+
+string largestNumber(vector&lt;string&gt; a) {
+    string result = &quot;&quot;;
+    // your code here
+
+    return result;
+}</code></pre></div>
+<script type="application/json" class="ex-data">{"slug": "25_Sorting_Techniques", "fn": "largestNumber", "params": ["a"], "code": "bool before(string x, string y) {\n    // your code here\n    return false;\n}\n\nstring largestNumber(vector<string> a) {\n    string result = \"\";\n    // your code here\n\n    return result;\n}", "tests": [{"args": ["{\"3\", \"30\", \"34\", \"5\", \"9\"}"], "want": "\"9534330\""}, {"args": ["{\"10\", \"2\"}"], "want": "\"210\""}, {"args": ["{\"7\"}"], "want": "\"7\""}, {"args": ["{\"12\", \"121\"}"], "want": "\"12121\""}, {"args": ["{\"8\", \"89\", \"898\"}"], "want": "\"898988\""}], "hint": true, "hintHtml": "In <code>before<\/code>: <code>return x + y &gt; y + x;<\/code>. Then <code>sort(a.begin(), a.end(), before);<\/code> and add the strings to <code>result<\/code> in that order.", "solution": "bool before(string x, string y) {\n    return x + y > y + x;\n}\n\nstring largestNumber(vector<string> a) {\n    string result = \"\";\n    sort(a.begin(), a.end(), before);\n    for (string s : a) {\n        result += s;\n    }\n    return result;\n}"}</script></div>
+<h2 id="cheat">7. Cheat sheet &mdash; memorise this page</h2>
+<p>Cover the right-hand column and try to write each line from memory.</p>
+<div class="tblwrap"><table class="cheat"><thead><tr><th>You want to&hellip;</th><th>Write</th></tr></thead><tbody>
+<tr><td>Order by a worked-out value</td><td>pairs <code>(key, item)</code>, then <code>sort</code></td></tr>
+<tr><td>Several rules</td><td>compare function: first rule, then <code>return</code> the tie-breaker</td></tr>
+<tr><td>Items made from the input</td><td>build them all in an array, then sort</td></tr>
+<tr><td>Most at once</td><td>events <code>(time, +1)</code> / <code>(time, -1)</code>, sort, running count</td></tr>
+<tr><td>Leaving and arriving at the same time</td><td>pairs put <code>-1</code> first; use <code>out + 1</code> if they should meet</td></tr>
+<tr><td>Length covered by segments</td><td>between neighbouring events, add the gap while <code>now &gt; 0</code></td></tr>
+<tr><td>Largest glued number</td><td><code>sort(s, s + n, before)</code> with <code>a + b &gt; b + a</code></td></tr>
+<tr><td>Sum of all pairwise distances</td><td>sort, then <code>x[i] * i - (sum before)</code></td></tr>
+<tr><td>Manhattan distances</td><td>x-part and y-part separately</td></tr>
+</tbody></table></div>
+<h2 id="pitfalls">8. 5 pitfalls that cost real marks</h2>
+<div class="tblwrap"><table class="pit"><tbody>
+<tr><td><b>Working out the key inside the compare function.</b><span class="tech">It is called about <code>n log n</code> times. Work the key out once per item and sort pairs.</span></td></tr>
+<tr><td><b>A compare function with <code>&lt;=</code>.</b><span class="tech"><code>sort</code> needs &quot;strictly before&quot;. <code>return a &lt;= b;</code> can crash the program on equal items.</span></td></tr>
+<tr><td><b>The wrong order of events at the same time.</b><span class="tech">Decide from the statement whether leaving at 5 and arriving at 5 overlap, and order the events to match.</span></td></tr>
+<tr><td><b>Sorting the strings plainly to glue the largest number.</b><span class="tech"><code>&quot;3&quot;</code> before <code>&quot;34&quot;</code> gives <code>334</code>, but <code>343</code> is larger. Compare <code>a + b</code> with <code>b + a</code>.</span></td></tr>
+<tr><td><b>Overflow in pairwise sums.</b><span class="tech"><code>x[i] * i</code> can pass two billion. Use <code>long long</code>.</span></td></tr>
+</tbody></table></div>
+<h2 id="complexity">9. Complexity reference</h2>
+<div class="tblwrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Sorting <code>n</code> items</td><td>O(n log n)</td></tr>
+<tr><td>Building every pair, then sorting</td><td>O(n^2 log n)</td></tr>
+<tr><td>Events: sort and sweep</td><td>O(n log n)</td></tr>
+<tr><td>Comparing glued strings of length <code>L</code></td><td>O(L) per comparison: O(n log n * L)</td></tr>
+<tr><td>Sum of all pairwise distances after sorting</td><td>O(n)</td></tr>
+</tbody></table></div>
+<h2 id="problems">10. Practice &mdash; 6 problems: 3 from Group D, 3 from Group C</h2>
+<p class="pintro">From the <a href="https://arena.olimpiici.com/#/catalog/1" style="color:var(--accent)">Olimpiici Arena</a>, easiest first in each group. Tick a problem once it is accepted.</p>
+<div id="bar"><strong id="cnt"></strong><div class="track"><div class="fill"></div></div><button id="reset">Reset</button></div>
+<div class="pgroup"><h3 id="gA">A. A worked-out key</h3><p class="maps">Theory: section 1</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100914"></td><td><a href="https://arena.olimpiici.com/#/catalog/327/problem/100914" target="_blank" rel="noopener">digits</a><br><span class="tech">Digits</span></td><td class="tech">work out each digit&#x27;s weight, then sort the <code>(weight, digit)</code> pairs</td><td class="src">Winter tournament 2009</td><td class="dif">★★☆☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gB">B. Several rules</h3><p class="maps">Theory: section 2</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101021"></td><td><a href="https://arena.olimpiici.com/#/catalog/369/problem/101021" target="_blank" rel="noopener">sock</a><br><span class="tech">Socks</span></td><td class="tech">build every pair of socks, then sort by the difference and, on a tie, by the shorter sock</td><td class="src">Winter tournament 2016</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gC">C. Challenge: a rule for two</h3><p class="maps">Theory: section 4</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="101409"></td><td><a href="https://arena.olimpiici.com/#/catalog/570/problem/101409" target="_blank" rel="noopener">maxc</a><br><span class="tech">Largest concatenation</span></td><td class="tech">sort the numbers as strings with the rule <code>a + b &gt; b + a</code>, then glue them together</td><td class="src">National round 2021</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<div class="pgroup"><h3 id="gGC">Group C challenges</h3><p class="maps">Theory: sections 1, 3 and 5</p>
+<div class="tblwrap"><table class="prob"><thead><tr><th style="width:26px"></th><th>Problem</th><th>Technique</th><th>Source</th><th>Level</th></tr></thead><tbody>
+<tr><td><input type="checkbox" data-pid="100744"></td><td><a href="https://arena.olimpiici.com/#/catalog/260/problem/100744" target="_blank" rel="noopener">segm</a><br><span class="tech">Segments</span></td><td class="tech">mark both sets of points, join the pairs at distance <code>c</code>, then measure how much of the line stays uncovered</td><td class="src">Spring tournament 2008</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100357"></td><td><a href="https://arena.olimpiici.com/#/catalog/151/problem/100357" target="_blank" rel="noopener">diag</a><br><span class="tech">Diagonals</span></td><td class="tech">number the cells along the diagonals, then sort the values to find the last one above the percentile</td><td class="src">Regional round 2009</td><td class="dif">★★★☆☆</td></tr>
+<tr><td><input type="checkbox" data-pid="100987"></td><td><a href="https://arena.olimpiici.com/#/catalog/356/problem/100987" target="_blank" rel="noopener">spider</a><br><span class="tech">Spider</span></td><td class="tech">sort the <code>x</code>s and the <code>y</code>s separately; each sorted value adds its distance to all smaller ones at once</td><td class="src">Winter tournament 2014</td><td class="dif">★★★☆☆</td></tr>
+</tbody></table></div></div>
+<footer><a href="../index.html" style="color:var(--accent)">&larr; All lessons</a> &middot; Lesson 25 · C++17 sorting techniques. Problem links point to arena.olimpiici.com; statements are in Bulgarian and downloadable as PDF from each problem page.</footer>
+</main></div>
+<script>var LESSON_SLUG="25_Sorting_Techniques";var LEGACY_KEY=["cpp_done_28_Sorting_Techniques", "cpp_done_24_Sorting_Techniques"];</script>
+<script>
+var THEME_KEY="cpp_lessons_theme";
+var DONE_KEY="cpp_done_"+LESSON_SLUG;
+// ---- theme -------------------------------------------------------------
+var tb=document.getElementById('themeBtn');
+function setTheme(t){
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else document.documentElement.removeAttribute('data-theme');
+  try{t?localStorage.setItem(THEME_KEY,t):localStorage.removeItem(THEME_KEY)}catch(e){}
+}
+try{var st=localStorage.getItem(THEME_KEY); if(st) setTheme(st);}catch(e){}
+tb.onclick=function(){
+  var cur=document.documentElement.getAttribute('data-theme');
+  if(!cur){cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  setTheme(cur==='dark'?'light':'dark');
+};
+
+// ---- progress ----------------------------------------------------------
+var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-pid]'));
+var fill=document.querySelector('#bar .fill'), lbl=document.getElementById('cnt');
+// state lives in memory; localStorage is a best-effort mirror so that ticking
+// still works when storage is blocked (private window, file:// restrictions)
+var state={};
+try{
+  var raw=localStorage.getItem(DONE_KEY);
+  [].concat(LEGACY_KEY||[]).forEach(function(k){if(raw===null) raw=localStorage.getItem(k);});  // one-time adopt
+  state=JSON.parse(raw||'{}')||{};
+}catch(e){state={}}
+function save(){try{localStorage.setItem(DONE_KEY,JSON.stringify(state))}catch(e){}}
+function paint(){
+  var n=0;
+  boxes.forEach(function(b){
+    var on=!!state[b.dataset.pid]; b.checked=on; if(on)n++;
+    b.closest('tr').classList.toggle('done',on);
+  });
+  fill.style.width=(n/boxes.length*100)+'%';
+  lbl.textContent=n+' / '+boxes.length+' solved';
+}
+boxes.forEach(function(b){b.onchange=function(){
+  if(b.checked)state[b.dataset.pid]=1; else delete state[b.dataset.pid];
+  save(); paint();
+};});
+document.getElementById('reset').onclick=function(){
+  if(confirm('Clear all progress?')){state={};save();paint();}
+};
+paint();
+
+// ---- scroll spy --------------------------------------------------------
+var links=[].slice.call(document.querySelectorAll('#nav a[href^="#"]'));
+var map={}; links.forEach(function(a){
+  var el=document.getElementById(a.getAttribute('href').slice(1)); if(el)map[el.id]=a;});
+var obs=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(a){a.classList.remove('on')});
+      if(map[e.target.id])map[e.target.id].classList.add('on');
+    }});
+},{rootMargin:'0px 0px -75% 0px'});
+Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id))});
+
+// ---- C++ highlighter ---------------------------------------------------
+var KW=('alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|continue|'+
+ 'decltype|default|delete|do|double|else|enum|explicit|export|extern|false|float|for|friend|'+
+ 'goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|private|protected|'+
+ 'public|register|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|'+
+ 'throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while|'+
+ 'string|string_view|vector|size_t|map|unordered_map|set|pair|istringstream|ostringstream').split('|');
+var KWRE=new RegExp('\\b('+KW.join('|')+')\\b','g');
+document.querySelectorAll('pre code').forEach(function(el){
+  var src=el.textContent, out='', i=0;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  while(i<src.length){
+    var rest=src.slice(i), m;
+    if((m=rest.match(/^\/\/[^\n]*/))){out+='<span class="com">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^#[a-z]+/))){out+='<span class="pp">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^"(?:\\.|[^"\\])*"/))||(m=rest.match(/^'(?:\\.|[^'\\])*'/))){
+      out+='<span class="str">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^\b\d[\w.]*/))){out+='<span class="num">'+esc(m[0])+'</span>';i+=m[0].length;continue;}
+    if((m=rest.match(/^[A-Za-z_]\w*/))){
+      out+= KWRE.test(m[0])&&(KWRE.lastIndex=0,true) ? '<span class="kw">'+esc(m[0])+'</span>' : esc(m[0]);
+      i+=m[0].length;continue;}
+    out+=esc(src[i]); i++;
+  }
+  el.innerHTML=out;
+});
+</script>
+<script src="../assets/runner.js"></script>
+</body></html>

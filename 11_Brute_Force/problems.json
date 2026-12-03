@@ -48,14 +48,14 @@
   },
   {
    "section": "C",
-   "pid": 101321,
-   "title": "scale",
-   "en": "The scale",
-   "tech": "try all 24 guesses - which coin, heavier or lighter - and keep those that agree with all three weighings",
-   "family": "National round",
-   "year": 2020,
+   "pid": 101905,
+   "title": "squares",
+   "en": "Squares",
+   "tech": "for each number try every `i` while `i * i < n` and check whether the rest is a square - one loop instead of two, and stop at the first hit",
+   "family": "Municipal round",
+   "year": 2023,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/488/problem/101321"
+   "url": "https://arena.olimpiici.com/#/catalog/742/problem/101905"
   },
   {
    "section": "GC",
@@ -81,14 +81,14 @@
   },
   {
    "section": "GC",
-   "pid": 100705,
-   "title": "pairs",
-   "en": "Pairs",
-   "tech": "try every pair, count each product in a `map`, then report the commonest products and their pairs",
+   "pid": 100533,
+   "title": "alldig",
+   "en": "All digits",
+   "tech": "walk the multiples of `N` from the first 11-digit one upwards and test each for all ten digits with one 0; stop at the first that passes",
    "family": "National round",
-   "year": 2017,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/250/problem/100705"
+   "year": 2010,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/215/problem/100533"
   }
  ]
 }

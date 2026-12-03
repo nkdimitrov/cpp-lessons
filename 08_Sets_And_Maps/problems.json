@@ -37,14 +37,14 @@
   },
   {
    "section": "A",
-   "pid": 100638,
-   "title": "letters",
-   "en": "Letters",
-   "tech": "a set of correspondents for each person - its size is the answer",
-   "family": "National round",
-   "year": 2014,
-   "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/236/problem/100638"
+   "pid": 100358,
+   "title": "stones",
+   "en": "Stones",
+   "tech": "put every weight in a set - its size is the number of different weights",
+   "family": "Regional round",
+   "year": 2009,
+   "diff": 1,
+   "url": "https://arena.olimpiici.com/#/catalog/152/problem/100358"
   },
   {
    "section": "A",

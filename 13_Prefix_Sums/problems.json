@@ -37,14 +37,14 @@
   },
   {
    "section": "B",
-   "pid": 101108,
-   "title": "ants",
-   "en": "Ants",
-   "tech": "prefix counts of the `+` signs: how many stand before each `-` inside the range is one subtraction",
-   "family": "National round",
-   "year": 2019,
+   "pid": 100194,
+   "title": "triplet",
+   "en": "Triplet",
+   "tech": "prefix counts per letter: for each middle letter, multiply the smaller letters before it by the larger letters after it, in `long long`",
+   "family": "Summer tournament",
+   "year": 2018,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/407/problem/101108"
+   "url": "https://arena.olimpiici.com/#/catalog/86/problem/100194"
   },
   {
    "section": "C",
@@ -81,14 +81,14 @@
   },
   {
    "section": "GC",
-   "pid": 100385,
-   "title": "roses",
-   "en": "Roses",
-   "tech": "2D prefix sums give every `K x K` square in one step; keep the one with the most roses",
-   "family": "Regional round",
+   "pid": 100791,
+   "title": "suma",
+   "en": "Sum",
+   "tech": "2D prefix sums give every `u x v` block in one step; keep the sum closest to 0",
+   "family": "Spring tournament",
    "year": 2011,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/163/problem/100385"
+   "url": "https://arena.olimpiici.com/#/catalog/278/problem/100791"
   }
  ]
 }

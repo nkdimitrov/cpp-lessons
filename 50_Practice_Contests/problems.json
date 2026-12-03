@@ -9,38 +9,38 @@
   {
    "key": "B",
    "name": "B. Round 2 - warm-up",
-   "maps": "Theory: sections 1–6 · tools from lessons 02, 04, 10 and 47"
+   "maps": "Theory: sections 1–6 · tools from lessons 02, 04, 05 and 47"
   },
   {
    "key": "C",
    "name": "C. Round 3 - core techniques",
-   "maps": "Theory: sections 1–6 · tools from lessons 05, 10, 12 and 13"
+   "maps": "Theory: sections 1–6 · tools from lessons 05, 12 and 13"
   },
   {
    "key": "D",
    "name": "D. Round 4 - techniques and data structures",
-   "maps": "Theory: sections 1–6 · tools from lessons 15, 17, 19 and 20"
+   "maps": "Theory: sections 1–6 · tools from lessons 15, 17, 30 and 31"
   },
   {
    "key": "E",
    "name": "E. Round 5 - maths",
-   "maps": "Theory: sections 1–6 · tools from lessons 16, 22, 23 and 26"
+   "maps": "Theory: sections 1–6 · tools from lessons 16 and 20"
   },
   {
    "key": "F",
    "name": "F. Round 6 - the hardest",
-   "maps": "Theory: sections 1–6 · tools from lessons 31, 36, 42, 43 and 45"
+   "maps": "Theory: sections 1–6 · tools from lessons 36, 42, 43 and 46"
   },
   {
    "key": "GC",
    "name": "Group C round 1",
-   "maps": "Theory: sections 1–6 · tools from lessons 02, 04 and 12",
+   "maps": "Theory: sections 1–6 · tools from lessons 02, 17, 19 and 20",
    "group": "C"
   },
   {
    "key": "GC2",
    "name": "Group C round 2",
-   "maps": "Theory: sections 1–6 · tools from lessons 14, 24, 36 and 44",
+   "maps": "Theory: sections 1–6 · tools from lessons 14, 19, 21, 23 and 44",
    "group": "C"
   }
  ],
@@ -102,25 +102,25 @@
   },
   {
    "section": "B",
-   "pid": 100343,
-   "title": "bact",
-   "en": "Bacteria",
-   "tech": "`K` goes up to 10^18, but the count soon stops changing: simulate until it does",
-   "family": "Municipal round",
-   "year": 2018,
+   "pid": 101979,
+   "title": "alike",
+   "en": "Alike",
+   "tech": "count each digit at each place with a counting array; a digit shared by `c` numbers adds `c * (c - 1) / 2`",
+   "family": "Spring tournament",
+   "year": 2023,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/146/problem/100343"
+   "url": "https://arena.olimpiici.com/#/catalog/762/problem/101979"
   },
   {
    "section": "C",
-   "pid": 100299,
-   "title": "mobile",
-   "en": "Mobile",
-   "tech": "count the days from 1 January 2015 month by month, then take the count `% 7`",
-   "family": "Municipal round",
-   "year": 2015,
+   "pid": 100433,
+   "title": "barray",
+   "en": "Balanced array",
+   "tech": "prefix sums: look for the place where the sum so far is exactly half of the total",
+   "family": "Regional round",
+   "year": 2014,
    "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/128/problem/100299"
+   "url": "https://arena.olimpiici.com/#/catalog/182/problem/100433"
   },
   {
    "section": "C",
@@ -201,14 +201,14 @@
   },
   {
    "section": "E",
-   "pid": 100683,
-   "title": "nbinpal",
-   "en": "Binary palindromes",
-   "tech": "the first half of a binary palindrome decides the rest: the count is `2^(ceil(n/2) - 1)`, doubled digit by digit as a big integer",
+   "pid": 102632,
+   "title": "frac",
+   "en": "Fraction",
+   "tech": "the answer is `lcm` of the denominators over `gcd` of the numerators, already in lowest terms",
    "family": "National round",
-   "year": 2016,
+   "year": 2026,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/246/problem/100683"
+   "url": "https://arena.olimpiici.com/#/catalog/934/problem/102632"
   },
   {
    "section": "F",
@@ -234,14 +234,14 @@
   },
   {
    "section": "F",
-   "pid": 101772,
-   "title": "game18",
-   "en": "Game 18",
-   "tech": "the matchsticks still on the table are a bitmask of 18 bits; a position wins if some move leads to a losing one - remember every answer",
-   "family": "Spring tournament",
-   "year": 2022,
+   "pid": 102004,
+   "title": "beautiful",
+   "en": "Beautiful",
+   "tech": "count by digits: `dp` over (place, sum of squared digits so far), then test which totals are squares",
+   "family": "Summer tournament",
+   "year": 2023,
    "diff": 4,
-   "url": "https://arena.olimpiici.com/#/catalog/695/problem/101772"
+   "url": "https://arena.olimpiici.com/#/catalog/771/problem/102004"
   },
   {
    "section": "GC",
@@ -256,25 +256,25 @@
   },
   {
    "section": "GC",
-   "pid": 102261,
-   "title": "zigzag",
-   "en": "Zigzag",
-   "tech": "walk both snake paths step by step and count the steps where they stand on the same cell",
-   "family": "Municipal round",
-   "year": 2025,
+   "pid": 100720,
+   "title": "maxpro",
+   "en": "Largest product",
+   "tech": "greedy: take 2, 3, 4, ... while the sum allows, spread the rest from the top, and multiply as a long number",
+   "family": "National round",
+   "year": 2018,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/844/problem/102261"
+   "url": "https://arena.olimpiici.com/#/catalog/254/problem/100720"
   },
   {
    "section": "GC",
-   "pid": 100446,
-   "title": "packing",
-   "en": "Packing words",
-   "tech": "add each word after the longest end of the result that is also its beginning",
+   "pid": 100402,
+   "title": "fractions",
+   "en": "Fractions",
+   "tech": "add the fractions one at a time, dividing by the `gcd` after each step, then split off the whole part",
    "family": "Regional round",
-   "year": 2015,
+   "year": 2012,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/187/problem/100446"
+   "url": "https://arena.olimpiici.com/#/catalog/169/problem/100402"
   },
   {
    "section": "GC2",
@@ -289,14 +289,14 @@
   },
   {
    "section": "GC2",
-   "pid": 100416,
-   "title": "viruses",
-   "en": "Viruses",
-   "tech": "put every virus in the queue at once and run one BFS on the grid; the answer is the largest distance",
-   "family": "Regional round",
-   "year": 2013,
+   "pid": 101937,
+   "title": "strcnt",
+   "en": "Count the strings",
+   "tech": "the `2n` letters can be ordered in `(2n)!` ways and each pair is right in half of them: `(2n)! / 2^n` as a long number",
+   "family": "National round",
+   "year": 2023,
    "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/175/problem/100416"
+   "url": "https://arena.olimpiici.com/#/catalog/750/problem/101937"
   },
   {
    "section": "GC2",

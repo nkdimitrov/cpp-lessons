@@ -285,7 +285,7 @@ for (int i = 0; i &lt; n; i++) {
 <div class="tblwrap"><table class="pit"><tbody>
 <tr><td><b><code>sort(a, a + n - 1)</code> leaves the last box out.</b><span class="tech">The end is one past the last box: <code>a + n</code>.</span></td></tr>
 <tr><td><b><code>&lt;=</code> inside a compare function.</b><span class="tech">Equal elements must give <code>false</code>. Use <code>&lt;</code> and <code>&gt;</code>, never <code>&lt;=</code> or <code>&gt;=</code>.</span></td></tr>
-<tr><td><b>Sorting loses the original places.</b><span class="tech">After <code>sort</code>, you no longer know where each number came from. If the answer needs the original number, keep it next to the value (lesson 19, in Part III, shows pairs).</span></td></tr>
+<tr><td><b>Sorting loses the original places.</b><span class="tech">After <code>sort</code>, you no longer know where each number came from. If the answer needs the original number, keep it next to the value (lesson 08 meets pairs, and lesson 30 shows them in full).</span></td></tr>
 <tr><td><b>Sorting again and again inside a loop.</b><span class="tech"><code>sort</code> costs about <code>n log n</code> steps every time. Sort once, before the loop.</span></td></tr>
 <tr><td><b>Strings sort like a dictionary, not like numbers.</b><span class="tech"><code>&quot;10&quot; &lt; &quot;9&quot;</code> is true. Sort numbers as numbers.</span></td></tr>
 </tbody></table></div>

@@ -19,7 +19,7 @@
   {
    "key": "GC",
    "name": "Group C challenges",
-   "maps": "Theory: sections 4 and 5",
+   "maps": "Theory: sections 1, 4 and 5",
    "group": "C"
   }
  ],
@@ -125,14 +125,14 @@
   },
   {
    "section": "GC",
-   "pid": 100956,
-   "title": "puzzles",
-   "en": "Letter puzzles",
-   "tech": "up to five letters: each takes an unused digit, call yourself, then free the digit; count the assignments that make the equality true",
-   "family": "Winter tournament",
+   "pid": 100583,
+   "title": "seq",
+   "en": "Sequence",
+   "tech": "element `N` is its number, then element `N - 1` twice: compare `K` with the lengths and call yourself on the right copy",
+   "family": "National round",
    "year": 2012,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/344/problem/100956"
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/225/problem/100583"
   }
  ]
 }

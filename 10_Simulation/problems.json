@@ -26,14 +26,14 @@
  "problems": [
   {
    "section": "A",
-   "pid": 100026,
-   "title": "roads",
-   "en": "Roads",
-   "tech": "add up the asphalt for each settlement step by step, following the rule for an odd length exactly",
+   "pid": 100072,
+   "title": "frequency",
+   "en": "Frequency",
+   "tech": "count the letters until `@`, then draw the bar chart row by row from the top, exactly as the statement shows it",
    "family": "Autumn tournament",
-   "year": 2008,
+   "year": 2011,
    "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/20/problem/100026"
+   "url": "https://arena.olimpiici.com/#/catalog/38/problem/100072"
   },
   {
    "section": "B",

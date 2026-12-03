@@ -1,0 +1,94 @@
+{
+ "group": "D",
+ "groups": [
+  {
+   "key": "A",
+   "name": "A. Bounding boxes",
+   "maps": "Theory: section 2"
+  },
+  {
+   "key": "B",
+   "name": "B. Points, rectangles and triangles",
+   "maps": "Theory: sections 2 and 3"
+  },
+  {
+   "key": "C",
+   "name": "C. Challenge: lines on a triangle",
+   "maps": "Theory: section 4"
+  },
+  {
+   "key": "GC",
+   "name": "Group C challenges",
+   "maps": "Theory: sections 2, 3, 5 and 6",
+   "group": "C"
+  }
+ ],
+ "problems": [
+  {
+   "section": "A",
+   "pid": 100591,
+   "title": "goldbox",
+   "en": "Gold box",
+   "tech": "for each ingot, the smallest and largest row and column give its bounding box and area; add them up and multiply by `G`",
+   "family": "National round",
+   "year": 2012,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/226/problem/100591"
+  },
+  {
+   "section": "B",
+   "pid": 100747,
+   "title": "numbers",
+   "en": "Numbers",
+   "tech": "count the points inside each rectangle, then sort the rectangles by the area of their triangle",
+   "family": "Spring tournament",
+   "year": 2008,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/261/problem/100747"
+  },
+  {
+   "section": "C",
+   "pid": 100763,
+   "title": "line",
+   "en": "Line",
+   "tech": "turn each node number into (row, place) in the triangle, then test the three line directions",
+   "family": "Spring tournament",
+   "year": 2009,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/267/problem/100763"
+  },
+  {
+   "section": "GC",
+   "pid": 100297,
+   "title": "two",
+   "en": "Two arcs",
+   "tech": "bring both arcs into `0..359` with `%`, then test whether either contains the start of the other",
+   "family": "Municipal round",
+   "year": 2015,
+   "diff": 3,
+   "url": "https://arena.olimpiici.com/#/catalog/127/problem/100297"
+  },
+  {
+   "section": "GC",
+   "pid": 101608,
+   "title": "rect",
+   "en": "Rectangles",
+   "tech": "a rectangle is two pairs with the same doubled midpoint and the same squared diagonal: count the pairs per (midpoint, length) in a `map`",
+   "family": "Autumn tournament",
+   "year": 2021,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/640/problem/101608"
+  },
+  {
+   "section": "GC",
+   "pid": 100559,
+   "title": "triangles",
+   "en": "Triangles",
+   "tech": "the common part of two right triangles with legs along the axes is again one: find its corner and legs, then take half the product",
+   "family": "National round",
+   "year": 2011,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/220/problem/100559"
+  }
+ ]
+}

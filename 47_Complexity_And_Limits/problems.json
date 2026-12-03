@@ -48,14 +48,14 @@
   },
   {
    "section": "A",
-   "pid": 100145,
-   "title": "sherlok",
-   "en": "Sherlock",
-   "tech": "try every third volume - count the steps first",
-   "family": "Autumn tournament",
-   "year": 2016,
+   "pid": 100588,
+   "title": "sum",
+   "en": "Sum",
+   "tech": "a loop from `A` to `B` is too slow: the common multiples are those of `lcm(P, Q)`, so add them with the arithmetic-series formula",
+   "family": "National round",
+   "year": 2012,
    "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/68/problem/100145"
+   "url": "https://arena.olimpiici.com/#/catalog/226/problem/100588"
   },
   {
    "section": "B",
@@ -81,14 +81,14 @@
   },
   {
    "section": "B",
-   "pid": 102529,
-   "title": "prices",
-   "en": "Prices",
-   "tech": "the list will not fit - keep the cheapest price so far",
-   "family": "Winter tournament",
+   "pid": 102635,
+   "title": "segments",
+   "en": "Segments",
+   "tech": "all pieces are too many to list: `a[i]` lies in `i * (n - i + 1)` of them, so add `a[i]` that many times, in `long long`",
+   "family": "National round",
    "year": 2026,
    "diff": 2,
-   "url": "https://arena.olimpiici.com/#/catalog/912/problem/102529"
+   "url": "https://arena.olimpiici.com/#/catalog/934/problem/102635"
   },
   {
    "section": "C",

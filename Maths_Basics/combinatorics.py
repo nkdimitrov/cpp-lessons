@@ -3,7 +3,7 @@
 KEY = "combinatorics"
 TITLE = "Combinatorics basics"
 BRAND = "Maths basics · Combinatorics"
-SUBTITLE = "Ranges, choices, orders, groups, overlaps and routes · maths only, no code · for Part IV"
+SUBTITLE = "Ranges, choices, orders, groups, overlaps and routes · maths only, no code · for Part III"
 
 LEAD = ("Combinatorics is the maths of counting: how many codes, orders, teams or routes there are. "
         "Usually there are far too many to write out one by one, so you learn a few ideas that count "
@@ -11,7 +11,7 @@ LEAD = ("Combinatorics is the maths of counting: how many codes, orders, teams o
         "Enter). Stuck? Open the hint first, and the solution only after a real try.")
 
 CODE_LESSONS = [
-    ("26_Combinatorics", "all of these ideas, turned into C++ (Pascal's triangle as a table)"),
+    ("23_Combinatorics", "all of these ideas, turned into C++ (Pascal's triangle as a table)"),
 ]
 
 SECTIONS = [

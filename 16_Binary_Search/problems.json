@@ -81,14 +81,14 @@
   },
   {
    "section": "GC",
-   "pid": 101348,
-   "title": "popcorn",
-   "en": "Popcorn",
-   "tech": "binary-search the eating time; cut the row greedily into blocks that fit and check there are at most `K`",
-   "family": "Autumn tournament",
-   "year": 2020,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/545/problem/101348"
+   "pid": 101504,
+   "title": "ksum",
+   "en": "K-th sum",
+   "tech": "binary-search the value; for each guess count the sums not above it with a finger at each end of the two sorted rows",
+   "family": "Summer tournament",
+   "year": 2021,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/605/problem/101504"
   }
  ]
 }

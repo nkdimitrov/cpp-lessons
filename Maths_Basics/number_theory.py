@@ -3,7 +3,7 @@
 KEY = "number_theory"
 TITLE = "Number theory basics"
 BRAND = "Maths basics · Number theory"
-SUBTITLE = "Divisors, primes, gcd and lcm, remainders and bases · maths only, no code · for Part IV"
+SUBTITLE = "Divisors, primes, gcd and lcm, remainders and bases · maths only, no code · for Part III"
 
 LEAD = ("Number theory is the maths of whole numbers: how they split into smaller ones, what two "
         "numbers have in common, and what is left over after dividing. You need only a pencil and "
@@ -11,10 +11,10 @@ LEAD = ("Number theory is the maths of whole numbers: how they split into smalle
         "Stuck? Open the hint first, and the solution only after a real try.")
 
 CODE_LESSONS = [
-    ("23_Number_Theory_I", "divisors, primes, gcd and lcm, breaking into primes and other bases "
+    ("20_Number_Theory_I", "divisors, primes, gcd and lcm, breaking into primes and other bases "
                            "(sections 1, 3, 4, 5 and 7)"),
-    ("24_Sieve", "the sieve of Eratosthenes from section 3, for every number up to a million"),
-    ("25_Number_Theory_II", "remainders and repeating last digits (section 6)"),
+    ("21_Sieve", "the sieve of Eratosthenes from section 3, for every number up to a million"),
+    ("22_Number_Theory_II", "remainders and repeating last digits (section 6)"),
 ]
 
 SECTIONS = [

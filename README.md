@@ -16,15 +16,15 @@ Once GitHub Pages is enabled for this repository (Settings → Pages → deploy 
 
 | | |
 |---|---|
-| **50 lessons planned** | 9 on the language and its data structures, 9 on core techniques, 3 on more data structures, 6 on maths, 5 on advanced algorithms, 10 on graphs, 4 on dynamic programming, 4 on contest skills |
-| **50 lessons written** | all of Part I (01–09): setup and I/O, numbers, arrays, strings, counting arrays, vectors, sorting, sets and maps and the `<algorithm>` toolbox; all of Part II (10–18): simulation, brute force, grids, prefix sums, two pointers, sliding windows, binary search, greedy and recursion; all of Part III (19–21): pairs and structs, stacks and queues, and priority queues; all of Part IV (22–27): big integers, number theory, the sieve of Eratosthenes, remainders, combinatorics and geometry; all of Part V (28–32): sorting techniques, searching in text, backtracking, bitmasks and range queries; all of Part VI (33–42): greedy walks on graphs, DFS, flood fill, BFS, trees, one-way graphs, union-find, Dijkstra, Dijkstra on one-way roads and shortest paths; all of Part VII (43–46): dynamic programming and games; and all of Part VIII (47–50): time and memory limits, ad hoc problems, contest craft and, last, practice contests over the whole course |
-| **768 problems classified** | difficulty 1–5, primary and secondary algorithm, technique tags, a one-line hint and a link to the Arena statement |
+| **50 lessons planned** | 9 on the language and its data structures, 9 on core techniques, 6 on maths, 5 on advanced algorithms, 3 on advanced data structures, 10 on graphs, 4 on dynamic programming, 4 on contest skills |
+| **50 lessons written** | all of Part I (01–09): setup and I/O, numbers, arrays, strings, counting arrays, vectors, sorting, sets and maps and the `<algorithm>` toolbox; all of Part II (10–18): simulation, brute force, grids, prefix sums, two pointers, sliding windows, binary search, greedy and recursion; all of Part III (19–24): big integers, number theory, the sieve of Eratosthenes, remainders, combinatorics and geometry; all of Part IV (25–29): sorting techniques, searching in text, backtracking, bitmasks and range queries; all of Part V (30–32): pairs and structs, stacks and queues, and priority queues; all of Part VI (33–42): greedy walks on graphs, DFS, flood fill, BFS, trees, one-way graphs, union-find, Dijkstra, Dijkstra on one-way roads and shortest paths; all of Part VII (43–46): dynamic programming and games; and all of Part VIII (47–50): time and memory limits, ad hoc problems, contest craft and, last, practice contests over the whole course |
+| **768 problems classified** | difficulty 1–5, primary and secondary algorithm, technique tags, a one-line hint, a `short` flag for statements that are quick to read, and a link to the Arena statement |
 
 Each lesson page carries theory, a cheat sheet, the pitfalls that actually cost marks,
 a complexity table, and 7 practice problems from Group D: two easy triads that cover the
 lesson, then one medium challenge — every practice group mapped back to the theory section that solves it.
 Each Part I lesson then adds 3 Group C challenges, the easiest Group C problems on the topic.
-Apart from lessons 12, 18 and 22, which keep the 7 + 3 set, every lesson in Parts II–V carries 3 Group D problems, one per group, followed by 3 Group C
+Apart from lessons 12, 18 and 19, which keep the 7 + 3 set, every lesson in Parts II–V carries 3 Group D problems, one per group, followed by 3 Group C
 challenges (fewer for two pointers and sliding windows, where the catalogue runs out); where the catalogue has no Group D problems on a topic (range queries), Group C ones
 take their place. Parts VI (graphs) and VII (dynamic programming) end each lesson with 3 problems,
 the easiest the catalogue holds for the topic — Group D where it has them, otherwise Group C — and
@@ -42,7 +42,7 @@ written for the course (`tools/js/cppi.js`), so nothing is sent anywhere.
 
 Lesson pages are also exported to Word (`NN_Topic/NN_Topic.docx`) for printing.
 
-Two parts also carry interactive pages with questions and no problems: maths basics in Part IV
+Two parts also carry interactive pages with questions and no problems: maths basics in Part III
 (`Maths_Basics/`), and in Part VIII a lesson on finding bugs and one on the VS Code debugger,
 with a practice debugger you can step through in the browser (`Contest_Skills/`). Rebuild them with
 `python tools/render_maths.py`.

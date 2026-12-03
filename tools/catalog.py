@@ -23,6 +23,8 @@ Filters (all optional, all combinable):
     --q palindrome             free text over name + hint
     --exclude-alg "Dynamic"    drop rows whose either algorithm matches
     --not-used                 drop problems already placed in a lesson
+    --short                    only problems with a short statement (at most 80
+                               words before the input section, 300 in all)
 """
 import argparse, json, pathlib, re, sys, collections
 
@@ -58,6 +60,7 @@ def load():
             "url":   r[9],
             "pdf":   r[10],
             "flag":  r[11],
+            "short": bool(r[12]) if len(r) > 12 else False,
         })
     return d, out
 
@@ -121,6 +124,8 @@ def apply_filters(rows, a):
             continue
         if a.not_used and r["url"] in used:
             continue
+        if getattr(a, "short", False) and not r["short"]:
+            continue
         out.append(r)
     return out
 
@@ -154,6 +159,7 @@ def cmd_stats(d, rows, a):
         print("  %d %-10s %4d  %s" % (k, DL[k], by_d[k], "#" * min(by_d[k], 60)))
     by_g = collections.Counter(r["group"] for r in sel)
     print("\nBY GROUP   " + "   ".join("%s: %d" % kv for kv in sorted(by_g.items())))
+    print("SHORT      %d" % sum(r["short"] for r in sel))
     ac = collections.Counter()
     for r in sel:
         ac[r["alg"]] += 1
@@ -176,7 +182,8 @@ def cmd_find(d, rows, a):
         mark = "  [in %s]" % used[r["url"]] if r["url"] in used else ""
         print("%-16s %s %-4s %d%-12s %s" % (
             r["name"], "G" + r["group"], r["year"], r["diff"],
-            " " + DL[r["diff"]], r["alg"] + (" + " + r["alg2"] if r["alg2"] else "")))
+            " " + DL[r["diff"]], r["alg"] + (" + " + r["alg2"] if r["alg2"] else "")
+            + ("  [short]" if r["short"] else "")))
         print("    %s" % ", ".join(r["techs"]))
         print("    %s%s" % (r["hint"], mark))
         print("    %s" % r["url"])
@@ -235,6 +242,8 @@ def main():
     ap.add_argument("--comp")
     ap.add_argument("--q")
     ap.add_argument("--not-used", dest="not_used", action="store_true")
+    ap.add_argument("--short", action="store_true",
+                    help="only problems with a short statement")
     ap.add_argument("--limit", type=int, default=40)
     ap.add_argument("--sort", choices=list(SORTS), default="diff")
     ap.add_argument("--section", default="A", help="lesson section key for `pick`")

@@ -58,17 +58,6 @@
   },
   {
    "section": "GC",
-   "pid": 100633,
-   "title": "jumps",
-   "en": "Jumps",
-   "tech": "`dp[i][0/1]`: the best sum at stone `i`, remembering whether the last jump was a double one",
-   "family": "National round",
-   "year": 2014,
-   "diff": 3,
-   "url": "https://arena.olimpiici.com/#/catalog/235/problem/100633"
-  },
-  {
-   "section": "GC",
    "pid": 100461,
    "title": "sequences",
    "en": "Sequences",
@@ -88,6 +77,17 @@
    "year": 2017,
    "diff": 3,
    "url": "https://arena.olimpiici.com/#/catalog/250/problem/100704"
+  },
+  {
+   "section": "GC",
+   "pid": 102002,
+   "title": "sumi",
+   "en": "Digit sums",
+   "tech": "count by digits: `dp` over (place, digit sum, remainder by `D`), then answer `f(R) - f(L - 1)` for every test",
+   "family": "Summer tournament",
+   "year": 2023,
+   "diff": 4,
+   "url": "https://arena.olimpiici.com/#/catalog/770/problem/102002"
   }
  ]
 }
